@@ -1,37 +1,71 @@
-# Aktivní plánovací tabule: Programování a vývoj aplikací 1 (PRG 1)
+# Aktivní plánovací tabule: Informatika 9 (9. ročník ZŠ)
 
-**Aktivní předmět:** Programování a vývoj aplikací 1 (1. ročník SŠ)  
-**Obor:** 18-20-M/01 Informační technologie  
-**Dotace:** 99 h ročně (33 výukových týdnů × 3 h)  
-**Cílové prostředí:** Scratch 3.0 (Blok 1), Vývojové diagramy (Blok 2), Hardware v blocích (Blok 3), Python s grafikou Tkinter (Blok 4)  
-**Aktuální blok:** Blok 1: Vizuální blokové programování ve Scratchi (Lekce 7: Události a zprávy)  
-**Odpovídající profil kurikula:** `doc/curriculum/PRG_SVP_INSPIS.md` | **Dedikovaný plán:** `doc/plans/PLAN_PRG1.md`
-
----
-
-## 🎯 Kontext a témata Bloku 1 (Scratch 3.0):
-1. **Lekce 1: Sekvence a krokování:** Základní pohyb, souřadnice X/Y, směry, kreslení perem.
-2. **Lekce 2: Proměnné a vstup/výstup:** Číselné a textové proměnné, blok `zeptej se a čekej`, operace s čísly.
-3. **Lekce 3: Cykly a opakování:** Počítané cykly `opakuj N-krát`, nekonečné smyčky `opakuj stále`, podmíněné cykly `opakuj dokud nenastane`.
-4. **Lekce 4: Vlastní bloky a podprogramy:** Procedury bez parametrů i s parametry, modularizace kódu.
-5. **Lekce 5: Podmínky a logické výrazy:** Jednoduché a úplné větvení `když - tak - jinak`, relační operátory `<`, `=`, `>`, logické spojky `a zároveň`, `nebo`, `není pravda že`.
-6. **Lekce 6: Seznamy (Listy) a datové struktury:** Dynamické seznamy, indexace prvků, vyhledávání, řazení, inventář.
-7. **Lekce 7: Události a zprávy (Klient–Server):** Komunikace mezi postavami, signály 1:1, rozhlas 1:N, synchronní volání `vyšli zprávu a čekej`, základy distribuované architektury.
+**Aktivní předmět:** Informatika pro 2. stupeň ZŠ – 9. ročník (`inf-9`)  
+**Rámcový vzdělávací program:** RVP ZV (Revidovaný RVP Základní vzdělávání – Nová informatika)  
+**Vzdělávací oblast:** Informatika  
+**Klíčový tematický okruh:** Data, informace a modelování (reprezentace a vizualizace dat)  
+**Aktivní kapitola:** **Grafy a vizualizace dat** (`/informatika/grafy`)  
+**Kurikulární profil:** `doc/curriculum/INF_ZS.md` | **Školní kurikulum:** `registry/curriculum/schools/defaultSchool.ts`
 
 ---
 
-## 📋 Stav kapitoly: Lekce 7 – Události a zprávy
-- [x] Vytvořena modulární struktura kapitoly: `ScratchMessagesChapter.tsx` obalená v `FsChapterShell` s akcentem `border-amber-500` a učitelským PINem.
-- [x] `MessagesTheorySection.tsx`: Teoretický úvod – rozdíl mezi signálem 1:1, rozhlasem 1:N a synchronizací `vyšli zprávu a čekej`.
-- [x] `MessagesTasks1to3.tsx`:
-  - Úkol 1: Zvonek u dveří (Signál 1:1 mezi tlačítkem a kocourem).
-  - Úkol 2: Rozhlas v domě (Rozeslání 1:N – kocour i pes reagují na stejný zvonek).
-  - Úkol 3: Řízený dialog postav (Předávání štafety mezi postavami přes zprávy).
-- [x] `MessagesTasks4to6.tsx`:
-  - Úkol 4: Synchronní volání – Bezpečné vypnutí OS (Graceful Shutdown přes `vyšli zprávu a čekej`).
-  - Úkol 5: Stopky s řízením stavů (Start, Stop, Reset).
-  - Úkol 6: Grafická kalkulačka se seznamem (Tlačítka číslic a operací posílají zprávy mozku kalkulačky, vyhodnocení výrazu).
-- [x] `MessagesTask7.tsx`:
-  - Úkol 7: Analogové hodiny (Taktování zprávami: vteřinová ➔ minutová ➔ hodinová ručička s vylepšením pro plynulý posun).
-- [x] `MessagesTask8.tsx`:
-  - Úkol 8: Architektura Klient – Server (API a databáze na pozadí: Klient jako UI terminál, Server jako výpočetní backend a mikrodatabáze přes synchronní zprávy s parametry).
+## 🎯 Kontext a témata 9. ročníku (Informatika 9):
+1. **Součásti počítače (`/informatika/hardware`):** Třídění komponent, Cesta dat, Konfigurátor sestavy, Virtuální stavba PC.
+2. **Operační systémy (`/informatika/os`):** Bootování OS, Správa RAM, Přípony souborů, Klávesové zkratky, Přiřazování OS.
+3. **Komprese (pokročilejší) (`/informatika/komprese/formaty`):** Porovnání velikostí, Krokování komprese, RLE kódování, Ztrátový JPEG simulátor.
+4. **Technologie budoucnosti (`/informatika/budoucnost`):** Internet věcí (IoT), Průmysl 4.0 a robotizace, Virtuální realita (VR).
+5. **Grafy a vizualizace dat (`/informatika/grafy`):**
+   - **Podkapitola 1 (GR1):** Sloupcové grafy (`/informatika/grafy/sloupcove`)
+   - **Podkapitola 2 (GR2):** Spojnicové grafy (`/informatika/grafy/spojnicove`)
+   - **Podkapitola 3 (GR3):** Výsečové grafy (`/informatika/grafy/vysecove`)
+   - **Podkapitola 4 (GR4):** Procvičování grafů (`/informatika/grafy/procvicovani`)
+6. **Laboratoř AR (`/informatika/ar`):** Rozšířená realita a 3D virtuální modely na mobilu.
+
+---
+
+## 📋 Stav kapitoly: Grafy a vizualizace dat (`/informatika/grafy`)
+
+### Rozcestník tématu (`app/informatika/grafy/page.tsx`):
+- [x] Obalen v `CategoryLayout` s návratem na `/informatika/9`.
+- [x] Renderuje `DynamicSubchapterHub` s kapitolou `grafy` (3 štíhlé vertikální karty podkapitol s tagy `GR1`, `GR2`, `GR3`).
+
+### 1. Sloupcové grafy (`/informatika/grafy/sloupcove`):
+- [x] `BarChartsChapter.tsx` obalený v `FsChapterShell` s akcentem `border-emerald-500`.
+- [x] Záložka Teorie (`BarChartsTheoryTab.tsx`):
+  - Porovnání hodnot mezi kategoriemi, výška sloupce.
+  - Obyčejný vs. skládaný sloupcový graf (Stacked Bar Chart).
+- [x] Záložka Simulátor (`BarChartsSimulatorTab.tsx`):
+  - Živý interaktivní SVG generátor sloupcových a skládaných grafů s editací hodnot.
+- [x] Záložka Pracovní list (`BarChartsWorksheetTab.tsx`):
+  - Badatelský list s úlohami a exportem do formátu Word / tisk.
+
+### 2. Spojnicové grafy (`/informatika/grafy/spojnicove`):
+- [x] `LineChartsChapter.tsx` obalený v `FsChapterShell` s akcentem `border-blue-500`.
+- [x] Záložka Teorie (`LineChartsTheoryTab.tsx`):
+  - Časové řady, sledování vývoje v čase a identifikace trendů.
+  - Pravidla použití (kdy spojnicový graf ano a kdy ne – diskrétní vs. spojitá data).
+  - Detektor manipulace: záludnost ustřižené osy Y na reálném příkladu slevy herní konzole na e-shopu.
+- [x] Záložka Simulátor (`LineChartsSimulatorTab.tsx`):
+  - Dva interaktivní SVG simulátory: 1. Jedna řada se šablonami dat a přepínačem ořezu osy Y; 2. Porovnání dvou řad s legendou a detekcí bodu křížení.
+- [x] Záložka Pracovní list (`LineChartsWorksheetTab.tsx`):
+  - 4krokový badatelský úkol (Lovci časových dat ➔ Chronologická osa ➔ Analýza trendu ➔ Zhodnocení) s exportem.
+
+### 3. Výsečové grafy (`/informatika/grafy/vysecove`):
+- [x] `PieChartsChapter.tsx` obalený v `FsChapterShell` s akcentem `border-amber-500`.
+- [x] Záložka Teorie (`PieChartsTheoryTab.tsx`):
+  - Reprezentace částí celku (vždy přesně 100 %).
+  - Koláčový vs. prstencový graf (Donut chart).
+  - Optické zkreslení 3D koláčových grafů (efekt falešné dominance předních výsečí).
+- [x] Záložka Simulátor (`PieChartsSimulatorTab.tsx`):
+  - Interaktivní editor výsečí s přepínáním 2D/3D a dynamickým výpočtem úhlů a procent.
+- [x] Záložka Pracovní list (`PieChartsWorksheetTab.tsx`):
+  - Praktické úlohy na rozpad celku a kritické vyhodnocení zavádějících grafů.
+
+### 4. Procvičování grafů – tisková sada A4 (`/informatika/grafy/procvicovani`):
+- [x] Nová modulární komponenta `components/informatika/grafy/procvicovani/`:
+  - `ChartsPracticeChapter.tsx` – **1 úloha = 1 záložka (`#1` až `#9`)** s barevným odlišením typu grafu a opakováním vybrané úlohy **`1× / 2× / 3×` na jednom listu A4** s přerušovanou čárou `✂ odstřihnout`, přepínačem řádku pro jméno, učitelským režimem pod PINem (`1234` / `OS2026`), přímým tiskem A4/PDF a exportem do Wordu (`.doc`).
+  - `practiceData.ts` & `practiceTypes.ts` – 9 slovních úloh bez vzorců s volnějším zadáním a 2 otázkami na interpretaci grafu u každé úlohy.
+  - `PracticeTaskSheetCard.tsx` – soběstačný černobíle úsporný tiskový lístek (`print-avoid-break`) s automatickým škálováním pro `1× / 2× / 3×` na A4.
+  - `PracticeTeacherPreview.tsx` – vzorové tabulky, SVG náhledy všech typů grafů a správné odpovědi na interpretační otázky.
+  - `ChartsPracticeWordExport.ts` – čistý export vybrané úlohy opakované `1× / 2× / 3×` na A4 do `.doc`.
+- [x] Registrováno v `defaultSchool.ts` (`GR4`), `iconRegistry.ts` (`ClipboardList`, `LineChart`), `zs9Lessons.ts` a routě `app/informatika/grafy/procvicovani/page.tsx`.

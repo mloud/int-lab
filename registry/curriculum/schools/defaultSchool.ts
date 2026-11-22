@@ -334,6 +334,17 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                       route: '/informatika/grafy/vysecove',
                       orderNumber: 3,
                       actionLabel: 'Otevřít kapitolu'
+                    },
+                    {
+                      id: 'grafy-procvicovani',
+                      title: 'Procvičování grafů',
+                      description: 'Tiskové zadání A4 s 9 úlohami na sloupcové, spojnicové i výsečové grafy (bez vzorců) s exportem do Wordu.',
+                      tag: 'GR4',
+                      icon: 'ClipboardList',
+                      gradient: 'from-violet-500 to-purple-600',
+                      route: '/informatika/grafy/procvicovani',
+                      orderNumber: 4,
+                      actionLabel: 'Otevřít procvičování'
                     }
                   ]
                 },

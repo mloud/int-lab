@@ -1272,3 +1272,17 @@ px tsc --noEmit.
         - Žádné nápovědy kódů, úhlů ani vzorců v zadání; veškeré blokové řešení je výhradně v učitelském režimu.
     - **Úkol 8 (`msg-8`, `KlientServer.sb3`):** *Architektura Klient – Server (API a databáze na pozadí)* v `MessagesTask8.tsx`.
     - **Ověření:** TypeScript kompilace `npx tsc --noEmit` úspěšná bez chyb.
+
+63. **Informatika 9 (ZŠ) – Nová podkapitola Procvičování grafů (`GR4`, tiskový formát A4):**
+    - **Zařazení v kurikulu:** Přidána 4. podkapitola `grafy-procvicovani` (`/informatika/grafy/procvicovani`, tag `GR4`, ikona `ClipboardList`, gradient `from-violet-500 to-purple-600`) do `defaultSchool.ts`, registrována v `zs9Lessons.ts` a doplněny ikony `ClipboardList` a `LineChart` do `iconRegistry.ts`.
+    - **Koncepce (Print-First A4 bez vzorců – 1 úloha = 1 záložka, opakování pro rozstříhání):**
+      - Každá z 9 úloh má vlastní záložku (`#1`–`#9` s barevným odlišením kategorie: zelená = sloupcové, modrá = spojnicové, oranžová = výsečové, fialová = výzva).
+      - Na jeden list A4 (`210 mm`, `@media print`) se vybraná úloha automaticky opakuje **2× pod sebou** (s přepínačem **`Na A4: 1× / 2× / 3×`**) a mezi kopiemi je přerušovaná čára `✂ odstřihnout` pro rychlé rozstříhání lístků žákům.
+      - Každý lístek je plně soběstačný (vlastní volitelný řádek `Jméno / Třída / Datum`, zadání, volnější úkol, 2 interpretační otázky s linkami a 1řádková připomínka pravidel). Pod PINem (`1234` / `OS2026`) lze zobrazit 1× učitelské řešení s tabulkou, SVG grafem a správnými odpověďmi. Export do Wordu (`.doc`) respektuje zvolený počet opakování.
+    - **9 praktických slovních úloh bez vzorců (volnější zadání + interpretace grafů)** (`practiceData.ts`):
+      - Místo detailních „kuchařek“ obsahuje každá úloha slovní zadání, 2 stručné cíle pro tabulku a graf (žáci sami volí formátování a vzhled dle Zlatých pravidel v hlavičce) a **2 otázky na interpretaci hotového grafu** s tečkovanými linkami pro dopsání odpovědí (správné odpovědi jsou v učitelském režimu pod PINem).
+      - **Sloupcové (1–3):** 1. Školní sběr starého papíru (2D sloupcový), 2. Hospodaření školního klubu (skupinový sloupcový – 2 řady, Měna Kč), 3. Školní sportovní den (skládaný sloupcový – 3 disciplíny).
+      - **Spojnicové (4–6):** 4. Vývoj ceny benzínu Natural 95 (jednoduchý, Měna 2 des. místa, poctivá osa Y od 0), 5. Vybíjení baterie mobilu: 3D hra vs. video (dvojitý, Procenta 0–100 %), 6. Souboj dvou YouTube kanálů (dvojitý s křížením v 5. týdnu, oddělovač tisíců).
+      - **Výsečové (7–8):** 7. Rozpočet třídního výletu (2D výsečový, sestupné seřazení), 8. Energetický mix ČR (sloučení drobných zdrojů do „Ostatní“, prstencový/výsečový graf).
+      - **Mistrovská výzva (9):** Charitativní prodej školního merche – jeden příběh se 3 tabulkami (třídy, denní tržby, velikosti), u nichž si žák sám vybere vhodný typ grafu.
+    - **Modulární architektura (Pravidlo 13):** `ChartsPracticeChapter.tsx`, `practiceTypes.ts`, `practiceData.ts`, `PracticeTaskSheetCard.tsx`, `PracticeTeacherPreview.tsx`, `ChartsPracticeWordExport.ts`.

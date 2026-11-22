@@ -823,4 +823,39 @@ export const ZS_9_LESSONS: LessonUnit[] = [
     },
     componentLoader: () => import('@/components/informatika/grafy/vysecove/PieChartsChapter')
   },
+  {
+    id: 'grafy-procvicovani',
+    title: 'Procvičování grafů (Tisková sada A4)',
+    shortCode: '#gra4',
+    description: '9 praktických slovních úloh pro tvorbu a formátování tabulek a všech tří typů grafů (bez vzorců) v A4 tiskovém formátu.',
+    domain: 'informatika-obecna',
+    category: 'grafika-a-multimedia',
+    contentType: 'worksheet',
+    defaultPath: '/informatika/grafy/procvicovani',
+    iconName: 'ClipboardList',
+    keywords: ['grafy', 'procvičování', 'sloupcový graf', 'spojnicový graf', 'výsečový graf', 'excel', 'tabulka', 'tisk'],
+    difficulty: 'medium',
+    targetAudience: ['zs-2-stupen'],
+    recommendedGrades: [9],
+    estimatedMinutes: 45,
+    educationalPath: {
+      schoolType: 'zs',
+      schoolName: 'Základní škola',
+      trackName: 'Základní vzdělávání',
+      grade: 9,
+      gradeLabel: '9. Třída',
+      subject: 'Informatika',
+      thematicBlock: 'Grafy a vizualizace dat',
+      chapter: 'Grafy',
+      subchapter: 'Procvičování grafů',
+      lesson: 'Procvičování grafů (Tisková sada A4)'
+    },
+    tabs: {
+      hasTheory: false,
+      hasSimulation: false,
+      hasWorksheet: true,
+      worksheetType: 'worksheet'
+    },
+    componentLoader: () => import('@/components/informatika/grafy/procvicovani/ChartsPracticeChapter')
+  },
 ];
