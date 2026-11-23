@@ -13,3 +13,7 @@ export interface PhysicalFrame {
   processName: string | null;
   data: string | null;
 }
+
+export interface VirtualMemoryWorksheetAnswers {
+  [key: string]: string | undefined;
+}
