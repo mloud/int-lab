@@ -56,23 +56,23 @@ export default function VirtualMemoryTheoryTab() {
             <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
               Fyzická paměť RAM:
             </div>
-            
+
             <div className="w-full max-w-3xl mx-auto grid grid-cols-4 border-4 border-slate-900 bg-white rounded-lg overflow-hidden shadow-sm">
               <div className="border-r-4 border-slate-900 p-3 bg-slate-200/90 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-slate-900">Windows</span>
                 <span className="text-[10px] font-mono text-slate-600">4 GB</span>
               </div>
-              
+
               <div className="border-r-4 border-slate-900 p-3 bg-blue-100 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-blue-950">Chrome</span>
                 <span className="text-[10px] font-mono text-blue-700">4 GB</span>
               </div>
-              
+
               <div className="border-r-4 border-slate-900 p-3 bg-blue-100 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-blue-950">Chrome (záložky)</span>
                 <span className="text-[10px] font-mono text-blue-700">4 GB</span>
               </div>
-              
+
               <div className="p-3 bg-emerald-50/60 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-emerald-700">VOLNO</span>
                 <span className="text-[10px] font-mono text-emerald-600">4 GB</span>
@@ -113,23 +113,23 @@ export default function VirtualMemoryTheoryTab() {
             <div className="text-[10px] font-black uppercase tracking-widest text-slate-400">
               Fyzická paměť RAM:
             </div>
-            
+
             <div className="w-full max-w-3xl mx-auto grid grid-cols-4 border-4 border-slate-900 bg-white rounded-lg overflow-hidden shadow-sm">
               <div className="border-r-4 border-slate-900 p-3 bg-slate-200/90 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-slate-900">Windows</span>
                 <span className="text-[10px] font-mono text-slate-600">4 GB</span>
               </div>
-              
+
               <div className="border-r-4 border-slate-900 p-3 bg-emerald-50/60 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-emerald-700">VOLNO</span>
                 <span className="text-[10px] font-mono text-emerald-600">4 GB</span>
               </div>
-              
+
               <div className="border-r-4 border-slate-900 p-3 bg-indigo-100 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-indigo-950">Spotify</span>
                 <span className="text-[10px] font-mono text-indigo-700">4 GB</span>
               </div>
-              
+
               <div className="p-3 bg-emerald-50/60 flex flex-col items-center justify-center min-h-[72px]">
                 <span className="text-xs font-black text-emerald-700">VOLNO</span>
                 <span className="text-[10px] font-mono text-emerald-600">4 GB</span>
@@ -174,7 +174,7 @@ export default function VirtualMemoryTheoryTab() {
 
             {/* Dvě komponenty vedle sebe: Horizontální RAM a Velký Disk */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              
+
               {/* VLEVO: Horizontální paměť RAM (8 sloupců z 12) */}
               <div className="lg:col-span-8 space-y-2">
                 <div className="flex items-center justify-between">
@@ -197,7 +197,7 @@ export default function VirtualMemoryTheoryTab() {
                     <span className="text-[11px] font-black text-amber-950 uppercase leading-none">WORD</span>
                     <span className="text-[9px] font-mono text-amber-800">část 1</span>
                   </div>
-                  
+
                   {/* EXCEL 2x */}
                   <div className="border-r-2 border-slate-900 bg-rose-500 text-white flex flex-col items-center justify-center p-1 text-center">
                     <span className="text-[11px] font-black uppercase leading-none">EXCEL</span>
@@ -207,41 +207,41 @@ export default function VirtualMemoryTheoryTab() {
                     <span className="text-[11px] font-black uppercase leading-none">EXCEL</span>
                     <span className="text-[9px] font-mono text-rose-100">část 1</span>
                   </div>
-                  
+
                   {/* VOLNO */}
                   <div className="border-r-2 border-slate-300 bg-slate-50 flex items-center justify-center">
                     <span className="text-[9px] font-bold text-slate-400">VOLNO</span>
                   </div>
-                  
+
                   {/* 3D GAME */}
                   <div className="border-r-2 border-slate-900 bg-blue-500 text-white flex flex-col items-center justify-center p-1 text-center">
                     <span className="text-[11px] font-black uppercase leading-none">3D GAME</span>
                     <span className="text-[9px] font-mono text-blue-100">část 0</span>
                   </div>
-                  
+
                   {/* WORD */}
                   <div className="border-r-2 border-slate-900 bg-amber-200 flex flex-col items-center justify-center p-1 text-center">
                     <span className="text-[11px] font-black text-amber-950 uppercase leading-none">WORD</span>
                     <span className="text-[9px] font-mono text-amber-800">část 2</span>
                   </div>
-                  
+
                   {/* VOLNO */}
                   <div className="border-r-2 border-slate-300 bg-slate-50 flex items-center justify-center">
                     <span className="text-[9px] font-bold text-slate-400">VOLNO</span>
                   </div>
-                  
+
                   {/* EXCEL */}
                   <div className="border-r-2 border-slate-900 bg-rose-500 text-white flex flex-col items-center justify-center p-1 text-center">
                     <span className="text-[11px] font-black uppercase leading-none">EXCEL</span>
                     <span className="text-[9px] font-mono text-rose-100">část 2</span>
                   </div>
-                  
+
                   {/* WORD */}
                   <div className="border-r-2 border-slate-900 bg-amber-200 flex flex-col items-center justify-center p-1 text-center">
                     <span className="text-[11px] font-black text-amber-950 uppercase leading-none">WORD</span>
                     <span className="text-[9px] font-mono text-amber-800">část 3</span>
                   </div>
-                  
+
                   {/* 3D GAME 2x */}
                   <div className="border-r-2 border-slate-900 bg-blue-500 text-white flex flex-col items-center justify-center p-1 text-center">
                     <span className="text-[11px] font-black uppercase leading-none">3D GAME</span>
@@ -323,7 +323,7 @@ export default function VirtualMemoryTheoryTab() {
       ========================================================================= */}
       <TheoryCard
         icon={Cpu}
-        title="Virtuální paměť a Překladová tabulka: Jak funguje Present bit a adresa"
+        title="Virtuální paměť a Překladová tabulka"
         letter="B"
         tone="indigo"
       >
@@ -339,11 +339,10 @@ export default function VirtualMemoryTheoryTab() {
             <button
               type="button"
               onClick={() => setArchitectureStep(1)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                architectureStep === 1
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${architectureStep === 1
                   ? 'bg-blue-600 text-white shadow-sm'
                   : 'bg-white text-slate-700 hover:bg-slate-200/80 border border-slate-200'
-              }`}
+                }`}
             >
               1. Krok: Jen proces (3D Hra)
             </button>
@@ -351,11 +350,10 @@ export default function VirtualMemoryTheoryTab() {
             <button
               type="button"
               onClick={() => setArchitectureStep(2)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                architectureStep === 2
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${architectureStep === 2
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'bg-white text-slate-700 hover:bg-slate-200/80 border border-slate-200'
-              }`}
+                }`}
             >
               2. Krok: Odkrýt Překladovou tabulku (MMU)
             </button>
@@ -363,11 +361,10 @@ export default function VirtualMemoryTheoryTab() {
             <button
               type="button"
               onClick={() => setArchitectureStep(3)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                architectureStep === 3
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${architectureStep === 3
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'bg-white text-slate-700 hover:bg-slate-200/80 border border-slate-200'
-              }`}
+                }`}
             >
               3. Krok: Odkrýt celou realitu (RAM a Disk)
             </button>
@@ -397,14 +394,14 @@ export default function VirtualMemoryTheoryTab() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
+
             {/* 1. SLOUPEC: Virtuální paměť procesu 3D Hra (VŽDY ZAROVNÁNO VLEVO) */}
             <div className="lg:col-span-3 space-y-2">
               <div className="text-left">
                 <span className="text-xs font-black uppercase text-blue-900 block">1. Virtuální paměť</span>
                 <span className="text-[10px] font-mono text-blue-700 font-bold">Proces: 3D_Hra.exe</span>
               </div>
-              
+
               <div className="border-4 border-slate-900 rounded-xl overflow-hidden bg-white text-xs font-mono font-bold text-left shadow-sm">
                 <div className="p-2.5 border-b-2 border-slate-900 bg-blue-50 text-blue-950">
                   Stránka 0: Instrukce (Kód hry)
@@ -432,7 +429,7 @@ export default function VirtualMemoryTheoryTab() {
                   <span className="text-xs font-black uppercase text-indigo-900 block">2. Překladová tabulka stránek</span>
                   <span className="text-[10px] font-mono text-indigo-700 font-bold">(v čipu MMU procesoru)</span>
                 </div>
-                
+
                 <div className="border-4 border-indigo-900 rounded-xl overflow-hidden bg-white text-xs font-mono shadow-sm">
                   {/* Hlavička tabulky */}
                   <div className="grid grid-cols-12 bg-indigo-950 text-white font-black text-[10px] uppercase p-2 border-b-2 border-indigo-900 text-left">
@@ -530,14 +527,14 @@ export default function VirtualMemoryTheoryTab() {
                     <span className="text-xs font-black uppercase text-amber-900 block">4. Disk</span>
                     <span className="text-[10px] font-mono text-amber-700 font-bold">(pagefile.sys)</span>
                   </div>
-                  
+
                   <div className="relative border-4 border-slate-800 bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 rounded-3xl p-2.5 shadow-md space-y-2 text-left text-[10px] font-mono font-bold">
                     <div className="w-full h-3.5 bg-slate-400 border-2 border-slate-600 rounded-full mb-1"></div>
                     <div className="p-1.5 bg-amber-200 border-2 border-amber-500 rounded shadow-xs text-amber-950 leading-tight">
-                      Ofs. 120:<br/><span className="text-[9px] text-amber-900">[Hra: city]</span>
+                      Ofs. 120:<br /><span className="text-[9px] text-amber-900">[Hra: city]</span>
                     </div>
                     <div className="p-1.5 bg-amber-200 border-2 border-amber-500 rounded shadow-xs text-amber-950 leading-tight">
-                      Ofs. 480:<br/><span className="text-[9px] text-amber-900">[Hra: forest]</span>
+                      Ofs. 480:<br /><span className="text-[9px] text-amber-900">[Hra: forest]</span>
                     </div>
                     <div className="w-full h-3.5 bg-slate-400 border-2 border-slate-600 rounded-full mt-1"></div>
                   </div>

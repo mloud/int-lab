@@ -709,6 +709,17 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                       actionLabel: 'Otevřít kapitolu'
                     },
                     {
+                      id: 'proc-review',
+                      title: 'Opakování: Procesy a paměť',
+                      description: 'Souhrnné procvičení kapitol PR1–PR5: vznik procesu, multitasking, stavy, vlákna a virtuální paměť.',
+                      tag: 'PR6',
+                      icon: 'HelpCircle',
+                      gradient: 'from-violet-500 to-indigo-600',
+                      route: '/specializovana/operacni-systemy-1/procesy/opakovani',
+                      orderNumber: 6,
+                      actionLabel: 'Spustit opakování'
+                    },
+                    {
                       id: 'proc-adv',
                       title: 'Pokročilá témata',
                       description: 'Plánování procesoru (FIFO, Round Robin), alokátor paměti a krokování instrukcí.',

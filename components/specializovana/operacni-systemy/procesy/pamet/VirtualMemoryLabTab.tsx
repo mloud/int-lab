@@ -7,11 +7,12 @@ import {
   CheckCircle2,
   Monitor,
   AlertTriangle,
+  Lightbulb,
 } from 'lucide-react';
 import { VirtualMemoryWorksheetAnswers } from './VirtualMemoryTypes';
 import { exportVirtualMemoryWord } from './VirtualMemoryWordExport';
 
-const STORAGE_KEY = 'intlab_worksheet_virtual_memory_v1';
+const STORAGE_KEY = 'intlab_worksheet_virtual_memory_v2';
 
 export default function VirtualMemoryLabTab() {
   const [studentName, setStudentName] = useState('');
@@ -56,9 +57,7 @@ export default function VirtualMemoryLabTab() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
-      {/* -------------------------------------------------------------
-          HORNÍ HLAVIČKA: JMÉNO STUDENTA A AKČNÍ LIŠTA
-      ------------------------------------------------------------- */}
+      {/* HORNÍ HLAVIČKA: JMÉNO STUDENTA A AKČNÍ LIŠTA */}
       <div className="p-5 bg-slate-50/90 rounded-3xl border-2 border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xs">
         <div className="w-full md:w-auto flex-1">
           <label className="block text-xs font-black uppercase tracking-wider text-slate-500 mb-1.5">
@@ -91,261 +90,357 @@ export default function VirtualMemoryLabTab() {
 
           <button
             onClick={handleClearAll}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-xl transition-colors text-xs font-bold cursor-pointer"
-            title="Smazat všechny odpovědi"
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl border border-rose-200 transition-colors text-xs cursor-pointer"
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="w-3.5 h-3.5" />
             <span>Vymazat</span>
           </button>
         </div>
       </div>
 
-      {/* -------------------------------------------------------------
-          ÚLOHA 1: FYZICKÁ RAM A CELKOVÁ VIRTUÁLNÍ PAMĚŤ (WINDOWS 11)
-      ------------------------------------------------------------- */}
-      <div className="p-6 rounded-3xl bg-white border-2 border-slate-200 shadow-sm space-y-5">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-sm">
-              1
-            </div>
-            <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">
-              Fyzická RAM vs. Celková virtuální paměť (Správce úloh)
-            </h3>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold border border-blue-200">
-            Průzkum & Odečet
-          </span>
+      {/* PŘÍPRAVA PLOCHY: 3 STRUČNÉ KROKY VEDLE SEBE */}
+      <div className="p-5 rounded-3xl bg-sky-50/80 border-2 border-sky-200 space-y-3">
+        <div className="flex items-center gap-2 text-sky-950 font-black text-sm">
+          <Monitor className="w-4 h-4 text-sky-600 shrink-0" />
+          <span>Příprava plochy před měřením (3 kroky)</span>
         </div>
 
-        {/* Zadání s definicí "Potvrzeno" */}
-        <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2 text-xs text-blue-950 leading-relaxed">
-          <div className="font-bold flex items-center gap-1.5 text-blue-900">
-            <Monitor className="w-4 h-4 text-blue-600 shrink-0" />
-            <span>Postup: Stiskni <kbd className="px-1.5 py-0.5 rounded bg-white border border-blue-300 font-mono font-bold">Ctrl + Shift + Esc</kbd> &rarr; záložka <strong>Výkon</strong> &rarr; <strong>Paměť</strong>.</span>
-          </div>
-          <div className="p-3 bg-white/90 rounded-xl border border-blue-200 font-medium">
-            💡 <strong>Co znamená hodnota „Potvrzeno“ (Committed)?</strong><br />
-            <strong>Je to slib virtuální paměti, který Windows dal běžícím programům:</strong> např. <span className="font-mono font-black text-blue-700">24,8 GB / 33,9 GB</span>.<br />
-            • <strong>První číslo (24,8 GB):</strong> Kolik paměti je programům reálně slíbeno.<br />
-            • <strong>Druhé číslo (33,9 GB):</strong> Celkové množství virtuální paměti: <code className="font-mono font-bold">Fyzická RAM + swap (pagefile.sys)</code>.
-          </div>
-        </div>
-
-        {/* 2 hlavní cíle: Fyzická RAM a Celková virtuální paměť */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <label className="text-xs font-black uppercase text-slate-800 block">
-              1. Celkové množství fyzické RAM v PC:
-            </label>
-            <p className="text-[11px] text-slate-500 leading-tight">
-              Najdeš vpravo nahoře nad grafem (např. 16,0 GB nebo 32,0 GB).
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
+          <div className="bg-white rounded-2xl border border-sky-200/80 p-3 space-y-1">
+            <div className="font-black text-sky-900">1. Levá půlka (Win + ←)</div>
+            <p className="leading-relaxed">
+              Spusť testovací aplikaci (<strong>Alokace RAM a virtuální paměť</strong>). Zatím nic
+              nealokuj – přečti si <em>Počáteční stav</em> a zapiš Úlohu 1.
             </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-sky-200/80 p-3 space-y-1">
+            <div className="font-black text-sky-900">2. Pravá půlka (Win + →)</div>
+            <p className="leading-relaxed">
+              Otevři <strong>Správce úloh</strong> (
+              <kbd className="bg-slate-100 px-1 border rounded font-mono font-bold">Ctrl+Shift+Esc</kbd>)
+              ➔ <strong>Výkon ➔ Paměť</strong> (a případně <strong>Podrobnosti</strong> podle PID).
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-sky-200/80 p-3 space-y-1">
+            <div className="font-black text-sky-900">3. Dvě klíčové hodnoty</div>
+            <p className="leading-relaxed">
+              Porovnávej <strong>fyzickou RAM</strong> (<em>Používá se</em>) a{' '}
+              <strong>celkový závazek RAM + swap</strong> (<em>Potvrzeno</em>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          ÚLOHA 1: MAPA PAMĚTI MÉHO POČÍTAČE (KONZOLE VS. SPRÁVCE ÚLOH)
+      ========================================================================= */}
+      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-xs shrink-0">
+            1
+          </span>
+          <div>
+            <h3 className="text-base font-black text-slate-900 tracking-tight">
+              Úloha 1: Mapa paměti počítače (Konzole vs. Správce úloh)
+            </h3>
+            <p className="text-xs text-slate-500">
+              Porovnej <em>Počáteční stav (před alokací)</em> v konzoli s hodnotami ve Správci úloh (Výkon ➔ Paměť).
+            </p>
+          </div>
+        </div>
+
+        <div className="p-3 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs text-blue-950 leading-relaxed">
+          💡 <strong>Co znamená „celkový závazek (RAM + swap)“ / „Potvrzeno“?</strong> První číslo je paměť
+          aktuálně slíbená běžícím programům, <strong>druhé číslo</strong> je celkový strop{' '}
+          <code className="font-mono font-bold">Fyzická RAM + pagefile.sys</code>.
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label className="text-xs font-bold text-slate-800 block">
+              a) Celková fyzická RAM:
+            </label>
             <input
               type="text"
               value={answers['t1_physical_ram'] || ''}
               onChange={(e) => handleAnswerChange('t1_physical_ram', e.target.value)}
-              placeholder="např. 32,0 GB"
-              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-slate-900 text-sm focus:border-blue-600 focus:outline-none bg-white"
+              placeholder="např. 32 252 MB (32 GB)"
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
             />
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <label className="text-xs font-black uppercase text-slate-800 block">
-              2. Celkové množství virtuální paměti (RAM + swap):
+          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label className="text-xs font-bold text-slate-800 block">
+              b) Celkový závazek (RAM+swap):
             </label>
-            <p className="text-[11px] text-slate-500 leading-tight">
-              To je <strong>druhé číslo</strong> za lomítkem u položky <em>Potvrzeno</em> (např. 33,9 GB).
-            </p>
             <input
               type="text"
               value={answers['t1_virtual_memory'] || ''}
               onChange={(e) => handleAnswerChange('t1_virtual_memory', e.target.value)}
-              placeholder="např. 33,9 GB"
-              className="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-mono font-bold text-slate-900 text-sm focus:border-blue-600 focus:outline-none bg-white"
+              placeholder="např. 35 488 MB (35,5 GB)"
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
             />
           </div>
-        </div>
 
-        {/* Stručný dopočet swapu */}
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="font-medium">
-            <strong>Rozdíl (Swap na disku):</strong> Virtuální paměť mínus Fyzická RAM = odhadovaná velikost souboru <code className="font-mono font-bold text-slate-900">pagefile.sys</code>.
-          </div>
-          <div className="w-full sm:w-48 shrink-0">
+          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label className="text-xs font-bold text-slate-800 block">
+              c) Velikost swapu (b − a):
+            </label>
             <input
               type="text"
               value={answers['t1_swap_diff'] || ''}
               onChange={(e) => handleAnswerChange('t1_swap_diff', e.target.value)}
-              placeholder="např. cca 2,4 GB"
+              placeholder="např. cca 3 236 MB (3,2 GB)"
               className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
+            />
+          </div>
+
+          <div className="p-3 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-1.5">
+            <label className="text-xs font-bold text-blue-950 block">
+              d) Aktuálně volná fyzická RAM:
+            </label>
+            <input
+              type="text"
+              value={answers['t1_free_ram'] || ''}
+              onChange={(e) => handleAnswerChange('t1_free_ram', e.target.value)}
+              placeholder="např. cca 21 000 MB (21 GB)"
+              className="w-full px-3 py-1.5 rounded-lg border border-blue-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
             />
           </div>
         </div>
       </div>
 
-      {/* -------------------------------------------------------------
-          ÚLOHA 2: EXPERIMENT A – ALOKACE 3 GB ZA 10 SEKUND
-      ------------------------------------------------------------- */}
-      <div className="p-6 rounded-3xl bg-white border-2 border-slate-200 shadow-sm space-y-5">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-black text-sm">
-              2
-            </div>
-            <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">
-              Experiment A: Alokace 3 GB za 10 sekund
-            </h3>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold border border-indigo-200">
-            Řízená zátěž
+      {/* =========================================================================
+          ÚLOHA 2: KONTROLOVANÁ ALOKACE 3 GB (3072 MB ZA 10 S)
+      ========================================================================= */}
+      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-xs shrink-0">
+            2
           </span>
+          <div>
+            <h3 className="text-base font-black text-slate-900 tracking-tight">
+              Úloha 2: Kontrolovaná alokace 3 GB (3072 MB za 10 s)
+            </h3>
+            <p className="text-xs text-slate-500">
+              V aplikaci zadej <strong>3072</strong> MB a dobu <strong>10</strong> s. Sleduj konzoli i graf Správce úloh a vyplň srovnávací tabulku.
+            </p>
+          </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-1.5 text-xs text-indigo-950 leading-relaxed">
-          <div className="font-bold flex items-center gap-1.5 text-indigo-900">
-            <Monitor className="w-4 h-4 text-indigo-600 shrink-0" />
-            <span>Postup experimentu:</span>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-xs">
+            <thead>
+              <tr className="bg-slate-100 text-slate-700 font-black uppercase tracking-wider text-[11px]">
+                <th className="text-left py-2.5 px-3 rounded-tl-xl border border-slate-200 w-48">
+                  Okamžik měření
+                </th>
+                <th className="text-left py-2.5 px-3 border border-slate-200">
+                  Proces v RAM (MB)
+                </th>
+                <th className="text-left py-2.5 px-3 rounded-tr-xl border border-slate-200">
+                  PC fyzická RAM (obsazeno / %)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr className="bg-white">
+                <td className="p-2.5 border border-slate-200 font-black text-slate-800">
+                  Před alokací
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_before_proc'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_before_proc', e.target.value)}
+                    placeholder="např. 25 MB"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_before_ram'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_before_ram', e.target.value)}
+                    placeholder="např. 11 064 MB (34 %)"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+              </tr>
+
+              <tr className="bg-indigo-50/35">
+                <td className="p-2.5 border border-slate-200 font-black text-indigo-900">
+                  Po alokaci (3 072 MB)
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_after_proc'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_after_proc', e.target.value)}
+                    placeholder="např. 3 098 MB"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_after_ram'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_after_ram', e.target.value)}
+                    placeholder="např. 14 140 MB (44 %)"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+              </tr>
+
+              <tr className="bg-emerald-50/35">
+                <td className="p-2.5 border border-slate-200 font-black text-emerald-900">
+                  Po uvolnění (Enter)
+                </td>
+                <td className="p-2 border border-slate-200 text-slate-500 italic px-3">
+                  Proces skončil (0 MB)
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_free_ram'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_free_ram', e.target.value)}
+                    placeholder="spadla zpět o ~3 GB"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-emerald-600 focus:outline-none"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          ÚLOHA 3: PŘEKROČENÍ VOLNÉ FYZICKÉ RAM (VOLNÁ RAM + 2 GB)
+      ========================================================================= */}
+      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center font-black text-xs shrink-0">
+            3
+          </span>
+          <div>
+            <h3 className="text-base font-black text-slate-900 tracking-tight">
+              Úloha 3: Překročení volné fyzické RAM (Volná RAM + 2 GB)
+            </h3>
+            <p className="text-xs text-slate-500">
+              Spusť aplikaci znovu a zadej přibližně o <strong>2 GB (2 048 MB) více</strong>, než je tvá aktuálně volná fyzická RAM z Úlohy 1d (doba náběhu <strong>12 s</strong>).
+            </p>
           </div>
-          <ol className="list-decimal list-inside space-y-1 pl-1">
-            <li>Spusť konzolovou aplikaci a připni ji na levou polovinu obrazovky (<kbd className="px-1.5 py-0.5 rounded bg-white border border-indigo-300 font-mono font-bold">Win + ←</kbd>).</li>
-            <li>Na pravou polovinu obrazovky (<kbd className="px-1.5 py-0.5 rounded bg-white border border-indigo-300 font-mono font-bold">Win + →</kbd>) otevři Správce úloh na záložce <strong>Výkon ➔ Paměť</strong>.</li>
-            <li>V aplikaci zadej parametry:
-              <span className="block pl-4 font-mono font-bold text-indigo-900">
-                Cílová alokace (MB): 3072 &nbsp;|&nbsp; Doba náběhu (s): 10
-              </span>
-            </li>
-            <li>Potvrď a sleduj, jak program v 16MB blocích a 4KB stránkách plní paměť.</li>
-          </ol>
+        </div>
+
+        <div className="space-y-3">
+          <div className="space-y-1">
+            <label className="text-xs font-bold text-slate-700">
+              a) Kolik MB jsi zadal(a) a co udělala fyzická RAM oproti RAM + swap?
+            </label>
+            <input
+              type="text"
+              value={answers['t3_target_and_ram'] || ''}
+              onChange={(e) => handleAnswerChange('t3_target_and_ram', e.target.value)}
+              placeholder="např. zadáno 23 000 MB – fyzická RAM narazila k 96 %, ale RAM+swap dál rostlo"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-amber-600 focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-xs font-bold text-slate-700">
+              b) Spadl program, nebo ho Windows zachránil? Jak? (1 věta)
+            </label>
+            <input
+              type="text"
+              value={answers['t3_how_os_saved'] || ''}
+              onChange={(e) => handleAnswerChange('t3_how_os_saved', e.target.value)}
+              placeholder="např. Nespadl – Windows odložil část nepoužívaných dat z RAM na disk (swap)."
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-amber-600 focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          ÚLOHA 4: EXTRÉMNÍ TEST – ALOKACE CELÉ FYZICKÉ RAM POČÍTAČE
+      ========================================================================= */}
+      <div className="p-5 rounded-3xl bg-white border-2 border-rose-200 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <span className="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-xs shrink-0">
+              4
+            </span>
+            <div>
+              <h3 className="text-base font-black text-slate-900 tracking-tight">
+                Úloha 4: Extrémní test – alokace celé fyzické RAM počítače
+              </h3>
+              <p className="text-xs text-slate-500">
+                Zkus procesu přidělit velikost <strong>celé fyzické RAM tvého PC</strong> (např. <strong>16384</strong> MB u 16 GB PC nebo <strong>32768</strong> MB u 32 GB PC, doba <strong>12 s</strong>).
+              </p>
+            </div>
+          </div>
+
+          <span className="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-[11px] font-bold flex items-center gap-1">
+            <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+            Nejprve si ulož rozdělanou práci
+          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-700">
-              Konečný Working Set procesu (fyzická RAM v MB ze snapshotu):
+              a) Podařilo se alokovat celou RAM, nebo došlo k chybě? Kolik MB se stihlo alokovat?
             </label>
             <input
               type="text"
-              value={answers['t2_workingset'] || ''}
-              onChange={(e) => handleAnswerChange('t2_workingset', e.target.value)}
-              placeholder="např. cca 3 072 MB"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-slate-900 text-xs focus:border-indigo-600 focus:outline-none"
+              value={answers['t4_allocated_result'] || ''}
+              onChange={(e) => handleAnswerChange('t4_allocated_result', e.target.value)}
+              placeholder="např. Zastavilo se na 24 000 MB / nebo doběhlo do konce za cenu swapu"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-rose-600 focus:outline-none"
             />
           </div>
 
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-700">
-              Virtual Memory procesu (virtuální prostor v MB):
+              b) Jak reagoval program a systém (OutOfMemoryException, zpomalení, aktivita disku)?
             </label>
             <input
               type="text"
-              value={answers['t2_virtual'] || ''}
-              onChange={(e) => handleAnswerChange('t2_virtual', e.target.value)}
-              placeholder="např. cca 3 100 MB"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-slate-900 text-xs focus:border-indigo-600 focus:outline-none"
+              value={answers['t4_system_reaction'] || ''}
+              onChange={(e) => handleAnswerChange('t4_system_reaction', e.target.value)}
+              placeholder="Popiš chování konzole, oken a grafů ve Správci úloh..."
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-rose-600 focus:outline-none"
             />
           </div>
 
           <div className="space-y-1 md:col-span-2">
             <label className="text-xs font-bold text-slate-700">
-              O kolik se ve Správci úloh zvedla položka „Potvrzeno“ (první číslo před lomítkem)?
+              c) Vysvětlení: Proč jeden proces nemůže obsadit 100 % fyzické RAM (anebo jen za jakou cenu)?
             </label>
-            <input
-              type="text"
-              value={answers['t2_committed_delta'] || ''}
-              onChange={(e) => handleAnswerChange('t2_committed_delta', e.target.value)}
-              placeholder="např. vzrostla přesně o cca +3,0 GB (např. z 24,8 na 27,8 GB)"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-slate-900 text-xs focus:border-indigo-600 focus:outline-none"
-            />
-          </div>
-
-          <div className="space-y-1 md:col-span-2">
-            <label className="text-xs font-bold text-slate-700">
-              Co se stalo po stisku ENTER pro uvolnění paměti?
-            </label>
-            <input
-              type="text"
-              value={answers['t2_release_effect'] || ''}
-              onChange={(e) => handleAnswerChange('t2_release_effect', e.target.value)}
-              placeholder="např. paměť se uvolnila, graf ve Správci úloh okamžitě spadl o 3 GB dolů"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-slate-900 text-xs focus:border-indigo-600 focus:outline-none"
+            <textarea
+              rows={2}
+              value={answers['t4_why_limit'] || ''}
+              onChange={(e) => handleAnswerChange('t4_why_limit', e.target.value)}
+              placeholder="Vysvětli roli jádra Windows, ostatních běžících programů a limitu virtuální paměti (RAM + swap)..."
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-rose-600 focus:outline-none"
             />
           </div>
         </div>
       </div>
 
-      {/* -------------------------------------------------------------
-          ÚLOHA 3: EXTRÉMNÍ TEST B – POKUS O ALOKACI MAXIMA 32 GB
-      ------------------------------------------------------------- */}
-      <div className="p-6 rounded-3xl bg-white border-2 border-slate-200 shadow-sm space-y-5">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-black text-sm">
-              3
-            </div>
-            <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">
-              Extrémní test B: Pokus o alokaci maxima 32 GB za 10 sekund
-            </h3>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold border border-rose-200">
-            Zátěž na doraz
+      {/* ZÁVĚREČNÝ TIP */}
+      <div className="p-4 rounded-3xl bg-amber-50 border-2 border-amber-200 text-xs text-amber-950 flex items-start gap-3 shadow-xs">
+        <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div>
+          <span className="font-black text-amber-900">
+            Proč má prázdný proces na startu větší „fyzickou RAM“ (~25 MB) než „vlastní závazek“ (~7 MB)?{' '}
           </span>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2 text-xs text-rose-950 leading-relaxed">
-          <div className="font-bold flex items-center gap-1.5 text-rose-900">
-            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
-            <span>Postup extrémního testu:</span>
-          </div>
-          <ol className="list-decimal list-inside space-y-1 pl-1">
-            <li>Spusť aplikaci znovu a zadej maximální hodnotu:
-              <span className="block pl-4 font-mono font-bold text-rose-900">
-                Cílová alokace (MB): 32768 &nbsp;|&nbsp; Doba náběhu (s): 10
-              </span>
-            </li>
-            <li>Stiskni ENTER a pečlivě sleduj chování konzole i Správce úloh.</li>
-          </ol>
-        </div>
-
-        <div className="space-y-4">
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-800">
-              A. Průběh alokace: Podařilo se programu alokovat celých 32 768 MB (32 GB)? Kolik MB se stihlo alokovat?
-            </label>
-            <input
-              type="text"
-              value={answers['t3_allocated_result'] || ''}
-              onChange={(e) => handleAnswerChange('t3_allocated_result', e.target.value)}
-              placeholder="např. Ne, alokace se zastavila po cca 8 500 MB..."
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-slate-900 text-xs focus:border-rose-600 focus:outline-none"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-800">
-              B. Co přesně se stalo v systému a v programu? (Pád s chybou OutOfMemoryException, systémové varování, extrémní zásek?)
-            </label>
-            <textarea
-              rows={2}
-              value={answers['t3_error_behavior'] || ''}
-              onChange={(e) => handleAnswerChange('t3_error_behavior', e.target.value)}
-              placeholder="Popiš reakci programu a Windows při vyčerpání volné paměti..."
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-slate-900 text-xs focus:border-rose-600 focus:outline-none leading-relaxed"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-800">
-              C. Závěrečné vysvětlení: Proč program nemohl alokovat 32 GB, i když má počítač fyzicky 32 GB RAM?
-            </label>
-            <textarea
-              rows={2}
-              value={answers['t3_explanation_limit'] || ''}
-              onChange={(e) => handleAnswerChange('t3_explanation_limit', e.target.value)}
-              placeholder="Vysvětli souvislost s celkovým stropem položky Potvrzeno a pamětí, kterou už drží Windows a běžící programy..."
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-slate-900 text-xs focus:border-rose-600 focus:outline-none leading-relaxed"
-            />
-          </div>
+          <span className="text-amber-900/90 leading-relaxed">
+            Rozdíl tvoří <strong>sdílené systémové knihovny</strong> (DLL), které proces používá společně s ostatními
+            programy v RAM – nepočítají se proto do jeho soukromého závazku.
+          </span>
         </div>
       </div>
     </div>

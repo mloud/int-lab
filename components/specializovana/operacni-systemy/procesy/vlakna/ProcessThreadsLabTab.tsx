@@ -8,16 +8,31 @@ import {
   Monitor,
   Lightbulb,
   BarChart3,
+  Sparkles,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { ProcessThreadsWorksheetAnswers } from './ProcessThreadsTypes';
 import { exportProcessThreadsWord } from './ProcessThreadsWordExport';
 
 const STORAGE_KEY = 'intlab_worksheet_process_threads_v1';
 
+const AI_STUDENT_PROMPT = `Jsem student 1. ročníku SŠ (obor IT). V hodině operačních systémů jsem měřil, jak počet vláken ovlivňuje rychlost výpočtu sumy sin(x) * cos(x) pro čísla 1 až 500 000 000 (každý počet vláken byl změřen 3× a zapsán průměrný čas).
+
+Přikládám:
+1) screenshot detailu mého procesoru ze Správce úloh,
+2) tabulku mých naměřených průměrných časů podle počtu vláken.
+
+Prosím, pomoz mi porozumět mým naměřeným datům a vysvětli mi je jednoduše a srozumitelně (jako učitel prvákovi na SŠ, bez zbytečně složitého žargonu):
+– Proveď mě mojí tabulkou a ukaž mi, co zajímavého se v ní dá vyčíst.
+– Vysvětli mi, proč se časy vyvíjely právě takto a jak to souvisí s mým procesorem ze screenshotu.
+– Upozorni mě, pokud je v datech něco neobvyklého, a na závěr v 1–2 větách shrň hlavní ponaučení, které bych si z měření měl odnést.`;
+
 export function ProcessThreadsLabTab() {
   const [studentName, setStudentName] = useState('');
   const [answers, setAnswers] = useState<ProcessThreadsWorksheetAnswers>({});
   const [saveStatus, setSaveStatus] = useState<string>('');
+  const [copiedPrompt, setCopiedPrompt] = useState<boolean>(false);
 
   useEffect(() => {
     try {
@@ -55,9 +70,19 @@ export function ProcessThreadsLabTab() {
     }
   };
 
+  const handleCopyPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(AI_STUDENT_PROMPT);
+      setCopiedPrompt(true);
+      setTimeout(() => setCopiedPrompt(false), 2500);
+    } catch (e) {
+      console.error('Kopírování promptu se nezdařilo:', e);
+    }
+  };
+
   const detectedCores = answers['t1_logical_cores']?.trim();
   const parsedCores = detectedCores ? parseInt(detectedCores, 10) : NaN;
-  const maxThreadsLabel = detectedCores ? `${detectedCores}` : 'počet logických jader z Úlohy 1';
+  const maxThreadsLabel = detectedCores ? `${detectedCores} vláken` : 'N vláken (z Úlohy 1)';
   const chartUpperBoundLabel =
     !isNaN(parsedCores) && parsedCores > 0
       ? `${parsedCores + 5} (${parsedCores} + 5)`
@@ -106,32 +131,40 @@ export function ProcessThreadsLabTab() {
         </div>
       </div>
 
-      {/* Příprava pracovní plochy (Rozdělení 50/50) */}
-      <div className="p-5 rounded-3xl bg-indigo-50/80 border-2 border-indigo-200 space-y-2">
+      {/* PŘÍPRAVA PLOCHY: 3 STRUČNÉ KROKY VEDLE SEBE */}
+      <div className="p-5 rounded-3xl bg-indigo-50/80 border-2 border-indigo-200 space-y-3">
         <div className="flex items-center gap-2 text-indigo-950 font-black text-sm">
           <Monitor className="w-4 h-4 text-indigo-600 shrink-0" />
-          <span>Příprava plochy před měřením</span>
+          <span>Příprava plochy před měřením (3 kroky)</span>
         </div>
-        <ol className="list-decimal list-inside space-y-1 text-xs text-slate-700 leading-relaxed pl-1">
-          <li>
-            Spusťte v <strong>Průzkumníku souborů</strong> aplikaci{' '}
-            <code className="bg-white px-1.5 py-0.5 rounded border border-indigo-200 font-mono text-indigo-900 font-bold">
-              PrvocislaThreads.exe
-            </code>{' '}
-            a připněte ji na <strong>levou polovinu plochy</strong> (
-            <kbd className="bg-white px-1.5 py-0.5 border rounded font-mono font-bold">Win + ←</kbd>).
-          </li>
-          <li>
-            Otevřete <strong>Správce úloh</strong> (
-            <kbd className="bg-white px-1.5 py-0.5 border rounded font-mono font-bold">Ctrl + Shift + Esc</kbd>
-            ) a připněte jej na <strong>pravou polovinu plochy</strong> (
-            <kbd className="bg-white px-1.5 py-0.5 border rounded font-mono font-bold">Win + →</kbd>).
-          </li>
-          <li>
-            Ve Správci úloh otevřete <strong>Výkon ➔ Procesor</strong>, klikněte pravým tlačítkem do grafu a zvolte{' '}
-            <strong>Změnit graf na ➔ Logické procesory</strong>.
-          </li>
-        </ol>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
+          <div className="bg-white rounded-2xl border border-indigo-200/80 p-3 space-y-1">
+            <div className="font-black text-indigo-900">1. Levá půlka (Win + ←)</div>
+            <p className="leading-relaxed">
+              Spusť testovací aplikaci (<code className="font-mono font-bold">sin(x)*cos(x)</code>).
+              Na dotaz <em>Max číslo</em> dej{' '}
+              <kbd className="bg-slate-100 px-1 border rounded font-mono font-bold">Enter</kbd> (500 000 000).
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-indigo-200/80 p-3 space-y-1">
+            <div className="font-black text-indigo-900">2. Pravá půlka (Win + →)</div>
+            <p className="leading-relaxed">
+              Otevři <strong>Správce úloh</strong> (
+              <kbd className="bg-slate-100 px-1 border rounded font-mono font-bold">Ctrl+Shift+Esc</kbd>)
+              a přepni na <strong>Výkon ➔ Procesor</strong>.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-indigo-200/80 p-3 space-y-1">
+            <div className="font-black text-indigo-900">3. Graf logických jader</div>
+            <p className="leading-relaxed">
+              Pravý klik do grafu CPU ➔ <strong>Změnit graf na ➔ Logické procesory</strong>. Každé měření
+              běží automaticky <strong>3×</strong> a vypíše průměr.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* =========================================================================
@@ -139,7 +172,7 @@ export function ProcessThreadsLabTab() {
       ========================================================================= */}
       <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-xs">
+          <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-xs shrink-0">
             1
           </span>
           <h3 className="text-base font-black text-slate-900 tracking-tight">
@@ -147,245 +180,281 @@ export function ProcessThreadsLabTab() {
           </h3>
         </div>
 
-        <p className="text-xs text-slate-600 pl-10">
-          Ve Správci úloh (<strong>Výkon ➔ Procesor</strong>) nebo v horním výpisu aplikace zjistěte počet logických procesorů vašeho PC:
-        </p>
-
-        <div className="max-w-sm pl-10">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 pl-10">
           <input
             type="text"
             value={answers['t1_logical_cores'] || ''}
             onChange={(e) => handleAnswerChange('t1_logical_cores', e.target.value)}
             placeholder="Počet logických jader (např. 12 nebo 16)"
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-bold focus:border-blue-600 focus:outline-none"
+            className="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 font-bold focus:border-blue-600 focus:outline-none"
           />
+          <span className="text-xs text-slate-500">
+            {!isNaN(parsedCores) && parsedCores > 0 ? (
+              <>
+                Plná zátěž = <strong>{parsedCores} vláken</strong> • Rozsah grafu ={' '}
+                <strong>1 až {parsedCores + 5} vláken</strong>
+              </>
+            ) : (
+              'Najdeš ve Správci úloh (Výkon ➔ Procesor) i v horním výpisu aplikace.'
+            )}
+          </span>
         </div>
       </div>
 
       {/* =========================================================================
-          ÚLOHA 2: 1 VLÁKNO
+          ÚLOHA 2: SROVNÁVACÍ TABULKA MĚŘENÍ (1 VS. 6 VS. N VLÁKEN)
       ========================================================================= */}
-      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-3">
+      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-4">
         <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-xs">
+          <span className="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-xs shrink-0">
             2
           </span>
-          <h3 className="text-base font-black text-slate-900 tracking-tight">
-            Úloha 2: Výpočet s 1 vláknem (Počet vláken = 1)
-          </h3>
+          <div>
+            <h3 className="text-base font-black text-slate-900 tracking-tight">
+              Úloha 2: Srovnávací měření (1 vs. 6 vs. {maxThreadsLabel})
+            </h3>
+            <p className="text-xs text-slate-500">
+              V aplikaci zadej počet vláken, spusť 3 měření (<kbd className="bg-slate-100 px-1 border rounded font-mono">Enter</kbd>),
+              zapiš hodnoty a pro další řádek dej na dotaz <em>Pokračovat? [A/n]</em> znovu{' '}
+              <kbd className="bg-slate-100 px-1 border rounded font-mono">Enter</kbd>.
+            </p>
+          </div>
         </div>
 
-        <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
-          <strong>Postup:</strong> Spusťte v Průzkumníku{' '}
-          <code className="font-mono font-bold">PrvocislaThreads.exe</code> ➔ Počet vláken:{' '}
-          <strong>1</strong> (<kbd className="bg-white px-1 border rounded font-mono">Enter</kbd>) ➔ Max číslo:{' '}
-          <strong>100 000 000</strong> (<kbd className="bg-white px-1 border rounded font-mono">Enter</kbd>) ➔{' '}
-          <kbd className="bg-white px-1 border rounded font-mono">Enter</kbd> pro start.
-        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-xs">
+            <thead>
+              <tr className="bg-slate-100 text-slate-700 font-black uppercase tracking-wider text-[11px]">
+                <th className="text-left py-2.5 px-3 rounded-tl-xl border border-slate-200 w-44">
+                  Počet vláken
+                </th>
+                <th className="text-left py-2.5 px-3 border border-slate-200">
+                  Vytížené logické procesory
+                </th>
+                <th className="text-left py-2.5 px-3 border border-slate-200">
+                  Celkové vytížení CPU (%)
+                </th>
+                <th className="text-left py-2.5 px-3 rounded-tr-xl border border-slate-200">
+                  Průměrný čas ze 3 měření (s)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              {/* Řádek 1: 1 vlákno */}
+              <tr className="bg-white">
+                <td className="p-2.5 border border-slate-200 font-black text-indigo-900">
+                  1 vlákno
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t1_loaded_graphs'] || ''}
+                    onChange={(e) => handleAnswerChange('t1_loaded_graphs', e.target.value)}
+                    placeholder="např. 1 (příp. střídavě 2–3)"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t1_total_cpu'] || ''}
+                    onChange={(e) => handleAnswerChange('t1_total_cpu', e.target.value)}
+                    placeholder="např. 8 % – 12 %"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t1_time'] || ''}
+                    onChange={(e) => handleAnswerChange('t1_time', e.target.value)}
+                    placeholder="např. 12.450 s"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+              </tr>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              a) Počet vytížených logických procesorů:
-            </label>
-            <input
-              type="text"
-              value={answers['t1_loaded_graphs'] || ''}
-              onChange={(e) => handleAnswerChange('t1_loaded_graphs', e.target.value)}
-              placeholder="např. 1 (příp. střídavě 2–3)"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
-            />
-          </div>
+              {/* Řádek 2: 6 vláken */}
+              <tr className="bg-emerald-50/30">
+                <td className="p-2.5 border border-slate-200 font-black text-emerald-900">
+                  6 vláken
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_loaded_graphs'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_loaded_graphs', e.target.value)}
+                    placeholder="např. 6 logických procesorů"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-emerald-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_total_cpu'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_total_cpu', e.target.value)}
+                    placeholder="např. ~50 % CPU"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-emerald-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t2_time'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_time', e.target.value)}
+                    placeholder="např. 3.120 s"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-emerald-600 focus:outline-none"
+                  />
+                </td>
+              </tr>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              b) Celkové vytížení CPU (%):
-            </label>
-            <input
-              type="text"
-              value={answers['t1_total_cpu'] || ''}
-              onChange={(e) => handleAnswerChange('t1_total_cpu', e.target.value)}
-              placeholder="např. 8 % – 12 %"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              c) Celkový čas výpočtu (s / ms):
-            </label>
-            <input
-              type="text"
-              value={answers['t1_time'] || ''}
-              onChange={(e) => handleAnswerChange('t1_time', e.target.value)}
-              placeholder="např. 18.450 s"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
-            />
-          </div>
+              {/* Řádek 3: Plný počet logických jader */}
+              <tr className="bg-purple-50/30">
+                <td className="p-2.5 border border-slate-200 font-black text-purple-900">
+                  {maxThreadsLabel}
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t3_loaded_graphs'] || ''}
+                    onChange={(e) => handleAnswerChange('t3_loaded_graphs', e.target.value)}
+                    placeholder="např. všechna logická jádra"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-purple-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t3_total_cpu'] || ''}
+                    onChange={(e) => handleAnswerChange('t3_total_cpu', e.target.value)}
+                    placeholder="např. 100 % CPU"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-purple-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
+                    value={answers['t3_time'] || ''}
+                    onChange={(e) => handleAnswerChange('t3_time', e.target.value)}
+                    placeholder="např. 1.980 s"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-purple-600 focus:outline-none"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
       {/* =========================================================================
-          ÚLOHA 3: 6 VLÁKEN
+          ÚLOHA 3: GRAF DÉLKY VÝPOČTU V TABULKOVÉM EDITORU (1 AŽ LOGICKÁ JÁDRA + 5)
       ========================================================================= */}
       <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xs">
+          <span className="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center font-black text-xs shrink-0">
             3
           </span>
           <h3 className="text-base font-black text-slate-900 tracking-tight">
-            Úloha 3: Výpočet se 6 vlákny (Počet vláken = 6)
+            Úloha 3: Graf délky výpočtu v Excelu / Calcu (1 až {chartUpperBoundLabel} vláken)
           </h3>
         </div>
 
-        <div className="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-xs text-slate-700">
-          <strong>Postup:</strong> Spusťte v Průzkumníku{' '}
-          <code className="font-mono font-bold">PrvocislaThreads.exe</code> ➔ Počet vláken:{' '}
-          <strong>6</strong> ➔ Max číslo:{' '}
-          <strong>100 000 000</strong> (<kbd className="bg-white px-1 border rounded font-mono">Enter</kbd>) ➔{' '}
-          <kbd className="bg-white px-1 border rounded font-mono">Enter</kbd> pro start.
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              a) Počet vytížených logických procesorů:
-            </label>
-            <input
-              type="text"
-              value={answers['t2_loaded_graphs'] || ''}
-              onChange={(e) => handleAnswerChange('t2_loaded_graphs', e.target.value)}
-              placeholder="např. 6 logických procesorů"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              b) Celkové vytížení CPU (%):
-            </label>
-            <input
-              type="text"
-              value={answers['t2_total_cpu'] || ''}
-              onChange={(e) => handleAnswerChange('t2_total_cpu', e.target.value)}
-              placeholder="např. ~50 % CPU"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              c) Celkový čas výpočtu (s / ms):
-            </label>
-            <input
-              type="text"
-              value={answers['t2_time'] || ''}
-              onChange={(e) => handleAnswerChange('t2_time', e.target.value)}
-              placeholder="např. 4.210 s"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* =========================================================================
-          ÚLOHA 4: POČET VLÁKEN PODLE POČTU LOGICKÝCH JADER Z ÚLOHY 1
-      ========================================================================= */}
-      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-3">
-        <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded-full bg-purple-600 text-white flex items-center justify-center font-black text-xs">
-            4
-          </span>
-          <h3 className="text-base font-black text-slate-900 tracking-tight">
-            Úloha 4: Výpočet s plným počtem logických jader (Počet vláken = {maxThreadsLabel})
-          </h3>
-        </div>
-
-        <div className="p-3 rounded-2xl bg-purple-50/60 border border-purple-200 text-xs text-slate-700">
-          <strong>Postup:</strong> Spusťte v Průzkumníku{' '}
-          <code className="font-mono font-bold">PrvocislaThreads.exe</code> ➔ Počet vláken:{' '}
-          <strong>{detectedCores || 'hodnota z Úlohy 1'}</strong> ➔ Max číslo:{' '}
-          <strong>100 000 000</strong> (<kbd className="bg-white px-1 border rounded font-mono">Enter</kbd>) ➔{' '}
-          <kbd className="bg-white px-1 border rounded font-mono">Enter</kbd> pro start.
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              a) Počet vytížených logických procesorů:
-            </label>
-            <input
-              type="text"
-              value={answers['t3_loaded_graphs'] || ''}
-              onChange={(e) => handleAnswerChange('t3_loaded_graphs', e.target.value)}
-              placeholder="např. všechna logická jádra"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-purple-600 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              b) Celkové vytížení CPU (%):
-            </label>
-            <input
-              type="text"
-              value={answers['t3_total_cpu'] || ''}
-              onChange={(e) => handleAnswerChange('t3_total_cpu', e.target.value)}
-              placeholder="např. 100 % CPU"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-purple-600 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              c) Celkový čas výpočtu (s / ms):
-            </label>
-            <input
-              type="text"
-              value={answers['t3_time'] || ''}
-              onChange={(e) => handleAnswerChange('t3_time', e.target.value)}
-              placeholder="např. 2.650 s"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-purple-600 focus:outline-none"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* =========================================================================
-          ÚLOHA 5: GRAF DÉLKY VÝPOČTU V TABULKOVÉM EDITORU (1 AŽ LOGICKÁ JÁDRA + 5)
-      ========================================================================= */}
-      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-3">
-        <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center font-black text-xs">
-            5
-          </span>
-          <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <span>Úloha 5: Graf délky výpočtu v tabulkovém editoru (od 1 do {chartUpperBoundLabel} vláken)</span>
-          </h3>
-        </div>
-
-        <div className="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700 space-y-1">
-          <div>
-            <BarChart3 className="w-4 h-4 text-amber-600 inline mr-1.5 -mt-0.5" />
-            <strong>Zadání:</strong> V tabulkovém editoru (Excel / Calc) vytvořte tabulku a <strong>spojnicový nebo sloupcový graf</strong> závislosti{' '}
-            <strong>délky výpočtu (s / ms)</strong> na <strong>počtu vláken</strong> v rozsahu od <strong>1</strong> až do{' '}
-            <strong>{chartUpperBoundLabel}</strong>.
-          </div>
-          <div className="text-slate-600">
-            <em>Tip:</em> Hotový graf po exportu vložte (zkopírujte) přímo do staženého Word dokumentu.
-          </div>
+        <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700 space-y-1.5">
+          <ol className="list-decimal list-inside space-y-1 leading-relaxed">
+            <li>
+              V testovací aplikaci postupně proměř všechny počty vláken od <strong>1</strong> až do{' '}
+              <strong>{chartUpperBoundLabel}</strong> (rozsah <code className="font-mono font-bold">1 .. 500 000 000</code>).
+            </li>
+            <li>
+              V Excelu / Calcu vytvoř tabulku se 2 sloupci (<strong>Počet vláken</strong> |{' '}
+              <strong>Průměrný čas ze 3 měření [s]</strong>) a vlož z ní{' '}
+              <strong>spojnicový nebo sloupcový graf</strong>.
+            </li>
+            <li>
+              Hotový graf po exportu zkopíruj přímo do staženého Word dokumentu (<BarChart3 className="w-3.5 h-3.5 text-amber-600 inline -mt-0.5" />).
+            </li>
+          </ol>
         </div>
 
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1">
-            Zhodnocení grafu: Jak se vyvíjí čas výpočtu od 1 vlákna až po počet logických jader a co se stane s křivkou grafu, když počet vláken překročí počet logických jader (+1 až +5)?
+            Vlastní zhodnocení grafu (1–2 věty): Jak se vyvíjí čas od 1 vlákna po počet logických jader a co se stane po jeho překročení (+1 až +5)?
           </label>
           <textarea
             rows={2}
             value={answers['t5_chart_conclusion'] || ''}
             onChange={(e) => handleAnswerChange('t5_chart_conclusion', e.target.value)}
-            placeholder="Popište tvar grafu: Zpočátku čas prudce klesá, ale po dosažení počtu logických jader CPU se už výpočet dále nezrychluje (křivka zůstává plochá nebo mírně roste), protože všechna jádra už jedou na 100 %..."
+            placeholder="Zpočátku čas prudce klesá, po dosažení počtu logických jader se křivka zploští nebo mírně roste..."
             className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-amber-600 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      {/* =========================================================================
+          ÚLOHA 4: ZHODNOCENÍ MĚŘENÍ A CPU POMOCÍ AI
+      ========================================================================= */}
+      <div className="p-5 rounded-3xl bg-white border-2 border-violet-200 shadow-xs space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="w-7 h-7 rounded-full bg-violet-600 text-white flex items-center justify-center font-black text-xs shrink-0">
+            4
+          </span>
+          <div>
+            <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
+              <span>Úloha 4: Analýza výsledků a parametrů CPU pomocí AI</span>
+              <Sparkles className="w-4 h-4 text-violet-600" />
+            </h3>
+            <p className="text-xs text-slate-500">
+              Nech AI porovnat tvoji naměřenou tabulku s reálnými parametry tvého procesoru ze Správce úloh.
+            </p>
+          </div>
+        </div>
+
+        <ol className="list-decimal list-inside space-y-1 text-xs text-slate-700 leading-relaxed pl-2">
+          <li>
+            Udělej <strong>screenshot Správce úloh</strong> (<strong>Výkon ➔ Procesor</strong>), aby byl
+            vidět přesný model CPU, počet fyzických jader a logických procesorů.
+          </li>
+          <li>
+            Otevři AI asistenta (ChatGPT, Gemini apod.), vlož <strong>screenshot CPU + tabulku naměřených časů</strong> z Úlohy 3 a odešli níže připravený prompt.
+          </li>
+          <li>
+            Přečti si rozbor od AI a níže stručně zapiš, <strong>co tě na tvém procesoru překvapilo nebo co AI vysvětlila</strong>.
+          </li>
+        </ol>
+
+        {/* Box s připraveným promptem + tlačítkem Kopírovat */}
+        <div className="rounded-2xl bg-slate-900 text-slate-100 p-4 space-y-2.5 border border-slate-700">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-700/80">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-violet-300">
+              Připravený prompt pro žáky
+            </span>
+            <button
+              onClick={handleCopyPrompt}
+              className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                copiedPrompt
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-violet-600 hover:bg-violet-500 text-white'
+              }`}
+            >
+              {copiedPrompt ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedPrompt ? 'Zkopírováno!' : 'Kopírovat prompt'}
+            </button>
+          </div>
+          <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-200 select-all">
+            {AI_STUDENT_PROMPT}
+          </pre>
+        </div>
+
+        <div>
+          <label className="block text-xs font-bold text-slate-700 mb-1">
+            Shrnutí z rozboru AI (vlastními slovy – 2 až 3 věty):
+          </label>
+          <textarea
+            rows={3}
+            value={answers['t6_ai_summary'] || ''}
+            onChange={(e) => handleAnswerChange('t6_ai_summary', e.target.value)}
+            placeholder="Např.: AI upozornila, že můj CPU má 6 fyzických jader a 12 logických (Hyper-Threading), proto největší skok nastal do 6 vláken a od 7 do 12 vláken už bylo zrychlení menší..."
+            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-violet-600 focus:outline-none"
           />
         </div>
       </div>
@@ -395,11 +464,12 @@ export function ProcessThreadsLabTab() {
         <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
         <div>
           <span className="font-black text-amber-900">
-            Proč se i při 1 vláknu (Úloha 2) může zdát, že je zatíženo více jader?{' '}
+            Proč se i při 1 vláknu může zdát, že je zatíženo více jader?{' '}
           </span>
           <span className="text-amber-900/90 leading-relaxed">
-            Jedno vlákno běží v daném okamžiku vždy jen na <strong>1 logickém procesoru</strong>, ale{' '}
-            <strong>plánovač OS (Scheduler)</strong> jej během sekundy rychle střídá mezi různými jádry, takže graf ve Správci úloh ukáže částečnou zátěž na více jádrech.
+            Plánovač Windows během výpočtu <strong>střídá (přesouvá) toto jediné vlákno</strong> mezi
+            různými jádry CPU (např. kvůli rovnoměrnému zahřívání). Součet vytížení všech jader ale
+            stále odpovídá výkonu <strong>jednoho jediného vlákna</strong>!
           </span>
         </div>
       </div>

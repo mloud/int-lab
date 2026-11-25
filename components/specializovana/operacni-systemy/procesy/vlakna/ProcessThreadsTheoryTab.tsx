@@ -294,7 +294,7 @@ export const ProcessThreadsTheoryTab: React.FC = () => {
         </div>
 
         {/* Dvou-sloupcový tahák: Sdílené vs. Vlastní */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200">
             <h4 className="font-black text-blue-950 text-sm mb-2">
               Co všechna vlákna SDÍLEJÍ (drží PCB procesu)
@@ -319,13 +319,6 @@ export const ProcessThreadsTheoryTab: React.FC = () => {
             </ul>
           </div>
         </div>
-
-        <Callout kind="tip" title="Proč je přepnutí vláken (Context Switch) mnohem rychlejší než u procesů?">
-          Když procesor přepíná z <strong>Vlákna 1</strong> na <strong>Vlákno 2</strong> téhož procesu,{' '}
-          <strong>zůstává ve stejné ohrádce paměti RAM</strong>. Operační systém jen vymění registry (vč. <code>PC</code>)
-          a pokračuje – nemusí pracně přepínat paměťovou mapu jiného procesu. Proto se vláknu někdy přezdívá{' '}
-          <strong>„lehký proces“</strong>.
-        </Callout>
       </TheoryCard>
 
       {/* ========================================================================= */}
@@ -333,7 +326,7 @@ export const ProcessThreadsTheoryTab: React.FC = () => {
       {/* ========================================================================= */}
       <TheoryCard
         icon={Cpu}
-        title="Softwarové vs. Hardwarové vlákno (SMT / Hyper-Threading)"
+        title="Softwarové vs. Hardwarové vlákno (Logické procesory)"
         letter="C"
         tone="sky"
       >
@@ -345,10 +338,9 @@ export const ProcessThreadsTheoryTab: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-950">
-            <strong className="text-sky-800 block mb-0.5">Hardwarová vlákna = Logické procesory:</strong>
-            Vlákna jednoho procesu mohou běžet skutečně současně na více <strong>fyzických jádrech</strong>. Díky{' '}
-            <strong>SMT</strong> (AMD) / <strong>Hyper-Threadingu</strong> (Intel) navíc zvládne i <strong>1 fyzické jádro</strong>{' '}
-            zpracovávat <strong>2 vlákna současně</strong> (+15–30 % výkonu).
+            <strong className="text-sky-800 block mb-0.5">Hardwarová vlákna (Logické procesory):</strong>
+            Určují, kolik vláken zvládne CPU zpracovávat skutečně najednou. Jedno fyzické jádro většinou umí obsluhovat{' '}
+            <strong>2 vlákna současně</strong> – proto ve Správci úloh často vidíte dvojnásobek (např. 6 jader ➔ 12 logických procesorů).
           </div>
         </div>
 
@@ -366,7 +358,7 @@ export const ProcessThreadsTheoryTab: React.FC = () => {
             <div className="flex items-center justify-center gap-2 pb-3 mb-4 border-b border-slate-200">
               <Cpu className="w-5 h-5 text-slate-700" />
               <span className="font-black uppercase tracking-wider text-xs sm:text-sm text-slate-800">
-                1 JÁDRO CPU (SMT / Hyper-Threading = 2 vlákna současně)
+                1 FYZICKÉ JÁDRO CPU (zvládne 2 vlákna současně)
               </span>
             </div>
 
