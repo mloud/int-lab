@@ -297,17 +297,17 @@ export const PRACTICE_TASKS: PracticeTask[] = [
   {
     id: 'task-6-youtube',
     number: 6,
-    title: 'Souboj dvou YouTube kanálů (Křížení trendů)',
+    title: 'Souboj dvou YouTube kanálů – Skupina A (Křížení trendů)',
     category: 'line',
     chartTypeLabel: 'Dvojitý spojnicový graf',
     difficulty: 'Pokročilá',
-    sheetName: 'YouTube_kanaly',
+    sheetName: 'YouTube_kanaly_A',
     storyParagraphs: [
       'Dva spolužáci, Adam a Bára, sledovali 8 týdnů počet odběratelů svých YouTube kanálů. Adamův kanál „TechAdam“ měl tyto počty odběratelů: 1. týden 420, 2. týden 560, 3. týden 710, 4. týden 890, 5. týden 1 050, 6. týden 1 200, 7. týden 1 340 a 8. týden 1 480.',
       'Bářin kanál „BaraDraw“ zaznamenal tyto výsledky: 1. týden 180, 2. týden 290, 3. týden 430, 4. týden 620, 5. týden 1 050, 6. týden 1 520, 7. týden 1 890 a 8. týden 2 240 odběratelů.',
     ],
     taskGoals: [
-      'Sestav přehlednou tabulku obou kanálů po týdnech (u větších čísel použij oddělovač tisíců).',
+      'Sestav přehlednou tabulku obou kanálů po týdnech.',
       'Vytvoř přehledný spojnicový graf porovnávající oba trendy v čase a zobraz oba typy mřížky (vodorovnou i svislou) pro lepší odečítání hodnot.',
       'Přidej popisky dat, ale ponech v grafu zobrazený pouze ten jeden popisek v bodě, kde došlo k protnutí obou křivek.',
     ],
@@ -317,7 +317,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     ],
     teacherTables: [
       {
-        title: 'Vzorová tabulka (oddělovač tisíců)',
+        title: 'Vzorová tabulka',
         headers: ['Týden', 'TechAdam', 'BaraDraw'],
         rows: [
           ['Týden 1', '420', '180'],
@@ -357,12 +357,75 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     ],
   },
 
+  {
+    id: 'task-7-streamers',
+    number: 7,
+    title: 'Souboj dvou herních streamerů – Skupina B (Křížení trendů)',
+    category: 'line',
+    chartTypeLabel: 'Dvojitý spojnicový graf',
+    difficulty: 'Pokročilá',
+    sheetName: 'Herni_streameri_B',
+    storyParagraphs: [
+      'Dva kamarádi, David a Klára, sledovali po dobu 8 týdnů po vydání nové hry průměrný počet diváků na svých živých herních streamech. Davidův stream „PixelDavid“ měl v jednotlivých týdnech tyto počty sledujících: 1. týden 1 420, 2. týden 1 280, 3. týden 1 140, 4. týden 1 010, 5. týden 880, 6. týden 760, 7. týden 640 a 8. týden 530 diváků.',
+      'Klářin stream „KlaraCraft“ zahájil s obrovským hypem, ale postupně zájem opadával: 1. týden 2 150, 2. týden 1 920, 3. týden 1 650, 4. týden 1 310, 5. týden 880, 6. týden 540, 7. týden 380 a 8. týden 260 diváků.',
+    ],
+    taskGoals: [
+      'Sestav přehlednou tabulku obou streamů po týdnech.',
+      'Vytvoř přehledný spojnicový graf porovnávající oba trendy v čase a zobraz oba typy mřížky (vodorovnou i svislou) pro lepší odečítání hodnot.',
+      'Přidej popisky dat, ale ponech v grafu zobrazený pouze ten jeden popisek v bodě, kde došlo k protnutí obou křivek.',
+    ],
+    interpretationQuestions: [
+      'Ve kterém týdnu se obě křivky protnuly a kolik diváků měly oba streamy v tu chvíli?',
+      'Kterému streamu a ve kterém týdnu propadla sledovanost nejprudčeji? Jak jsi to z grafu poznal(a)?',
+    ],
+    teacherTables: [
+      {
+        title: 'Vzorová tabulka',
+        headers: ['Týden', 'PixelDavid', 'KlaraCraft'],
+        rows: [
+          ['Týden 1', '1 420', '2 150'],
+          ['Týden 2', '1 280', '1 920'],
+          ['Týden 3', '1 140', '1 650'],
+          ['Týden 4', '1 010', '1 310'],
+          ['Týden 5', '880', '880'],
+          ['Týden 6', '760', '540'],
+          ['Týden 7', '640', '380'],
+          ['Týden 8', '530', '260'],
+        ],
+      },
+    ],
+    teacherCharts: [
+      {
+        kind: 'multi-line',
+        title: 'Sledovanost herních streamů v čase',
+        xLabel: 'Týden',
+        yLabel: 'Diváci',
+        yMax: 2400,
+        seriesNames: ['PixelDavid', 'KlaraCraft'],
+        items: [
+          { label: 'T1', values: [1420, 2150] },
+          { label: 'T2', values: [1280, 1920] },
+          { label: 'T3', values: [1140, 1650] },
+          { label: 'T4', values: [1010, 1310] },
+          { label: 'T5', values: [880, 880] },
+          { label: 'T6', values: [760, 540] },
+          { label: 'T7', values: [640, 380] },
+          { label: 'T8', values: [530, 260] },
+        ],
+      },
+    ],
+    teacherAnswers: [
+      'Křivky se protnuly v 5. týdnu na shodné hodnotě 880 diváků.',
+      'Streamu KlaraCraft mezi 4. a 5. týdnem (propad o 430 diváků) a mezi 5. a 6. týdnem (propad o 340 diváků) – křivka má v tomto úseku nejstrmější klesající spád, zatímco PixelDavid klesá rovnoměrně a mírně.',
+    ],
+  },
+
   // =========================================================================
-  // BLOK C: VÝSEČOVÉ GRAFY (7–8)
+  // BLOK C: VÝSEČOVÉ GRAFY (8–9)
   // =========================================================================
   {
-    id: 'task-7-trip',
-    number: 7,
+    id: 'task-8-trip',
+    number: 8,
     title: 'Rozpočet třídního výletu',
     category: 'pie',
     chartTypeLabel: 'Výsečový graf 2D',
@@ -412,8 +475,8 @@ export const PRACTICE_TASKS: PracticeTask[] = [
   },
 
   {
-    id: 'task-8-energy',
-    number: 8,
+    id: 'task-9-energy',
+    number: 9,
     title: 'Energetický mix ČR (Sloučení do „Ostatní“)',
     category: 'pie',
     chartTypeLabel: 'Výsečový / prstencový graf',
@@ -466,11 +529,11 @@ export const PRACTICE_TASKS: PracticeTask[] = [
   },
 
   // =========================================================================
-  // BLOK D: MISTROVSKÁ VÝZVA (9)
+  // BLOK D: MISTROVSKÁ VÝZVA (10)
   // =========================================================================
   {
-    id: 'task-9-merch',
-    number: 9,
+    id: 'task-10-merch',
+    number: 10,
     title: 'Mistrovská výzva: Charitativní prodej školního merche',
     category: 'challenge',
     chartTypeLabel: 'Vyber správné typy grafů sám!',
