@@ -477,17 +477,17 @@ export const PRACTICE_TASKS: PracticeTask[] = [
   {
     id: 'task-9-energy',
     number: 9,
-    title: 'Energetický mix ČR (Sloučení do „Ostatní“)',
+    title: 'Energetický mix ČR',
     category: 'pie',
     chartTypeLabel: 'Výsečový / prstencový graf',
     difficulty: 'Střední',
     sheetName: 'Energeticky_mix',
     storyParagraphs: [
-      'Z čeho Česká republika vyrábí elektřinu? Podle zjednodušeného ročního přehledu (celkem 100 %) pochází 40 % z jaderných elektráren, 34 % z hnědého uhlí, 8 % ze zemního plynu, 6 % ze solárních elektráren a 5 % z biomasy.',
-      'Zbytek tvoří menší zdroje: vodní elektrárny dodávají 2 %, bioplynové stanice 2 %, černé uhlí 2 % a větrné elektrárny 1 %.',
+      'Z čeho Česká republika vyrábí elektřinu? Podle zjednodušeného ročního přehledu pochází 8 % ze zemního plynu, 34 % z hnědého uhlí, 2 % z vodních elektráren, 40 % z jaderných elektráren a 1 % z větrných elektráren.',
+      'Další podíly výroby tvoří biomasa 5 %, černé uhlí 2 %, solární elektrárny 6 % a bioplynové stanice 2 %.',
     ],
     taskGoals: [
-      'Sestav tabulku tak, aby graf zůstal přehledný (všechny drobné zdroje pod 3 % sluč z hlavy do společné kategorie „Ostatní“ na konec tabulky, zbytek seřaď sestupně).',
+      'Sestav tabulku tak, aby graf zůstal přehledný (všechny drobné zdroje pod 3 % sluč z hlavy do společné kategorie „Ostatní“ na konec tabulky).',
       'Vytvoř 2D výsečový nebo prstencový (Donut) graf s popisky v procentech a nenápadným barevným odlišením kategorie „Ostatní“.',
     ],
     interpretationQuestions: [
@@ -511,7 +511,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     teacherCharts: [
       {
         kind: 'donut',
-        title: 'Energetický mix ČR (100 %)',
+        title: 'Energetický mix ČR',
         items: [
           { label: 'Jádro', value: 40 },
           { label: 'Hnědé uhlí', value: 34 },
