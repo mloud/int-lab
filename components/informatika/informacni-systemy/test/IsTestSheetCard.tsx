@@ -1,0 +1,175 @@
+'use client';
+import React from 'react';
+import {
+  CopiesPerPage,
+  IS_TEST_META,
+  IS_TEST_QUESTIONS,
+  IS_TEST_GRADING_SCALE,
+} from './isTestData';
+
+interface IsTestSheetCardProps {
+  showSolutions: boolean;
+  showStudentMeta: boolean;
+  copiesPerPage: CopiesPerPage;
+}
+
+export const IsTestSheetCard: React.FC<IsTestSheetCardProps> = ({
+  showSolutions,
+  showStudentMeta,
+  copiesPerPage,
+}) => {
+  const effectiveMode: CopiesPerPage = showSolutions ? 1 : copiesPerPage;
+
+  const headerPad =
+    effectiveMode === 4
+      ? 'px-2.5 py-1'
+      : effectiveMode === 3
+      ? 'px-3 py-1'
+      : effectiveMode === 2
+      ? 'px-3.5 py-1.5'
+      : 'px-4 py-2.5';
+
+  const bodyPad =
+    effectiveMode === 4
+      ? 'px-2.5 py-1 space-y-1 text-[7.5pt] leading-[1.2]'
+      : effectiveMode === 3
+      ? 'px-3 py-1.5 space-y-1 text-[8pt] leading-[1.25]'
+      : effectiveMode === 2
+      ? 'px-3.5 py-2 space-y-2 text-[9pt] leading-[1.35]'
+      : 'px-4 py-3.5 space-y-4 text-[10pt] leading-[1.45]';
+
+  const lineHeight =
+    effectiveMode === 4
+      ? 'h-[3.8mm]'
+      : effectiveMode === 3
+      ? 'h-[4.6mm]'
+      : effectiveMode === 2
+      ? 'h-[5.8mm]'
+      : 'h-[7.2mm]';
+
+  return (
+    <section className="print-avoid-break border border-slate-800 rounded-md overflow-hidden bg-white font-serif">
+      {/* Záhlaví testu */}
+      <div
+        className={`bg-slate-100 border-b border-slate-800 ${headerPad} flex flex-wrap items-center justify-between gap-2`}
+      >
+        <div className="flex items-baseline gap-2">
+          <span
+            className={`font-bold uppercase tracking-tight text-slate-950 ${
+              effectiveMode === 4
+                ? 'text-[9pt]'
+                : effectiveMode === 3
+                ? 'text-[9.5pt]'
+                : effectiveMode === 2
+                ? 'text-[10.5pt]'
+                : 'text-[12pt]'
+            }`}
+          >
+            {IS_TEST_META.title}
+            {showSolutions ? ' — VZOROVÉ ŘEŠENÍ' : ''}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 text-[8pt] font-sans">
+          <span className="px-1.5 py-0.5 border border-slate-700 rounded font-bold bg-white text-slate-900">
+            Max. {IS_TEST_META.totalPoints} bodů
+          </span>
+          <span className="text-slate-600 font-semibold hidden sm:inline">
+            {IS_TEST_META.subtitle}
+          </span>
+        </div>
+      </div>
+
+      {/* Tělo testu */}
+      <div className={`${bodyPad} text-slate-900`}>
+        {/* Řádek pro jméno na každém lístku */}
+        {showStudentMeta && !showSolutions && (
+          <div className="grid grid-cols-12 gap-2 text-[8pt] font-sans pb-1 border-b border-slate-200">
+            <div className="col-span-6 flex items-end gap-1.5">
+              <span className="font-semibold whitespace-nowrap text-slate-700">Jméno:</span>
+              <span className="flex-1 border-b border-slate-600 h-[3.8mm]" />
+            </div>
+            <div className="col-span-2 flex items-end gap-1">
+              <span className="font-semibold text-slate-700">Třída:</span>
+              <span className="flex-1 border-b border-slate-600 h-[3.8mm]" />
+            </div>
+            <div className="col-span-2 flex items-end gap-1">
+              <span className="font-semibold text-slate-700">Datum:</span>
+              <span className="flex-1 border-b border-slate-600 h-[3.8mm]" />
+            </div>
+            <div className="col-span-2 flex items-end gap-1 justify-end">
+              <span className="font-semibold text-slate-700">Body:</span>
+              <span className="w-7 border-b border-slate-600 h-[3.8mm]" />
+              <span className="text-slate-600 font-semibold">/{IS_TEST_META.totalPoints}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Otázky 1–4 */}
+        <div
+          className={
+            effectiveMode === 4
+              ? 'space-y-1'
+              : effectiveMode === 3
+              ? 'space-y-1.5'
+              : effectiveMode === 2
+              ? 'space-y-2.5'
+              : 'space-y-4'
+          }
+        >
+          {IS_TEST_QUESTIONS.map((q) => {
+            const lineCount = q.lines[effectiveMode];
+
+            return (
+              <div key={q.number} className="print-avoid-break">
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="font-bold text-slate-950">
+                    {q.number}. {q.text}
+                  </div>
+                  <span className="text-[8pt] font-sans font-semibold text-slate-500 whitespace-nowrap">
+                    ({q.points} b.)
+                  </span>
+                </div>
+
+                {showSolutions ? (
+                  <div className="mt-1.5 ml-3 pl-3 py-1.5 border-l-2 border-rose-500 bg-rose-50/70 rounded-r-md font-sans text-[9pt] text-rose-900 space-y-1">
+                    {q.solution.map((line, idx) => (
+                      <div key={idx}>• {line}</div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-0.5 ml-3">
+                    {Array.from({ length: lineCount }).map((_, idx) => (
+                      <div
+                        key={idx}
+                        className={`border-b border-dotted border-slate-500 ${lineHeight}`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bodovací stupnice v učitelském režimu */}
+        {showSolutions && (
+          <div className="mt-4 pt-3 border-t border-amber-300 bg-amber-50/80 rounded-lg p-3 font-sans text-[9pt] text-amber-950">
+            <div className="font-bold uppercase text-[8pt] tracking-wider text-amber-800 mb-1.5">
+              Návrh klasifikační stupnice (celkem {IS_TEST_META.totalPoints} bodů)
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {IS_TEST_GRADING_SCALE.map((item) => (
+                <span
+                  key={item.grade}
+                  className="px-2.5 py-1 bg-white border border-amber-300 rounded-md font-semibold"
+                >
+                  Známka <strong>{item.grade}</strong>: {item.range}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};

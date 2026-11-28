@@ -737,6 +737,10 @@ Tento dokument slouží jako **trvalá paměť a přehled probraného učiva**, 
         - Přidán volitelný výběr rodiče při zakládání nového žáka.
         - Automatické generování přihlašovacích loginů a hesel pro nově vytvořené žáky a rodiče.
     - **Architektura:** Striktně dodrženo Pravidlo 13 (žádný monolit), plně modulární dekompozice v `components/informatika/informacni-systemy/` a podsložce `gradebook/` (`GradebookTasksTypes.ts`, `GradebookTasksData.ts`, `GradebookTasksPanel.tsx`, `BakalariPasswordModal.tsx`, `GradebookSimulator.tsx`).
+    - **Záložka Test (tiskový krátký test s učitelským PINem `OS2026`):**
+      - Přidána 4. záložka `Test` do `InformationSystemsChapter.tsx` (modulární podsložka `test/`: `isTestData.ts`, `IsTestSheetCard.tsx`, `isTestWordExport.ts`, `InformationSystemsTestTab.tsx`).
+      - Celý test je uzamčen SHA-256 učitelským PINem `OS2026` (case-insensitive, tj. i `os2026`; žáci PIN nemají).
+      - Obsahuje 4 otevřené otázky (celkem 13 bodů: definice IS, 3 příklady IS, proč IS potřebuje uživatelský účet, min. 3 role v IS knihovny a jejich práva), přepínač opakování **`Na A4: 1× / 2× / 3×`** s přerušovanou čárou `✂ odstřihnout`, čistý tisk A4, export do Wordu (`.doc`) a přepínač vzorového řešení s klasifikační stupnicí.
 
 21. **Vytvoření hodnocené práce (testu) Výpočet kapacity záloh pro OSS 2 (Blok 1):**
     - **Komponenta:** `BackupCapacityTestWorksheet.tsx` (`components/specializovana/operacni-systemy-2/zalohovani/BackupCapacityTestWorksheet.tsx`) postavená na šabloně `TestWorksheetShell`.
