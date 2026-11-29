@@ -858,7 +858,7 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                     },
                     {
                       id: 'bezp-procesy-certifikaty',
-                      title: 'Správa procesů a digitální certifikáty',
+                      title: 'Správa procesů & Certifikáty',
                       description: 'Procesní strom, ověřování podpisů Authenticode, reputační cloud a praktická laboratoř v OS.',
                       tag: 'BZ2',
                       icon: 'FileCheck',

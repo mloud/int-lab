@@ -56,9 +56,9 @@ export default function ProcessCertificatesChapter({ onBack }: ProcessCertificat
     <FsChapterShell
       chapterNumber={2}
       totalChapters={3}
-      title="Správa procesů & Certifikáty:"
-      highlight="Forenzní analýza v OS"
-      subtitle="Navázání na procesy z 1. ročníku: proč pouhý název procesu nestačí, jak fungují digitální podpisy Authenticode a jak vyšetřovat systém."
+      title="Správa procesů &"
+      highlight="Certifikáty"
+      subtitle="Navázání na procesy z 1. ročníku: proč pouhý název procesu nestačí, jak fungují hashe, certifikáty a digitální podpisy a jak kontrolovat procesy v systému."
       tabs={tabs}
       activeTab={activeTab}
       onTabChange={(id) => setActiveTab(id as any)}

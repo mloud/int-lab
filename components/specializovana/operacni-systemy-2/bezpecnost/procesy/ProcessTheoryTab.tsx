@@ -77,11 +77,11 @@ export default function ProcessTheoryTab() {
             </div>
             <div>
               <div className="font-black text-slate-900 flex items-center gap-2 text-sm">
-                <Fingerprint className="w-4 h-4 text-blue-600" /> Integrita & Podpis
+                <Fingerprint className="w-4 h-4 text-blue-600" /> Integrita &amp; Digitální podpis
               </div>
               <p className="text-slate-600 leading-relaxed text-xs mt-1.5">
-                Váš procesor spočítá kontrolní součet instrukcí a ověří podpis na konci souboru. 
-                Pokud byl kód změněn (např. virem), systém jej <strong>okamžitě zablokuje</strong>.
+                Procesor spočítá <strong>hash (otisk)</strong> souboru a porovná ho s hashem v digitálním podpisu. 
+                Pokud byl kód změněn (např. virem), hash nesouhlasí a systém soubor <strong>okamžitě zablokuje</strong>.
               </p>
             </div>
             <div className="text-[10px] text-blue-700 font-bold bg-blue-100/60 p-2 rounded-xl border border-blue-200/60">
@@ -152,7 +152,7 @@ export default function ProcessTheoryTab() {
       </div>
 
       {/* =========================================================================
-          PILÍŘ 2: ANATOMIE .EXE A DIGITÁLNÍ PODPIS AUTHENTICODE
+          PILÍŘ 2: HASH, CERTIFIKÁT A DIGITÁLNÍ PODPIS (3 ČISTÉ POJMY)
           ========================================================================= */}
       <div className="p-6 sm:p-8 bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-sm space-y-6">
         <div className="flex items-center gap-3">
@@ -161,31 +161,105 @@ export default function ProcessTheoryTab() {
           </span>
           <div>
             <h3 className="text-xl font-black text-slate-800">
-              2. Digitální podpis programu (Analogie voskové pečeti)
+              2. Hash, certifikát a digitální podpis programu
             </h3>
             <p className="text-xs text-slate-500 font-medium">
-              Každý bezpečný program je jako zapečetěný dopis od ověřeného autora
+              Tři jasně oddělené pojmy, díky kterým systém ví, kdo program vytvořil a že ho nikdo nezměnil
             </p>
           </div>
         </div>
 
-        {/* 2 části programu: Kód + Pečeť */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 space-y-2">
-            <div className="flex items-center gap-2 text-slate-800 font-black text-xs">
-              <FileCode className="w-4 h-4 text-blue-600" /> 1. Kód programu (Obsah dopisu)
+        {/* Vizuální rovnice: Hash + Certifikát = Digitální podpis */}
+        <div className="p-4 bg-indigo-50/80 rounded-2xl border-2 border-indigo-200 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-black text-indigo-950">
+          <span className="px-3 py-1.5 bg-white rounded-xl border border-indigo-200 shadow-xs">
+            1. Hash <span className="font-medium text-slate-500">(otisk prstu = nezměněno)</span>
+          </span>
+          <span className="text-indigo-500 text-base">+</span>
+          <span className="px-3 py-1.5 bg-white rounded-xl border border-indigo-200 shadow-xs">
+            2. Certifikát <span className="font-medium text-slate-500">(občanka = kdo to napsal)</span>
+          </span>
+          <span className="text-indigo-500 text-base">=</span>
+          <span className="px-3 py-1.5 bg-indigo-600 text-white rounded-xl shadow-xs">
+            3. Digitální podpis <span className="font-medium text-indigo-100">(zapečetěný .exe)</span>
+          </span>
+        </div>
+
+        {/* 3 vizuální karty pojmů s minimem textu */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          {/* 1. Hash */}
+          <div className="p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 flex flex-col justify-between gap-3">
+            <div className="flex items-center gap-2 text-slate-900 font-black text-xs">
+              <Fingerprint className="w-4 h-4 text-blue-600 shrink-0" /> 1. Hash (otisk souboru)
             </div>
+
+            {/* Vizuální schéma: [.exe] -> [hash] */}
+            <div className="flex items-center justify-center gap-2 py-3 px-2 bg-white rounded-xl border border-slate-200">
+              <div className="px-2.5 py-2 bg-slate-100 border-2 border-slate-400 rounded-lg text-center">
+                <FileCode className="w-4 h-4 text-slate-700 mx-auto mb-0.5" />
+                <div className="font-mono font-bold text-[10px] text-slate-800">app.exe</div>
+              </div>
+              <div className="flex flex-col items-center shrink-0">
+                <span className="text-[9px] font-black text-blue-600 uppercase">SHA-256</span>
+                <ArrowRight className="w-4 h-4 text-blue-600" />
+              </div>
+              <div className="px-2.5 py-2 bg-blue-50 border-2 border-blue-400 rounded-lg font-mono text-[10px] font-black text-blue-900 text-center">
+                <div>9f86d081</div>
+                <div className="text-blue-600">...a4c2e7</div>
+              </div>
+            </div>
+
             <p className="text-slate-600 leading-relaxed text-[11px]">
-              Instrukce, které procesor vykonává (výpočty, tlačítka, okna). Pokud se v nich změní byť jediné písmenko nebo instrukce, celá pečeť se nenávratně poškodí.
+              Otisk obsahu souboru. Změna 1 bitu změní celé číslo (<strong>lavinový efekt</strong>). Neříká, <em>kdo</em> soubor vytvořil.
             </p>
           </div>
 
-          <div className="p-4 bg-blue-50/70 rounded-2xl border-2 border-blue-200 space-y-2">
-            <div className="flex items-center gap-2 text-blue-900 font-black text-xs">
-              <Key className="w-4 h-4 text-blue-600" /> 2. Digitální pečeť (Podpis na konci)
+          {/* 2. Certifikát */}
+          <div className="p-4 bg-blue-50/60 rounded-2xl border-2 border-blue-200 flex flex-col justify-between gap-3">
+            <div className="flex items-center gap-2 text-blue-950 font-black text-xs">
+              <FileCheck className="w-4 h-4 text-blue-600 shrink-0" /> 2. Digitální certifikát
             </div>
-            <p className="text-blue-950 leading-relaxed text-[11px]">
-              Certifikát autora (např. Microsoft). Potvrzuje: <em>„Tento soubor jsme vytvořili my a od chvíle zapečetění do něj nikdo nezasáhl.“</em>
+
+            {/* Vizuální rámeček certifikátu ("občanka") */}
+            <div className="p-2.5 bg-white rounded-xl border-2 border-blue-400 shadow-xs space-y-1 font-mono text-[10px]">
+              <div className="flex items-center justify-between border-b border-blue-100 pb-1 font-sans font-black text-[9px] uppercase tracking-wider text-blue-700">
+                <span>CERTIFIKÁT (CA)</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+              </div>
+              <div className="text-slate-700"><strong>Autor:</strong> Microsoft Corp.</div>
+              <div className="text-slate-700"><strong>Vydal:</strong> DigiCert CA</div>
+              <div className="text-slate-700"><strong>Platí:</strong> 2025 – 2028</div>
+              <div className="text-slate-500 truncate"><strong>Veř. klíč:</strong> 30820122...</div>
+            </div>
+
+            <p className="text-rose-800 leading-relaxed text-[11px] bg-rose-50/80 px-2.5 py-1.5 rounded-xl border border-rose-200">
+              <strong>Chybí certifikát?</strong> Neznámý autor ➔ varování nebo blokace OS.
+            </p>
+          </div>
+
+          {/* 3. Digitální podpis */}
+          <div className="p-4 bg-indigo-50/60 rounded-2xl border-2 border-indigo-200 flex flex-col justify-between gap-3">
+            <div className="flex items-center gap-2 text-indigo-950 font-black text-xs">
+              <Key className="w-4 h-4 text-indigo-600 shrink-0" /> 3. Digitální podpis
+            </div>
+
+            {/* Vizuální rámeček podepsaného .exe souboru */}
+            <div className="bg-white rounded-xl border-2 border-indigo-500 overflow-hidden shadow-xs">
+              <div className="px-2.5 py-1 bg-indigo-600 text-white font-mono font-bold text-[10px] flex items-center justify-between">
+                <span>app.exe</span>
+                <span className="text-[9px] font-sans uppercase bg-white/20 px-1.5 rounded">Podepsáno</span>
+              </div>
+              <div className="p-2 space-y-1.5">
+                <div className="px-2 py-1.5 bg-slate-100 border border-slate-300 rounded-lg text-center font-mono text-[10px] font-bold text-slate-700">
+                  Kód programu (instrukce)
+                </div>
+                <div className="px-2 py-1.5 bg-indigo-50 border border-indigo-300 rounded-lg text-center text-[10px] font-bold text-indigo-900">
+                  🔒 Zamčený Hash + Certifikát
+                </div>
+              </div>
+            </div>
+
+            <p className="text-indigo-950 leading-relaxed text-[11px]">
+              Spojuje hash a certifikát do souboru — potvrzuje <strong>autora</strong> i <strong>neporušenost</strong>.
             </p>
           </div>
         </div>
@@ -194,37 +268,37 @@ export default function ProcessTheoryTab() {
         <div className="space-y-3">
           <div className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
             <AlertTriangle className="w-4 h-4 text-amber-600" />
-            Co se stane, když se do programu pokusí proniknout virus?
+            Co se stane, když se do podepsaného programu pokusí proniknout virus?
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
             {/* Originál */}
-            <div className="p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50/40 space-y-3">
+            <div className="p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50/40 space-y-2">
               <div className="flex items-center justify-between pb-2 border-b border-emerald-200">
                 <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Originální kalkulačka
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Originální program
                 </span>
                 <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
-                  Pečeť neporušena ✓
+                  Hash sedí + platný certifikát ✓
                 </span>
               </div>
               <p className="text-slate-600 text-[11px] leading-relaxed">
-                Kód programu přesně odpovídá tomu, co Microsoft zapečetil. Windows vidí platný podpis známého vydavatele ➔ <strong>program se okamžitě spustí</strong>.
+                Windows spočítá hash souboru a zjistí, že přesně souhlasí s hashem v digitálním podpisu. Certifikát patří ověřenému vydavateli ➔ <strong>program se spustí</strong>.
               </p>
             </div>
 
             {/* Napadený program */}
-            <div className="p-4 rounded-2xl border-2 border-rose-400 bg-rose-50/40 space-y-3">
+            <div className="p-4 rounded-2xl border-2 border-rose-400 bg-rose-50/40 space-y-2">
               <div className="flex items-center justify-between pb-2 border-b border-rose-200">
                 <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                  <XCircle className="w-4 h-4 text-rose-600" /> Program napadený virem
+                  <XCircle className="w-4 h-4 text-rose-600" /> Program napadený virem / poškozený
                 </span>
                 <span className="text-[10px] font-black text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full border border-rose-300">
-                  Rozbitá pečeť ✗
+                  Nesoulad hashe ✗
                 </span>
               </div>
               <p className="text-slate-600 text-[11px] leading-relaxed">
-                Virus připsal do souboru svůj škodlivý kód. Původní pečeť se rozbila a novou útočník bez tajného klíče Microsoftu nevyrobí ➔ <strong>Windows program zablokuje</strong>.
+                Virus připsal do souboru škodlivý kód (nebo se soubor poškodil), takže se změnil jeho hash. Vypočtený hash už <strong>nesouhlasí s hashem v digitálním podpisu</strong> a nový podpis útočník bez tajného klíče autora nevytvoří ➔ <strong>Windows program zablokuje</strong>.
               </p>
             </div>
           </div>
@@ -298,7 +372,7 @@ export default function ProcessTheoryTab() {
       </div>
 
       {/* =========================================================================
-          PILÍŘ 4: FORENZNÍ ARZENÁL (NÁSTROJE V PRAXI)
+          PILÍŘ 4: NÁSTROJE
           ========================================================================= */}
       <div className="p-6 sm:p-8 bg-white rounded-[2.5rem] border-2 border-slate-100 shadow-sm space-y-4">
         <div className="flex items-center gap-3">
@@ -307,51 +381,48 @@ export default function ProcessTheoryTab() {
           </span>
           <div>
             <h3 className="text-xl font-black text-slate-800">
-              4. Forenzní arzenál správce v laboratoři
+              4. Nástroje
             </h3>
             <p className="text-xs text-slate-500 font-medium">
-              Nástroje, které použijeme v dnešní praktické laboratorní práci
+              Jednoduchý přehled nástrojů a k čemu je který dobrý
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-            <strong className="text-slate-900 flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-blue-600" /> tasklist v CMD
+        <ul className="divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-slate-50/70 text-xs">
+          <li className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+            <strong className="text-slate-900 flex items-center gap-1.5 sm:w-44 shrink-0">
+              <Terminal className="w-3.5 h-3.5 text-blue-600 shrink-0" /> tasklist (CMD)
             </strong>
-            <p className="text-[11px] text-slate-600">
-              Okamžitý výpis procesů, PID a paměti přímo z terminálu. Podporuje filtry (<code>/FI</code>) a export do CSV.
-            </p>
-          </div>
-
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-            <strong className="text-slate-900 flex items-center gap-1.5">
-              <Network className="w-3.5 h-3.5 text-emerald-600" /> resmon.exe
+            <span className="text-slate-600">
+              Rychlý textový výpis běžících procesů, jejich PID a spotřeby RAM v příkazovém řádku.
+            </span>
+          </li>
+          <li className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+            <strong className="text-slate-900 flex items-center gap-1.5 sm:w-44 shrink-0">
+              <Network className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> resmon.exe
             </strong>
-            <p className="text-[11px] text-slate-600">
-              Sledování prostředků: Odhalí odchozí síťová spojení, cizí IP adresy a porty (detekce C2 serverů).
-            </p>
-          </div>
-
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-            <strong className="text-slate-900 flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 text-indigo-600" /> Process Explorer
+            <span className="text-slate-600">
+              Ukáže síťová spojení procesů – na jaké cizí IP adresy a porty program komunikuje.
+            </span>
+          </li>
+          <li className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+            <strong className="text-slate-900 flex items-center gap-1.5 sm:w-44 shrink-0">
+              <Activity className="w-3.5 h-3.5 text-indigo-600 shrink-0" /> Process Explorer
             </strong>
-            <p className="text-[11px] text-slate-600">
-              Diagnostický nástroj Sysinternals: Zobrazuje strom procesů, ověřuje podpisy a kontroluje reputaci na VirusTotal.
-            </p>
-          </div>
-
-          <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-            <strong className="text-slate-900 flex items-center gap-1.5">
-              <ShieldAlert className="w-3.5 h-3.5 text-amber-600" /> Smart App Control
+            <span className="text-slate-600">
+              Zobrazuje strom procesů, ověřuje digitální podpisy a kontroluje soubory na VirusTotal.
+            </span>
+          </li>
+          <li className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+            <strong className="text-slate-900 flex items-center gap-1.5 sm:w-44 shrink-0">
+              <ShieldAlert className="w-3.5 h-3.5 text-amber-600 shrink-0" /> Smart App Control
             </strong>
-            <p className="text-[11px] text-slate-600">
-              Aktivní ochrana ve Windows 11: Zabrání spuštění neznámého nebo nepodepsaného programu ještě před vstupem do RAM.
-            </p>
-          </div>
-        </div>
+            <span className="text-slate-600">
+              Ochrana ve Windows 11, která zablokuje spuštění neznámého nebo nepodepsaného programu.
+            </span>
+          </li>
+        </ul>
       </div>
 
     </div>

@@ -249,7 +249,7 @@ export const OSS2_LESSONS: LessonUnit[] = [
   },
   {
     id: 'os2-bezpecnost-procesy-certifikaty',
-    title: 'Správa procesů a digitální certifikáty',
+    title: 'Správa procesů & Certifikáty',
     shortCode: '#bz2',
     description: 'Procesní hierarchie, digitální podpisy Authenticode, forenzní audit v CLI a Process Exploreru.',
     domain: 'informatika-specializovana',

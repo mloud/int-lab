@@ -1253,12 +1253,14 @@ px tsc --noEmit.
     - **Komponenta a zabezpečení PINy:** Vytvořena komponenta `MalwareProcessTestWorksheet.tsx` postavená na šabloně `TestWorksheetShell`:
       - **Student PIN:** `ZAK2026` (odemčení zadání, hash `c65f8eccc82462d02bdcaa9dc5bba508baee2951c2a858fd4737b232ed45a04a`).
       - **Učitel PIN:** `OS2026` (odemčení vzorového řešení, hash `1315e5df74ae234ea7d73028d852847e6ef87634f0189016e86e1f23deb5034f`).
-    - **Obsah 5 úloh (celkem 20 bodů, 25–30 minut):**
-      - **Úloha 1 (5 b):** Typologie a chování malwaru (virus – hostitel, spuštění; červ – autonomní, skenování sítě a zranitelností; trojan – sociální inženýrství, dropper + payload).
-      - **Úloha 2 (4 b):** Třífázový filtr spuštění ve Windows (Fáze 1: Lokální kontrola integrity a podpisu Authenticode; Fáze 2: Cloudová prověrka reputace SmartScreen; Fáze 3: Antivirový štít Defender a zavedení do RAM s přidělením PID).
-      - **Úloha 3 (4 b):** Forenzní znaky malwaru v OS (typosquatting ve jménu, podezřelá cesta mimo System32, 100% zátěž CPU/RAM, chybějící podpis Verified Signer).
-      - **Úloha 4 (4 b):** Digitální certifikát Authenticode (analogie voskové pečeti, identita autora + integrita kódu; údaje certifikátu: Subject, Issuer, Timestamp/platnost, podpis hashe a veřejný klíč).
-      - **Úloha 5 (3 b):** Ověření změny obsahu při přenosu (princip kontrolního součtu SHA-256, porovnání hashe a lavinový efekt).
+    - **Obsah 6 zjednodušených úloh (celkem 20 bodů, 25–30 minut) a sjednocení teorie BZ1/BZ2:**
+      - **Úloha 1 (6 b):** Typologie malwaru (Virus, Červ, Trojan – u každého a) hostitelský soubor, b) akce uživatele, c) způsob šíření/maskování).
+      - **Úloha 2 (3 b):** Třífázový filtr spuštění `.exe` ve Windows (popsat 3 fáze a co se v každé prověřuje).
+      - **Úloha 3 (3 b):** Jak se malware v OS maskuje mezi běžnými procesy (3 znaky: název, cesta, CPU/RAM, síť, podpis).
+      - **Úloha 4 (3 b):** Digitální certifikát spustitelného souboru (co je a jaké obsahuje údaje + co znamená, že chybí).
+      - **Úloha 5 (2 b):** Nesoulad hashe při spuštění souboru (vypočtený hash nesouhlasí s hashem v digitálním podpisu).
+      - **Úloha 6 (3 b):** Kontrola staženého souboru z internetu pomocí zveřejněné sekvence znaků s popiskem `SHA-256`.
+      - **Sjednocení teorie (`ProcessTheoryTab.tsx`, `MalwareTheoryTab.tsx`):** Kapitola BZ2 přejmenována na *Správa procesů & Certifikáty*, sekce 4 zjednodušena na *Nástroje*, v Pilíři 2 zavedena čistá vizuální trojice s minimem textu (`Hash + Certifikát = Digitální podpis`) a doplněny vlastnosti Trojana v BZ1.
     - **Registrace:** Zařazeno do `defaultSchool.ts` (`isTest: true`, růžová karta `#TEST`), do `oss2Lessons.ts` a vytvořena routa v `app/specializovana/operacni-systemy-2/bezpecnost/test/page.tsx`.
 
 61. **PVH 1 – Prohození a rozšíření úloh v kapitole Události a zprávy (`ScratchMessagesChapter`):**
@@ -1291,3 +1293,9 @@ px tsc --noEmit.
       - **Výsečové (8–9):** 8. Rozpočet třídního výletu (2D výsečový, sestupné seřazení), 9. Energetický mix ČR (neseřazená data v textu, sloučení drobných zdrojů do „Ostatní“, prstencový/výsečový graf).
       - **Mistrovská výzva (10):** Charitativní prodej školního merche – jeden příběh se 3 tabulkami (třídy, denní tržby, velikosti), u nichž si žák sám vybere vhodný typ grafu.
     - **Modulární architektura (Pravidlo 13):** `ChartsPracticeChapter.tsx`, `practiceTypes.ts`, `practiceData.ts`, `PracticeTaskSheetCard.tsx`, `PracticeTeacherPreview.tsx`, `ChartsPracticeWordExport.ts`.
+
+64. **OSS 2 (Bezpečnost 1) – Nová plná interaktivní kapitola BZ4: Systémový žurnál událostí a bezpečnostní audit (`/bezpecnost/udalosti`):**
+    - **Orchestrátor a modulární architektura (Pravidlo 13):** `EventLogChapter.tsx` (`FsChapterShell`) + podsložka `udalosti/` (`eventLogTheoryData.ts`, `EventLogTheoryTab.tsx`, `eventLogWorksheetData.ts`, `EventLogLabTab.tsx`) a `udalosti/simulator/` (`eventLogSimTypes.ts`, `eventLogSimData.ts`, `eventLogSimParser.ts`, `EventLogSimulatorTab.tsx`). Routa `app/specializovana/operacni-systemy-2/bezpecnost/udalosti/page.tsx` přepnuta z osnovy na plnou kapitolu.
+    - **Záložka 1 (`Teorie & Schémata`):** Vizuální rozložení s minimem textu — dominantní centrální banner *Žurnál událostí (Černá skříňka OS)*, 3 hlavní protokoly (`Aplikace`, `Systém`, `Zabezpečení`), oddělená škála závažnosti (Systém/Aplikace) vs. Audit (Zabezpečení), anatomie záznamu + Logon Types (`2`, `3`, `10`), TOP 5 Event ID (`4624`, `4625`, `1102`, `12`, `7045`), 4 rámečky stopování malwaru a sekce **Korelace událostí** (*Brute-force `50× 4625 ➔ 4624 ➔ 4672`* a *Zadní vrátka `4720 ➔ 4732 ➔ 1102`*).
+    - **Záložka 2 (`Simulátor logu`):** Interaktivní CLI simulátor protokolu *Zabezpečení* (`PC-UCETNI-04`, 20 událostí včetně 2 planých poplachů a nočního incidentu) s příkazy `log`, `log id=`, `log ip=`, `log ucet=`, `log cas=`, `detail`, `clear`, klikacím detailem řádku a 4 vyšetřovacími misemi se závěrečnou časovou osou útoku.
+    - **Záložka 3 (`Praktický list`):** 9 gradovaných praktických úloh pro reálné Windows 11 (`DeclarativeWorksheet` s `localStorage` a Word exportem) přesně sladěných s českým GUI `eventvwr.msc` (včetně `ID 12`, `ID 1074`, 30denního XML exportu chyb aplikací s AI promptem, GUI experimentu `4625`, `Vlastního zobrazení` a reálného hlídače `C:\Skripty\hlidac.bat` napojeného přes Plánovač úloh). Úloha `ID 7045` odložena do backlogu.

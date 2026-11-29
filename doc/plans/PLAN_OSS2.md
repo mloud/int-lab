@@ -20,7 +20,7 @@ Posunout žáka do role **pokročilého administrátora klientských systémů (
 | Blok | Měsíce & Týdny | Tematický celek | Dotace | Stav na portálu | Odkaz na webu |
 |:---:|:---:|---|:---:|:---:|---|
 | **1** | **Září – Říjen** (1.–5. týden) | **Správa podnikových dat a zálohování** | 10 h | ✅ Hotovo (Pravidlo 3-2-1, robocopy, VSS stínové kopie, cloud, Cobian) | `/zalohovani/*` (B1–B5) |
-| **2** | **Říjen – Leden** (6.–15. týden) | **Bezpečnost koncových zařízení, inspekce a audit** | 20 h | ✅ 10 podtémat (BZ1–BZ3 plné moduly, BZ4–BZ10 osnovy) | `/bezpecnost/*` (BZ1–BZ10) |
+| **2** | **Říjen – Leden** (6.–15. týden) | **Bezpečnost koncových zařízení, inspekce a audit** | 20 h | ✅ 10 podtémat (BZ1–BZ4 plné moduly, BZ5–BZ10 osnovy) | `/bezpecnost/*` (BZ1–BZ10) |
 | **3** | **Únor – Březen** (16.–23. týden) | **Systémové služby a administrační skriptování v PowerShellu** | 16 h | ✅ 5 kapitol s osnovami (služby, MMC, cmdlety, skripty .ps1, reporty) | `/pokrocila-konfigurace/*` (PK1–PK5) |
 | **4** | **Duben – Červen** (24.–33. týden) | **Síťové sdílení prostředků, vzdálená správa a doména** | 20 h | ✅ 7 kapitol s osnovami (SMB, RDP, OpenSSH, doména, klient, GPO, projekt) | `/active-directory/*` (AD1–AD7) |
 | **Σ** | **Celý školní rok (33 týdnů)** | **Celkem** | **66 h** | **100% soulad s ŠVP InspIS** | |
@@ -39,10 +39,10 @@ Posunout žáka do role **pokročilého administrátora klientských systémů (
 
 ### Blok 2: Bezpečnost koncových zařízení, inspekce a audit (20 h)
 * [x] **BZ1 Úvod do malwaru a principy nákazy** (`/bezpecnost/malware`, 2 h) – *Plně interaktivní modul (dekomponováno v podsložce `malware/`)*
-* [x] **BZ2 Bezpečnostní audit procesů a digitální podpisy** (`/bezpecnost/procesy-a-certifikaty`, 2 h) – *Plně interaktivní modul (dekomponováno v podsložce `procesy/`)*
-* [x] **Hodnocená práce: Malware a správa procesů** (`/bezpecnost/test`, PINy: `ZAK2026` / `OS2026`, 6 úloh, 22 b)
+* [x] **BZ2 Správa procesů & Certifikáty** (`/bezpecnost/procesy-a-certifikaty`, 2 h) – *Plně interaktivní modul (dekomponováno v podsložce `procesy/`)*
+* [x] **Hodnocená práce: Malware a správa procesů** (`/bezpecnost/test`, PINy: `ZAK2026` / `OS2026`, 6 úloh, 20 b)
 * [x] **BZ3 Systémový registr a automatické spouštění po startu** (`/bezpecnost/registr`, 2 h) – *Plně interaktivní modul (dekomponováno v podsložce `registr/`)*
-* [x] **BZ4 Systémový žurnál událostí a bezpečnostní audit** (`/bezpecnost/udalosti`, 2 h) – *Event Viewer, logy přihlášení Event ID 4624/4625, filtrace*
+* [x] **BZ4 Systémový žurnál událostí a bezpečnostní audit** (`/bezpecnost/udalosti`, 2 h) – *Plně interaktivní modul (teorie, CLI simulátor bezpečnostního logu a 9úlohový praktický list v `udalosti/`)*
 * [x] **BZ5 Izolované prostředí (Sandbox) a antivirus** (`/bezpecnost/izolace`, 2 h) – *Signatury, heuristika, chování v RAM, test EICAR*
 * [x] **BZ6 Paketový firewall na koncovém zařízení** (`/bezpecnost/firewall`, 2 h) – *Příchozí/odchozí pravidla, sledování spojení netstat*
 * [x] **BZ7 Diskové šifrování a TPM čip** (`/bezpecnost/sifrovani`, 2 h) – *BitLocker, ochrana klíčů čipem TPM 2.0, obnovovací klíče*
@@ -72,7 +72,7 @@ Posunout žáka do role **pokročilého administrátora klientských systémů (
 
 - [ ] **Postupné povyšování outline kapitol na plné interaktivní trenažéry:**
   - Priorita 1: **BZ3 Registr** (interaktivní strom registru, odhalení nebezpečného klíče v `Run`).
-  - Priorita 2: **BZ4 Žurnál událostí** (simulátor Prohlížeče událostí s filtrací Event ID 4624/4625 pro odhalení útoku).
+  - Priorita 2: **BZ4 Žurnál událostí** (teorie + 9úlohový praktický list hotové; do backlogu odložena praktická úloha `ID 7045` audit nově nainstalovaných služeb + zbývá doplnit simulátor Prohlížeče událostí a kvíz).
   - Priorita 3: **PK3 & PK4 PowerShell trenažér** (cvičné roury a generátor HTML reportů).
   - Priorita 4: **AD5 Group Policy trenažér** (interaktivní přepínač restrikcí USB a vyhodnocení výsledku `gpresult`).
 - [ ] **Laboratorní protokoly:**
