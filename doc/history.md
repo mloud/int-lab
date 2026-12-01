@@ -1299,3 +1299,23 @@ px tsc --noEmit.
     - **Záložka 1 (`Teorie & Schémata`):** Vizuální rozložení s minimem textu — dominantní centrální banner *Žurnál událostí (Černá skříňka OS)*, 3 hlavní protokoly (`Aplikace`, `Systém`, `Zabezpečení`), oddělená škála závažnosti (Systém/Aplikace) vs. Audit (Zabezpečení), anatomie záznamu + Logon Types (`2`, `3`, `10`), TOP 5 Event ID (`4624`, `4625`, `1102`, `12`, `7045`), 4 rámečky stopování malwaru a sekce **Korelace událostí** (*Brute-force `50× 4625 ➔ 4624 ➔ 4672`* a *Zadní vrátka `4720 ➔ 4732 ➔ 1102`*).
     - **Záložka 2 (`Simulátor logu`):** Interaktivní CLI simulátor protokolu *Zabezpečení* (`PC-UCETNI-04`, 20 událostí včetně 2 planých poplachů a nočního incidentu) s příkazy `log`, `log id=`, `log ip=`, `log ucet=`, `log cas=`, `detail`, `clear`, klikacím detailem řádku a 4 vyšetřovacími misemi se závěrečnou časovou osou útoku.
     - **Záložka 3 (`Praktický list`):** 9 gradovaných praktických úloh pro reálné Windows 11 (`DeclarativeWorksheet` s `localStorage` a Word exportem) přesně sladěných s českým GUI `eventvwr.msc` (včetně `ID 12`, `ID 1074`, 30denního XML exportu chyb aplikací s AI promptem, GUI experimentu `4625`, `Vlastního zobrazení` a reálného hlídače `C:\Skripty\hlidac.bat` napojeného přes Plánovač úloh). Úloha `ID 7045` odložena do backlogu.
+
+65. **OSS 1 (Procesy a paměť) – Sjednocení terminologie Virtuální paměti a nová Hodnocená práce (`test03`):**
+    - **Virtuální paměť (`VirtualMemoryTheoryTab`, `VirtualMemorySimulatorTab`, `VirtualMemoryLabTab`, `VirtualMemoryWordExport`):**
+      - Sjednocena terminologie napříč teorií, simulátorem i pracovním listem na **`odkládací soubor (pagefile.sys)`** a **`virtuální paměť (RAM + pagefile.sys)`** (odstraněno matoucí střídání výrazu `swap`).
+      - V pracovním listu přesunuta *Příprava plochy před měřením* před Úlohu 2 a Úloha 1 zjednodušena na 3 údaje ze Správce úloh (*Celková RAM*, *Volná RAM*, *Celková virtuální paměť – druhá hodnota za lomítkem u Potvrzeno*).
+    - **Nový hodnocený test (`/specializovana/operacni-systemy-1/test03`):**
+      - Vytvořena komponenta `ProcessMemoryTestWorksheet.tsx` postavená na `TestWorksheetShell` (PINy shodné s ostatními testy OSS 1: Student `ZAK2026`, Učitel `OS2026`) a vložena jako `#TEST` karta ihned za kapitolu *Procesy a paměť* v `defaultSchool.ts`.
+      - Obsahuje **10 otázek (25 bodů, 30–35 minut)** pokrývajících kompletní blok PR1–PR5 (program vs. proces, ochrana paměti, PID, multitasking + kreslicí schéma, přepnutí kontextu, extrémně malé kvantum, 5stavový životní cyklus + kreslicí schéma, 2 důvody vláken, řešení nedostatku RAM přes `pagefile.sys` a princip Page Fault).
+
+66. **OSS 1 (Grafické rozhraní GUI) – Zjednodušení bloku na 2 dvouhodinové kapitoly (GUI1–GUI2) a plná interaktivní kapitola GUI1:**
+    - **Harmonizace dotace (4 h = 2×2 h):** Původních 5 osnov GUI1–GUI5 (součtem 10 h) sloučeno do **2 ucelených dvouhodinových kapitol** v `oss1Outlines.ts`, `OSS1.md` a `PLAN_OSS1.md`:
+      - `GUI1` (`/specializovana/operacni-systemy-1/gui/prostredi`): *Prostředí OS, konfigurace a ergonomie* (2 h).
+      - `GUI2` (`/specializovana/operacni-systemy-1/gui/disk-a-soubory`): *Disk C:, soubory, přípony a atributy* (2 h, osnova připravená pro navazující krok).
+      - Smazány staré prázdné routy (`anatomie`, `hierarchie`, `soubory-atributy`, `konfigurace`, `ergonomie`).
+    - **Nová modulární kapitola GUI1 (`components/specializovana/operacni-systemy/gui/`):**
+      - `GuiEnvironmentChapter.tsx` (`FsChapterShell`) + `guiEnvironmentData.ts`.
+      - **Simulátor plochy Win 11 (`GuiDesktopSimulatorTab.tsx`):** Interaktivní plocha Windows 11 v rámu monitoru s **11 klikacími zónami** (plocha, ikony/`.lnk`/Koš, okno aplikace, Start/`Win+X`, Vyhledávání, Zobrazení úloh, připnuté/běžící aplikace, System Tray, Rychlé nastavení, Hodiny/Oznámení, proužek Zobrazit plochu), inspektorem s odpovědným procesem a zkratkou, počítadlem prozkoumání, zvýrazněním zón a **přepínačem „Simulovat pád `explorer.exe`“** (ukazuje, že okno Poznámkového bloku přežije v RAM, zatímco plocha a hlavní panel zmizí).
+      - **Teorie (`GuiEnvironmentTheoryTab.tsx`):** `explorer.exe` vs. `dwm.exe`, záchrana zamrzlého rozhraní, Nastavení vs. Ovládací panely a `.cpl` applety (`ncpa.cpl`, `sysdm.cpl`, `appwiz.cpl`, `mmsys.cpl`), ergonomie a desatero zkratek.
+      - **Praktický list (`GuiEnvironmentLabTab.tsx` + `GuiEnvironmentWordExport.ts`):** 3 praktické úlohy ve Windows 11 (pitevna `explorer.exe`/`dwm.exe` ve Správci úloh, `Win+X` a `.cpl` applety, Snap Layouts 2×2 + virtuální plochy + `Win+V`) s `localStorage` a exportem do Wordu.
+      - **Opakování (`GuiEnvironmentQuizTab.tsx`):** 8 otázek ve standardní šabloně `TopicReviewQuiz`.

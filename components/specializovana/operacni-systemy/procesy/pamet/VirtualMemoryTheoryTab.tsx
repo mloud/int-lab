@@ -464,26 +464,26 @@ export default function VirtualMemoryTheoryTab() {
                       </div>
                     </div>
 
-                    {/* Stránka 2: Level 1 (city) na disku */}
+                    {/* Stránka 2: Level 1 (city) v odkládacím souboru */}
                     <div className="grid grid-cols-12 p-2 items-center text-left bg-amber-50">
                       <div className="col-span-4 text-slate-900 text-[11px] pl-1">2 (L1: city)</div>
                       <div className="col-span-3 text-center">
                         <span className="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px]">0 (DISK)</span>
                       </div>
                       <div className="col-span-5 text-amber-900 text-[10px] flex items-center justify-end gap-1 pr-1">
-                        <span>swap ofs. 120</span>
+                        <span>pagefile #120</span>
                         <ArrowRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                       </div>
                     </div>
 
-                    {/* Stránka 3: Level 2 (forest) na disku */}
+                    {/* Stránka 3: Level 2 (forest) v odkládacím souboru */}
                     <div className="grid grid-cols-12 p-2 items-center text-left bg-amber-50">
                       <div className="col-span-4 text-slate-900 text-[11px] pl-1">3 (L2: forest)</div>
                       <div className="col-span-3 text-center">
                         <span className="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px]">0 (DISK)</span>
                       </div>
                       <div className="col-span-5 text-amber-900 text-[10px] flex items-center justify-end gap-1 pr-1">
-                        <span>swap ofs. 480</span>
+                        <span>pagefile #480</span>
                         <ArrowRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                       </div>
                     </div>
@@ -521,11 +521,11 @@ export default function VirtualMemoryTheoryTab() {
                   </div>
                 </div>
 
-                {/* Disk (Swap soubor) */}
+                {/* Odkládací soubor na disku (pagefile.sys) */}
                 <div className="lg:col-span-2 space-y-2 animate-in fade-in zoom-in-95 duration-300">
                   <div className="text-left">
-                    <span className="text-xs font-black uppercase text-amber-900 block">4. Disk</span>
-                    <span className="text-[10px] font-mono text-amber-700 font-bold">(pagefile.sys)</span>
+                    <span className="text-xs font-black uppercase text-amber-900 block">4. Odkládací soubor</span>
+                    <span className="text-[10px] font-mono text-amber-700 font-bold">(pagefile.sys na disku)</span>
                   </div>
 
                   <div className="relative border-4 border-slate-800 bg-gradient-to-b from-slate-200 via-slate-300 to-slate-400 rounded-3xl p-2.5 shadow-md space-y-2 text-left text-[10px] font-mono font-bold">

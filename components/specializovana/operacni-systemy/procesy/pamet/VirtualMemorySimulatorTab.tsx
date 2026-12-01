@@ -283,9 +283,9 @@ export default function VirtualMemorySimulatorTab() {
               <span className="text-xs font-black uppercase tracking-wider text-amber-800 flex items-center justify-between pb-1 border-b border-amber-100">
                 <span className="flex items-center gap-1.5">
                   <HardDrive className="w-3.5 h-3.5 text-amber-600" />
-                  <span>SSD: pagefile.sys (Swap)</span>
+                  <span>Odkládací soubor (pagefile.sys)</span>
                 </span>
-                <span className="text-[10px] font-mono text-amber-700">Pomalé úložiště</span>
+                <span className="text-[10px] font-mono text-amber-700">Na disku (pomalé)</span>
               </span>
 
               <div className="space-y-1.5">
@@ -325,8 +325,8 @@ export default function VirtualMemorySimulatorTab() {
         </h4>
         <ul className="space-y-1.5 list-disc pl-5 leading-relaxed">
           <li>Aplikace Word má pocit, že má k dispozici 4 stránky paměti naráz, ačkoliv do skutečné RAM se vejdou <strong>pouze 2 rámce</strong>.</li>
-          <li>Když kliknete na stránku, která je v <code>pagefile.sys</code>, nastane <strong>Page Fault</strong>: operační systém musí na disku vyměnit data.</li>
-          <li>Pokud máte v počítači málo fyzické RAM a otevřete příliš mnoho náročných aplikací, počítač neustále „swapuje“ data mezi RAM a SSD, což způsobuje známé zamrzání a drhnutí systému.</li>
+          <li>Když kliknete na stránku, která je v <strong>odkládacím souboru</strong> (<code>pagefile.sys</code>), nastane <strong>Page Fault</strong>: operační systém musí stránku načíst z disku do RAM.</li>
+          <li>Pokud máte v počítači málo fyzické RAM a otevřete příliš mnoho náročných aplikací, systém neustále přesouvá stránky mezi RAM a odkládacím souborem <code>pagefile.sys</code> na disku, což způsobuje známé zamrzání a drhnutí systému.</li>
         </ul>
       </div>
 

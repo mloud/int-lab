@@ -3,11 +3,11 @@ import type { OutlineGroup } from './outlineTypes';
 const SUBJECT = 'Operační systémy 1';
 const BASE = '/specializovana/operacni-systemy-1/gui';
 
-/** Grafické rozhraní Windows 11 (~10 h) – anatomie, souborový strom, atributy, konfigurace a ergonomie. */
+/** Grafické rozhraní Windows 11 (4 h = 2×2 h) – prostředí OS, konfigurace, ergonomie a hierarchie disku C:, soubory a atributy. */
 export const OSS1_GUI: OutlineGroup = {
   chapterId: 'os-gui',
   chapterTitle: 'Grafické rozhraní Windows 11',
-  chapterDescription: 'Anatomie GUI a proces Explorer, hierarchie disku C:, práce se soubory a atributy, konfigurace a ergonomie.',
+  chapterDescription: 'Prostředí OS a proces Explorer, konfigurace a ergonomie, hierarchie disku C:, přípony, zástupci a atributy souborů.',
   chapterTag: 'gui',
   chapterPath: BASE,
   subjectTitle: SUBJECT,
@@ -18,99 +18,42 @@ export const OSS1_GUI: OutlineGroup = {
   gradient: 'from-purple-600 to-indigo-600',
   items: [
     {
-      slug: 'anatomie',
+      slug: 'prostredi',
       tag: 'GUI1',
-      title: 'Anatomie GUI a proces Explorer',
+      title: 'Prostředí OS, konfigurace a ergonomie',
       hours: '2 h',
-      subtitle: 'Desktop Window Manager, hlavní panel, oznamovací oblast a restart zamrzlého GUI.',
-      intro: 'Plocha, okna i hlavní panel nejsou kouzlo, ale běžící procesy v User Space. Zjistíme, co dělá proces explorer.exe a jak restartovat zamrzlé rozhraní bez restartu celého PC.',
+      subtitle: 'Anatomie plochy Windows 11, procesy explorer.exe a dwm.exe, Nastavení vs. Ovládací panely a produktivní zkratky.',
+      intro: 'Plocha, hlavní panel i okna jsou běžící procesy v User Space. Prozkoumáme anatomii plochy Windows 11, naučíme se zachránit zamrzlé rozhraní bez restartu PC, využívat konfigurační applety správce a pracovat efektivně s okny a virtuálními plochami.',
       topics: [
-        'Architektura desktopu: DWM (dwm.exe) a hardwarová akcelerace grafiky',
-        'Role procesu explorer.exe (plocha, hlavní panel, okna)',
-        'Oznamovací oblast (systémový tray), Rychlé nastavení (Win+A) a Centrum oznámení (Win+N)',
-        'Řešení zamrznutí: restart procesu explorer.exe ve Správci úloh a z příkazové řádky'
+        'Anatomie plochy Windows 11 a procesy explorer.exe (Shell) a dwm.exe (kompozitor oken)',
+        'Řešení zamrznutí rozhraní: restart procesu explorer.exe přes Správce úloh (Ctrl+Shift+Esc)',
+        'Moderní Nastavení (Win+I) vs. klasické Ovládací panely (control), applety .cpl (ncpa.cpl, sysdm.cpl, appwiz.cpl) a menu Win+X / Win+R',
+        'Ergonomie práce: Snap Layouts (Win+šipky), virtuální plochy (Win+Ctrl+D), historie schránky (Win+V), Výstřižky (Win+Shift+S) a zamykání PC (Win+L)'
       ],
       practice: [
-        'Simulace: Interaktivní pitevna plochy – sestřelení a oživení procesu explorer.exe',
-        'Praxe v OS: Správce úloh – restart procesu Průzkumník Windows a sledování chování plochy'
+        'Simulace: Interaktivní anatomie plochy Windows 11 s klikacími zónami a simulací pádu explorer.exe',
+        'Praxe v OS: Pitevna explorer.exe/dwm.exe ve Správci úloh, spouštění .cpl appletů a organizace oken do mřížky'
       ],
-      builds: 'Procesy a paměť (PR1 – program vs. proces v RAM).'
+      builds: 'Procesy a paměť (PR1–PR2 – program vs. proces v RAM, PID).'
     },
     {
-      slug: 'hierarchie',
+      slug: 'disk-a-soubory',
       tag: 'GUI2',
-      title: 'Průzkumník a hierarchie disku C:',
+      title: 'Disk C:, soubory, přípony a atributy',
       hours: '2 h',
-      subtitle: 'Skutečné fyzické cesty na disku vs. virtuální knihovny a zástupci.',
-      intro: 'Běžný uživatel vidí „Plochu“ nebo „Stažené soubory“, správce však musí znát přesnou fyzickou strukturu disku C:. Podíváme se pod kapotu adresářového stromu Windows.',
+      subtitle: 'Fyzická struktura systémového disku C:, profily v Users, přípony souborů, zástupci .lnk a atributy R, H, A, S.',
+      intro: 'Běžný uživatel vidí „Plochu“ nebo „Stažené soubory“, správce však zná skutečnou fyzickou hierarchii disku C:. Podíváme se pod kapotu složek Windows, vysvětlíme si riziko skrytých přípon, rozdíl mezi zástupcem a souborem i souborové atributy.',
       topics: [
         'Fyzická struktura disku C: (Windows, System32, Program Files vs. Program Files (x86), ProgramData)',
         'Uživatelské profily v C:\\Users\\<Jméno> a skrytá složka AppData (Local vs. Roaming)',
-        'Absolutní vs. relativní cesta k souboru',
-        'Virtuální zástupci a knihovny vs. skutečné umístění dat na disku'
+        'Přípony souborů, asociace výchozích aplikací a bezpečnostní past skrytých přípon (faktura.pdf.exe)',
+        'Zástupce (.lnk) vs. skutečný soubor a souborové atributy R (jen pro čtení), H (skrytý), A (archivní), S (systémový)'
       ],
       practice: [
-        'Simulace: Rentgen disku C: – odhalení fyzického umístění zdánlivě virtuálních složek',
-        'Praxe v OS: Otevření skryté složky %appdata% a %localappdata% přes dialog Spustit (Win+R)'
+        'Simulace: Rentgen disku C: a detektiv maskovaných přípon a zástupců',
+        'Praxe v OS: Průzkum %appdata%, zapnutí zobrazení přípon a skrytých souborů, vytvoření zástupce .lnk a test atributů R/H'
       ],
-      builds: 'Souborové systémy a disky (FS1 – stromová hierarchie, FS3 – diskové oddíly).'
-    },
-    {
-      slug: 'soubory-atributy',
-      tag: 'GUI3',
-      title: 'Práce se soubory, přípony a atributy',
-      hours: '2 h',
-      subtitle: 'Přípony souborů, asociace aplikací, zástupci .lnk a atributy R, H, A, S.',
-      intro: 'Proč je skrytí přípon největší bezpečnostní past a proč zkopírováním zástupce .lnk na flash disk nepřenesete hru? Naučíme se přesně manipulovat se soubory a jejich metadaty.',
-      topics: [
-        'Přípony souborů a asociace výchozích aplikací v systému',
-        'Zástupce (.lnk) vs. skutečný soubor na disku',
-        'Výběry a bezpečné operace (Ctrl, Shift, tažení myší na stejný vs. jiný disk)',
-        'Souborové atributy: R (jen pro čtení), H (skrytý), A (archivní pro zálohování), S (systémový)'
-      ],
-      practice: [
-        'Simulace: Detektiv souborů – odhalení maskovaných přípon (faktura.pdf.exe) a vlastností zástupců',
-        'Praxe v OS: Zobrazení přípon a skrytých souborů, vytvoření zástupce s klávesovou zkratkou a ověření atributů'
-      ],
-      builds: 'FAT alokace (FS4) a Archivní bit ze zálohování.'
-    },
-    {
-      slug: 'konfigurace',
-      tag: 'GUI4',
-      title: 'Konfigurace: Nastavení vs. Ovládací panely',
-      hours: '2 h',
-      subtitle: 'Moderní rozhraní Nastavení, klasické applety .cpl a tajné menu správce Win+X.',
-      intro: 'Windows 11 mají dvě tváře konfigurace. Ukážeme si, co řešit v moderním Nastavení, kdy sáhnout po inženýrských Ovládacích panelech a jak bleskově spouštět nástroje přes Win+X a Win+R.',
-      topics: [
-        'Moderní Nastavení (Win+I) vs. klasické Ovládací panely (control)',
-        'Klíčové applety správce: ncpa.cpl (síť), sysdm.cpl (systém), appwiz.cpl (programy), mmsys.cpl (zvuk)',
-        'Rychlé menu pokročilých nástrojů: Win+X',
-        'Rychlé vyhledávání ve Startu a dialog Spustit (Win+R)'
-      ],
-      practice: [
-        'Simulace: Trenažér správce – rychlá volba správného konfiguračního nástroje pro konkrétní požadavek',
-        'Praxe v OS: Bleskové spouštění ovládacích appletů pomocí zkratek a dialogu Spustit'
-      ],
-      builds: 'Anatomie GUI (GUI1) a příprava na nástroje správce.'
-    },
-    {
-      slug: 'ergonomie',
-      tag: 'GUI5',
-      title: 'Ergonomie a efektivní práce',
-      hours: '2 h',
-      subtitle: 'Snap Layouts, virtuální plochy, historie schránky Win+V a zkratky profíků.',
-      intro: 'Skutečný IT profesionál nekliká myší tam, kde stačí klávesová zkratka. Naučíme se ovládat okna jako v profesionálním dispečinku pomocí Snap Layouts a virtuálních ploch.',
-      topics: [
-        'Snap Layouts a Snap Assist (organizace oken na poloviny, třetiny a čtvrtiny pomocí Win + šipky)',
-        'Virtuální plochy (Win+Ctrl+D, Win+Ctrl+šipky) pro oddělení pracovních kontextů',
-        'Pokročilá schránka: historie schránky (Win+V) a připínání položek',
-        'Nástroj Výstřižky (Win+Shift+S) a desatero klíčových klávesových zkratek pro multitasking'
-      ],
-      practice: [
-        'Simulace: Speedrunner klávesových zkratek a rozmisťování oken do mřížky 2×2',
-        'Praxe v OS: Uspořádání 4 oken pomocí Win+šipek, aktivace historie schránky a práce na 2 virtuálních plochách'
-      ],
-      builds: 'Všechny předchozí podkapitoly GUI.'
+      builds: 'Prostředí OS (GUI1) a Souborové systémy (FS1, FS4) – přímá příprava na Příkazový řádek (CLI1).'
     }
   ]
 };
@@ -169,7 +112,7 @@ export const OSS1_CLI: OutlineGroup = {
         'Simulace: Třídič dat v terminálu – bleskový úklid rozházených souborů do složek pomocí copy a wildcards',
         'Praxe v OS: Vytvoření testovací struktury projektových složek jedním příkazem a bezpečné promazání'
       ],
-      builds: 'Orientace v systému (CLI1) a Práce se soubory a příponami (GUI3).'
+      builds: 'Orientace v systému (CLI1) a Disk C:, soubory, přípony a atributy (GUI2).'
     },
     {
       slug: 'proudy-a-filtry',

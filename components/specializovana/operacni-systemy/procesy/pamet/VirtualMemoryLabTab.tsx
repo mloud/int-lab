@@ -98,7 +98,69 @@ export default function VirtualMemoryLabTab() {
         </div>
       </div>
 
-      {/* PŘÍPRAVA PLOCHY: 3 STRUČNÉ KROKY VEDLE SEBE */}
+      {/* =========================================================================
+          ÚLOHA 1: ZJIŠTĚNÍ PAMĚTI POČÍTAČE (3 ZÁKLADNÍ ÚDAJE)
+      ========================================================================= */}
+      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-xs shrink-0">
+            1
+          </span>
+          <div>
+            <h3 className="text-base font-black text-slate-900 tracking-tight">
+              Úloha 1: Zjištění paměti počítače
+            </h3>
+            <p className="text-xs text-slate-500">
+              Otevři <strong>Správce úloh</strong> (
+              <kbd className="bg-slate-100 px-1 border rounded font-mono font-bold">Ctrl+Shift+Esc</kbd> ➔{' '}
+              <strong>Výkon ➔ Paměť</strong>) a zapiš tyto 3 údaje:
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label className="text-xs font-bold text-slate-800 block">
+              a) Celková fyzická RAM:
+            </label>
+            <input
+              type="text"
+              value={answers['t1_physical_ram'] || ''}
+              onChange={(e) => handleAnswerChange('t1_physical_ram', e.target.value)}
+              placeholder="např. 16 GB"
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
+            />
+          </div>
+
+          <div className="p-3 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-1.5">
+            <label className="text-xs font-bold text-blue-950 block">
+              b) Volná RAM (K dispozici):
+            </label>
+            <input
+              type="text"
+              value={answers['t1_free_ram'] || ''}
+              onChange={(e) => handleAnswerChange('t1_free_ram', e.target.value)}
+              placeholder="např. 10,4 GB"
+              className="w-full px-3 py-1.5 rounded-lg border border-blue-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
+            />
+          </div>
+
+          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <label className="text-xs font-bold text-slate-800 block">
+              c) Celková virtuální paměť (Potvrzeno – druhá hodnota za lomítkem):
+            </label>
+            <input
+              type="text"
+              value={answers['t1_virtual_memory'] || ''}
+              onChange={(e) => handleAnswerChange('t1_virtual_memory', e.target.value)}
+              placeholder="např. 35,5 GB (z 14,2 / 35,5 GB)"
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* PŘÍPRAVA PLOCHY PŘED MĚŘENÍM: 3 STRUČNÉ KROKY VEDLE SEBE */}
       <div className="p-5 rounded-3xl bg-sky-50/80 border-2 border-sky-200 space-y-3">
         <div className="flex items-center gap-2 text-sky-950 font-black text-sm">
           <Monitor className="w-4 h-4 text-sky-600 shrink-0" />
@@ -109,8 +171,8 @@ export default function VirtualMemoryLabTab() {
           <div className="bg-white rounded-2xl border border-sky-200/80 p-3 space-y-1">
             <div className="font-black text-sky-900">1. Levá půlka (Win + ←)</div>
             <p className="leading-relaxed">
-              Spusť testovací aplikaci (<strong>Alokace RAM a virtuální paměť</strong>). Zatím nic
-              nealokuj – přečti si <em>Počáteční stav</em> a zapiš Úlohu 1.
+              Spusť testovací aplikaci (<strong>Alokace RAM a virtuální paměť</strong>) a nech okno
+              viditelné v levé polovině obrazovky.
             </p>
           </div>
 
@@ -127,87 +189,8 @@ export default function VirtualMemoryLabTab() {
             <div className="font-black text-sky-900">3. Dvě klíčové hodnoty</div>
             <p className="leading-relaxed">
               Porovnávej <strong>fyzickou RAM</strong> (<em>Používá se</em>) a{' '}
-              <strong>celkový závazek RAM + swap</strong> (<em>Potvrzeno</em>).
+              <strong>virtuální paměť</strong> (<em>Potvrzeno</em> = RAM + odkládací soubor <code>pagefile.sys</code>).
             </p>
-          </div>
-        </div>
-      </div>
-
-      {/* =========================================================================
-          ÚLOHA 1: MAPA PAMĚTI MÉHO POČÍTAČE (KONZOLE VS. SPRÁVCE ÚLOH)
-      ========================================================================= */}
-      <div className="p-5 rounded-3xl bg-white border-2 border-slate-200 shadow-xs space-y-4">
-        <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-xs shrink-0">
-            1
-          </span>
-          <div>
-            <h3 className="text-base font-black text-slate-900 tracking-tight">
-              Úloha 1: Mapa paměti počítače (Konzole vs. Správce úloh)
-            </h3>
-            <p className="text-xs text-slate-500">
-              Porovnej <em>Počáteční stav (před alokací)</em> v konzoli s hodnotami ve Správci úloh (Výkon ➔ Paměť).
-            </p>
-          </div>
-        </div>
-
-        <div className="p-3 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs text-blue-950 leading-relaxed">
-          💡 <strong>Co znamená „celkový závazek (RAM + swap)“ / „Potvrzeno“?</strong> První číslo je paměť
-          aktuálně slíbená běžícím programům, <strong>druhé číslo</strong> je celkový strop{' '}
-          <code className="font-mono font-bold">Fyzická RAM + pagefile.sys</code>.
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <label className="text-xs font-bold text-slate-800 block">
-              a) Celková fyzická RAM:
-            </label>
-            <input
-              type="text"
-              value={answers['t1_physical_ram'] || ''}
-              onChange={(e) => handleAnswerChange('t1_physical_ram', e.target.value)}
-              placeholder="např. 32 252 MB (32 GB)"
-              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
-            />
-          </div>
-
-          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <label className="text-xs font-bold text-slate-800 block">
-              b) Celkový závazek (RAM+swap):
-            </label>
-            <input
-              type="text"
-              value={answers['t1_virtual_memory'] || ''}
-              onChange={(e) => handleAnswerChange('t1_virtual_memory', e.target.value)}
-              placeholder="např. 35 488 MB (35,5 GB)"
-              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
-            />
-          </div>
-
-          <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <label className="text-xs font-bold text-slate-800 block">
-              c) Velikost swapu (b − a):
-            </label>
-            <input
-              type="text"
-              value={answers['t1_swap_diff'] || ''}
-              onChange={(e) => handleAnswerChange('t1_swap_diff', e.target.value)}
-              placeholder="např. cca 3 236 MB (3,2 GB)"
-              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
-            />
-          </div>
-
-          <div className="p-3 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-1.5">
-            <label className="text-xs font-bold text-blue-950 block">
-              d) Aktuálně volná fyzická RAM:
-            </label>
-            <input
-              type="text"
-              value={answers['t1_free_ram'] || ''}
-              onChange={(e) => handleAnswerChange('t1_free_ram', e.target.value)}
-              placeholder="např. cca 21 000 MB (21 GB)"
-              className="w-full px-3 py-1.5 rounded-lg border border-blue-300 font-mono font-bold text-slate-900 text-xs focus:border-blue-600 focus:outline-none bg-white"
-            />
           </div>
         </div>
       </div>
@@ -329,7 +312,7 @@ export default function VirtualMemoryLabTab() {
               Úloha 3: Překročení volné fyzické RAM (Volná RAM + 2 GB)
             </h3>
             <p className="text-xs text-slate-500">
-              Spusť aplikaci znovu a zadej přibližně o <strong>2 GB (2 048 MB) více</strong>, než je tvá aktuálně volná fyzická RAM z Úlohy 1d (doba náběhu <strong>12 s</strong>).
+              Spusť aplikaci znovu a zadej přibližně o <strong>2 GB (2 048 MB) více</strong>, než je tvá aktuálně volná RAM z Úlohy 1b (doba náběhu <strong>12 s</strong>).
             </p>
           </div>
         </div>
@@ -337,13 +320,13 @@ export default function VirtualMemoryLabTab() {
         <div className="space-y-3">
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-700">
-              a) Kolik MB jsi zadal(a) a co udělala fyzická RAM oproti RAM + swap?
+              a) Kolik MB jsi zadal(a) a co udělala fyzická RAM oproti virtuální paměti (RAM + pagefile.sys)?
             </label>
             <input
               type="text"
               value={answers['t3_target_and_ram'] || ''}
               onChange={(e) => handleAnswerChange('t3_target_and_ram', e.target.value)}
-              placeholder="např. zadáno 23 000 MB – fyzická RAM narazila k 96 %, ale RAM+swap dál rostlo"
+              placeholder="např. zadáno 23 000 MB – fyzická RAM narazila k 96 %, ale virtuální paměť (Potvrzeno) dál rostla"
               className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-amber-600 focus:outline-none"
             />
           </div>
@@ -356,7 +339,7 @@ export default function VirtualMemoryLabTab() {
               type="text"
               value={answers['t3_how_os_saved'] || ''}
               onChange={(e) => handleAnswerChange('t3_how_os_saved', e.target.value)}
-              placeholder="např. Nespadl – Windows odložil část nepoužívaných dat z RAM na disk (swap)."
+              placeholder="např. Nespadl – Windows odložil část nepoužívaných dat z RAM do odkládacího souboru (pagefile.sys) na disku."
               className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-amber-600 focus:outline-none"
             />
           </div>
@@ -397,7 +380,7 @@ export default function VirtualMemoryLabTab() {
               type="text"
               value={answers['t4_allocated_result'] || ''}
               onChange={(e) => handleAnswerChange('t4_allocated_result', e.target.value)}
-              placeholder="např. Zastavilo se na 24 000 MB / nebo doběhlo do konce za cenu swapu"
+              placeholder="např. Zastavilo se na 24 000 MB / nebo doběhlo do konce za cenu odkládání do pagefile.sys"
               className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-rose-600 focus:outline-none"
             />
           </div>
@@ -423,7 +406,7 @@ export default function VirtualMemoryLabTab() {
               rows={2}
               value={answers['t4_why_limit'] || ''}
               onChange={(e) => handleAnswerChange('t4_why_limit', e.target.value)}
-              placeholder="Vysvětli roli jádra Windows, ostatních běžících programů a limitu virtuální paměti (RAM + swap)..."
+              placeholder="Vysvětli roli jádra Windows, ostatních běžících programů a limitu virtuální paměti (RAM + odkládací soubor pagefile.sys)..."
               className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-rose-600 focus:outline-none"
             />
           </div>

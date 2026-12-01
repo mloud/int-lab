@@ -32,20 +32,18 @@ export const exportVirtualMemoryWord = (
       </div>
 
       <!-- ÚLOHA 1 -->
-      <h2>1. Úloha: Mapa paměti počítače (Konzole vs. Správce úloh)</h2>
+      <h2>1. Úloha: Zjištění paměti počítače</h2>
       <div class="task">
         <table border="1">
           <tr>
-            <th style="width: 25%;">Celková fyzická RAM</th>
-            <th style="width: 25%;">Celkový závazek (RAM+swap)</th>
-            <th style="width: 25%;">Velikost swapu (pagefile.sys)</th>
-            <th style="width: 25%;">Aktuálně volná RAM</th>
+            <th style="width: 33%;">Celková fyzická RAM</th>
+            <th style="width: 33%;">Volná RAM (K dispozici)</th>
+            <th style="width: 34%;">Celková virtuální paměť (Potvrzeno – 2. hodnota)</th>
           </tr>
           <tr>
             <td>${answers['t1_physical_ram'] || 'Nevyplněno'}</td>
-            <td>${answers['t1_virtual_memory'] || 'Nevyplněno'}</td>
-            <td>${answers['t1_swap_diff'] || 'Nevyplněno'}</td>
             <td>${answers['t1_free_ram'] || 'Nevyplněno'}</td>
+            <td>${answers['t1_virtual_memory'] || 'Nevyplněno'}</td>
           </tr>
         </table>
       </div>
@@ -80,7 +78,7 @@ export const exportVirtualMemoryWord = (
       <!-- ÚLOHA 3 -->
       <h2>3. Úloha: Překročení volné fyzické RAM (Volná RAM + 2 GB za 12 s)</h2>
       <div class="task" style="border-left-color: #d97706;">
-        <div class="field-label">a) Kolik MB jsi zadal(a) a co udělala fyzická RAM oproti RAM + swap?</div>
+        <div class="field-label">a) Kolik MB jsi zadal(a) a co udělala fyzická RAM oproti virtuální paměti (RAM + pagefile.sys)?</div>
         <div class="field-value">${answers['t3_target_and_ram'] || 'Nevyplněno'}</div>
 
         <div class="field-label">b) Spadl program, nebo ho Windows zachránil? Jak?</div>

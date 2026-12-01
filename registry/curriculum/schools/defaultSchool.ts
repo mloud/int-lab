@@ -732,6 +732,18 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                     }
                   ]
                 },
+                {
+                  id: 'proc-test',
+                  title: 'Hodnocená práce',
+                  description: 'Procesy, multitasking, přepnutí kontextu, životní cyklus, vlákna a virtuální paměť. 30–35 minut, 25 bodů. Odemčení na heslo.',
+                  tag: 'TEST',
+                  icon: 'ShieldCheck',
+                  gradient: 'from-rose-500 to-red-600',
+                  actionLabel: 'Otevřít zadání',
+                  route: '/specializovana/operacni-systemy-1/test03',
+                  hasSubchapters: false,
+                  isTest: true
+                },
                 outlineToChapter(OSS1_GUI),
                 outlineToChapter(OSS1_CLI),
                 outlineToChapter(OSS1_USERS),
