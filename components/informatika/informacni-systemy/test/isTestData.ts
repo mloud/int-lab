@@ -6,14 +6,16 @@ export interface IsTestQuestion {
   points: number;
   /** Počet tečkovaných řádků pro odpověď při 1× / 2× / 3× / 4× na A4 */
   lines: Record<CopiesPerPage, number>;
+  /** Volitelné předkreslené bloky (entity) bez spojnic — rozloží se do mřížky 2×2 */
+  diagramBlocks?: [string, string, string, string];
   solution: string[];
 }
 
 export const IS_TEST_META = {
   id: 'inf7-is-short-test',
   title: 'Krátký test: Informační systémy',
-  subtitle: 'Informatika 7 / Sekunda • 10–15 minut',
-  totalPoints: 13,
+  subtitle: 'Informatika 7 / Sekunda • 15 minut',
+  totalPoints: 16,
   /** Heslo učitele (case-insensitive, porovnává se UPPERCASE přes SHA-256) */
   teacherPin: 'OS2026',
 };
@@ -23,7 +25,7 @@ export const IS_TEST_QUESTIONS: IsTestQuestion[] = [
     number: 1,
     text: 'Co je informační systém?',
     points: 2,
-    lines: { 1: 4, 2: 2, 3: 2, 4: 1 },
+    lines: { 1: 4, 2: 2, 3: 1, 4: 1 },
     solution: [
       'Počítačový systém / program, který shromažďuje, bezpečně ukládá, zpracovává a zobrazuje informace (data), aby usnadnil práci či rozhodování. (1 b. systém/program + 1 b. práce s daty).',
     ],
@@ -41,7 +43,7 @@ export const IS_TEST_QUESTIONS: IsTestQuestion[] = [
     number: 3,
     text: 'Proč informační systém potřebuje uživatelský účet?',
     points: 2,
-    lines: { 1: 4, 2: 2, 3: 2, 4: 1 },
+    lines: { 1: 4, 2: 2, 3: 1, 4: 1 },
     solution: [
       'Aby systém rozpoznal konkrétního člověka (zobrazil mu jeho vlastní data/profil), rozlišil jeho přístupová práva (role) a ochránil data před cizími lidmi.',
     ],
@@ -59,12 +61,26 @@ export const IS_TEST_QUESTIONS: IsTestQuestion[] = [
       '(Hodnocení: 1 b. za každou smysluplnou roli + 1 b. za správný popis jejích oprávnění, max. 6 b.)',
     ],
   },
+  {
+    number: 5,
+    text: 'Schéma hudební aplikace (např. Spotify): Propoj šipkami správné bloky a na každou šipku napiš sloveso vyjadřující jejich vztah.',
+    points: 3,
+    lines: { 1: 0, 2: 0, 3: 0, 4: 0 },
+    // Rozložení 2×2 (Uživatel vlevo nahoře, Interpret vpravo nahoře, Playlist vlevo dole, Skladba vpravo dole) -> šipky se nekříží!
+    diagramBlocks: ['Uživatel', 'Interpret', 'Playlist', 'Skladba'],
+    solution: [
+      'Uživatel ── vytváří / spravuje ──▶ Playlist',
+      'Playlist ── obsahuje ──▶ Skladba',
+      'Interpret ── nazpíval / vytvořil ──▶ Skladba (příp. opačně: Skladba ── patří ──▶ Interpret)',
+      '(Hodnocení: 1 b. za každou správnou šipku včetně vhodného slovesa, max. 3 b.; uznat lze i logickou doplňkovou vazbu Uživatel ── poslouchá ──▶ Skladba.)',
+    ],
+  },
 ];
 
 export const IS_TEST_GRADING_SCALE = [
-  { grade: '1', range: '13–12 bodů' },
-  { grade: '2', range: '11–9 bodů' },
-  { grade: '3', range: '8–6 bodů' },
-  { grade: '4', range: '5–4 body' },
-  { grade: '5', range: '3–0 bodů' },
+  { grade: '1', range: '16–14 bodů' },
+  { grade: '2', range: '13–11 bodů' },
+  { grade: '3', range: '10–8 bodů' },
+  { grade: '4', range: '7–5 bodů' },
+  { grade: '5', range: '4–0 bodů' },
 ];

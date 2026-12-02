@@ -79,11 +79,53 @@ export function exportIsTestToWord(
     const questionsHtml = IS_TEST_QUESTIONS.map((q) => {
       const lineCount = q.lines[effectiveCopies];
 
+      const diagGapHeight =
+        effectiveCopies === 4
+          ? '20pt'
+          : effectiveCopies === 3
+          ? '28pt'
+          : effectiveCopies === 2
+          ? '40pt'
+          : '56pt';
+
+      const diagBoxPad =
+        effectiveCopies === 4
+          ? '2pt 8pt'
+          : effectiveCopies === 3
+          ? '3pt 10pt'
+          : effectiveCopies === 2
+          ? '4pt 14pt'
+          : '6pt 18pt';
+
       // MS Word respektuje výšku řádků tabulky pouze s cellpadding="0", padding:0 a mso-line-height-rule:exactly
       const answerBlock = showSolutions
         ? `<div style="margin:2pt 0 0 10pt;padding:3pt 6pt;background:#fff1f2;border-left:2px solid #e11d48;color:#9f1239;font-size:8.5pt;">
              ${q.solution.map((s) => `<p style="margin:1pt 0;">• ${escapeHtml(s)}</p>`).join('')}
            </div>`
+        : q.diagramBlocks
+        ? `<table cellpadding="0" cellspacing="0" align="center" style="width:62%;border-collapse:collapse;margin:3pt auto 0 auto;border:0.75pt dashed #94a3b8;">
+             <tr>
+               <td style="width:40%;text-align:center;padding:5pt 4pt 2pt 4pt;">
+                 <span style="display:inline-block;border:1.5pt solid #0f172a;background:#f8fafc;padding:${diagBoxPad};font-weight:bold;">${escapeHtml(q.diagramBlocks[0])}</span>
+               </td>
+               <td style="width:20%;">&nbsp;</td>
+               <td style="width:40%;text-align:center;padding:5pt 4pt 2pt 4pt;">
+                 <span style="display:inline-block;border:1.5pt solid #0f172a;background:#f8fafc;padding:${diagBoxPad};font-weight:bold;">${escapeHtml(q.diagramBlocks[1])}</span>
+               </td>
+             </tr>
+             <tr style="height:${diagGapHeight};mso-height-rule:exactly;">
+               <td colspan="3" style="padding:0;height:${diagGapHeight};font-size:1pt;line-height:${diagGapHeight};mso-line-height-rule:exactly;">&nbsp;</td>
+             </tr>
+             <tr>
+               <td style="width:40%;text-align:center;padding:2pt 4pt 5pt 4pt;">
+                 <span style="display:inline-block;border:1.5pt solid #0f172a;background:#f8fafc;padding:${diagBoxPad};font-weight:bold;">${escapeHtml(q.diagramBlocks[2])}</span>
+               </td>
+               <td style="width:20%;">&nbsp;</td>
+               <td style="width:40%;text-align:center;padding:2pt 4pt 5pt 4pt;">
+                 <span style="display:inline-block;border:1.5pt solid #0f172a;background:#f8fafc;padding:${diagBoxPad};font-weight:bold;">${escapeHtml(q.diagramBlocks[3])}</span>
+               </td>
+             </tr>
+           </table>`
         : `<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:0;padding:0;">
              ${Array.from({ length: lineCount })
                .map(

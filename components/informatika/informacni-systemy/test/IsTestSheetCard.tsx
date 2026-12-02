@@ -136,6 +136,36 @@ export const IsTestSheetCard: React.FC<IsTestSheetCardProps> = ({
                       <div key={idx}>• {line}</div>
                     ))}
                   </div>
+                ) : q.diagramBlocks ? (
+                  <div
+                    className={`mt-1 mx-auto border border-dashed border-slate-400 rounded-md bg-white grid grid-cols-2 ${
+                      effectiveMode === 4
+                        ? 'max-w-[95mm] gap-x-6 gap-y-7 px-4 py-2'
+                        : effectiveMode === 3
+                        ? 'max-w-[105mm] gap-x-8 gap-y-10 px-5 py-3'
+                        : effectiveMode === 2
+                        ? 'max-w-[115mm] gap-x-10 gap-y-14 px-6 py-4'
+                        : 'max-w-[125mm] gap-x-12 gap-y-20 px-8 py-6'
+                    }`}
+                  >
+                    {q.diagramBlocks.map((block) => (
+                      <div key={block} className="flex justify-center">
+                        <span
+                          className={`inline-block border-2 border-slate-800 rounded-md bg-slate-50 font-sans font-bold text-slate-950 text-center ${
+                            effectiveMode === 4
+                              ? 'px-3 py-0.5 text-[7.5pt] min-w-[20mm]'
+                              : effectiveMode === 3
+                              ? 'px-3.5 py-1 text-[8pt] min-w-[24mm]'
+                              : effectiveMode === 2
+                              ? 'px-4 py-1 text-[9pt] min-w-[28mm]'
+                              : 'px-5 py-1.5 text-[10pt] min-w-[34mm]'
+                          }`}
+                        >
+                          {block}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 ) : (
                   <div className="mt-0.5 ml-3">
                     {Array.from({ length: lineCount }).map((_, idx) => (
