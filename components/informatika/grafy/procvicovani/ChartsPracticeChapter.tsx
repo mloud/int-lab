@@ -29,8 +29,9 @@ const SHORT_TAB_LABELS: Record<number, string> = {
   6: 'YouTube (Sk. A)',
   7: 'Streamy (Sk. B)',
   8: 'Školní výlet',
-  9: 'Energetický mix',
-  10: 'Výzva: Merch',
+  9: 'Mix ČR (Sk. A)',
+  10: 'Mix EU (Sk. B)',
+  11: 'Výzva: Merch',
 };
 
 const CATEGORY_DOT: Record<PracticeCategory, string> = {
@@ -230,9 +231,9 @@ export const ChartsPracticeChapter: React.FC<ChartsPracticeChapterProps> = ({
           </div>
         </div>
 
-        {/* Záložky úloh 1–10 (1 úloha = 1 záložka) */}
+        {/* Záložky úloh 1–11 (1 úloha = 1 záložka) */}
         <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-xs space-y-2">
-          <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-1.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-1.5">
             {PRACTICE_TASKS.map((t) => {
               const isActive = t.number === activeTask.number;
               return (
@@ -273,10 +274,10 @@ export const ChartsPracticeChapter: React.FC<ChartsPracticeChapterProps> = ({
                 <span className="w-2 h-2 rounded-full bg-blue-500" /> Spojnicové (4–7)
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-amber-500" /> Výsečové (8–9)
+                <span className="w-2 h-2 rounded-full bg-amber-500" /> Výsečové (8–10)
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-violet-500" /> Výzva (10)
+                <span className="w-2 h-2 rounded-full bg-violet-500" /> Výzva (11)
               </span>
             </div>
             <div className="flex items-center gap-2">

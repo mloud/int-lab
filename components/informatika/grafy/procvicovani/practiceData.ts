@@ -16,7 +16,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'Na školní nástěnce se objevily konečné výsledky jarního sběru starého papíru na 2. stupni. Třída 7.A nasbírala 185 kg, deváťáci z 9.B přinesli celkem 240 kg a nejmladší třída 6.A odevzdala 130 kg. Třída 8.A dosáhla na rovných 210 kg, třída 9.A nasbírala 195 kg a 8.B přinesla 160 kg papíru.',
     ],
     taskGoals: [
-      'Přepiš data z textu do přehledné a esteticky naformátované tabulky (třídy seřaď podle výsledku, jednotku nepiš za čísla).',
+      'Přepiš data z textu do přehledné tabulky a zformátuj ji dle pravidel (třídy seřaď podle výsledku, jednotku nepiš za čísla).',
       'Vytvoř 2D sloupcový graf, ze kterého bude na první pohled patrné pořadí tříd a vítěz sběru (včetně vhodného názvu a popisu os).',
     ],
     interpretationQuestions: [
@@ -73,7 +73,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'V prosinci díky vánočnímu jarmarku vyrostly příjmy na 5 400 Kč při výdajích 3 800 Kč. V lednu klub vybral 2 600 Kč a utratil 2 200 Kč, v únoru pak činily příjmy 3 100 Kč a výdaje 2 700 Kč.',
     ],
     taskGoals: [
-      'Sestav přehlednou tabulku příjmů a výdajů za jednotlivé měsíce s vhodným formátem měny (Kč) a čistým vzhledem.',
+      'Sestav tabulku příjmů a výdajů za jednotlivé měsíce a zformátuj ji dle pravidel (včetně vhodného formátu měny Kč).',
       'Vytvoř skupinový sloupcový graf, který umožní snadno porovnat příjmy a výdaje v každém měsíci vedle sebe.',
     ],
     interpretationQuestions: [
@@ -130,7 +130,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'Deváťáci z 9.A brali 22 bodů v atletice, 16 bodů ve florbalu a 14 bodů v přehazované. Třída 9.B získala 15 bodů za atletiku, 24 bodů za florbal a 19 bodů za přehazovanou.',
     ],
     taskGoals: [
-      'Navrhni a naformátuj tabulku s body všech čtyř tříd v jednotlivých disciplínách.',
+      'Sestav tabulku s body všech čtyř tříd v jednotlivých disciplínách a zformátuj ji dle pravidel.',
       'Vytvoř skládaný sloupcový graf s popisky hodnot, ze kterého okamžitě poznáš celkového vítěze i to, která disciplína rozhodla.',
     ],
     interpretationQuestions: [
@@ -186,7 +186,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'V květnu následoval pokles na 38,10 Kč a v červnu na 37,30 Kč. Před prázdninami v červenci cena znovu stoupla na 38,60 Kč a v srpnu klesla na 37,80 Kč.',
     ],
     taskGoals: [
-      'Vytvoř přehlednou tabulku vývoje ceny po měsících (ceny zformátuj jako měnu se 2 desetinnými místy).',
+      'Vytvoř tabulku vývoje ceny po měsících a zformátuj ji dle pravidel (ceny jako měna se 2 desetinnými místy).',
       'Zobraz časový vývoj pomocí spojnicového grafu se značkami a poctivou svislou osou začínající na nule.',
     ],
     interpretationQuestions: [
@@ -247,7 +247,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'Na druhém telefonu běželo Full HD video: v 15. minutě měl 93 %, ve 30. minutě 86 %, ve 45. minutě 78 %, v 60. minutě 71 %, v 75. minutě 63 % a v 90. minutě stále 56 % baterie.',
     ],
     taskGoals: [
-      'Zpracuj výsledky měření (včetně času 0 min a 100 %) do tabulky.',
+      'Zpracuj výsledky měření (včetně času 0 min a 100 %) do tabulky a zformátuj ji dle pravidel.',
       'Vytvoř spojnicový graf se dvěma odlišenými křivkami, svislou osou v rozsahu 0 % až 100 % a zobraz oba typy mřížky (vodorovnou i svislou) pro lepší čitelnost.',
     ],
     interpretationQuestions: [
@@ -307,7 +307,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'Bářin kanál „BaraDraw“ zaznamenal tyto výsledky: 1. týden 180, 2. týden 290, 3. týden 430, 4. týden 620, 5. týden 1 050, 6. týden 1 520, 7. týden 1 890 a 8. týden 2 240 odběratelů.',
     ],
     taskGoals: [
-      'Sestav přehlednou tabulku obou kanálů po týdnech.',
+      'Sestav tabulku obou kanálů po týdnech a zformátuj ji dle pravidel.',
       'Vytvoř přehledný spojnicový graf porovnávající oba trendy v čase a zobraz oba typy mřížky (vodorovnou i svislou) pro lepší odečítání hodnot.',
       'Přidej popisky dat, ale ponech v grafu zobrazený pouze ten jeden popisek v bodě, kde došlo k protnutí obou křivek.',
     ],
@@ -370,7 +370,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'Klářin stream „KlaraCraft“ zahájil s obrovským hypem, ale postupně zájem opadával: 1. týden 2 150, 2. týden 1 920, 3. týden 1 650, 4. týden 1 310, 5. týden 880, 6. týden 540, 7. týden 380 a 8. týden 260 diváků.',
     ],
     taskGoals: [
-      'Sestav přehlednou tabulku obou streamů po týdnech.',
+      'Sestav tabulku obou streamů po týdnech a zformátuj ji dle pravidel.',
       'Vytvoř přehledný spojnicový graf porovnávající oba trendy v čase a zobraz oba typy mřížky (vodorovnou i svislou) pro lepší odečítání hodnot.',
       'Přidej popisky dat, ale ponech v grafu zobrazený pouze ten jeden popisek v bodě, kde došlo k protnutí obou křivek.',
     ],
@@ -435,7 +435,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'Třídní učitel sestavil předběžný rozpočet na třídenní výlet deváté třídy. Vstupné do muzea a lanového centra vyjde na 4 500 Kč, doprava autobusem stojí 9 600 Kč a rezerva na nečekané výdaje je 1 500 Kč. Největší položkou je ubytování za 14 400 Kč a společná strava vyjde na 6 000 Kč.',
     ],
     taskGoals: [
-      'Vytvoř přehlednou tabulku výdajů v Kč a seřaď položky sestupně od nejdražší po nejlevnější.',
+      'Vytvoř tabulku výdajů v Kč, seřaď položky sestupně od nejdražší po nejlevnější a zformátuj ji dle pravidel.',
       'Vytvoř čistý 2D výsečový graf s procentuálními popisky dat, kde největší položka začíná nahoře na 12. hodině.',
     ],
     interpretationQuestions: [
@@ -477,21 +477,21 @@ export const PRACTICE_TASKS: PracticeTask[] = [
   {
     id: 'task-9-energy',
     number: 9,
-    title: 'Energetický mix ČR',
+    title: 'Energetický mix ČR – Skupina A',
     category: 'pie',
     chartTypeLabel: 'Výsečový / prstencový graf',
     difficulty: 'Střední',
-    sheetName: 'Energeticky_mix',
+    sheetName: 'Energeticky_mix_A',
     storyParagraphs: [
       'Z čeho Česká republika vyrábí elektřinu? Podle zjednodušeného ročního přehledu pochází 8 % ze zemního plynu, 34 % z hnědého uhlí, 2 % z vodních elektráren, 40 % z jaderných elektráren a 1 % z větrných elektráren.',
       'Další podíly výroby tvoří biomasa 5 %, černé uhlí 2 %, solární elektrárny 6 % a bioplynové stanice 2 %.',
     ],
     taskGoals: [
-      'Sestav tabulku tak, aby graf zůstal přehledný (všechny drobné zdroje pod 3 % sluč z hlavy do společné kategorie „Ostatní“ na konec tabulky).',
+      'Sestav tabulku tak, aby graf zůstal přehledný (všechny drobné zdroje pod 3 % sluč z hlavy do kategorie „Ostatní“ na konec), a zformátuj ji dle pravidel.',
       'Vytvoř 2D výsečový nebo prstencový (Donut) graf s popisky v procentech a nenápadným barevným odlišením kategorie „Ostatní“.',
     ],
     interpretationQuestions: [
-      'Jaký podíl elektřiny dohromady vyrobí dva největší zdroje a kolik procent tvoří sloučená kategorie „Ostatní“?',
+      'Kdyby ČR vypla všechny elektrárny na hnědé uhlí, stačilo by k úplnému nahrazení jejich výpadku ztrojnásobit výrobu zemního plynu a solárních elektráren? O kolik procent by to nestačilo, nebo přebývalo?',
       'Proč bylo užitečné sloučit 4 nejmenší zdroje do kategorie „Ostatní“ místo jejich samostatného vykreslení?',
     ],
     teacherTables: [
@@ -523,17 +523,71 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       },
     ],
     teacherAnswers: [
-      'Jádro (40 %) + hnědé uhlí (34 %) = 74 %; kategorie „Ostatní“ = 7 % (2 + 2 + 2 + 1).',
+      'Nestačilo by to o 6 % (procentních bodů): výpadek hnědého uhlí je 34 %, ztrojnásobením zemního plynu (8 %) a slunce (6 %) přidáme navíc 2 × (8 + 6) = 28 % (34 − 28 = 6 %).',
+      'Graf by jinak obsahoval 9 výsečí včetně velmi tenkých, nepřehledných proužků (pravidlo max. 6–7 výsečí).',
+    ],
+  },
+
+  {
+    id: 'task-10-energy-eu',
+    number: 10,
+    title: 'Energetický mix EU – Skupina B',
+    category: 'pie',
+    chartTypeLabel: 'Výsečový / prstencový graf',
+    difficulty: 'Střední',
+    sheetName: 'Energeticky_mix_B',
+    storyParagraphs: [
+      'Z čeho se vyrábí elektřina v zjednodušeném přehledu Energetického mixu EU? Podle roční statistiky pochází 16 % ze zemního plynu, 2 % z biomasy, 32 % z větrných elektráren, 1 % z geotermální energie a 13 % z vodních elektráren.',
+      'Další podíly výroby tvoří solární elektrárny 9 %, ropné elektrárny 1 %, jaderné elektrárny 24 % a hnědé uhlí 2 %.',
+    ],
+    taskGoals: [
+      'Sestav tabulku tak, aby graf zůstal přehledný (všechny drobné zdroje pod 3 % sluč z hlavy do kategorie „Ostatní“ na konec), a zformátuj ji dle pravidel.',
+      'Vytvoř 2D výsečový nebo prstencový (Donut) graf s popisky v procentech a nenápadným barevným odlišením kategorie „Ostatní“.',
+    ],
+    interpretationQuestions: [
+      'Kdyby EU vypla všechny jaderné elektrárny, stačilo by k úplnému nahrazení jejich výpadku zdvojnásobit výrobu vodních a solárních elektráren? O kolik procent by to nestačilo, nebo přebývalo?',
+      'Proč bylo užitečné sloučit 4 nejmenší zdroje do kategorie „Ostatní“ místo jejich samostatného vykreslení?',
+    ],
+    teacherTables: [
+      {
+        title: 'Vzorová tabulka (sloučeno do 6 řádků)',
+        headers: ['Zdroj elektřiny', 'Podíl'],
+        rows: [
+          ['Větrné elektrárny', '32 %'],
+          ['Jaderné elektrárny', '24 %'],
+          ['Zemní plyn', '16 %'],
+          ['Vodní elektrárny', '13 %'],
+          ['Solární elektrárny', '9 %'],
+          ['Ostatní (hnědé uhlí, biomasa, ropa, geotermální)', '6 %'],
+        ],
+      },
+    ],
+    teacherCharts: [
+      {
+        kind: 'donut',
+        title: 'Energetický mix EU',
+        items: [
+          { label: 'Vítr', value: 32 },
+          { label: 'Jádro', value: 24 },
+          { label: 'Zemní plyn', value: 16 },
+          { label: 'Voda', value: 13 },
+          { label: 'Slunce', value: 9 },
+          { label: 'Ostatní', value: 6, isOther: true },
+        ],
+      },
+    ],
+    teacherAnswers: [
+      'Nestačilo by to o 2 % (procentní body): výpadek jádra je 24 %, zdvojnásobením vody (13 %) a slunce (9 %) získáme navíc jen 22 % (13 + 9 = 22 %; 24 − 22 = 2 %).',
       'Graf by jinak obsahoval 9 výsečí včetně velmi tenkých, nepřehledných proužků (pravidlo max. 6–7 výsečí).',
     ],
   },
 
   // =========================================================================
-  // BLOK D: MISTROVSKÁ VÝZVA (10)
+  // BLOK D: MISTROVSKÁ VÝZVA (11)
   // =========================================================================
   {
-    id: 'task-10-merch',
-    number: 10,
+    id: 'task-11-merch',
+    number: 11,
     title: 'Mistrovská výzva: Charitativní prodej školního merche',
     category: 'challenge',
     chartTypeLabel: 'Vyber správné typy grafů sám!',
@@ -547,7 +601,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
       'C) Podíl prodaných velikostí z celkového počtu (100 %): Nejžádanější byla velikost M (40 %), velikosti S a L tvořily shodně po 25 % a velikost XL zaujímala zbývajících 10 %.',
     ],
     taskGoals: [
-      'Zpracuj části A, B a C do tří samostatných, čistě naformátovaných tabulek (ideálně na 3 pojmenovaných listech jednoho sešitu).',
+      'Zpracuj části A, B a C do tří samostatných tabulek (ideálně na 3 pojmenovaných listech jednoho sešitu) a každou zformátuj dle pravidel.',
       'Ke každé tabulce samostatně vyber nejvhodnější typ grafu, doplň všechny povinné popisy a uprav graf tak, aby byl čitelný bez zbytečných prvků.',
     ],
     interpretationQuestions: [
