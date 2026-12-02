@@ -12,12 +12,12 @@ export const PERSISTENCE_WORKSHEET_SCHEMA: WorksheetSchema = {
     {
       id: 'task-1-startup',
       number: '1',
-      title: 'Úroveň 1: Složka „Po spuštění“ (Startup Folder)',
+      title: 'Úkol 1: Složka „Po spuštění“ (Startup Folder)',
       subtitle: 'Ověření spouštění na úrovni souborového systému',
       steps: [
         {
           id: 't1-s1',
-          text: 'Otevřete složku Po spuštění pro vašeho aktuálního uživatele a zapište si její skutečnou cestu z adresního řádku Průzkumníku.',
+          text: 'Otevřete složku Po spuštění pro aktuálního uživatele (`Win + R ➔ shell:startup`) a zapište si její skutečnou cestu z adresního řádku Průzkumníku.',
         },
         {
           id: 't1-s2',
@@ -29,31 +29,31 @@ export const PERSISTENCE_WORKSHEET_SCHEMA: WorksheetSchema = {
         },
         {
           id: 't1-s4',
-          text: 'Odhlaste se ze systému Windows a znovu se přihlaste (nebo restartujte PC) – ověřte, že se Kalkulačka po náběhu plochy skutečně sama automaticky spustila.',
+          text: 'Odhlaste se ze systému Windows a znovu se přihlaste – ověřte, že se Kalkulačka po náběhu plochy sama automaticky spustila.',
         },
         {
           id: 't1-s5',
-          text: 'Po ověření testovacího zástupce `TestKalkulacka` ze složky Po spuštění smažte.',
+          text: 'Po ověření zástupce `TestKalkulacka` ze složky Po spuštění smažte.',
         },
       ],
       questions: [
         {
           id: 'q1-paths',
           type: 'textarea',
-          label: '1A. Zapište plnou cestu ke složce Po spuštění na vašem disku. Spustila se Kalkulačka po novém přihlášení? Potřebuje malware k zápisu do této složky práva správce (UAC)?',
-          placeholder: 'Cesta na disku: ...\nSpuštění po přihlášení (Ano/Ne): ...\nPotřebuje práva správce (UAC): ...',
+          label: '1A. Zapište plnou cestu ke složce Po spuštění. Spustila se Kalkulačka po novém přihlášení a potřebuje malware k zápisu sem práva správce (UAC)?',
+          placeholder: '',
         },
       ],
     },
     {
       id: 'task-2-scheduler-logon',
       number: '2',
-      title: 'Úroveň 2: Plánovač úloh – Spuštění při přihlášení uživatele',
-      subtitle: 'Běžná uživatelská úloha pro interaktivní aplikace s oknem (GUI)',
+      title: 'Úkol 2: Plánovač úloh (Task Scheduler)',
+      subtitle: 'Vytvoření automatické úlohy spouštěné při přihlášení uživatele',
       steps: [
         {
           id: 't2-s1',
-          text: 'Spusťte Plánovač úloh (`taskschd.msc`) a v pravém panelu klikněte na `Vytvořit základní úlohu...`.',
+          text: 'Spusťte Plánovač úloh (`Win + R ➔ taskschd.msc`) a v pravém panelu klikněte na `Vytvořit základní úlohu...`.',
         },
         {
           id: 't2-s2',
@@ -61,7 +61,7 @@ export const PERSISTENCE_WORKSHEET_SCHEMA: WorksheetSchema = {
         },
         {
           id: 't2-s3',
-          text: 'V seznamu Knihovny plánovače úloh úlohu `TestEdge` vyhledejte, klikněte na ni a v dolním panelu na záložce `Obecné` zjistěte, pod jakým uživatelským účtem je nastavena a zda je zaškrtnuto spouštění pouze při přihlášeném uživateli.',
+          text: 'V Knihovně plánovače úloh vyhledejte `TestEdge`, klikněte na ni a v dolním panelu na záložce `Obecné` zjistěte, pod jakým účtem běží.',
         },
         {
           id: 't2-s4',
@@ -72,189 +72,149 @@ export const PERSISTENCE_WORKSHEET_SCHEMA: WorksheetSchema = {
         {
           id: 'q2-logon-task',
           type: 'textarea',
-          label: '2A. Pod jakým uživatelským účtem se úloha TestEdge vytvořila? Vyžadovalo její vytvoření administrátorská práva (potvrzení dialogu UAC)?',
-          placeholder: 'Uživatelský účet: ...\nByla nutná práva správce (UAC): ...',
+          label: '2A. Pod jakým účtem se úloha TestEdge vytvořila? Vyžadovalo její vytvoření práva správce (UAC)?',
+          placeholder: '',
         },
       ],
     },
     {
-      id: 'task-3-scheduler-boot',
+      id: 'task-3-services',
       number: '3',
-      title: 'Úroveň 3: Plánovač úloh – Spuštění při startu počítače pod účtem SYSTEM',
-      subtitle: 'Systémová úloha na pozadí před přihlášením s nejvyššími právy',
+      title: 'Úkol 3: Systémové služby Windows (Services)',
+      subtitle: 'Rychlá inspekce služby Zařazování tisku a účtu SYSTEM',
       steps: [
         {
           id: 't3-s1',
-          text: 'V Plánovači úloh v pravém panelu klikněte na `Vytvořit úlohu...` (rozšířené vytvoření).',
+          text: 'Otevřete konzoli Služby (`Win + R ➔ services.msc`) a vyhledejte službu `Zařazování tisku` (`Print Spooler`).',
         },
         {
           id: 't3-s2',
-          text: 'Záložka Obecné: Pojmenujte úlohu `TestBootSystem`, klikněte na tlačítko `Změnit uživatele nebo skupinu...`, do pole napište `SYSTEM` a potvrďte OK.',
-        },
-        {
-          id: 't3-s3',
-          text: 'Záložka Aktivační události: Klikněte na `Nová...` a jako zahájení úlohy zvolte `Při spuštění počítače`.',
-        },
-        {
-          id: 't3-s4',
-          text: 'Záložka Akce: Klikněte na `Nová...`, akce `Spustit program` a zadejte program na pozadí: `cmd.exe` s argumentem `/c echo start > C:\\Windows\\Temp\\boot_test.log`.',
-        },
-        {
-          id: 't3-s5',
-          text: 'Klikněte na OK pro uložení úlohy. Sledujte, zda Windows vyžadovaly práva správce (UAC). Po prohlédnutí úlohu `TestBootSystem` v seznamu smažte (Delete).',
+          text: 'Dvojklikem otevřete její Vlastnosti a zkontrolujte `Typ spouštění` (záložka `Obecné`) a nastavený účet (záložka `Přihlášení`).',
         },
       ],
       questions: [
         {
-          id: 'q3-boot-task',
+          id: 'q3-services-account',
+          type: 'text',
+          label: '3A. Jaký má služba Typ spouštění a pod jakým účtem běží (záložka Přihlášení)?',
+          placeholder: '',
+        },
+        {
+          id: 'q3-services-security',
           type: 'textarea',
-          label: '3A. Proč úloha nastavená na spuštění „Při startu počítače“ vyžaduje účet SYSTEM (nebo uložení hesla správce)? Proč by u této úlohy nedávalo smysl spouštět program s grafickým oknem (např. Malování)?',
-          placeholder: 'Proč SYSTEM / práva: ...\nProč ne program s oknem: ...',
+          label: '3B. Proč je tento účet pro útočníka tak nebezpečný a může novou službu vytvořit běžný uživatel bez práv správce (UAC)?',
+          placeholder: '',
         },
       ],
     },
     {
-      id: 'task-4-services',
+      id: 'task-4-registry',
       number: '4',
-      title: 'Úroveň 4: Systémové služby Windows (Inspekce služby Zařazování tisku)',
-      subtitle: 'Zjištění účelu služby, účtu pro přihlášení a bezpečnostní zhodnocení',
-      steps: [
-        {
-          id: 't4-s1',
-          text: 'Otevřete konzoli Služby (`Win + R ➔ services.msc`).',
-        },
-        {
-          id: 't4-s2',
-          text: 'V seznamu vyhledejte službu s názvem `Zařazování tisku` (anglicky `Print Spooler`).',
-        },
-        {
-          id: 't4-s3',
-          text: 'Dvojklikem otevřete její Vlastnosti a prozkoumejte text v poli `Popis` na záložce `Obecné` a nastavený účet na záložce `Přihlášení`.',
-        },
-      ],
-      questions: [
-        {
-          id: 'q4-services-details',
-          type: 'textarea',
-          label: '4A. Účel služby a uživatelský účet: Co přesně tato služba v operačním systému dělá (vlastními slovy podle pole Popis) a pod jakým účtem je přihlášena (záložka Přihlášení)?',
-          placeholder: 'Co služba dělá: ...\nÚčet pro přihlášení: ...',
-        },
-        {
-          id: 'q4-services-security',
-          type: 'textarea',
-          label: '4B. Bezpečnostní význam: Co znamená tento účet z hlediska oprávnění v systému? Proč by bylo pro útočníka obrovskou výhrou, kdyby jeho škodlivý kód běžel pod tímto účtem, a může si novou službu vytvořit běžný uživatel bez práv správce (UAC)?',
-          placeholder: 'Práva účtu v systému: ...\nProč je to cíl pro malware: ...\nVytvoření bez UAC (Ano/Ne): ...',
-        },
-      ],
-    },
-    {
-      id: 'task-5-registry',
-      number: '5',
-      title: 'Úroveň 5: Systémový registr (Klíč Run – automatické spuštění)',
+      title: 'Úkol 4: Systémový registr (Klíč Run)',
       subtitle: 'Zápis programu do uživatelské větve registru HKCU pro automatický start',
       steps: [
         {
-          id: 't5-s1',
+          id: 't4-s1',
           text: 'Spusťte Editor registru (`Win + R ➔ regedit`) a přejděte do klíče: `HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`.',
         },
         {
-          id: 't5-s2',
-          text: 'V pravém okně klikněte pravým tlačítkem ➔ `Nový` ➔ `Řetězcová hodnota (REG_SZ)`, pojmenujte ji `TestPlanovac` a jako hodnotu zadejte cestu k Plánovači úloh: `taskschd.msc` (nebo `C:\\Windows\\System32\\taskschd.msc`).',
+          id: 't4-s2',
+          text: 'V pravém okně klikněte pravým tlačítkem ➔ `Nový` ➔ `Řetězcová hodnota (REG_SZ)`, pojmenujte ji `TestNotepad` a jako hodnotu zadejte `notepad.exe`.',
         },
         {
-          id: 't5-s3',
-          text: 'Odhlaste se ze systému Windows a znovu se přihlaste (nebo restartujte PC) – ověřte, že se Plánovač úloh po náběhu plochy sám automaticky otevřel.',
+          id: 't4-s3',
+          text: 'Otevřete Správce úloh (`Ctrl + Shift + Esc`) ➔ `Aplikace po spuštění` a ověřte, že se tam záznam `TestNotepad` (Poznámkový blok) okamžitě objevil (odhlášení není nutné).',
         },
         {
-          id: 't5-s4',
-          text: 'Po ověření se vraťte do `regedit` na klíč `Run`, testovací hodnotu `TestPlanovac` označte a smažte (klávesa Delete), aby se Plánovač nespouštěl při každém startu.',
+          id: 't4-s4',
+          text: 'Po ověření se vraťte do `regedit` na klíč `Run`, hodnotu `TestNotepad` označte a smažte (klávesa Delete).',
         },
       ],
       questions: [
         {
-          id: 'q5-registry-test',
+          id: 'q4-registry-test',
           type: 'textarea',
-          label: '5A. Automatické spuštění přes registr: Zapište celou cestu ke klíči Run v registru. Spustil se Plánovač úloh po novém přihlášení? Vyžadoval zápis do této větve (HKCU) administrátorská práva (potvrzení dialogu UAC)?',
-          placeholder: 'Cesta v registru: ...\nSpuštění Plánovače úloh (Ano/Ne): ...\nVyžadovalo UAC: ...',
+          label: '4A. Zapište celou cestu ke klíči Run. Objevil se záznam ve Správci úloh a vyžadoval zápis do větve HKCU práva správce (UAC)?',
+          placeholder: '',
         },
       ],
     },
     {
-      id: 'task-6-autoruns',
-      number: '6',
-      title: 'Úkol 6: Audit v Sysinternals Autoruns (Rychlé vyšetřování)',
+      id: 'task-5-autoruns',
+      number: '5',
+      title: 'Úkol 5: Audit v Sysinternals Autoruns',
       subtitle: 'Forenzní pohled na všechna místa automatického spouštění najednou',
       steps: [
         {
-          id: 't6-s1',
-          text: 'Spusťte nástroj `autoruns64.exe` (případně využijte interaktivní náhled ze záložky simulátoru).',
+          id: 't5-s1',
+          text: 'Spusťte nástroj `autoruns64.exe` (případně využijte interaktivní simulátor v předchozí záložce).',
         },
         {
-          id: 't6-s2',
-          text: 'V horním menu `Options` zaškrtněte `Hide Microsoft Entries` (odfiltruje systémové záznamy Windows) a proklikejte záložky `Logon`, `Scheduled Tasks` a `Services`.',
+          id: 't5-s2',
+          text: 'V menu `Options` zaškrtněte `Hide Microsoft Entries` a proklikejte záložky `Logon`, `Scheduled Tasks` a `Services`.',
         },
       ],
       questions: [
         {
-          id: 'q6-autoruns-logon',
+          id: 'q5-autoruns-logon',
           type: 'text',
-          label: '6A. Která dvě hlavní místa automatického spouštění (která jsme probírali v Úkolu 1 a Úkolu 5) sdružuje záložka Logon v Autoruns?',
-          placeholder: 'Např. Složka Po spuštění a Registr Run...',
+          label: '5A. Která dvě místa automatického spouštění (z Úkolu 1 a Úkolu 4) sdružuje záložka Logon v Autoruns?',
+          placeholder: '',
         },
         {
-          id: 'q6-autoruns-taskmgr',
+          id: 'q5-autoruns-taskmgr',
           type: 'text',
-          label: '6B. Zobrazuje běžný Správce úloh (záložka Aplikace po spuštění) položky ze záložek Scheduled Tasks a Services? (Napište: Ano / Ne)',
-          placeholder: 'Ano / Ne',
+          label: '5B. Zobrazuje běžný Správce úloh (Aplikace po spuštění) položky ze záložek Scheduled Tasks a Services? (Ano / Ne)',
+          placeholder: '',
         },
         {
-          id: 'q6-autoruns-color',
+          id: 'q5-autoruns-color',
           type: 'text',
-          label: '6C. Jakou barvou Autoruns podbarvuje položky, které nemají platný digitální podpis ověřeného vydavatele (nebo soubor na disku chybí)?',
-          placeholder: 'Např. Růžová / Žlutá...',
+          label: '5C. Jakou barvou Autoruns podbarvuje podezřelé položky (bez platného podpisu vydavatele nebo s chybějícím souborem)?',
+          placeholder: '',
         },
       ],
     },
     {
-      id: 'task-7-disable-taskmgr',
-      number: '7*',
+      id: 'task-6-disable-taskmgr',
+      number: '6*',
       bonus: true,
-      title: 'Úkol 7* (Pokročilé): Sabotáž obrany – zákaz Správce úloh přes registr',
-      subtitle: 'Praktická ukázka, jak malware sváže administrátorovi ruce hodnotou REG_DWORD',
+      title: 'Úkol 6* (Bonus): Sabotáž obrany – zákaz Správce úloh přes registr',
+      subtitle: 'Ukázka pro rychlejší žáky (doporučeno ve VirtualBoxu), jak malware sváže administrátorovi ruce',
       steps: [
         {
-          id: 't7-s1',
+          id: 't6-s1',
           text: 'V Editoru registru (`regedit`) přejděte do klíče: `HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies`.',
         },
         {
-          id: 't7-s2',
-          text: 'Pokud ve složce `Policies` ještě neexistuje podsložka `System`, vytvořte ji: pravým tlačítkem na `Policies` ➔ `Nový` ➔ `Klíč` a pojmenujte ho `System`.',
+          id: 't6-s2',
+          text: 'Pokud v `Policies` neexistuje podklíč `System`, vytvořte ho (`Nový ➔ Klíč` s názvem `System`).',
         },
         {
-          id: 't7-s3',
-          text: 'Uvnitř klíče `System` klikněte v pravém okně pravým tlačítkem ➔ `Nový` ➔ `Hodnota DWORD (32bitová)`, pojmenujte ji přesně `DisableTaskMgr` a poklepáním nastavte její číselnou hodnotu na `1`.',
+          id: 't6-s3',
+          text: 'Uvnitř `System` vytvořte `Hodnota DWORD (32bitová)` s názvem `DisableTaskMgr` a nastavte hodnotu `1`.',
         },
         {
-          id: 't7-s4',
-          text: 'Stiskněte klávesovou zkratku `Ctrl + Shift + Esc` (nebo klikněte pravým na hlavní panel ➔ Správce úloh). Sledujte, jakou chybovou hlášku Windows zobrazí.',
+          id: 't6-s4',
+          text: 'Stiskněte `Ctrl + Shift + Esc` a zapište chybovou hlášku Windows.',
         },
         {
-          id: 't7-s5',
-          text: 'DŮLEŽITÝ ÚKLID: Vraťte se do `regedit` a hodnotu `DisableTaskMgr` změňte na `0` (nebo ji smažte klávesou Delete). Znovu stiskněte `Ctrl + Shift + Esc` a ověřte, že Správce úloh opět funguje!',
+          id: 't6-s5',
+          text: 'DŮLEŽITÝ ÚKLID: Změňte `DisableTaskMgr` zpět na `0` (nebo hodnotu smažte) a ověřte, že Správce úloh znovu funguje!',
         },
       ],
       questions: [
         {
-          id: 'q7-taskmgr-message',
-          type: 'textarea',
-          label: '7A. Jaké přesné znění chybové hlášky Windows zobrazily po stisku Ctrl + Shift + Esc se zapnutou hodnotou DisableTaskMgr = 1?',
-          placeholder: 'Znění chybové zprávy: ...',
+          id: 'q6-taskmgr-message',
+          type: 'text',
+          label: '6A. Jakou chybovou hlášku Windows zobrazily při pokusu o otevření Správce úloh?',
+          placeholder: '',
         },
         {
-          id: 'q7-taskmgr-security',
+          id: 'q6-taskmgr-security',
           type: 'textarea',
-          label: '7B. Proč je tato technika pro tvůrce malwaru tak nebezpečně efektivní? Co by běžný uživatel dělal, kdyby mu škodlivý kód takto zablokoval Správce úloh i Editor registru?',
-          placeholder: 'Proč to útočník dělá a jaký je dopad na uživatele: ...',
+          label: '6B. Proč je tato technika pro útočníka tak nebezpečná, když zároveň zablokuje i Editor registru?',
+          placeholder: '',
         },
       ],
     },

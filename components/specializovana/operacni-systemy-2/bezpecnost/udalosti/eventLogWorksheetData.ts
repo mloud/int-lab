@@ -36,8 +36,8 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
     {
       id: 'task-2-boot-12',
       number: '2',
-      title: 'Kdy se počítač zapnul za posledních 7 dní? (ID 12)',
-      subtitle: 'Filtrování konkrétního Event ID a časového rozsahu v protokolu Systém',
+      title: 'Kdy se počítač zapnul za posledních 7 dní?',
+      subtitle: 'Vyhledání správného Event ID a filtrování časového rozsahu v protokolu Systém',
       steps: [
         {
           id: 't2-s1',
@@ -45,43 +45,43 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
         },
         {
           id: 't2-s2',
-          text: 'V pravém panelu `Akce` klikněte na `Filtrovat aktuální protokol…`, v poli `Přihlášeno` zvolte `Posledních 7 dní`, do pole `<Všechna ID událostí>` napište `12` a potvrďte `OK`.',
+          text: 'Najděte si správné Event ID pro spuštění operačního systému. V pravém panelu `Akce` klikněte na `Filtrovat aktuální protokol…`, v poli `Přihlášeno` zvolte `Posledních 7 dní`, zadejte nalezené ID do pole `<Všechna ID událostí>` a potvrďte `OK`.',
         },
         {
           id: 't2-s3',
-          text: 'Sledujte záznamy se zdrojem `Kernel-General` (Spuštění operačního systému).',
+          text: 'Sledujte vyfiltrované záznamy o spuštění operačního systému.',
         },
       ],
       questions: [
         {
           id: 'q2-boot',
           type: 'textarea',
-          label: 'Kolikrát byl počítač za posledních 7 dní zapnut a jaké je přesné datum a čas posledního zapnutí (ID 12, Kernel-General)?',
-          placeholder: 'Počet zapnutí za 7 dní: ...\nPoslední zapnutí (datum a čas): ...',
+          label: 'Jaké Event ID jsi použil(a), kolikrát byl počítač za posledních 7 dní zapnut a jaké je přesné datum a čas posledního zapnutí?',
+          placeholder: 'Použité Event ID: ...\nPočet zapnutí za 7 dní: ...\nPoslední zapnutí (datum a čas): ...',
         },
       ],
     },
     {
       id: 'task-3-shutdown-1074',
       number: '3',
-      title: 'Kdo a proč naposledy vypnul nebo restartoval počítač? (ID 1074)',
-      subtitle: 'Jednoznačná událost vypnutí / restartu v protokolu Systém',
+      title: 'Kdo a proč naposledy vypnul nebo restartoval počítač?',
+      subtitle: 'Vyhledání události vypnutí / restartu v protokolu Systém',
       steps: [
         {
           id: 't3-s1',
-          text: 'V protokolu `Systém` klikněte v panelu `Akce` na `Filtrovat aktuální protokol…`, do pole `<Všechna ID událostí>` zadejte `1074` (zdroj `User32`) a potvrďte `OK`.',
+          text: 'Zjistěte správné Event ID pro řádné vypnutí nebo restart počítače. V protokolu `Systém` klikněte na `Filtrovat aktuální protokol…`, zadejte toto ID do pole `<Všechna ID událostí>` a potvrďte `OK`.',
         },
         {
           id: 't3-s2',
-          text: 'Rozklikněte nejnovější událost `1074` a přečtěte si její detail v dolní záložce `Obecné`.',
+          text: 'Rozklikněte nejnovější vyfiltrovanou událost a přečtěte si její detail v dolní záložce `Obecné`.',
         },
       ],
       questions: [
         {
           id: 'q3-shutdown',
           type: 'textarea',
-          label: 'Zapište datum a čas události 1074, zda šlo o vypnutí nebo restart, který uživatel/proces akci spustil a jaký byl důvod:',
-          placeholder: 'Datum a čas: ...\nAkce (vypnutí / restart): ...\nUživatel / proces: ...\nDůvod: ...',
+          label: 'Zapište použité Event ID, datum a čas události, zda šlo o vypnutí nebo restart, který uživatel/proces akci spustil a jaký byl důvod:',
+          placeholder: 'Event ID: ...\nDatum a čas: ...\nAkce (vypnutí / restart): ...\nUživatel / proces: ...\nDůvod: ...',
         },
       ],
     },
@@ -125,7 +125,7 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
     {
       id: 'task-5-logon-4624',
       number: '5',
-      title: 'Najdi své vlastní přihlášení (ID 4624 & Typ přihlášení)',
+      title: 'Najdi své vlastní přihlášení (Úspěšné přihlášení & Typ přihlášení)',
       subtitle: 'První práce s bezpečnostním auditem v protokolu Zabezpečení',
       steps: [
         {
@@ -134,7 +134,7 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
         },
         {
           id: 't5-s2',
-          text: 'V panelu `Akce` klikněte na `Filtrovat aktuální protokol…`, v horním poli `Přihlášeno` zvolte `Poslední hodina` a jako ID události zadejte `4624`.',
+          text: 'Najděte si správné Event ID pro úspěšné přihlášení uživatele. V panelu `Akce` klikněte na `Filtrovat aktuální protokol…`, v horním poli `Přihlášeno` zvolte `Poslední hodina` a toto ID zadejte do filtru.',
         },
         {
           id: 't5-s3',
@@ -149,15 +149,15 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
         {
           id: 'q5-logon',
           type: 'textarea',
-          label: 'Zapište svůj název účtu, přesný čas přihlášení a číslo Typu přihlášení (a co toto číslo znamená):',
-          placeholder: 'Název účtu: ...\nČas: ...\nTyp přihlášení (číslo a význam): ...',
+          label: 'Zapište použité Event ID, svůj název účtu, přesný čas přihlášení a číslo Typu přihlášení (a co toto číslo znamená):',
+          placeholder: 'Event ID: ...\nNázev účtu: ...\nČas: ...\nTyp přihlášení (číslo a význam): ...',
         },
       ],
     },
     {
       id: 'task-6-failed-4625',
       number: '6',
-      title: 'Experiment: Vyvolej vlastní stopu neúspěšného přihlášení (ID 4625)',
+      title: 'Experiment: Vyvolej vlastní stopu neúspěšného přihlášení',
       subtitle: 'Reálný test přes přihlašovací obrazovku Windows (GUI)',
       steps: [
         {
@@ -170,27 +170,27 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
         },
         {
           id: 't6-s3',
-          text: 'Otevřete `Prohlížeč událostí ➔ Protokoly systému Windows ➔ Zabezpečení`, v panelu `Akce` klikněte na `Aktualizovat` (`F5`) a vyfiltrujte ID `4625`.',
+          text: 'Otevřete `Prohlížeč událostí ➔ Protokoly systému Windows ➔ Zabezpečení`, v panelu `Akce` klikněte na `Aktualizovat` (`F5`) a vyfiltrujte správné Event ID pro neúspěšné přihlášení.',
         },
       ],
       questions: [
         {
           id: 'q6-failed',
           type: 'textarea',
-          label: 'Zapište přesné časy obou neúspěšných pokusů (ID 4625), cílový účet, Typ přihlášení a důvod selhání ze záložky Obecné:',
-          placeholder: 'Časy pokusů: ...\nCílový účet: ...\nTyp přihlášení: ...\nDůvod selhání: ...',
+          label: 'Zapište Event ID neúspěšného přihlášení, přesné časy obou pokusů, cílový účet, Typ přihlášení a důvod selhání ze záložky Obecné:',
+          placeholder: 'Event ID: ...\nČasy pokusů: ...\nCílový účet: ...\nTyp přihlášení: ...\nDůvod selhání: ...',
         },
       ],
     },
     {
       id: 'task-7-admin-4672',
       number: '7',
-      title: 'Kdo získal administrátorská práva? (ID 4672)',
+      title: 'Kdo získal administrátorská práva?',
       subtitle: 'Sledování přihlášení se zvláštními oprávněními',
       steps: [
         {
           id: 't7-s1',
-          text: 'V protokolu `Zabezpečení` vyfiltrujte ID události `4672` (Přidělení zvláštních oprávnění při přihlášení).',
+          text: 'Zjistěte Event ID pro přidělení zvláštních (administrátorských) oprávnění při přihlášení a vyfiltrujte ho v protokolu `Zabezpečení`.',
         },
         {
           id: 't7-s2',
@@ -201,8 +201,8 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
         {
           id: 'q7-admin',
           type: 'textarea',
-          label: 'Které účty se objevily u ID 4672 a proč správce vedle běžných přihlášení (4624) hlídá právě i 4672?',
-          placeholder: 'Nalezené účty: ...\nProč je ID 4672 důležité: ...',
+          label: 'Jaké Event ID jsi použil(a), které účty se objevily a proč správce vedle běžných přihlášení hlídá právě i tuto událost?',
+          placeholder: 'Event ID: ...\nNalezené účty: ...\nProč je tato událost důležitá: ...',
         },
       ],
     },
@@ -218,7 +218,7 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
         },
         {
           id: 't8-s2',
-          text: 'V poli `Protokoly událostí` zaškrtněte `Protokoly systému Windows ➔ Zabezpečení` a do pole `<Všechna ID událostí>` napište `4625, 4720, 1102` (chybné přihlášení, nový účet, smazání logu).',
+          text: 'V poli `Protokoly událostí` zaškrtněte `Protokoly systému Windows ➔ Zabezpečení` a do pole `<Všechna ID událostí>` napište (oddělené čárkou) tři klíčová Event ID: **neúspěšné přihlášení**, **vytvoření nového uživatelského účtu** a **smazání bezpečnostního protokolu**.',
         },
         {
           id: 't8-s3',
@@ -229,8 +229,8 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
         {
           id: 'q8-custom-view',
           type: 'textarea',
-          label: 'Kolik událostí hlídka zobrazila a jakou výhodu má uložené Vlastní zobrazení oproti jednorázovému filtru?',
-          placeholder: 'Počet zobrazených událostí: ...\nVýhoda Vlastního zobrazení: ...',
+          label: 'Která 3 Event ID jsi do hlídky zadal(a), kolik událostí zobrazila a jakou výhodu má uložené Vlastní zobrazení oproti jednorázovému filtru?',
+          placeholder: 'Zadaná 3 Event ID: ...\nPočet zobrazených událostí: ...\nVýhoda Vlastního zobrazení: ...',
         },
       ],
     },
@@ -238,19 +238,19 @@ export const EVENTLOG_WORKSHEET_SCHEMA: WorksheetSchema = {
       id: 'task-9-task-scheduler',
       number: '9',
       title: 'Automatický hlídač: Skript hlidac.bat + Plánovač úloh',
-      subtitle: 'Reálná automatická reakce na neúspěšné přihlášení (ID 4625)',
+      subtitle: 'Reálná automatická reakce na neúspěšné přihlášení',
       steps: [
         {
           id: 't9-s1',
-          text: 'Vytvořte složku `C:\\Skripty` a v Poznámkovém bloku v ní uložte soubor `C:\\Skripty\\hlidac.bat` (pozor na příponu `.bat`, ne `.bat.txt`!) s tímto obsahem:\n`@echo off`\n`echo [%DATE% %TIME%] POZOR: Neuspesne prihlaseni (ID 4625) >> C:\\Skripty\\poplach.txt`\n`msg * "POZOR: Zaznamenano neuspesne prihlaseni (ID 4625)!"`',
+          text: 'Vytvořte složku `C:\\Skripty` a v Poznámkovém bloku v ní uložte soubor `C:\\Skripty\\hlidac.bat` (pozor na příponu `.bat`, ne `.bat.txt`!) s tímto obsahem:\n`@echo off`\n`echo [%DATE% %TIME%] POZOR: Neuspesne prihlaseni >> C:\\Skripty\\poplach.txt`\n`msg * "POZOR: Zaznamenano neuspesne prihlaseni!"`',
         },
         {
           id: 't9-s2',
-          text: 'V Prohlížeči událostí v protokolu `Zabezpečení` klikněte pravým tlačítkem na svou událost `4625` (z Úlohy 6) a zvolte `Připojit úlohu k této události…`.',
+          text: 'V Prohlížeči událostí v protokolu `Zabezpečení` klikněte pravým tlačítkem na svou událost neúspěšného přihlášení (z Úlohy 6) a zvolte `Připojit úlohu k této události…`.',
         },
         {
           id: 't9-s3',
-          text: 'V průvodci pojmenujte úlohu `Hlidac_Chybne_Heslo`, zkontrolujte předvyplněný protokol (`Zabezpečení`) i ID (`4625`), jako akci vyberte `Spustit program`, vyberte `C:\\Skripty\\hlidac.bat` a průvodce dokončete.',
+          text: 'V průvodci pojmenujte úlohu `Hlidac_Chybne_Heslo`, zkontrolujte předvyplněný protokol (`Zabezpečení`) i správné Event ID, jako akci vyberte `Spustit program`, vyberte `C:\\Skripty\\hlidac.bat` a průvodce dokončete.',
         },
         {
           id: 't9-s4',

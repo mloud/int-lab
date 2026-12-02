@@ -11,8 +11,6 @@ import {
   Trash2,
   User,
   Shield,
-  Eye,
-  EyeOff,
   Lock,
 } from 'lucide-react';
 import { TheoryCard, Callout } from '@/components/ui/ChapterKit';
@@ -98,92 +96,80 @@ export default function PersistenceTheoryTab() {
         icon={Shield}
         tone="purple"
       >
-        <p className="text-sm text-slate-600 leading-relaxed -mt-1 mb-2">
-          Operační systém Windows striktně rozlišuje, <strong>kdo</strong> aplikaci nebo proces vlastní a jaká práva jim udělí.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* RÁMEC 1: ÚČET UŽIVATELE */}
-          <div className="p-5 rounded-2xl bg-gradient-to-b from-blue-50/70 to-white border-2 border-blue-200 shadow-sm flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-blue-100 pb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                    <User className="w-5 h-5" />
+        <div className="overflow-x-auto rounded-2xl border-2 border-slate-200 bg-white shadow-xs">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="border-b-2 border-slate-200">
+                <th className="py-3 px-4 w-36 sm:w-44 bg-slate-50 text-xs font-black uppercase tracking-wider text-slate-500">
+                  Vlastnost
+                </th>
+                <th className="py-3 px-4 bg-blue-50/80 border-l border-slate-200">
+                  <div className="flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+                      <User className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-sm font-black text-slate-900 leading-tight">Uživatel (User)</div>
+                      <div className="text-[11px] font-bold text-blue-700">Omezená práva</div>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-base font-black text-slate-900 leading-tight">Účet Uživatele (User)</h3>
-                    <p className="text-xs font-semibold text-blue-700">Např. Jan Novák / Běžný profil</p>
+                </th>
+                <th className="py-3 px-4 bg-rose-50/80 border-l border-slate-200">
+                  <div className="flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
+                      <Lock className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-sm font-black text-slate-900 leading-tight">SYSTEM</div>
+                      <div className="text-[11px] font-bold text-rose-700">Neomezená moc</div>
+                    </div>
                   </div>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-blue-100 text-blue-800 border border-blue-200">
-                  Omezená práva
-                </span>
-              </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 text-xs sm:text-sm text-slate-700">
+              <tr>
+                <td className="py-2.5 px-4 font-black text-slate-800 bg-slate-50/60">Kdy se spustí</td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  Až <strong>po přihlášení</strong> uživatele
+                </td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  <strong>Hned po zapnutí PC</strong> (na pozadí, bez okna)
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-black text-slate-800 bg-slate-50/60">Kam dosáhne</td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  Jen <strong>vlastní soubory</strong> (Plocha, Dokumenty)
+                </td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  <strong>Celý počítač</strong>, Windows i data všech účtů
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-black text-slate-800 bg-slate-50/60">Zastaví ho UAC?</td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  <strong className="text-emerald-700">Ano</strong> (žádá práva správce)
+                </td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  <strong className="text-rose-700">Ne</strong> (žádné okno UAC se neobjeví)
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-black text-slate-800 bg-slate-50/60">Příklady</td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  <code>msedge.exe</code>, <code>word.exe</code>, složka <em>Po spuštění</em>
+                </td>
+                <td className="py-2.5 px-4 border-l border-slate-200">
+                  <code>services.exe</code>, antivir, systémové služby
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-              <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
-                <div>
-                  <strong className="text-slate-900 block text-xs uppercase tracking-wide text-blue-900 mb-0.5">Kdy a jak běží:</strong>
-                  Spouští se až <strong>po vašem přihlášení</strong>. Aplikace má obvykle grafické okno na obrazovce (prohlížeč, hry, Office).
-                </div>
-
-                <div>
-                  <strong className="text-slate-900 block text-xs uppercase tracking-wide text-blue-900 mb-0.5">Co to znamená pro práva programu:</strong>
-                  <ul className="list-disc list-inside space-y-1 text-slate-600 text-xs pl-1">
-                    <li>Vidí a může měnit pouze <strong>vaše soubory</strong> (Dokumenty, Plocha, Stažené soubory).</li>
-                    <li><strong>Nemůže</strong> měnit systémové soubory Windows ani data ostatních uživatelů v PC.</li>
-                    <li>Při pokusu o systémový zásah Windows zobrazí okno <strong>UAC</strong> (žádost o heslo správce).</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-blue-100 flex items-center gap-2 text-xs font-semibold text-slate-600 bg-blue-50/50 -mx-2 -mb-2 p-2.5 rounded-xl">
-              <Eye className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>Příklady: <code>msedge.exe</code>, <code>word.exe</code>, malware ve složce Po spuštění.</span>
-            </div>
-          </div>
-
-          {/* RÁMEC 2: ÚČET SYSTEM */}
-          <div className="p-5 rounded-2xl bg-gradient-to-b from-rose-50/70 to-white border-2 border-rose-200 shadow-sm flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-rose-100 pb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                    <Lock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-black text-slate-900 leading-tight">Účet SYSTEM (LocalSystem)</h3>
-                    <p className="text-xs font-semibold text-rose-700">Interní systémový účet jádra Windows</p>
-                  </div>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-100 text-rose-800 border border-rose-200">
-                  Neomezená moc
-                </span>
-              </div>
-
-              <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
-                <div>
-                  <strong className="text-slate-900 block text-xs uppercase tracking-wide text-rose-900 mb-0.5">Kdy a jak běží:</strong>
-                  Běží <strong>ihned po zapnutí PC</strong> na pozadí, ještě předtím, než se kdokoliv přihlásí. Typicky nemá žádné grafické okno.
-                </div>
-
-                <div>
-                  <strong className="text-slate-900 block text-xs uppercase tracking-wide text-rose-900 mb-0.5">Co to znamená pro práva programu:</strong>
-                  <ul className="list-disc list-inside space-y-1 text-slate-600 text-xs pl-1">
-                    <li>Má <strong>plnou kontrolu</strong> nad celým počítačem, jádrem, diskem i všemi uživateli.</li>
-                    <li>Může číst i mazat cokoliv v systému, měnit ovladače a žádné okno UAC ho <strong>nezastaví</strong>.</li>
-                    <li>Pokud se malware dostane pod účet SYSTEM, má útočník nad stanicí absolutní nadvládu.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-rose-100 flex items-center gap-2 text-xs font-semibold text-slate-600 bg-rose-50/50 -mx-2 -mb-2 p-2.5 rounded-xl">
-              <EyeOff className="w-4 h-4 text-rose-600 shrink-0" />
-              <span>Příklady: <code>services.exe</code>, antivirové jádro, systémové služby na pozadí.</span>
-            </div>
-          </div>
+        <div className="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200 text-xs sm:text-sm text-rose-950 leading-relaxed">
+          <strong>Dopad při nákaze:</strong> Malware pod účtem <strong>Uživatel</strong> poškodí jen tvůj profil; malware pod účtem <strong>SYSTEM</strong> ovládne celý počítač.
         </div>
       </TheoryCard>
 

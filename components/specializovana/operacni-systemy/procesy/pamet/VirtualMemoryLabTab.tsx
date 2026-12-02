@@ -171,8 +171,7 @@ export default function VirtualMemoryLabTab() {
           <div className="bg-white rounded-2xl border border-sky-200/80 p-3 space-y-1">
             <div className="font-black text-sky-900">1. Levá půlka (Win + ←)</div>
             <p className="leading-relaxed">
-              Spusť testovací aplikaci (<strong>Alokace RAM a virtuální paměť</strong>) a nech okno
-              viditelné v levé polovině obrazovky.
+              Spusť program <strong><code>Virtualni pamet.exe</code></strong> (<em>Alokace RAM a virtuální paměť</em>) a nech okno viditelné v levé polovině obrazovky.
             </p>
           </div>
 
@@ -186,10 +185,9 @@ export default function VirtualMemoryLabTab() {
           </div>
 
           <div className="bg-white rounded-2xl border border-sky-200/80 p-3 space-y-1">
-            <div className="font-black text-sky-900">3. Dvě klíčové hodnoty</div>
+            <div className="font-black text-sky-900">3. Co sledovat v programu</div>
             <p className="leading-relaxed">
-              Porovnávej <strong>fyzickou RAM</strong> (<em>Používá se</em>) a{' '}
-              <strong>virtuální paměť</strong> (<em>Potvrzeno</em> = RAM + odkládací soubor <code>pagefile.sys</code>).
+              Program vypisuje u procesu <strong>fyzickou RAM</strong> i <strong>odkládací soubor (<code>pagefile.sys</code>)</strong> a u celého PC <strong>fyzickou RAM</strong> i <strong>celkovou virtuální paměť</strong>.
             </p>
           </div>
         </div>
@@ -217,11 +215,14 @@ export default function VirtualMemoryLabTab() {
           <table className="w-full border-collapse text-xs">
             <thead>
               <tr className="bg-slate-100 text-slate-700 font-black uppercase tracking-wider text-[11px]">
-                <th className="text-left py-2.5 px-3 rounded-tl-xl border border-slate-200 w-48">
+                <th className="text-left py-2.5 px-3 rounded-tl-xl border border-slate-200 w-44">
                   Okamžik měření
                 </th>
                 <th className="text-left py-2.5 px-3 border border-slate-200">
                   Proces v RAM (MB)
+                </th>
+                <th className="text-left py-2.5 px-3 border border-slate-200">
+                  Proces v pagefile.sys (MB)
                 </th>
                 <th className="text-left py-2.5 px-3 rounded-tr-xl border border-slate-200">
                   PC fyzická RAM (obsazeno / %)
@@ -245,9 +246,18 @@ export default function VirtualMemoryLabTab() {
                 <td className="p-2 border border-slate-200">
                   <input
                     type="text"
+                    value={answers['t2_before_pagefile'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_before_pagefile', e.target.value)}
+                    placeholder="např. 0 MB"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
                     value={answers['t2_before_ram'] || ''}
                     onChange={(e) => handleAnswerChange('t2_before_ram', e.target.value)}
-                    placeholder="např. 11 064 MB (34 %)"
+                    placeholder="např. 8 420 / 16 384 MB (51 %)"
                     className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
                   />
                 </td>
@@ -269,9 +279,18 @@ export default function VirtualMemoryLabTab() {
                 <td className="p-2 border border-slate-200">
                   <input
                     type="text"
+                    value={answers['t2_after_pagefile'] || ''}
+                    onChange={(e) => handleAnswerChange('t2_after_pagefile', e.target.value)}
+                    placeholder="např. 0 MB"
+                    className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
+                  />
+                </td>
+                <td className="p-2 border border-slate-200">
+                  <input
+                    type="text"
                     value={answers['t2_after_ram'] || ''}
                     onChange={(e) => handleAnswerChange('t2_after_ram', e.target.value)}
-                    placeholder="např. 14 140 MB (44 %)"
+                    placeholder="např. 11 490 / 16 384 MB (70 %)"
                     className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 font-medium focus:border-indigo-600 focus:outline-none"
                   />
                 </td>
@@ -281,8 +300,8 @@ export default function VirtualMemoryLabTab() {
                 <td className="p-2.5 border border-slate-200 font-black text-emerald-900">
                   Po uvolnění (Enter)
                 </td>
-                <td className="p-2 border border-slate-200 text-slate-500 italic px-3">
-                  Proces skončil (0 MB)
+                <td colSpan={2} className="p-2 border border-slate-200 text-slate-500 italic px-3">
+                  Proces skončil (0 MB v RAM i v pagefile.sys)
                 </td>
                 <td className="p-2 border border-slate-200">
                   <input
@@ -320,13 +339,13 @@ export default function VirtualMemoryLabTab() {
         <div className="space-y-3">
           <div className="space-y-1">
             <label className="text-xs font-bold text-slate-700">
-              a) Kolik MB jsi zadal(a) a co udělala fyzická RAM oproti virtuální paměti (RAM + pagefile.sys)?
+              a) Kolik MB jsi zadal(a) a kolik MB procesu skončilo v RAM vs. v odkládacím souboru (<code>pagefile.sys</code>)? Co udělala celková virtuální paměť PC?
             </label>
             <input
               type="text"
               value={answers['t3_target_and_ram'] || ''}
               onChange={(e) => handleAnswerChange('t3_target_and_ram', e.target.value)}
-              placeholder="např. zadáno 23 000 MB – fyzická RAM narazila k 96 %, ale virtuální paměť (Potvrzeno) dál rostla"
+              placeholder="např. zadáno 12 000 MB – proces měl v RAM 9 800 MB a v pagefile.sys 2 200 MB; celková virtuální paměť dál rostla"
               className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-amber-600 focus:outline-none"
             />
           </div>
@@ -418,11 +437,11 @@ export default function VirtualMemoryLabTab() {
         <Lightbulb className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
         <div>
           <span className="font-black text-amber-900">
-            Proč má prázdný proces na startu větší „fyzickou RAM“ (~25 MB) než „vlastní závazek“ (~7 MB)?{' '}
+            Proč ukazoval program v Úloze 2 u odkládacího souboru (<code>pagefile.sys</code>) 0 MB, ale při nedostatku RAM číslo vyrostlo?{' '}
           </span>
           <span className="text-amber-900/90 leading-relaxed">
-            Rozdíl tvoří <strong>sdílené systémové knihovny</strong> (DLL), které proces používá společně s ostatními
-            programy v RAM – nepočítají se proto do jeho soukromého závazku.
+            Dokud má počítač dost volné fyzické RAM, Windows drží celý proces v rychlé RAM. Teprve když volná
+            RAM dojde, začne operační systém část stránek odkládat na disk do <strong>odkládacího souboru (<code>pagefile.sys</code>)</strong>.
           </span>
         </div>
       </div>

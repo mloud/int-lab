@@ -53,23 +53,26 @@ export const exportVirtualMemoryWord = (
       <div class="task">
         <table border="1">
           <tr>
-            <th style="width: 32%;">Okamžik měření</th>
-            <th style="width: 34%;">Proces v RAM (MB)</th>
-            <th style="width: 34%;">PC fyzická RAM (obsazeno / %)</th>
+            <th style="width: 24%;">Okamžik měření</th>
+            <th style="width: 24%;">Proces v RAM (MB)</th>
+            <th style="width: 24%;">Proces v pagefile.sys (MB)</th>
+            <th style="width: 28%;">PC fyzická RAM (obsazeno / %)</th>
           </tr>
           <tr>
             <td><strong>Před alokací</strong></td>
             <td>${answers['t2_before_proc'] || 'Nevyplněno'}</td>
+            <td>${answers['t2_before_pagefile'] || 'Nevyplněno'}</td>
             <td>${answers['t2_before_ram'] || 'Nevyplněno'}</td>
           </tr>
           <tr>
             <td><strong>Po alokaci (3 072 MB)</strong></td>
             <td>${answers['t2_after_proc'] || 'Nevyplněno'}</td>
+            <td>${answers['t2_after_pagefile'] || 'Nevyplněno'}</td>
             <td>${answers['t2_after_ram'] || 'Nevyplněno'}</td>
           </tr>
           <tr>
             <td><strong>Po uvolnění (Enter)</strong></td>
-            <td><em>Proces skončil (0 MB)</em></td>
+            <td colspan="2"><em>Proces skončil (0 MB v RAM i v pagefile.sys)</em></td>
             <td>${answers['t2_free_ram'] || 'Nevyplněno'}</td>
           </tr>
         </table>
@@ -78,7 +81,7 @@ export const exportVirtualMemoryWord = (
       <!-- ÚLOHA 3 -->
       <h2>3. Úloha: Překročení volné fyzické RAM (Volná RAM + 2 GB za 12 s)</h2>
       <div class="task" style="border-left-color: #d97706;">
-        <div class="field-label">a) Kolik MB jsi zadal(a) a co udělala fyzická RAM oproti virtuální paměti (RAM + pagefile.sys)?</div>
+        <div class="field-label">a) Kolik MB jsi zadal(a) a kolik MB procesu skončilo v RAM vs. v odkládacím souboru (pagefile.sys)? Co udělala celková virtuální paměť PC?</div>
         <div class="field-value">${answers['t3_target_and_ram'] || 'Nevyplněno'}</div>
 
         <div class="field-label">b) Spadl program, nebo ho Windows zachránil? Jak?</div>
