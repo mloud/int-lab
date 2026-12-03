@@ -22,30 +22,30 @@ export const IsTestSheetCard: React.FC<IsTestSheetCardProps> = ({
 
   const headerPad =
     effectiveMode === 4
-      ? 'px-2.5 py-1'
+      ? 'px-2 py-0.5'
       : effectiveMode === 3
-      ? 'px-3 py-1'
+      ? 'px-2.5 py-0.5'
       : effectiveMode === 2
-      ? 'px-3.5 py-1.5'
-      : 'px-4 py-2.5';
+      ? 'px-3 py-1'
+      : 'px-4 py-2';
 
   const bodyPad =
     effectiveMode === 4
-      ? 'px-2.5 py-1 space-y-1 text-[7.5pt] leading-[1.2]'
+      ? 'px-2 py-0.5 space-y-0.5 text-[7pt] leading-[1.15]'
       : effectiveMode === 3
-      ? 'px-3 py-1.5 space-y-1 text-[8pt] leading-[1.25]'
+      ? 'px-2.5 py-1 space-y-1 text-[7.5pt] leading-[1.2]'
       : effectiveMode === 2
-      ? 'px-3.5 py-2 space-y-2 text-[9pt] leading-[1.35]'
-      : 'px-4 py-3.5 space-y-4 text-[10pt] leading-[1.45]';
+      ? 'px-3 py-1.5 space-y-1.5 text-[8.5pt] leading-[1.25]'
+      : 'px-4 py-3 space-y-3 text-[10pt] leading-[1.4]';
 
   const lineHeight =
     effectiveMode === 4
-      ? 'h-[3.8mm]'
+      ? 'h-[3.2mm]'
       : effectiveMode === 3
-      ? 'h-[4.6mm]'
+      ? 'h-[4.0mm]'
       : effectiveMode === 2
-      ? 'h-[5.8mm]'
-      : 'h-[7.2mm]';
+      ? 'h-[4.8mm]'
+      : 'h-[6.5mm]';
 
   return (
     <section className="print-avoid-break border border-slate-800 rounded-md overflow-hidden bg-white font-serif">
@@ -104,16 +104,16 @@ export const IsTestSheetCard: React.FC<IsTestSheetCardProps> = ({
           </div>
         )}
 
-        {/* Otázky 1–4 */}
+        {/* Otázky 1–5 */}
         <div
           className={
             effectiveMode === 4
-              ? 'space-y-1'
+              ? 'space-y-0.5'
               : effectiveMode === 3
-              ? 'space-y-1.5'
+              ? 'space-y-1'
               : effectiveMode === 2
-              ? 'space-y-2.5'
-              : 'space-y-4'
+              ? 'space-y-1.5'
+              : 'space-y-3'
           }
         >
           {IS_TEST_QUESTIONS.map((q) => {
@@ -140,12 +140,12 @@ export const IsTestSheetCard: React.FC<IsTestSheetCardProps> = ({
                   <div
                     className={`mt-1 mx-auto border border-dashed border-slate-400 rounded-md bg-white grid grid-cols-2 ${
                       effectiveMode === 4
-                        ? 'max-w-[95mm] gap-x-6 gap-y-7 px-4 py-2'
+                        ? 'max-w-[92mm] gap-x-6 gap-y-5 px-4 py-1'
                         : effectiveMode === 3
-                        ? 'max-w-[105mm] gap-x-8 gap-y-10 px-5 py-3'
+                        ? 'max-w-[102mm] gap-x-8 gap-y-7 px-5 py-1.5'
                         : effectiveMode === 2
-                        ? 'max-w-[115mm] gap-x-10 gap-y-14 px-6 py-4'
-                        : 'max-w-[125mm] gap-x-12 gap-y-20 px-8 py-6'
+                        ? 'max-w-[112mm] gap-x-10 gap-y-10 px-6 py-2.5'
+                        : 'max-w-[125mm] gap-x-12 gap-y-16 px-8 py-5'
                     }`}
                   >
                     {q.diagramBlocks.map((block) => (

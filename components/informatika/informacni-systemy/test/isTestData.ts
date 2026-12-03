@@ -52,7 +52,7 @@ export const IS_TEST_QUESTIONS: IsTestQuestion[] = [
     number: 4,
     text: 'Vyjmenuj alespoň 3 uživatelské role v IS knihovny a ke každé krátce napiš, co v systému smí dělat.',
     points: 6,
-    lines: { 1: 7, 2: 4, 3: 3, 4: 2 },
+    lines: { 1: 6, 2: 3, 3: 2, 4: 2 },
     solution: [
       'Návštěvník (nepřihlášený) – smí pouze prohlížet veřejný katalog knih, nic nemění.',
       'Čtenář – smí si rezervovat knihy, sledovat a prodlužovat své vlastní výpůjčky.',
@@ -63,15 +63,15 @@ export const IS_TEST_QUESTIONS: IsTestQuestion[] = [
   },
   {
     number: 5,
-    text: 'Schéma hudební aplikace (např. Spotify): Propoj šipkami správné bloky a na každou šipku napiš sloveso vyjadřující jejich vztah.',
+    text: 'Hudební aplikace (např. Spotify): Propoj šipkami rámečky, které k sobě patří, a na každou šipku napiš sloveso, jak spolu souvisí.',
     points: 3,
     lines: { 1: 0, 2: 0, 3: 0, 4: 0 },
-    // Rozložení 2×2 (Uživatel vlevo nahoře, Interpret vpravo nahoře, Playlist vlevo dole, Skladba vpravo dole) -> šipky se nekříží!
-    diagramBlocks: ['Uživatel', 'Interpret', 'Playlist', 'Skladba'],
+    // Rozložení 2×2 (Uživatel vlevo nahoře, Zpěvák vpravo nahoře, Playlist vlevo dole, Skladba vpravo dole) -> šipky se nekříží!
+    diagramBlocks: ['Uživatel', 'Zpěvák', 'Playlist', 'Skladba'],
     solution: [
       'Uživatel ── vytváří / spravuje ──▶ Playlist',
       'Playlist ── obsahuje ──▶ Skladba',
-      'Interpret ── nazpíval / vytvořil ──▶ Skladba (příp. opačně: Skladba ── patří ──▶ Interpret)',
+      'Zpěvák ── nazpíval / vytvořil ──▶ Skladba (příp. opačně: Skladba ── patří ──▶ Zpěvák)',
       '(Hodnocení: 1 b. za každou správnou šipku včetně vhodného slovesa, max. 3 b.; uznat lze i logickou doplňkovou vazbu Uživatel ── poslouchá ──▶ Skladba.)',
     ],
   },

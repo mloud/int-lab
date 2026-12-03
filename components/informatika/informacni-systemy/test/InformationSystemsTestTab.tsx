@@ -107,7 +107,7 @@ export const InformationSystemsTestTab: React.FC = () => {
     <div className="w-full space-y-5">
       {/* Tiskové styly A4 – tiskne se výhradně arch #is-test-print-sheet */}
       <style>{`
-        @page { size: A4 portrait; margin: 10mm 13mm; }
+        @page { size: A4 portrait; margin: 7mm 10mm; }
         @media print {
           html, body {
             background: white !important;
@@ -233,14 +233,14 @@ export const InformationSystemsTestTab: React.FC = () => {
         id="is-test-print-sheet"
         className="max-w-[210mm] mx-auto bg-white shadow-xl border border-slate-200 rounded-xl p-5 sm:p-8"
       >
-        <div className={effectiveCopies >= 3 ? 'space-y-1.5' : 'space-y-4'}>
+        <div className={effectiveCopies >= 3 ? 'space-y-1' : 'space-y-2'}>
           {Array.from({ length: effectiveCopies }).map((_, idx) => (
             <React.Fragment key={idx}>
               {idx > 0 && (
-                <div className="flex items-center gap-2 text-slate-400 select-none my-1">
+                <div className="flex items-center gap-2 text-slate-400 select-none my-0.5">
                   <div className="flex-1 border-t border-dashed border-slate-400" />
-                  <span className="text-[8pt] font-sans uppercase tracking-wider flex items-center gap-1">
-                    <Scissors className="w-3 h-3" /> odstřihnout
+                  <span className="text-[7pt] font-sans uppercase tracking-wider flex items-center gap-1 leading-none">
+                    <Scissors className="w-2.5 h-2.5" /> odstřihnout
                   </span>
                   <div className="flex-1 border-t border-dashed border-slate-400" />
                 </div>

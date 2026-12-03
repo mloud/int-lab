@@ -81,12 +81,12 @@ export function exportIsTestToWord(
 
       const diagGapHeight =
         effectiveCopies === 4
-          ? '20pt'
+          ? '14pt'
           : effectiveCopies === 3
-          ? '28pt'
+          ? '20pt'
           : effectiveCopies === 2
-          ? '40pt'
-          : '56pt';
+          ? '30pt'
+          : '46pt';
 
       const diagBoxPad =
         effectiveCopies === 4
