@@ -30,7 +30,7 @@ const PythonCirclesLoopsChapter: React.FC<PythonCirclesLoopsChapterProps> = ({ o
   return (
     <FsChapterShell
       title="Kruhy a cykly"
-      subtitle="Lekce 15"
+      subtitle="Programování v jazyce Python pro střední školy — Lekce 15"
       icon={<Target className="w-8 h-8 text-cyan-600" />}
       onBack={onBack}
       accentColor="cyan"
@@ -53,7 +53,7 @@ const PythonCirclesLoopsChapter: React.FC<PythonCirclesLoopsChapterProps> = ({ o
             <Oval x1={50} y1={50} width={100} height={100} />
             <Oval x1={150} y1={75} width={50} height={50} />
           </CanvasPreview>
-          <p className="mt-4 font-bold text-slate-800">Bude program fungovat správně i v případě, že hodnotu proměnné r1 zmenšíš o 10 a hodnotu proměnné r2 zvětšíš o 5? Jestli ne, program oprav.</p>
+          <p className="mt-4">Bude program fungovat správně i v případě, že hodnotu proměnné <code>r1</code> zmenšíš o 10 a hodnotu proměnné <code>r2</code> zvětšíš o 5? Jestli ne, program oprav.</p>
         </TaskCard>
 
         <TaskCard number="3" title="" taskId="3" showTeacher={teacherMode} teacherNote={<p>Řešení založené na postupném zvyšování hodnoty proměnné, která reprezentuje poloměr, v cyklu:<br/><code>import tkinter</code><br/><code>canvas = tkinter.Canvas()</code><br/><code>canvas.pack()</code><br/><br/><code>r = 10</code><br/><code>for i in range(10):</code><br/><code>    canvas.create_oval(190 - r, 130 - r, 190 + r, 130 + r)</code><br/><code>    r = r + 10</code><br/><br/>Řešení založené na odvození poloměru z proměnné cyklu:<br/><code>for i in range(10):</code><br/><code>    r = i * 10 + 10</code><br/><code>    canvas.create_oval(190 - r, 130 - r, 190 + r, 130 + r)</code></p>}>
@@ -148,7 +148,7 @@ const PythonCirclesLoopsChapter: React.FC<PythonCirclesLoopsChapterProps> = ({ o
         </TaskCard>
 
         <TaskCard number="9" title="" taskId="9" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>h = random.choice([1, 2, 5, 10, 20, 50])</code><br/>Zbytek beze změny.<br/><br/>Zápis <code>random.choice([1, 2, 5, 10, 20, 50])</code> náhodně zvolí jednu z možností, které jsou uvedeny v hranatých závorkách. Pokročilejším žákům můžeme prozradit, že kulaté závorky patří k příkazu <code>random.choice</code> a že hranaté závorky uvozují seznam prvků, ze kterých se náhodná hodnota vybírá.</p>}>
-          <p>Uprav svůj program tak, aby se generovaly jen mince s hodnotami 1, 2, 5, 10, 20, 50.</p>
+          <p>Uprav svůj program tak, aby se generovaly jen mince s hodnotami <code>1, 2, 5, 10, 20, 50</code>.</p>
           <CanvasPreview width={300} height={200} bgColor="#f0f0f0">
             <Oval x1={60} y1={40} width={40} height={40} fill="silver" stroke="gray" />
             <Text x={80} y={60} text="10" fontSize={20} fontWeight="bold" />
@@ -179,16 +179,41 @@ const PythonCirclesLoopsChapter: React.FC<PythonCirclesLoopsChapterProps> = ({ o
           </CanvasPreview>
           <p className="mt-4">Pro generování hodnot mincí použij místo <code>random.randint(1, 5)</code> zápis:</p>
           <PythonSnippet code={`random.choice([1, 2, 5, 10, 20, 50])`} />
-          <p className="mt-2 text-sm text-slate-500">Zápis <code>random.choice</code> čteme jako: náhodný výběr z vyjmenovaných hodnot.</p>
+          <p className="mt-3">Zápis <code>random.choice</code> čteme jako: <span className="text-blue-700 font-semibold">náhodný výběr</span> z vyjmenovaných hodnot.</p>
         </TaskCard>
 
         <TaskCard number="10*" title="" taskId="10" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>barva=random.choice(['silver', 'gold', 'white'])</code><br/><code>canvas.create_oval(x - 25, y - 25, x + 25, y + 25, fill=barva)</code></p>}>
-          <p>10* Zápis <code>random.choice</code> můžeš použít i na výběr barvy. Uprav předchozí program tak, že do proměnné <code>barva</code> přiřadíš <code>random.choice(['silver', 'gold', 'white'])</code> a tuto proměnnou použiješ při kreslení oválu v parametru <code>fill=barva</code>.</p>
+          <p>Zápis <code>random.choice</code> můžeš použít i na výběr barvy. Uprav předchozí program tak, že do proměnné <code>barva</code> přiřadíš <code>random.choice(['silver', 'gold', 'white'])</code> a tuto proměnnou použiješ při kreslení oválu v parametru <code>fill=barva</code>.</p>
+          <CanvasPreview width={300} height={200} bgColor="#f0f0f0">
+            <Oval x1={55} y1={35} width={40} height={40} fill="gold" stroke="gray" />
+            <Text x={75} y={55} text="20" fontSize={20} fontWeight="bold" />
+
+            <Oval x1={115} y1={25} width={40} height={40} fill="white" stroke="gray" />
+            <Text x={135} y={45} text="1" fontSize={20} fontWeight="bold" />
+
+            <Oval x1={185} y1={45} width={40} height={40} fill="silver" stroke="gray" />
+            <Text x={205} y={65} text="50" fontSize={20} fontWeight="bold" />
+
+            <Oval x1={230} y1={80} width={40} height={40} fill="gold" stroke="gray" />
+            <Text x={250} y={100} text="5" fontSize={20} fontWeight="bold" />
+
+            <Oval x1={95} y1={95} width={40} height={40} fill="silver" stroke="gray" />
+            <Text x={115} y={115} text="10" fontSize={20} fontWeight="bold" />
+
+            <Oval x1={155} y1={105} width={40} height={40} fill="white" stroke="gray" />
+            <Text x={175} y={125} text="2" fontSize={20} fontWeight="bold" />
+
+            <Oval x1={60} y1={140} width={40} height={40} fill="white" stroke="gray" />
+            <Text x={80} y={160} text="50" fontSize={20} fontWeight="bold" />
+
+            <Oval x1={195} y1={145} width={40} height={40} fill="gold" stroke="gray" />
+            <Text x={215} y={165} text="10" fontSize={20} fontWeight="bold" />
+          </CanvasPreview>
         </TaskCard>
 
         <TaskCard number="11" title="" taskId="11" showTeacher={teacherMode} teacherNote={<p>Řešení – pozdravy:<br/><code>import random</code><br/><code>for i in range(10):</code><br/><code>    print(random.choice(['Ahoj', 'Nazdar', 'Servus', 'Čau']))</code><br/><br/>Ostatní podúlohy se řeší obdobně.</p>}>
           <p>Vyzkoušej, jako funguje <code>random.choice</code> – každý z příkazů nech pomocí cyklu vykonat několikrát:</p>
-          <ul className="list-disc pl-5 mt-2 space-y-2 text-sm font-mono text-slate-700">
+          <ul className="list-none pl-2 mt-2 space-y-2 text-sm font-mono text-slate-700">
             <li>a) <code>print(random.choice(['Ahoj', 'Nazdar', 'Servus', 'Čau']))</code></li>
             <li>b) <code>print(random.choice('POMERANČ'))</code></li>
             <li>c) <code>print(random.choice([1 / 2, 1 / 3, 1 / 4, 1 / 5]))</code></li>

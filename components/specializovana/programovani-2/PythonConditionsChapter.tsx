@@ -1,8 +1,8 @@
 'use client';
 import React from 'react';
-import { GraduationCap, GitBranch, Code } from 'lucide-react';
+import { GitBranch, Code } from 'lucide-react';
 import { FsChapterShell } from '@/components/specializovana/operacni-systemy/souborove-systemy/FsShared';
-import { createTaskKit, useTeacherMode, TeacherPinBar, CanvasPreview } from '@/components/ui/TaskKit';
+import { createTaskKit, useTeacherMode, TeacherPinBar, CanvasPreview, Rect } from '@/components/ui/TaskKit';
 import { STORAGE_KEYS } from '@/lib/storageKeys';
 
 const { TaskCard, PythonSnippet } = createTaskKit({
@@ -11,15 +11,28 @@ const { TaskCard, PythonSnippet } = createTaskKit({
   storageKeyFor: id => STORAGE_KEYS.pythonTask('py16', id),
 });
 
-
 interface PythonConditionsChapterProps {
   onBack: () => void;
 }
 
-const Oval = ({ x1, y1, width, height, fill = "transparent", noBorder = false }: { x1: number, y1: number, width: number, height: number, fill?: string, noBorder?: boolean }) => (
-  <div 
-    className={`absolute ${noBorder ? '' : 'border border-black'} rounded-[50%]`} 
-    style={{ left: x1, top: y1, width, height, backgroundColor: fill }} 
+const Oval = ({
+  x1,
+  y1,
+  width,
+  height,
+  fill = 'transparent',
+  stroke = 'black',
+}: {
+  x1: number;
+  y1: number;
+  width: number;
+  height: number;
+  fill?: string;
+  stroke?: string;
+}) => (
+  <div
+    className="absolute rounded-[50%]"
+    style={{ left: x1, top: y1, width, height, backgroundColor: fill, border: `1px solid ${stroke}` }}
   />
 );
 
@@ -29,8 +42,8 @@ const PythonConditionsChapter: React.FC<PythonConditionsChapterProps> = ({ onBac
 
   return (
     <FsChapterShell
-      title="Větvení (if / else)"
-      subtitle="Rozhodování počítače a podmínky (iMyšlení Lekce 16)"
+      title="Větvení"
+      subtitle="Programování v jazyce Python pro střední školy — Lekce 16"
       icon={<GitBranch className="w-8 h-8 text-red-600" />}
       onBack={onBack}
       accentColor="red"
@@ -39,106 +52,479 @@ const PythonConditionsChapter: React.FC<PythonConditionsChapterProps> = ({ onBac
       <TeacherPinBar tone="red" state={teacher} />
 
       <div className="space-y-6 max-w-4xl mx-auto pb-12">
-        <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-2xl mb-8">
-          <h2 className="font-black text-red-900 text-lg mb-2">Instrukce</h2>
-          <p className="text-red-800/80 text-sm sm:text-base">
-            Otevři si Thonny nebo IDLE na levé polovině obrazovky. Dosud tvoje programy dělaly vždy jedno a to samé dokolečka. Odteď ale dostanou inteligenci! Podle nějaké podmínky (třeba jakou ti uživatel zadá teplotu nebo jestli hráč nasbíral dost bodů) se dokážou rozhodnout, jakou cestou se vydají. Naučíme se psát příkazy <code>if</code> a <code>else</code>!
+        <TaskCard
+          number="1"
+          title=""
+          taskId="1"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>import tkinter</code>
+              <br />
+              <code>canvas = tkinter.Canvas()</code>
+              <br />
+              <code>canvas.pack()</code>
+              <br />
+              <br />
+              <code>canvas.create_oval(160, 40, 220, 100, fill='red')</code>
+              <br />
+              <code>canvas.create_oval(160, 100, 220, 160, fill='gold')</code>
+              <br />
+              <code>canvas.create_oval(160, 160, 220, 220, fill='green')</code>
+            </p>
+          }
+        >
+          <p>
+            Napiš program <code>semafor_velky.py</code>, který pomocí barevných kruhů nakreslí semafor se třemi světly jako na obrázku níže:
           </p>
-        </div>
-
-        <TaskCard number="1" title="Opakování: Velký semafor" taskId="1" showTeacher={teacherMode} teacherNote={<p>Úloha jen na ruční poskládání tří elips pod sebe (s červenou, žlutou a zelenou výplní), oboje o průměru třeba 50 pixelů.</p>}>
-          <p>Na rozehřátí nakresli klasický semafor. Vytvoř program <code>semafor_velky.py</code>, který pomocí tří barevných kruhů pod sebou (bez použití cyklů, prostě ručně) nakreslí semafor se třemi světly.</p>
-          <CanvasPreview width={300} height={200}>
-            <Oval x1={150-25} y1={50-25} width={50} height={50} fill="red" />
-            <Oval x1={150-25} y1={100-25} width={50} height={50} fill="gold" />
-            <Oval x1={150-25} y1={150-25} width={50} height={50} fill="green" />
+          <CanvasPreview width={260} height={180} bgColor="#f0f0f0">
+            <Oval x1={110} y1={30} width={40} height={40} fill="red" />
+            <Oval x1={110} y1={70} width={40} height={40} fill="gold" />
+            <Oval x1={110} y1={110} width={40} height={40} fill="green" />
           </CanvasPreview>
         </TaskCard>
 
-        <TaskCard number="2" title="Pravda nebo Lež?" taskId="2" showTeacher={teacherMode} teacherNote={<p>Žáci poprvé objevují, že program umí vyhodnocovat znaky větší/menší jako matematickou pravdu (True/False).</p>}>
-          <p>Než se vrhneme na samotné rozhodování (if), musíš pochopit, jak vlastně počítač přemýšlí o pravdě a lži.</p>
-          <p>Napiš do spodního interaktivního příkazového řádku (tam, kde blikají šipky <code>{">>>"}</code>) tento výraz a stiskni Enter:</p>
-          <PythonSnippet code={`>>> 1 < 2`} />
-          <p>Počítač ta čísla porovná a vyhodí anglické slůvko <code>True</code>, což znamená PRAVDA! Ano, jednička opravdu je menší než dvojka.</p>
-          <p className="font-bold text-red-700">A teď vyzkoušej, co počítač odpoví, když se ho zeptáš na lež. Co vyplivne, když do terminálu zadáš <code>3 {">"} 4</code>?</p>
-        </TaskCard>
-
-        <TaskCard number="3" title="Složitější výroky" taskId="3" showTeacher={teacherMode} teacherNote={<p>Testujeme prioritu operátorů (závorky a násobení se řeší dříve než porovnávání `&lt;`). V (c) se porovnává 9 a 7, takže je to lež.</p>}>
-          <p>Počítač ale dokáže vyhodnocovat úplné matematické šílenosti a vzorce, než se rozhodne, jestli je to True nebo False. Jaké výsledky na tebe vyhodí u těchto čtyř tvrzení?</p>
-          <ul className="list-disc pl-5 mt-2 space-y-3 font-mono bg-slate-50 p-4 rounded-xl text-sm">
-            <li><span className="font-sans font-bold">a)</span> {">>>"} 1 + 2 {">"} 3</li>
-            <li><span className="font-sans font-bold">b)</span> {">>>"} -1 {">"} -2</li>
-            <li><span className="font-sans font-bold">c)</span> {">>>"} (1 + 2) * 3 {"<"} 1 + 2 * 3</li>
-            <li><span className="font-sans font-bold">d)</span> {">>>"} a = 100<br/>{">>>"} a {"<"} 101</li>
-          </ul>
-        </TaskCard>
-
-        <TaskCard number="4" title="Teplo nebo Zima" taskId="4" showTeacher={teacherMode} teacherNote={<p>Základní zavedení if/else struktury. Zásadní je pohlídat, že po slovech <code>if ...:</code> a <code>else:</code> následují dvojtečky, a po odentrování Python automaticky odsadí nový řádek. Tento řádek tvoří tzv. <strong>větev větvení</strong>. Pokud není odsazen, dojde k chybě.</p>}>
-          <p>Teď konečně vytvoříme chytrou aplikaci! Chceme vytvořit program <code>teplo_zima.py</code>, který by nám po svém spuštění vždy sám ohlásil, zda je venku teplo, nebo zima.</p>
-          <p>Bude to fungovat tak, že do proměnné <code>teplota</code> nahoře napevno napíšeš číslo. A pokud je teplota větší než 20, počítač odsekne že je teplo. JINAK řekne že je zima.</p>
-          <PythonSnippet code={`teplota = 25\nprint('Je', teplota, 'stupňů.')\n\nif teplota > 20:\n    print('Dnes je teplo.')\nelse:\n    print('Dnes je zima.')\n\nprint('Správně se obleč.')`} />
-          <p className="font-bold text-red-700">Přepiš to a spusť. Dvojtečky na konci <code>if:</code> a <code>else:</code> jsou extrémně důležité, nezapomeň na ně! Stejně tak odsazení u obou vnořených printů.</p>
-        </TaskCard>
-
-        <TaskCard number="5" title="Testujeme inteligenci" taskId="5" showTeacher={teacherMode} teacherNote={<p>Triviální úprava proměnné teplota zkoumá, jestli žáci pochopili, jak ten program reaguje na různé vstupy (že "skočí" do bloku else, když podmínka nevyjde).</p>}>
-          <p>Změň v tvém hotovém programu <code>teplo_zima.py</code> úvodní hodnotu proměnné z původních 25 na pouhých <code>10</code>. Program znovu spusť.</p>
-          <p>Dokázal se teď program vyhnout větvi "Dnes je teplo" a přeskočil rovnou do bloku "Dnes je zima"?</p>
-        </TaskCard>
-
-        <TaskCard number="6" title="Zimní úprava" taskId="6" showTeacher={teacherMode} teacherNote={<p>Úprava na <code>if teplota &lt; 0</code>. Else vypíše "Rukavice nejsou potřeba".</p>}>
-          <p>Pojďme naučit tvůj program radit s oblečením! Smaž obsah <code>if / else</code> a naprogramuj to znovu podle těchto pravidel:</p>
-          <ul className="list-disc pl-5 mt-2 space-y-2 text-sm">
-            <li>Pokud budou venku <strong>záporné teploty</strong> (tzn. teplota bude menší než nula), program vypíše "Vezmi si rukavice".</li>
-            <li>Jinak (tzn. pro nulu a všechny kladné čísla) program vypíše "Rukavice nejsou potřeba".</li>
-          </ul>
-          <p className="mt-2 text-red-700 font-bold">Otestuj to s čísly 10, -5 a 0. Opravdu to doporučilo rukavice jenom u té -5?</p>
-        </TaskCard>
-
-        <TaskCard number="7" title="Pošta a zmrzlinárna" taskId="7" showTeacher={teacherMode} teacherNote={<p>Obě úlohy jsou další variací na jednoduchý <code>if/else</code> pro peněžní výpočty. U zmrzliny navíc výsledek vyžaduje i matematiku s proměnnou (<code>pocet * 20</code> a <code>pocet * 25</code>).</p>}>
-          <p>Dva rychlé programátorské úkoly pro tebe! Vyber si aspoň jeden z nich a naprogramuj to.</p>
-          <p className="font-bold mt-4 mb-1">Úkol A) Česká pošta</p>
-          <p className="text-sm">Vytvoř <code>cena_dopisu.py</code>, který zjistí cenu dopisu z jeho hmotnosti. Na začátku přiřaď např. <code>hmotnost = 100</code>. Napiš podmínku, že pokud je dopis těžší než 50 gramů, vypíše se "Zaplatíš 55 korun", ale JINAK se vypíše "Zaplatíš 47 korun".</p>
-          
-          <p className="font-bold mt-4 mb-1">Úkol B) Množstevní sleva</p>
-          <p className="text-sm">Vytvoř <code>zmrzlina.py</code>. Jeden kopeček stojí 25 korun. Zmrzlinář ale láká na slevu: kdo si dá víc než 4 kopečky, bude mít každý z nich jen za 20 korun! Zkus naprogramovat <code>if/else</code> systém, do kterého dáš proměnnou počtu kopečků (např. <code>pocet = 5</code>) a ono to přes <code>pocet * 20</code> (nebo <code>pocet * 25</code> ve větvi else) vypočítá konečnou cenu k placení!</p>
-        </TaskCard>
-
-        <TaskCard number="8" title="Chytrý semafor" taskId="8" showTeacher={teacherMode} teacherNote={<p>Úloha kombinuje podmínky a grafiku! Do <code>if</code> bloku se dá kreslení červeného kola, do <code>else</code> zeleného.</p>}>
-          <p>Nyní přidáme trochu inteligence i do plátna s grafikou! Vrať se ke svému starému programu se semaforem, ten všechno jen nudně tiskl přes sebe.</p>
-          <p>Přidej nahoru proměnnou <code>cas = 5</code> (představuje 5. sekundu na světelné křižovatce). Následně vymaž ty své tři příkazy s kreslením elips a nahraď to chytrou podmínkou <code>if / else</code>.</p>
-          <p><strong>Nová pravidla semaforu:</strong></p>
-          <ul className="list-disc pl-5 mt-2 space-y-1 text-sm">
-            <li>Když je čas na semaforu MENŠÍ než 30 vteřin, nakreslí se uprostřed plátna POUZE červený kruh.</li>
-            <li>Jinak (tzn. pokud je 30 a více) se na plátně dole nakreslí POUZE kruh zelený! (Pro teď se smíříme se semaforem beze žluté).</li>
-          </ul>
-        </TaskCard>
-
-        <TaskCard number="9" title="Zhasnutá světla" taskId="9" showTeacher={teacherMode} teacherNote={<p>A tohle je mistrovská kombinace. Nahoře se přes sebe normálně bezpodmínečně vytečkují tři tmavě šedé kruhy (jakožto "prázdná nesvítící světla"). Teprve pod to se zařadí IF s červeným světlem a ELSE se zeleným, čímž to barevné nažhavené světlo šikovně zakryje to zhasnuté, zatímco zbytek zůstane tmavý.</p>}>
-          <p>Náš chytrý semafor ale vypadá spíše jako divné vznášející se kolečko ve vesmíru, místo aby na něm byla vidět i ta prázdná, zhasnutá nesvítící sklíčka.</p>
-          <p>Než se program dostane ke tvé chytré <code>if/else</code> rozbočce s rozsvěcováním těch správných barev, nakresli úplně nahoře prostě natvrdo přes sebe všechna ta 3 sklíčka, ale vyplň je barvou <code>'gray'</code> (šedá). Když pak dole počítač spustí tvůj IF a rozhodne se rožnout třeba červenou, prostě ho tím přemaluje přes ten dříve nakreslený šedý, zatímco zelený vespod zůstane zhasnutý šedivý!</p>
-          <CanvasPreview width={300} height={200}>
-            <Oval x1={150-25} y1={40-25} width={50} height={50} fill="red" />
-            <Oval x1={150-25} y1={100-25} width={50} height={50} fill="gray" />
-            <Oval x1={150-25} y1={160-25} width={50} height={50} fill="gray" />
-          </CanvasPreview>
-        </TaskCard>
-
-        <TaskCard number="10*" title="Obdélníkový souboj" taskId="10" showTeacher={teacherMode} teacherNote={<p>Pokud a=50, b=100 a my to chceme naležato, tak `width` musí být to větší číslo z nich, a `height` to menší. O to se tady musí podmínkou postarat (když a &gt; b pak a je šířka... atd.).</p>}>
-          <p className="flex items-center gap-2 font-bold text-red-600 mb-2">
-            <GraduationCap className="w-5 h-5" /> Výzkumný úkol pro experty
+        <TaskCard
+          number="2*"
+          title=""
+          taskId="2"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>import random</code>
+              <br />
+              <code>for i in range(10):</code>
+              <br />
+              <code>    print(random.choice(['Dobré ráno', 'Dobrý den', 'Dobrý večer', 'Dobrou noc']))</code>
+            </p>
+          }
+        >
+          <p>
+            Napiš program <code>nahodny_pozdrav.py</code>, který pomocí příkazu <code>random.choice([...])</code> vypíše jeden z následujících pozdravů: <code>Dobré ráno</code>, <code>Dobrý den</code>, <code>Dobrý večer</code>, <code>Dobrou noc</code>. Použij cyklus, aby se vypsalo 10 pozdravů. Například:
           </p>
-          <p>Máme krabici s nějakými uloženými velikostmi stran (např. do proměnných vložíš <code>a = 50</code>, <code>b = 100</code>). Chceme tu krabici ale položit na zem vždycky tou její delší stranou a nakreslit ji jako červený obdélník naležato.</p>
-          <p>Vytvoř program <code>krabice.py</code>, který vždy dokáže správně rozhodnout, jak má ten obdélník do plátna zapsat tak, aby to delší číslo (ať už je uloženo v ačku nebo béčku) sloužilo pro určení šířky na zemi, a to menší číslo udávalo výšku krabice.</p>
+          <div className="font-mono bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm whitespace-pre mt-3">
+            {`Dobrou noc\nDobrý den\nDobrou noc\nDobrý večer\nDobrou noc\nDobrou noc\nDobré ráno\nDobrou noc\nDobrý večer\nDobrou noc`}
+          </div>
         </TaskCard>
 
-        <TaskCard number="11*" title="Nepřekrývající se kruhy" taskId="11" showTeacher={teacherMode} teacherNote={<p>Další skvělý expertní úkol. Pokud totiž velký kruh nakreslíš později, tak ten malý kruh překryje a z plátna ho nevratně zamaže a vyzmizíkuje. Žáci tedy musí napsat <code>if r1 &lt; r2</code> a podle toho rozvrhnout i to <strong>pořadí kreslení obou elips v kódu</strong>, aby ten obří kruh šel do plátna zapsat a vymalovat vždycky jako první (aby sloužil jako ten spodní pozadí) a ten menší přes něj jako druhý.</p>}>
-          <p className="flex items-center gap-2 font-bold text-red-600 mb-2">
-            <GraduationCap className="w-5 h-5" /> Výzkumný úkol pro experty
+        <TaskCard
+          number="3"
+          title=""
+          taskId="3"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Pro <code>3 &gt; 4</code> počítač vypíše <code>False</code> (nepravda). Žáci se poprvé setkávají s pravdivostními hodnotami <code>True</code> a <code>False</code>.
+            </p>
+          }
+        >
+          <p>Počítač dokáže porovnávat čísla. Napiš do příkazového řádku:</p>
+          <div className="flex flex-wrap items-center gap-3 font-mono bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm my-3">
+            <code>{`>>> 1 < 2`}</code>
+            <span className="font-sans text-slate-600">
+              a potvrď klávesou <em>Enter</em>
+            </span>
+          </div>
+          <p>Počítač čísla porovná a vypíše:</p>
+          <div className="flex flex-wrap items-center gap-3 font-mono bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm my-3">
+            <code>True</code>
+            <span className="font-sans text-slate-600">
+              ... počítač nám odpověděl, že je pravda, že <code>1</code> je menší než <code>2</code>
+            </span>
+          </div>
+          <p>
+            Víme, že <code>3</code> není větší než <code>4</code>. Vyzkoušej, co počítač vypíše, když do příkazového řádku zadáš:
           </p>
-          <p>Zkus vymyslet program <code>kruhy_nad_sebou.py</code>. Nadefinuješ si dva rozdílné poloměry, třeba <code>r1 = 30</code>, <code>r2 = 20</code> (nebo i naopak, aby to byla sranda a program se s tím musel poprat).</p>
-          <p>A ty chceš, aby program tyhle dvě modré kružnice položil na plátně na sebe (na střed). Jistě si ale pamatuješ ten trapas s tím, když počítač vymaluje obrovský kruh přes ten menší – prostě mu ho smaže! Vymysli tedy if a else tak, aby to ten kruh s VĚTŠÍM POLOMĚREM nakreslilo a vymalovalo jako úplně první z obou.</p>
+          <div className="font-mono bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm mt-3">
+            <code>{`>>> 3 > 4`}</code>
+          </div>
         </TaskCard>
 
+        <TaskCard
+          number="4"
+          title=""
+          taskId="4"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Výsledky: a) <code>False</code> (3 není větší než 3), b) <code>True</code> (-1 je větší než -2), c) <code>False</code> (9 &lt; 7 je nepravda), d) <code>True</code> (100 &lt; 101).
+            </p>
+          }
+        >
+          <p>Můžeš porovnávat i složitější výrazy. Jaké výsledky počítač vypíše, když zadáš:</p>
+          <ul className="list-none pl-2 mt-3 space-y-2 font-mono bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700">
+            <li>a) {`>>> 1 + 2 > 3`}</li>
+            <li>b) {`>>> -1 > -2`}</li>
+            <li>c) {`>>> (1 + 2) * 3 < 1 + 2 * 3`}</li>
+            <li>
+              d) {`>>> a = 100`}
+              <br />
+              <span className="pl-5">{`>>> a < 101`}</span>
+            </li>
+          </ul>
+        </TaskCard>
+
+        <TaskCard
+          number="5"
+          title=""
+          taskId="5"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Základní zavedení příkazu <code>if ... else ...</code>. Důležité je upozornit na dvojtečky za podmínkou i za <code>else</code> a na odsazení příkazů uvnitř větví o 4 mezery.
+            </p>
+          }
+        >
+          <p>
+            Chceme vytvořit program <code>teplo_zima.py</code>, který by nám řekl, zda je venku teplo nebo zima. Mohlo by to fungovat tak, že do proměnné <code>teplota</code> přiřadíme číslo. Potom by počítač pro teplotu větší než 20 stupňů vypsal, že je teplo. Jinak by nám řekl, že je zima. Takto to naprogramuješ:
+          </p>
+          <PythonSnippet
+            code={`teplota = 25\nprint('Je', teplota, 'stupňů.')\nif teplota > 20:\n    print('Dnes je teplo.')\nelse:\n    print('Dnes je zima.')\nprint('Správně se obleč.')`}
+          />
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-slate-700 space-y-1 my-3">
+            <p>
+              • Dvojtečky za <code>if teplota &gt; 20:</code> a <code>else:</code> jsou velmi důležité.
+            </p>
+            <p>
+              • Příkazy <code>print</code> nech odsazené od kraje (Python tam automaticky vložil 4 mezery).
+            </p>
+          </div>
+          <p>Jestli jsi program napsal správně, po jeho spuštění uvidíš:</p>
+          <div className="font-mono bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm whitespace-pre mt-2">
+            {`Je 25 stupňů.\nDnes je teplo.\nSprávně se obleč.`}
+          </div>
+        </TaskCard>
+
+        <TaskCard
+          number="6"
+          title=""
+          taskId="6"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Po změně na <code>teplota = 10</code> se vypíše: <code>Je 10 stupňů.</code> / <code>Dnes je zima.</code> / <code>Správně se obleč.</code>
+            </p>
+          }
+        >
+          <p>
+            Změň v programu <code>teplo_zima.py</code> hodnotu proměnné <code>teplota</code> z <code className="bg-yellow-200 px-1 rounded">25</code> na <code>10</code>. Program spusť. Co se vypíše?
+          </p>
+          <p className="mt-4 font-semibold text-slate-800">Jak program funguje?</p>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 my-3 space-y-2 text-sm">
+            <p>
+              <code className="text-blue-700">if ... else ...</code> je nový příkaz pro <span className="text-blue-700 font-semibold">větvení</span> programu
+            </p>
+            <p>
+              <code>teplota &gt; 20</code> — <span className="text-emerald-700 font-semibold">podmínka</span>, podle které se počítač rozhodne, kterou větev dále vykoná
+            </p>
+          </div>
+          <PythonSnippet
+            code={`teplota = 10\nprint('Je', teplota, 'stupňů.')\nif teplota > 20:\n    print('Dnes je teplo.')     # větev if\nelse:\n    print('Dnes je zima.')      # větev else\nprint('Správně se obleč.')`}
+          />
+          <p className="mt-3">
+            Když počítač uvidí příkaz <code>if ... else ...</code>, nejdříve vyhodnotí <span className="text-emerald-700 font-semibold">podmínku</span>. Když je podmínka splněná, vykoná se příkaz ve větvi <code className="text-blue-700">if</code>, jinak se vykoná příkaz ve větvi <code className="text-blue-700">else</code>.
+          </p>
+        </TaskCard>
+
+        <TaskCard
+          number="7"
+          title=""
+          taskId="7"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>teplota = -3</code>
+              <br />
+              <code>print('Je', teplota, 'stupňů.')</code>
+              <br />
+              <code>if teplota &lt; 0:</code>
+              <br />
+              <code>    print('Vezmi si rukavice')</code>
+              <br />
+              <code>else:</code>
+              <br />
+              <code>    print('Rukavice nejsou potřeba.')</code>
+              <br />
+              <br />
+              Pro <code>0</code> podmínka <code>teplota &lt; 0</code> neplatí, vypíše se tedy <code>Rukavice nejsou potřeba.</code>
+            </p>
+          }
+        >
+          <p>
+            Uprav program <code>teplo_zima.py</code> tak, aby pro:
+          </p>
+          <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-slate-600">
+            <li>
+              záporné teploty vypsal <code>Vezmi si rukavice</code>,
+            </li>
+            <li>
+              jinak vypsal <code>Rukavice nejsou potřeba.</code>
+            </li>
+          </ul>
+          <p className="mt-4">
+            Ověř, že program funguje správně pro kladné i záporné hodnoty. Co tvůj program vypíše pro <code>0</code>?
+          </p>
+        </TaskCard>
+
+        <TaskCard
+          number="8"
+          title=""
+          taskId="8"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>hmotnost = 100</code>
+              <br />
+              <code>if hmotnost &gt; 50:</code>
+              <br />
+              <code>    print('Zaplatíš 55 korun')</code>
+              <br />
+              <code>else:</code>
+              <br />
+              <code>    print('Zaplatíš 47 korun.')</code>
+              <br />
+              <br />
+              Pro 30 → 47 Kč, pro 50 → 47 Kč (není větší než 50), pro 100 → 55 Kč.
+            </p>
+          }
+        >
+          <p>
+            Chceme poslat doporučený dopis. Vytvoř program <code>cena_dopisu.py</code>, který ti poradí s cenou dopisu. Na začátku programu přiřaď do proměnné <code>hmotnost</code> číslo s hmotností tvého dopisu. Použij příkaz pro větvení programu, aby pro dopis s hmotností:
+          </p>
+          <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-slate-600">
+            <li>
+              větší než <code>50</code> vypsal <code>Zaplatíš 55 korun</code>,
+            </li>
+            <li>
+              jinak vypsal <code>Zaplatíš 47 korun.</code>
+            </li>
+          </ul>
+          <p className="mt-4">
+            Ověř, že program počítá správně cenu dopisu pro hmotnosti: <code>30</code>, <code>50</code> a <code>100</code>.
+          </p>
+        </TaskCard>
+
+        <TaskCard
+          number="9"
+          title=""
+          taskId="9"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>pocet = 5</code>
+              <br />
+              <code>print('Za', pocet, 'kopečků zmrzliny zaplatíš:')</code>
+              <br />
+              <code>if pocet &gt; 4:</code>
+              <br />
+              <code>    print(pocet * 20, 'korun.')</code>
+              <br />
+              <code>else:</code>
+              <br />
+              <code>    print(pocet * 25, 'korun.')</code>
+              <br />
+              <br />
+              Pro 4 → 100 korun, pro 5 → 100 korun, pro 6 → 120 korun.
+            </p>
+          }
+        >
+          <p>
+            Jdeme na zmrzlinu. Cena za jeden kopeček zmrzliny je 25 korun. Zmrzlinář však nabízí slevu: když vezmeme víc než 4 kopečky, cena za každý kopeček bude 20 korun. Vytvoř program <code>zmrzlina.py</code>, ve kterém na začátku přiřadíš do proměnné <code>pocet</code> počet kopečků a on vypíše výslednou cenu. Například:
+          </p>
+          <div className="font-mono bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm whitespace-pre mt-3">
+            {`Za 5 kopečků zmrzliny zaplatíš:\n100 korun.`}
+          </div>
+          <p className="mt-4">
+            Ověř, že program správně počítá cenu zmrzliny pro <code>4</code>, <code>5</code> a <code>6</code> kopečků.
+          </p>
+        </TaskCard>
+
+        <TaskCard
+          number="10"
+          title=""
+          taskId="10"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>import tkinter</code>
+              <br />
+              <code>canvas = tkinter.Canvas()</code>
+              <br />
+              <code>canvas.pack()</code>
+              <br />
+              <br />
+              <code>cas = 5</code>
+              <br />
+              <code>if cas &lt; 30:</code>
+              <br />
+              <code>    canvas.create_oval(160, 40, 220, 100, fill='red')</code>
+              <br />
+              <code>else:</code>
+              <br />
+              <code>    canvas.create_oval(160, 160, 220, 220, fill='green')</code>
+            </p>
+          }
+        >
+          <p>
+            V 1. úloze jsi vytvářel program <code>semafor_velky.py</code>, který kreslil semafor. Nyní bychom chtěli vylepšit tento program tak, že na semaforu bude svítit buď jen červené, nebo jen zelené světlo. Do proměnné <code>cas</code> přiřaď počet sekund. Když je toto číslo menší než <code>30</code>, nakreslí se červené světlo, jinak se nakreslí zelené světlo.
+          </p>
+          <div className="flex flex-wrap justify-around items-center gap-6 mt-4">
+            <div className="text-center">
+              <CanvasPreview width={220} height={160} bgColor="#f0f0f0">
+                <Oval x1={92} y1={26} width={36} height={36} fill="red" />
+              </CanvasPreview>
+              <div className="font-mono text-sm mt-2">pro cas = 5</div>
+            </div>
+            <div className="text-center">
+              <CanvasPreview width={220} height={160} bgColor="#f0f0f0">
+                <Oval x1={92} y1={98} width={36} height={36} fill="green" />
+              </CanvasPreview>
+              <div className="font-mono text-sm mt-2">pro cas = 50</div>
+            </div>
+          </div>
+          <p className="mt-4">
+            Ověř, že tvůj program kreslí správné světlo pro časy <code>5</code>, <code>30</code> i <code>50</code> sekund.
+          </p>
+        </TaskCard>
+
+        <TaskCard
+          number="11"
+          title=""
+          taskId="11"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení: Před <code>if</code> se nakreslí všechny tři prázdné kružnice bez výplně (obrys nesvítících světel) a poté se v příkazu <code>if ... else ...</code> překreslí příslušný kruh červenou nebo zelenou barvou.
+            </p>
+          }
+        >
+          <p>
+            Vylepši program <code>semafor_velky.py</code> tak, aby byla vidět i nesvítící světla podobně jako na obrázcích níže:
+          </p>
+          <div className="flex flex-wrap justify-around items-center gap-6 mt-4">
+            <CanvasPreview width={220} height={160} bgColor="#f0f0f0">
+              <Oval x1={92} y1={26} width={36} height={36} fill="red" />
+              <Oval x1={92} y1={62} width={36} height={36} fill="transparent" />
+              <Oval x1={92} y1={98} width={36} height={36} fill="transparent" />
+            </CanvasPreview>
+            <CanvasPreview width={220} height={160} bgColor="#f0f0f0">
+              <Oval x1={92} y1={26} width={36} height={36} fill="transparent" />
+              <Oval x1={92} y1={62} width={36} height={36} fill="transparent" />
+              <Oval x1={92} y1={98} width={36} height={36} fill="green" />
+            </CanvasPreview>
+          </div>
+        </TaskCard>
+
+        <TaskCard
+          number="12"
+          title=""
+          taskId="12"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>import tkinter</code>
+              <br />
+              <code>canvas = tkinter.Canvas()</code>
+              <br />
+              <code>canvas.pack()</code>
+              <br />
+              <br />
+              <code>a = 50</code>
+              <br />
+              <code>b = 100</code>
+              <br />
+              <code>if a &gt; b:</code>
+              <br />
+              <code>    canvas.create_rectangle(100, 260 - b, 100 + a, 260, fill='red')</code>
+              <br />
+              <code>else:</code>
+              <br />
+              <code>    canvas.create_rectangle(100, 260 - a, 100 + b, 260, fill='red')</code>
+            </p>
+          }
+        >
+          <p>
+            Máme krabici ve tvaru obdélníku s délkami stran, které jsou uložené v proměnných <code>a</code>, <code>b</code>. Krabici chceme položit vždy naležato. Vytvoř program <code>krabice.py</code>, ve kterém na začátku přiřadíš do proměnných <code>a</code>, <code>b</code> rozměry krabice. Program nakreslí krabici tak, aby <strong>vždy</strong> ležela delší stranou na zemi (příklady jsou na obrázcích níže).
+          </p>
+          <div className="flex flex-wrap justify-around items-center gap-6 mt-4">
+            <div className="text-center">
+              <CanvasPreview width={220} height={150} bgColor="#f0f0f0">
+                <Rect x1={55} y1={115} width={70} height={35} fill="red" />
+              </CanvasPreview>
+              <div className="font-mono text-sm mt-2">a = 50, b = 100</div>
+            </div>
+            <div className="text-center">
+              <CanvasPreview width={220} height={150} bgColor="#f0f0f0">
+                <Rect x1={55} y1={101} width={140} height={49} fill="red" />
+              </CanvasPreview>
+              <div className="font-mono text-sm mt-2">a = 200, b = 70</div>
+            </div>
+          </div>
+          <p className="mt-4">
+            Ověř, že program funguje správně pro různé kombinace hodnot proměnných <code>a</code>, <code>b</code>.
+          </p>
+        </TaskCard>
+
+        <TaskCard
+          number="13*"
+          title=""
+          taskId="13"
+          showTeacher={teacherMode}
+          teacherNote={
+            <p>
+              Řešení:
+              <br />
+              <code>import tkinter</code>
+              <br />
+              <code>canvas = tkinter.Canvas()</code>
+              <br />
+              <code>canvas.pack()</code>
+              <br />
+              <br />
+              <code>r1 = 30</code>
+              <br />
+              <code>r2 = 20</code>
+              <br />
+              <code>if r1 &gt; r2:</code>
+              <br />
+              <code>    canvas.create_oval(200 - r1, 200 - 2 * r1, 200 + r1, 200, fill='blue')</code>
+              <br />
+              <code>    canvas.create_oval(200 - r2, 200 - 2 * r1 - 2 * r2, 200 + r2, 200 - 2 * r1, fill='blue')</code>
+              <br />
+              <code>else:</code>
+              <br />
+              <code>    canvas.create_oval(200 - r2, 200 - 2 * r2, 200 + r2, 200, fill='blue')</code>
+              <br />
+              <code>    canvas.create_oval(200 - r1, 200 - 2 * r2 - 2 * r1, 200 + r1, 200 - 2 * r2, fill='blue')</code>
+            </p>
+          }
+        >
+          <p>
+            Vytvoř nový program <code>kruhy_nad_sebou.py</code>, který bude kreslit nad sebe dva kruhy. Do proměnných <code>r1</code>, <code>r2</code> přiřaď poloměry kruhů. Napiš kód programu, který nakreslí oba dva kruhy tak, aby menší kruh ležel <strong>vždy</strong> na větším podobně jako na obrázku níže.
+          </p>
+          <div className="text-center mt-4">
+            <CanvasPreview width={220} height={150} bgColor="#f0f0f0">
+              <Oval x1={94} y1={35} width={32} height={32} fill="blue" />
+              <Oval x1={86} y1={67} width={48} height={48} fill="blue" />
+            </CanvasPreview>
+            <div className="font-mono text-sm mt-2">r1 = 30, r2 = 20</div>
+          </div>
+          <p className="mt-4">Ověř, že program funguje správně pro různé kombinace poloměrů.</p>
+        </TaskCard>
       </div>
     </FsChapterShell>
   );

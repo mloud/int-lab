@@ -30,7 +30,7 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
   return (
     <FsChapterShell
       title="Větvení a konstrukce"
-      subtitle="Lekce 17"
+      subtitle="Programování v jazyce Python pro střední školy — Lekce 17"
       icon={<GitMerge className="w-8 h-8 text-yellow-600" />}
       onBack={onBack}
       accentColor="yellow"
@@ -69,7 +69,7 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
         </TaskCard>
 
         <TaskCard number="4" title="" taskId="4" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>megabajty = 6</code><br/><code>if megabajty &lt; 10:</code><br/><code>    cena = megabajty * 2</code><br/><code>else:</code><br/><code>    cena = 20</code><br/><code>print('Zaplatíš', cena, 'korun.')</code></p>}>
-          <p>Mobilní operátor Vegafon počítá platby za přenesená data podle následujících pravidel:</p>
+          <p>Mobilní operátor <em>Vegafon</em> počítá platby za přenesená data podle následujících pravidel:</p>
           <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-slate-600">
             <li>když za den přeneseš méně než 10 megabajtů dat, zaplatíš za každý megabajt 2 koruny,</li>
             <li>jinak zaplatíš za celý den 20 korun.</li>
@@ -88,7 +88,7 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
         </TaskCard>
 
         <TaskCard number="5" title="" taskId="5" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>megabajty = 20</code><br/><code>if megabajty &lt; 10:</code><br/><code>    cena = megabajty * 1</code><br/><code>else:</code><br/><code>    cena = 10 + (megabajty - 10) * 3</code><br/><code>print('Zaplatíš', cena, 'korun.')</code></p>}>
-          <p>Mobilní operátor Zodrafon počítá platby za přenesená data podle odlišných pravidel:</p>
+          <p>Mobilní operátor <em>Zodrafon</em> počítá platby za přenesená data podle odlišných pravidel:</p>
           <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-slate-600">
             <li>když za den přeneseš méně než 10 megabajtů, zaplatíš za každý megabajt 1 korunu,</li>
             <li>jinak zaplatíš 10 korun a k tomu za každý megabajt nad limit 10 megabajtů 3 koruny.</li>
@@ -140,9 +140,10 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
               <div className="font-mono text-sm mt-2">pro cas = 14</div>
             </div>
           </div>
-          <p className="mt-4 font-bold text-slate-800">Návod, jak to udělat:</p>
-          <p className="mt-2 text-sm text-slate-600">Stačí, když do každé větve přidáš příkaz na kreslení velkého obdélníku, který překryje celou grafickou plochu:</p>
+          <p className="mt-4">Návod, jak to udělat:</p>
+          <p className="mt-2">Stačí, když do každé větve přidáš příkaz na kreslení velkého obdélníku, který překryje celou grafickou plochu:</p>
           <PythonSnippet code={`if ..............................:\n    canvas.create_rectangle(.............................., fill='navy')\n    canvas.create_oval(.............................., fill='white')\nelse:\n    canvas.create_rectangle(.............................., fill='cyan')\n    canvas.create_oval(.............................., fill='yellow')`} />
+          <p className="mt-2 text-sm text-slate-600">Příkazy, které tvoří tělo větví <code>if</code> i <code>else</code>, nech odsazené od kraje (Python tam automaticky vložil 4 mezery).</p>
         </TaskCard>
 
         <TaskCard number="8" title="" taskId="8" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>import tkinter</code><br/><code>canvas = tkinter.Canvas()</code><br/><code>canvas.pack()</code><br/><br/><code>cas = 14</code><br/><code>x = 200</code><br/><code>y = 150</code><br/><code>if cas &lt; 8:</code><br/><code>    canvas.create_rectangle(0, 0, 400, 300, fill='navy')</code><br/><code>    canvas.create_oval(x - 50, y - 50, x + 50, y + 50, fill='white')</code><br/><code>else:</code><br/><code>    canvas.create_rectangle(0, 0, 400, 300, fill='cyan')</code><br/><code>    canvas.create_oval(x - 50, y - 50, x + 50, y + 50, fill='yellow')</code><br/><code>canvas.create_rectangle(0, 180, 400, 300, fill='green')</code></p>}>
@@ -173,7 +174,17 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
             <li><code>y</code> z rozsahu 100, 200</li>
             <li><code>cas</code> z rozsahu 0, 16</li>
           </ul>
-          <p className="mt-4">Program několikrát spusť a sleduj, zda se krajinky vytváří dle tvého očekávání.</p>
+          <p className="mt-4">Program několikrát spusť a sleduj, zda se krajinky vytváří dle tvého očekávání:</p>
+          <div className="flex flex-wrap justify-around items-center gap-6 mt-4">
+            <CanvasPreview width={200} height={150} bgColor="navy">
+              <Oval x1={105} y1={72} width={52} height={52} fill="white" stroke="transparent" />
+              <Rect x1={0} y1={102} width={200} height={48} fill="green" stroke="transparent" />
+            </CanvasPreview>
+            <CanvasPreview width={200} height={150} bgColor="cyan">
+              <Oval x1={110} y1={80} width={52} height={52} fill="yellow" stroke="black" />
+              <Rect x1={0} y1={102} width={200} height={48} fill="green" stroke="transparent" />
+            </CanvasPreview>
+          </div>
         </TaskCard>
 
         <TaskCard number="10" title="" taskId="10" showTeacher={teacherMode} teacherNote={<p>Oba programy (s dvěma cykly vs. jeden cyklus + if) vypisují to samé, jen druhý používá vnořené větvení.</p>}>
@@ -182,7 +193,11 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
           <p>Diskutuj se spolužákem, co konkrétně program vypíše. Poté program spusť v Pythonu a zkontroluj, zda byla Tvá domněnka správná.</p>
           <p className="mt-4">Předchozí program se dá zapsat i takto, jen pomocí jediného cyklu:</p>
           <PythonSnippet code={`for i in range(14):\n    if i < 8:\n        print(i, 'ještě spím')\n    else:\n        print(i, 'jsem ve škole')`} />
-          <p>Tělo cyklu <code>for</code> obsahuje jeden vnořený příkaz větvení <code>if else</code>. Vyzkoušej, jak funguje tato verze.</p>
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-slate-700 space-y-1 my-3">
+            <p>• <code>if ... else ...</code> tvoří tělo cyklu – je potřeba jej odsadit od kraje.</p>
+            <p>• Příkazy <code>print(...)</code> uvnitř větví je potřeba odsadit od kraje ještě více.</p>
+          </div>
+          <p>Tělo cyklu <code>for</code> obsahuje jeden <span className="text-blue-700 font-semibold">vnořený</span> příkaz větvení <code>if else</code>. Vyzkoušej, jak funguje tato verze.</p>
         </TaskCard>
 
         <TaskCard number="11" title="" taskId="11" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>for i in range(10):</code><br/><code>    if i &lt; 5:</code><br/><code>        print('Mám', i * 10, 'korun, jsem chudý')</code><br/><code>    else:</code><br/><code>        print('Mám', i * 10, 'korun, jsem bohatý')</code></p>}>
@@ -211,7 +226,7 @@ Mám 90 korun, jsem bohatý
 36 je větší nebo rovno 30<br/>
 ...
           </div>
-          <p className="mt-4 font-bold">Co tvůj program zjistil? Pro která n onen vztah platí?</p>
+          <p className="mt-4">Co tvůj program zjistil? Pro která <code>n</code> onen vztah platí?</p>
         </TaskCard>
 
         <TaskCard number="13" title="" taskId="13" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>import tkinter</code><br/><code>canvas = tkinter.Canvas()</code><br/><code>canvas.pack()</code><br/><br/><code>x = 20</code><br/><code>for i in range(15):</code><br/><code>    if i &lt; 8:</code><br/><code>        canvas.create_oval(x, 100, x + 20, 120, fill='red')</code><br/><code>    else:</code><br/><code>        canvas.create_oval(x, 100, x + 20, 120, fill='blue')</code><br/><code>    x = x + 20</code></p>}>
@@ -224,27 +239,27 @@ Mám 90 korun, jsem bohatý
         </TaskCard>
 
         <TaskCard number="14*" title="" taskId="14" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>import tkinter</code><br/><code>import random</code><br/><code>canvas = tkinter.Canvas()</code><br/><code>canvas.pack()</code><br/><br/><code>x = 20</code><br/><code>for i in range(15):</code><br/><code>    if i &lt; 8:</code><br/><code>        barva = random.choice(['red', 'yellow'])</code><br/><code>        canvas.create_oval(x, 100, x + 20, 120, fill=barva)</code><br/><code>    else:</code><br/><code>        barva = random.choice(['blue', 'green'])</code><br/><code>        canvas.create_oval(x, 100, x + 20, 120, fill=barva)</code><br/><code>    x = x + 20</code></p>}>
-          <p>14* Uprav předchozí program tak, aby se prvních 8 korálků barvilo náhodně pomocí</p>
+          <p>Uprav předchozí program tak, aby se prvních 8 korálků barvilo náhodně pomocí</p>
           <PythonSnippet code={`random.choice(['red', 'yellow'])`} />
           <p>a zbylých 7 pomocí</p>
-          <PythonSnippet code={`random.choice(['blue', 'green'])`} />
+          <PythonSnippet code={`random.choice(['blue', 'green']).`} />
           <p className="mt-4">Výsledek může vypadat například jako na následujícím obrázku:</p>
           <CanvasPreview width={360} height={100} bgColor="#f0f0f0">
-            {Array.from({ length: 15 }).map((_, i) => (
-              <Oval 
-                key={i} 
-                x1={i * 20 + 30} 
-                y1={40} 
-                width={20} 
-                height={20} 
-                fill={i < 8 ? (Math.random() > 0.5 ? "red" : "yellow") : (Math.random() > 0.5 ? "blue" : "green")} 
+            {(['yellow', 'red', 'red', 'red', 'red', 'yellow', 'yellow', 'yellow', 'blue', 'blue', 'green', 'green', 'green', 'blue', 'blue'] as const).map((color, i) => (
+              <Oval
+                key={i}
+                x1={i * 20 + 30}
+                y1={40}
+                width={20}
+                height={20}
+                fill={color}
               />
             ))}
           </CanvasPreview>
         </TaskCard>
 
         <TaskCard number="15*" title="" taskId="15" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>import tkinter</code><br/><code>import random</code><br/><code>canvas = tkinter.Canvas()</code><br/><code>canvas.pack()</code><br/><br/><code>def koralek():</code><br/><code>    x = random.randint(10, 390)</code><br/><code>    y = random.randint(10, 290)</code><br/><code>    if x &lt; 200:</code><br/><code>        barva = random.choice(['red', 'yellow'])</code><br/><code>    else:</code><br/><code>        barva = random.choice(['blue', 'green'])</code><br/><code>    canvas.create_oval(x - 10, y - 10, x + 10, y + 10, fill=barva)</code><br/><br/><code>for i in range(100):</code><br/><code>    koralek()</code></p>}>
-          <p>15* Vytvoř nový program <code>rozsypane_koralky.py</code> a v něm definuj podprogram <code>koralek</code>. V tomto podprogramu vygeneruj náhodné pozice <code>x</code>, <code>y</code> pro střed korálku. Program potom podle x-ové souřadnice nakreslí:</p>
+          <p>Vytvoř nový program <code>rozsypane_koralky.py</code> a v něm definuj podprogram <code>koralek</code>. V tomto podprogramu vygeneruj náhodné pozice <code>x</code>, <code>y</code> pro střed korálku. Program potom podle x-ové souřadnice nakreslí:</p>
           <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-slate-600">
             <li>červený nebo žlutý korálek, pokud je <code>x &lt; 200</code>;</li>
             <li>modrý nebo zelený korálek pro ostatní čísla.</li>
@@ -253,12 +268,12 @@ Mám 90 korun, jsem bohatý
           <p>Když zavoláš podprogram <code>koralek</code> v cyklu stokrát, můžeš dostat například takovýto obrázek:</p>
           <CanvasPreview width={300} height={200} bgColor="#f0f0f0">
             {Array.from({ length: 100 }).map((_, i) => {
-              const x = Math.floor(Math.random() * 280) + 10;
-              const y = Math.floor(Math.random() * 180) + 10;
+              const x = ((i * 73 + 29) % 276) + 12;
+              const y = ((i * 47 + 19) % 176) + 12;
               const isLeft = x < 150;
-              const fill = isLeft ? (Math.random() > 0.5 ? "red" : "yellow") : (Math.random() > 0.5 ? "blue" : "green");
+              const fill = isLeft ? (i % 2 === 0 ? 'red' : 'yellow') : (i % 2 === 0 ? 'blue' : 'green');
               return (
-                <Oval key={i} x1={x - 8} y1={y - 8} width={16} height={16} fill={fill} />
+                <Oval key={i} x1={x - 7} y1={y - 7} width={14} height={14} fill={fill} />
               );
             })}
           </CanvasPreview>

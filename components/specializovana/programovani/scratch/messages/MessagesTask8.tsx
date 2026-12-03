@@ -14,10 +14,10 @@ import {
 export const MessagesTask8 = ({ teacherMode }: { teacherMode: boolean }) => {
   return (
     <div className="flex flex-col gap-8">
-      {/* ÚKOL 8 */}
+      {/* ÚKOL 7 (PRO POKROČILÉ) */}
       <TaskCard
-        number="8"
-        title="Architektura Klient – Server (API a databáze na pozadí)"
+        number="7*"
+        title="Architektura Klient – Server (Pro pokročilé)"
         taskId="msg-8"
         saveAs="KlientServer.sb3"
         showTeacher={teacherMode}
@@ -109,6 +109,10 @@ export const MessagesTask8 = ({ teacherMode }: { teacherMode: boolean }) => {
           </div>
         }
       >
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-xs font-black uppercase tracking-wider mb-4">
+          ★ Pro pokročilé
+        </div>
+
         <div className="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 mb-4 text-xs text-slate-700 leading-relaxed">
           <strong className="text-amber-900 block mb-1">💡 Proč model Klient – Server?</strong>
           V reálném IT světě aplikace na vašem mobilu (klient) neprovádí složité výpočty ani v sobě nemá uložena všechna data. Místo toho odešle požadavek na vzdálený počítač (server), který požadavek zpracuje, uloží do databáze a vrátí odpověď. Tento princip si nyní nasimulujeme pomocí dvou postav a zpráv!

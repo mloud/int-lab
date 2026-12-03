@@ -13,9 +13,9 @@ import {
 export const MessagesTask7 = ({ teacherMode }: { teacherMode: boolean }) => {
   return (
     <div className="flex flex-col gap-8">
-      {/* ÚKOL 7 */}
+      {/* ÚKOL 4 */}
       <TaskCard
-        number="7"
+        number="4"
         title="Analogové hodiny (Taktování zprávami)"
         taskId="msg-7"
         saveAs="AnalogoveHodiny.sb3"
