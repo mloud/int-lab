@@ -337,17 +337,45 @@ export default function VirtualMemoryLabTab() {
         </div>
 
         <div className="space-y-3">
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-slate-700">
-              a) Kolik MB jsi zadal(a) a kolik MB procesu skončilo v RAM vs. v odkládacím souboru (<code>pagefile.sys</code>)? Co udělala celková virtuální paměť PC?
-            </label>
-            <input
-              type="text"
-              value={answers['t3_target_and_ram'] || ''}
-              onChange={(e) => handleAnswerChange('t3_target_and_ram', e.target.value)}
-              placeholder="např. zadáno 12 000 MB – proces měl v RAM 9 800 MB a v pagefile.sys 2 200 MB; celková virtuální paměť dál rostla"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-amber-600 focus:outline-none"
-            />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label className="text-xs font-bold text-slate-800 block">
+                a1) Kolik MB jsi zadal(a)?
+              </label>
+              <input
+                type="text"
+                value={answers['t3_target_mb'] || ''}
+                onChange={(e) => handleAnswerChange('t3_target_mb', e.target.value)}
+                placeholder="např. 12 000 MB"
+                className="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-slate-900 text-xs focus:border-amber-600 focus:outline-none bg-white"
+              />
+            </div>
+
+            <div className="p-3 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-1.5">
+              <label className="text-xs font-bold text-amber-950 block">
+                a2) Proces v RAM vs. v <code>pagefile.sys</code>:
+              </label>
+              <input
+                type="text"
+                value={answers['t3_proc_split'] || ''}
+                onChange={(e) => handleAnswerChange('t3_proc_split', e.target.value)}
+                placeholder="např. RAM 9 800 MB, pagefile 2 200 MB"
+                className="w-full px-3 py-1.5 rounded-lg border border-amber-300 font-mono font-bold text-slate-900 text-xs focus:border-amber-600 focus:outline-none bg-white"
+              />
+            </div>
+
+            <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label className="text-xs font-bold text-slate-800 block">
+                a3) Co udělala celková virtuální paměť PC?
+              </label>
+              <input
+                type="text"
+                value={answers['t3_virt_mem'] || ''}
+                onChange={(e) => handleAnswerChange('t3_virt_mem', e.target.value)}
+                placeholder="např. Rostla dál i po zaplnění RAM"
+                className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-slate-900 font-medium text-xs focus:border-amber-600 focus:outline-none bg-white"
+              />
+            </div>
           </div>
 
           <div className="space-y-1">
@@ -413,19 +441,6 @@ export default function VirtualMemoryLabTab() {
               value={answers['t4_system_reaction'] || ''}
               onChange={(e) => handleAnswerChange('t4_system_reaction', e.target.value)}
               placeholder="Popiš chování konzole, oken a grafů ve Správci úloh..."
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-rose-600 focus:outline-none"
-            />
-          </div>
-
-          <div className="space-y-1 md:col-span-2">
-            <label className="text-xs font-bold text-slate-700">
-              c) Vysvětlení: Proč jeden proces nemůže obsadit 100 % fyzické RAM (anebo jen za jakou cenu)?
-            </label>
-            <textarea
-              rows={2}
-              value={answers['t4_why_limit'] || ''}
-              onChange={(e) => handleAnswerChange('t4_why_limit', e.target.value)}
-              placeholder="Vysvětli roli jádra Windows, ostatních běžících programů a limitu virtuální paměti (RAM + odkládací soubor pagefile.sys)..."
               className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 font-medium focus:border-rose-600 focus:outline-none"
             />
           </div>

@@ -94,14 +94,14 @@ export default function EventLogTheoryTab() {
               1. Tři hlavní protokoly systému Windows
             </h3>
             <p className="text-xs text-slate-500 font-medium">
-              Služba Windows Event Log třídí události podle jejich původu do samostatných protokolů
+              Ve Windows běží služba na pozadí, které ostatní procesy posílají události — a ona je třídí do 3 protokolů
             </p>
           </div>
         </div>
 
         {/* Kompaktní schéma toku */}
         <div className="max-w-xl mx-auto p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-center gap-2 text-xs font-bold text-slate-700">
-          <span className="px-3 py-1.5 bg-white rounded-lg border border-slate-300">Akce / Chyba v OS</span>
+          <span className="px-3 py-1.5 bg-white rounded-lg border border-slate-300">Procesy posílají události</span>
           <ArrowRight className="w-4 h-4 text-indigo-500 shrink-0" />
           <span className="px-3 py-1.5 bg-indigo-600 text-white rounded-lg">Služba eventlog</span>
           <ArrowRight className="w-4 h-4 text-indigo-500 shrink-0" />
@@ -183,10 +183,10 @@ export default function EventLogTheoryTab() {
           </span>
           <div>
             <h3 className="text-xl font-black text-slate-800">
-              2. Úrovně závažnosti &amp; Anatomie záznamu
+              2. Úrovně závažnosti &amp; Stavy auditu
             </h3>
             <p className="text-xs text-slate-500 font-medium">
-              Jak rychle odlišit běžný šum od skutečného problému a co číst v detailu události
+              Jak rychle odlišit běžný šum od skutečného problému nebo bezpečnostního poplachu
             </p>
           </div>
         </div>
@@ -245,55 +245,6 @@ export default function EventLogTheoryTab() {
             </div>
           </div>
         </div>
-
-        {/* Vizuální rámeček detailu události + Logon Types */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          {/* Ukázka záznamu */}
-          <div className="lg:col-span-7 bg-slate-900 text-slate-100 rounded-2xl border-2 border-slate-700 overflow-hidden font-mono text-[11px]">
-            <div className="px-3.5 py-2 bg-slate-800 border-b border-slate-700 flex items-center justify-between text-[10px]">
-              <span className="font-bold text-rose-400">🔐 Audit Failure — Protokol: Zabezpečení</span>
-              <span className="text-slate-400">eventvwr.msc</span>
-            </div>
-            <div className="p-3.5 space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span><span className="text-slate-400">Čas:</span> <strong className="text-white">29.11. 02:14:08</strong></span>
-                <span className="px-2 py-0.5 bg-rose-500/20 text-rose-300 border border-rose-500/40 rounded font-bold">
-                  Event ID: 4625
-                </span>
-              </div>
-              <div><span className="text-slate-400">Cílový účet:</span> <strong className="text-amber-300">Administrator</strong></div>
-              <div><span className="text-slate-400">Zdrojová IP:</span> <strong className="text-cyan-300">192.168.1.44</strong></div>
-              <div><span className="text-slate-400">Typ přihlášení (Logon Type):</span> <strong className="text-emerald-300">10 (RDP)</strong></div>
-              <div className="pt-1.5 border-t border-slate-800 text-[10px] text-slate-400 font-sans">
-                ➔ Okamžitě víme <strong>KDY</strong>, <strong>CO</strong> (ID), <strong>KDO</strong>, <strong>ODKUD</strong> (IP) a <strong>JAK</strong> (Typ).
-              </div>
-            </div>
-          </div>
-
-          {/* Typ přihlášení */}
-          <div className="lg:col-span-5 p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 flex flex-col justify-between gap-2 text-xs">
-            <div className="font-black text-slate-900 text-xs uppercase tracking-wider">
-              Typ přihlášení (Logon Type)
-            </div>
-            <div className="space-y-2">
-              <div className="p-2 bg-white rounded-xl border border-slate-200 flex items-center gap-2.5">
-                <span className="px-2 py-0.5 bg-blue-100 text-blue-800 font-mono font-black rounded">Typ 2</span>
-                <Laptop className="w-4 h-4 text-slate-500 shrink-0" />
-                <span className="text-[11px] text-slate-700"><strong>Lokálně</strong> — fyzicky u klávesnice PC</span>
-              </div>
-              <div className="p-2 bg-white rounded-xl border border-slate-200 flex items-center gap-2.5">
-                <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-mono font-black rounded">Typ 3</span>
-                <Network className="w-4 h-4 text-slate-500 shrink-0" />
-                <span className="text-[11px] text-slate-700"><strong>Síťové</strong> — např. přístup ke sdílené složce</span>
-              </div>
-              <div className="p-2 bg-white rounded-xl border border-slate-200 flex items-center gap-2.5">
-                <span className="px-2 py-0.5 bg-rose-100 text-rose-800 font-mono font-black rounded">Typ 10</span>
-                <Monitor className="w-4 h-4 text-slate-500 shrink-0" />
-                <span className="text-[11px] text-slate-700"><strong>Vzdálená plocha (RDP)</strong> — přes síť</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* =====================================================================
@@ -306,13 +257,17 @@ export default function EventLogTheoryTab() {
           </span>
           <div>
             <h3 className="text-xl font-black text-slate-800">
-              3. TOP 5 klíčových Event ID pro správce
+              3. Identifikace událostí pomocí čísel (Event ID)
             </h3>
             <p className="text-xs text-slate-500 font-medium">
-              Pět nejdůležitějších kódů, se kterými se při kontrole bezpečnosti setkáte nejčastěji
+              Každý typ události má ve Windows své přesné číslo — díky němu lze v tisících řádků rychle filtrovat
             </p>
           </div>
         </div>
+
+        <p className="text-sm text-slate-600 leading-relaxed">
+          Místo hledání dlouhých textů má každá událost v žurnálu přidělené <strong>číselné označení (Event ID)</strong> — například jedno číslo pro zapnutí PC, jiné pro špatné heslo a další pro smazání logu. Tady je <strong>5 nejdůležitějších čísel</strong>, se kterými správce pracuje nejčastěji:
+        </p>
 
         <div className="rounded-2xl border-2 border-slate-200 overflow-hidden divide-y divide-slate-100">
           {TOP_EVENT_IDS.map((item) => (

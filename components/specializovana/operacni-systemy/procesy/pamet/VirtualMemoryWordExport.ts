@@ -81,8 +81,18 @@ export const exportVirtualMemoryWord = (
       <!-- ÚLOHA 3 -->
       <h2>3. Úloha: Překročení volné fyzické RAM (Volná RAM + 2 GB za 12 s)</h2>
       <div class="task" style="border-left-color: #d97706;">
-        <div class="field-label">a) Kolik MB jsi zadal(a) a kolik MB procesu skončilo v RAM vs. v odkládacím souboru (pagefile.sys)? Co udělala celková virtuální paměť PC?</div>
-        <div class="field-value">${answers['t3_target_and_ram'] || 'Nevyplněno'}</div>
+        <table border="1">
+          <tr>
+            <th style="width: 28%;">a1) Zadaná velikost (MB)</th>
+            <th style="width: 36%;">a2) Proces v RAM vs. v pagefile.sys</th>
+            <th style="width: 36%;">a3) Co udělala celková virtuální paměť PC?</th>
+          </tr>
+          <tr>
+            <td>${answers['t3_target_mb'] || 'Nevyplněno'}</td>
+            <td>${answers['t3_proc_split'] || 'Nevyplněno'}</td>
+            <td>${answers['t3_virt_mem'] || 'Nevyplněno'}</td>
+          </tr>
+        </table>
 
         <div class="field-label">b) Spadl program, nebo ho Windows zachránil? Jak?</div>
         <div class="field-value">${answers['t3_how_os_saved'] || 'Nevyplněno'}</div>
@@ -96,9 +106,6 @@ export const exportVirtualMemoryWord = (
 
         <div class="field-label">b) Jak reagoval program a systém (OutOfMemoryException, zpomalení, disk)?</div>
         <div class="field-value">${answers['t4_system_reaction'] || 'Nevyplněno'}</div>
-
-        <div class="field-label">c) Proč jeden proces nemůže obsadit 100 % fyzické RAM (anebo jen za jakou cenu)?</div>
-        <div class="field-value">${answers['t4_why_limit'] || 'Nevyplněno'}</div>
       </div>
     </body>
     </html>
