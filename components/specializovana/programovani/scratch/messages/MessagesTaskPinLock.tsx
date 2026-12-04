@@ -24,7 +24,7 @@ export const MessagesTaskPinLock = ({ teacherMode }: { teacherMode: boolean }) =
         teacherNote={
           <div className="space-y-4">
             <p className="text-xs text-slate-700">
-              <strong>Princip:</strong> Tlačítka číslic postupně skládají zadaný kód do textové proměnné <code>zadany_pin</code> pomocí bloku <code>spoj</code>. Tlačítko <strong>OK</strong> vyšle synchronní zprávu <code>over_pin a čekej</code> postavě Kocoura, který kód porovná se správným PINem <code>123</code> a proměnnou vyprázdní.
+              <strong>Princip:</strong> Všechna tlačítka pouze vysílají zprávy (<code>cislice_1</code>, <code>cislice_2</code>, <code>cislice_3</code>, <code>over_pin</code>, <code>smaz</code>). Veškerou logiku má u sebe postava <strong>Kocoura</strong> – přijímá zprávy od číslic, skládá z nich proměnnou <code>zadany_pin</code> pomocí bloku <code>spoj</code> a po zprávě <code>over_pin</code> kód porovná se správným PINem <code>123</code>.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs text-slate-800">
@@ -35,12 +35,7 @@ export const MessagesTaskPinLock = ({ teacherMode }: { teacherMode: boolean }) =
                   </div>
                   <div><ScratchBlock category="events">po kliknutí na mě</ScratchBlock></div>
                   <div className="pl-4">
-                    <ScratchBlock category="variables">
-                      nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na{' '}
-                      <ScratchReporter category="operators">
-                        spoj <ScratchReporter category="variables">zadany_pin</ScratchReporter> <ScratchInput>1</ScratchInput>
-                      </ScratchReporter>
-                    </ScratchBlock>
+                    <ScratchBlock category="events">vyšli zprávu <ScratchInput type="dropdown">cislice_1</ScratchInput></ScratchBlock>
                   </div>
                 </div>
 
@@ -60,7 +55,7 @@ export const MessagesTaskPinLock = ({ teacherMode }: { teacherMode: boolean }) =
                   </div>
                   <div><ScratchBlock category="events">po kliknutí na mě</ScratchBlock></div>
                   <div className="pl-4">
-                    <ScratchBlock category="variables">nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na <ScratchInput> </ScratchInput></ScratchBlock>
+                    <ScratchBlock category="events">vyšli zprávu <ScratchInput type="dropdown">smaz</ScratchInput></ScratchBlock>
                   </div>
                 </div>
               </div>
@@ -71,6 +66,17 @@ export const MessagesTaskPinLock = ({ teacherMode }: { teacherMode: boolean }) =
                 </div>
                 <div><ScratchBlock category="events">po kliknutí na zelenou vlajku</ScratchBlock></div>
                 <div className="pl-4"><ScratchBlock category="variables">nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na <ScratchInput> </ScratchInput></ScratchBlock></div>
+
+                <div className="pt-2"><ScratchBlock category="events">po obdržení zprávy <ScratchInput type="dropdown">cislice_1</ScratchInput></ScratchBlock></div>
+                <div className="pl-4">
+                  <ScratchBlock category="variables">
+                    nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na{' '}
+                    <ScratchReporter category="operators">
+                      spoj <ScratchReporter category="variables">zadany_pin</ScratchReporter> <ScratchInput>1</ScratchInput>
+                    </ScratchReporter>
+                  </ScratchBlock>
+                </div>
+                <div className="pl-4 text-[11px] font-sans text-slate-500 italic">(obdobně pro zprávy cislice_2 a cislice_3)</div>
 
                 <div className="pt-2"><ScratchBlock category="events">po obdržení zprávy <ScratchInput type="dropdown">over_pin</ScratchInput></ScratchBlock></div>
                 <div className="pl-4">
@@ -91,6 +97,9 @@ export const MessagesTaskPinLock = ({ teacherMode }: { teacherMode: boolean }) =
                 <div className="pl-4 pt-1">
                   <ScratchBlock category="variables">nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na <ScratchInput> </ScratchInput></ScratchBlock>
                 </div>
+
+                <div className="pt-2"><ScratchBlock category="events">po obdržení zprávy <ScratchInput type="dropdown">smaz</ScratchInput></ScratchBlock></div>
+                <div className="pl-4"><ScratchBlock category="variables">nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na <ScratchInput> </ScratchInput></ScratchBlock></div>
               </div>
             </div>
           </div>
@@ -185,16 +194,26 @@ export const MessagesTaskPinLock = ({ teacherMode }: { teacherMode: boolean }) =
                 Vytvoř proměnnou <span className="font-bold text-amber-600">zadany_pin</span> a po kliknutí na zelenou vlajku ji nastav na prázdný text.
               </li>
               <li>
-                Vytvoř 3 tlačítka číslic (<strong>1</strong>, <strong>2</strong>, <strong>3</strong>). Po kliknutí na tlačítko se jeho číslice připojí na konec proměnné <span className="font-bold text-amber-600">zadany_pin</span> pomocí bloku <em>spoj</em>. Například pro tlačítko <strong>1</strong> to postav takto:
-                <div className="mt-2.5 mb-1 p-3 bg-white rounded-xl border border-slate-200 space-y-1 font-mono text-xs overflow-x-auto">
-                  <div><ScratchBlock category="events">po kliknutí na mě</ScratchBlock></div>
-                  <div className="pl-3">
-                    <ScratchBlock category="variables">
-                      nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na{' '}
-                      <ScratchReporter category="operators">
-                        spoj <ScratchReporter category="variables">zadany_pin</ScratchReporter> <ScratchInput>1</ScratchInput>
-                      </ScratchReporter>
-                    </ScratchBlock>
+                Vytvoř 3 tlačítka číslic (<strong>1</strong>, <strong>2</strong>, <strong>3</strong>). Každé tlačítko po kliknutí <strong>pouze vyšle zprávu</strong> (např. <span className="font-bold text-amber-600">cislice_1</span>, <span className="font-bold text-amber-600">cislice_2</span>, <span className="font-bold text-amber-600">cislice_3</span>). Postava <strong>Kocoura</strong> tuto zprávu přijme a příslušnou číslici připojí na konec proměnné <span className="font-bold text-amber-600">zadany_pin</span> pomocí bloku <em>spoj</em>. Pro číslici <strong>1</strong> to postav takto:
+                <div className="mt-2.5 mb-1 grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs">
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1 overflow-x-auto">
+                    <div className="text-amber-800 font-bold font-sans uppercase text-[11px] mb-1">Tlačítko 1 (jen posílá zprávu):</div>
+                    <div><ScratchBlock category="events">po kliknutí na mě</ScratchBlock></div>
+                    <div className="pl-3">
+                      <ScratchBlock category="events">vyšli zprávu <ScratchInput type="dropdown">cislice_1</ScratchInput></ScratchBlock>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1 overflow-x-auto">
+                    <div className="text-amber-800 font-bold font-sans uppercase text-[11px] mb-1">Kocour (přijme zprávu a skládá PIN):</div>
+                    <div><ScratchBlock category="events">po obdržení zprávy <ScratchInput type="dropdown">cislice_1</ScratchInput></ScratchBlock></div>
+                    <div className="pl-3">
+                      <ScratchBlock category="variables">
+                        nastav <ScratchInput type="dropdown">zadany_pin</ScratchInput> na{' '}
+                        <ScratchReporter category="operators">
+                          spoj <ScratchReporter category="variables">zadany_pin</ScratchReporter> <ScratchInput>1</ScratchInput>
+                        </ScratchReporter>
+                      </ScratchBlock>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -220,13 +239,13 @@ export const MessagesTaskPinLock = ({ teacherMode }: { teacherMode: boolean }) =
               Část B (Rozšíření – tlačítko Smazat):
             </span>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Přidej tlačítko <strong>C (Smazat)</strong>, které po kliknutí vymaže rozdělaný <span className="font-bold text-amber-600">zadany_pin</span> zpět na prázdný text (když se při zadávání překlikneš).
+              Přidej tlačítko <strong>C (Smazat)</strong>, které po kliknutí vyšle zprávu <span className="font-bold text-amber-600">smaz</span>. Postava <strong>Kocoura</strong> po obdržení této zprávy vymaže rozdělaný <span className="font-bold text-amber-600">zadany_pin</span> zpět na prázdný text (když se při zadávání překlikneš).
             </p>
           </div>
         </div>
 
         <div className="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-900 mt-2">
-          💡 <strong>Tip:</strong> Vytvoř jen jedno tlačítko číslice, klikni na něj pravým tlačítkem v seznamu postav a zvol <em>Duplikovat</em>. Pak stačí jen změnit číslo v kostýmu a v bloku <em>spoj</em>.
+          💡 <strong>Tip:</strong> Vytvoř jen jedno tlačítko číslice, klikni na něj pravým tlačítkem v seznamu postav a zvol <em>Duplikovat</em>. Pak stačí jen změnit číslo v kostýmu a název vysílané zprávy (<code>cislice_2</code>, <code>cislice_3</code>).
         </div>
       </TaskCard>
     </div>
