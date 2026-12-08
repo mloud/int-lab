@@ -32,7 +32,7 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     description:
       'Prostorová organizace 2–4 oken na jedné obrazovce bez ručního zmenšování myší. Nauč třídu pracovat se skupinami oken jako v dispečinku.',
     mustShow: [
-      'Rozložení oken najetím na tlačítko Maximalizovat (□), přes Win + Z a pomocí Win + šipky.',
+      'Rozložení oken myší (najetím na tlačítko Maximalizovat □ nebo přetažením na střed horního okraje obrazovky) i klávesnicí (Win + Z + číslo zóny, Win + šipky).',
       'Rozdíl mezi jednotlivým oknem a Snap Group (obnovení celé skupiny oken jedním klikem z lišty).',
       'Praktická ukázka: prohlížeč + dokument + Poznámkový blok vedle sebe.',
     ],
@@ -46,22 +46,22 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
           title: 'Úkol A: Mřížka 3 oken (Psaní referátu / protokolu)',
           steps: [
             'Otevři 3 aplikace: Prohlížeč (zdroj), Poznámkový blok / Word (psaní) a Průzkumník (složka se soubory).',
-            'Najeď myší na tlačítko Maximalizovat (□) u prohlížeče (nebo stiskni Win + Z) a vyber rozložení 50 % vlevo + dvě čtvrtiny vpravo.',
+            'Najeď myší na tlačítko Maximalizovat (□) nebo přetáhni okno na střed horního okraje obrazovky (Snap Bar) a vyber rozložení 50 % vlevo + dvě čtvrtiny vpravo.',
+            'Ukázka čistě klávesnicí: stiskni Win + Z — u každé zóny se zobrazí číslo, vyber rozložení a pozici číslem na klávesnici (nebo klasicky Win + ← / → / ↑ / ↓).',
             'Umísti Prohlížeč vlevo, Poznámkový blok vpravo nahoře a Průzkumník vpravo dole.',
-            'Ukázka jen klávesnicí: Win + ← (levá půlka), u druhého okna Win + → a Win + ↑ (pravý horní roh), u třetího Win + → a Win + ↓.',
           ],
         },
         {
           title: 'Úkol B: Snap Group (Návrat k celé sestavě jedním klikem)',
           steps: [
-            'Přes poskládaná 3 okna maximalizuj jinou aplikaci (např. Kalkulačku), aby je zakryla.',
+            'Přes poskládaná 3 okna maximalizuj jinou aplikaci (např. Kalkulačku přes Win + ↑), aby je zakryla.',
             'Najeď myší na ikonu prohlížeče na hlavním panelu — vedle samotného okna se zobrazí celá uložená skupina (Snap Group).',
             'Klikni na náhled skupiny — všechna 3 okna se vrátí přesně na svá místa najednou.',
           ],
         },
       ],
       teacherChecklist: [
-        'Ukázal jak ovládání myší (□ / horní okraj), tak klávesnicí (Win + Z / Win + šipky).',
+        'Ukázal ovládání myší (tlačítko □ nebo horní Snap Bar) i čistě klávesnicí (Win + Z s čísly zón / Win + šipky).',
         'Předvedl Snap Group (obnovení celé sestavy z hlavního panelu), ne jen obyčejné rozpůlení 2 oken.',
       ],
     },
@@ -72,38 +72,38 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     frequency: 'Každý den',
     frequencyColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     description:
-      'Jak kopírovat a třídit soubory v jediném přehledném okně místo šesti oken přes sebe, rychle otevírat oblíbené složky a najít soubor podle jména.',
+      'Jak kopírovat a třídit soubory v jediném přehledném okně místo šesti oken přes sebe, zapnout přípony souborů, rychle přejmenovávat a najít soubor podle jména.',
     mustShow: [
-      'Záložky (Ctrl + T, Ctrl + W) a rychlé přesouvání či kopírování souborů přímo mezi záložkami.',
-      'Připnutí často používané složky do Rychlého přístupu pro její spuštění na 1 kliknutí.',
-      'Jednoduché vyhledávání podle jména se základní maskou (např. *.pdf, *.txt nebo ukol*).',
+      'Záložky (Ctrl + T, Ctrl + W, Ctrl + Tab) a přesouvání či kopírování souborů mezi záložkami nebo přetažením na složku v adresním řádku.',
+      'IT základ: zapnutí přípon názvů souborů, rychlá tvorba složky (Ctrl + Shift + N), přejmenování (F2) a Kopírovat jako cestu (Ctrl + Shift + C).',
+      'Připnutí často používané složky do Rychlého přístupu a vyhledávání se základní maskou (např. *.pdf, *.txt nebo ukol*).',
     ],
     solution: {
       openingExample:
         '„Znáte ten moment, kdy kopírujete soubory mezi několika složkami, máte přes celou plochu pět oken Průzkumníka a nemůžete najít ten jeden dokument? Pojďme si ukázat, jak to ve Windows 11 vyřešit chytře a za pár sekund — otevřete si počítače, zkusíme si to hned společně.“',
       problemSolved:
-        'Ruší chaos z mnoha oken Průzkumníka, zrychluje každodenní otevírání školních/projektových složek a zjednodušuje hledání souborů podle názvu či přípony.',
+        'Ruší chaos z mnoha oken Průzkumníka, zabraňuje chybám s dvojitými příponami (např. soubor.txt.txt), zrychluje otevírání složek a zjednodušuje hledání i kopírování cest.',
       tasks: [
         {
-          title: 'Úkol A: Záložky, přesun a kopírování v jediném okně',
+          title: 'Úkol A: Záložky, přípony souborů a přesun v jediném okně',
           steps: [
-            'Otevři Průzkumník (Win + E) a stiskni Ctrl + T pro novou záložku (otevři v jedné Dokumenty, ve druhé vytvoř složku Skola_Test).',
-            'V Dokumentech vytvoř soubor poznamka.txt. Chyť ho myší, najeď na hlavičku záložky Skola_Test (záložka se přepne) a pusť — soubor se přesune.',
-            'Zopakuj s přidržením klávesy Ctrl při tažení (nebo Ctrl + C / Ctrl + V mezi záložkami) — vznikne kopie.',
-            'Zavři přebytečnou záložku zkratkou Ctrl + W (přepínání mezi záložkami: Ctrl + Tab).',
+            'Otevři Průzkumník (Win + E) a nejdřív v horní liště zapni Zobrazit ➔ Zobrazit ➔ Přípony názvů souborů (IT základ, aby nevznikaly skryté dvojité přípony jako poznamka.txt.txt).',
+            'Stiskni Ctrl + T pro novou záložku: v jedné měj Dokumenty, ve druhé vytvoř novou složku přes Ctrl + Shift + N a pojmenuj ji Skola_Test (přejmenování kdykoliv přes F2).',
+            'V Dokumentech vytvoř soubor poznamka.txt. Chyť ho myší, najeď na hlavičku záložky Skola_Test (záložka se přepne) a pusť — soubor se přesune. Ukaž i přetažení přímo na nadřazenou složku v adresním řádku (breadcrumb).',
+            'Zopakuj s přidržením klávesy Ctrl (kopie). Vyzkoušej Ctrl + Shift + C na souboru — zkopíruje přesnou cestu souboru do schránky. Zavři záložku přes Ctrl + W.',
           ],
         },
         {
           title: 'Úkol B: Rychlé otevírání složky + hledání se základní maskou',
           steps: [
             'Klikni pravým tlačítkem na složku Skola_Test ➔ Připnout k Rychlému přístupu. Zavři a znovu otevři Průzkumník — složka je vlevo na 1 kliknutí.',
-            'V poli Hledat vpravo nahoře zadej *.txt (najde všechny textové soubory) nebo pozn* (najde vše začínající na „pozn“).',
+            'V poli Hledat vpravo nahoře (zkratka Ctrl + F) zadej *.txt (najde všechny textové soubory) nebo pozn* (najde vše začínající na „pozn“).',
           ],
         },
       ],
       teacherChecklist: [
-        'Ukázal skutečné přetažení/kopírování souboru mezi záložkami v jediném okně.',
-        'Předvedl připnutí složky do Rychlého přístupu i základní vyhledávání s maskou * (např. *.txt).',
+        'Nezapomněl zapnout Přípony názvů souborů a vysvětlit, proč je to pro IT důležité.',
+        'Ukázal skutečné přetažení souboru mezi záložkami (i na adresní řádek), F2, Ctrl + Shift + C a hledání s maskou *.',
       ],
     },
   },
@@ -113,11 +113,11 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     frequency: 'Každý den',
     frequencyColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     description:
-      'Konec nekonečného přepínání mezi okny při kopírování více údajů. Ukaž, jak ze schránky udělat chytrý zásobník textů a šablon.',
+      'Konec nekonečného přepínání mezi okny při kopírování více údajů. Ukaž, jak ze schránky udělat chytrý zásobník textů, šablon a čistého vkládání bez rozbitého formátu.',
     mustShow: [
-      'Aktivace historie schránky přes Win + V a hromadné zkopírování 3–4 položek za sebou.',
-      'Připínání trvalých šablon (např. podpis, e-mail, příkaz), které přežijí i restart PC.',
-      'Vkládání prostého textu bez formátování (aby se při kopírování z webu nerozbil vzhled dokumentu).',
+      'Aktivace historie schránky přes Win + V a hromadné zkopírování 3–4 položek za sebou bez přepínání oken.',
+      'Připínání trvalých šablon špendlíkem (např. podpis, e-mail, příkaz) a čištění nepotřebné historie.',
+      'Vkládání prostého textu bez formátování: přes Win + V (tři tečky ➔ prostý text) i rychlou zkratkou Ctrl + Shift + V.',
     ],
     solution: {
       openingExample:
@@ -136,14 +136,14 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
         {
           title: 'Úkol B: Trvalá šablona (špendlík) + vložení čistého textu',
           steps: [
-            'Zkopíruj svůj školní podpis (např. S pozdravem, Jan Novák, 1.IT), otevři Win + V a klikni u něj na špendlík (Připnout) — přežije i restart PC.',
-            'Zkopíruj barevný nadpis z webu do Wordu: nejdřív běžně přes Ctrl + V (rozbije vzhled), pak přes Win + V ➔ tři tečky (...) ➔ Vložit jako prostý text.',
+            'Zkopíruj svůj školní podpis (např. S pozdravem, Jan Novák, 1.IT), otevři Win + V a klikni u něj na špendlík (Připnout) — zůstane uložený i po kliknutí na Vymazat vše a na vlastním PC přežije i restart.',
+            'Zkopíruj barevný nadpis z webu do Wordu nebo e-mailu: nejdřív běžně přes Ctrl + V (rozbije vzhled), pak čistě přes Win + V ➔ tři tečky (...) ➔ Vložit jako prostý text, nebo přímo zkratkou Ctrl + Shift + V.',
           ],
         },
       ],
       teacherChecklist: [
         'Ukázal reálné zkopírování více položek za sebou bez přepínání a následné vložení přes Win + V.',
-        'Předvedl připnutí položky špendlíkem i vložení prostého textu bez formátování.',
+        'Předvedl připnutí položky špendlíkem i vložení prostého textu (přes Win + V i Ctrl + Shift + V). Pozn.: na školních PC s mazáním profilů připnutí po restartu zmizí — dobré zmínit.',
       ],
     },
   },
@@ -153,11 +153,11 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     frequency: 'Skoro každý den',
     frequencyColor: 'bg-sky-50 text-sky-700 border-sky-200',
     description:
-      'Nástroj Výstřižky (Win + Shift + S) ve Windows 11 umí mnohem víc než jen obyčejný screenshot. Ukaž jeho skryté profi funkce.',
+      'Nástroj Výstřižky (Win + Shift + S) ve Windows 11 umí mnohem víc než jen obyčejný screenshot. Ukaž jeho skryté profi funkce včetně rychlého videa bez OBS.',
     mustShow: [
       'Typy snímků včetně časového zpoždění (jak vyfotit rozbalené menu, které jinak zmizí).',
-      'Textové akce (OCR): zkopírování textu přímo z obrázku a automatické začernění e-mailů či telefonů.',
-      'Vestavěné nahrávání videa z obrazovky bez instalace externího programu.',
+      'Textové akce (OCR): zkopírování textu přímo z obrázku a automatické Rychlé začernění e-mailů či telefonů.',
+      'Vestavěné nahrávání videa z obrazovky (Win + Shift + R), přepnutí mikrofonu / systémového zvuku a ořez výsledného .mp4.',
     ],
     solution: {
       openingExample:
@@ -169,22 +169,22 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
           title: 'Úkol A: Zpožděný snímek + OCR + automatické začernění',
           steps: [
             'Otevři aplikaci Výstřižky (Start ➔ Výstřižky), nastav Zpoždění 3 sekundy ➔ klikni na Nový a rychle otevři pravé menu na ploše (menu zůstane na snímku!).',
-            'Vyfoť část webu s textem a e-mailovou adresou (např. kontakt na stránkách školy).',
+            'Vyfoť část webu s textem a e-mailovou adresou (např. kontakt na stránkách školy) přes Win + Shift + S.',
             'V okně Výstřižků klikni na Textové akce (OCR) ➔ Kopírovat veškerý text a vlož ho do Poznámkového bloku.',
             'Klikni na Rychlé začernění — e-mail či telefon se automaticky začerní na 1 kliknutí.',
           ],
         },
         {
-          title: 'Úkol B: Krátké video z obrazovky bez OBS',
+          title: 'Úkol B: Krátké video z obrazovky bez OBS (Win + Shift + R)',
           steps: [
-            'V horní liště Výstřižků přepni z Fotoaparátu na Kameru (Záznam) ➔ klikni Nový, označ vybrané okno a spusť 5sekundový záznam.',
-            'Zastav záznam a ukaž, že vznikl hotový .mp4 soubor k okamžitému uložení.',
+            'Stiskni přímo zkratku Win + Shift + R (nebo v aplikaci Výstřižky přepni z Fotoaparátu na Kameru), označ vybranou oblast obrazovky a ukaž přepínače mikrofonu a systémového zvuku.',
+            'Spusť 5sekundový záznam, zastav ho a ukaž, že se .mp4 automaticky uložilo do složky Videa\\Záznamy obrazovky (snímky do Obrázky\\Snímky obrazovky) a lze ho rovnou oříznout.',
           ],
         },
       ],
       teacherChecklist: [
-        'Předvedl naživo OCR (zkopírování editovatelného textu z obrázku) i Rychlé začernění.',
-        'Ukázal zpožděný snímek pro rozbalené menu a přepnutí na záznam videa.',
+        'Předvedl naživo OCR (zkopírování editovatelného textu z obrázku) i Rychlé začernění (před hodinou ověřit, že má školní PC aktuální verzi Výstřižků z MS Store).',
+        'Ukázal zpožděný snímek pro rozbalené menu a rychlé spuštění záznamu videa přes Win + Shift + R.',
       ],
     },
   },
@@ -197,8 +197,8 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
       'Styl práce zkušeného IT správce, který nesundává ruce z klávesnice. Sestav plynulou ukázku ovládání celého systému jen klávesnicí.',
     mustShow: [
       'Chytré pořadí ikon na hlavním panelu a jejich okamžité spouštění/přepínání přes Win + 1..9.',
-      'Menu správce Win + X a rychlé vyvolání nástrojů klávesou (Terminál, Správce zařízení, Správa disků).',
-      'Rychlé vyhledávání přes Win + psaní, přepínání oken Alt + Tab a návrat na plochu Win + D.',
+      'Čtyři hlavní zkratky správce: Win + E (Průzkumník), Win + I (Nastavení), Ctrl + Shift + Esc (Správce úloh) a menu Win + X.',
+      'Rychlé spouštění přes Win + psaní, přepínání oken Alt + Tab, návrat na plochu Win + D a zamknutí PC Win + L.',
     ],
     solution: {
       openingExample:
@@ -215,17 +215,18 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
           ],
         },
         {
-          title: 'Úkol B: Spouštění nástrojů přes Win a menu správce Win + X',
+          title: 'Úkol B: Systémové „kotvy“ a menu správce Win + X',
           steps: [
             'Stiskni Win, napiš rovnou „kalk“ a stiskni Enter — spustí se Kalkulačka bez jediného kliknutí.',
-            'Stiskni Win + X a pak podtržené písmeno nástroje (např. Správce zařízení, Správa disků nebo Terminál).',
+            'Otevři postupně Průzkumník (Win + E), Nastavení (Win + I) a Správce úloh (Ctrl + Shift + Esc).',
+            'Stiskni Win + X a vyber nástroj (např. Správce zařízení, Správa disků nebo Terminál) šipkami ↑/↓ + Enter nebo podtrženým písmenem (pozor: písmena v české verzi se liší od anglické).',
             'Připomeň bezpečnostní návyk Win + L (okamžité zamknutí PC při odchodu od stolu).',
           ],
         },
       ],
       teacherChecklist: [
-        'Předvedl plynulou práci bez sahání na myš (Win + 1..3, Alt + Tab, Win + psaní, Win + X).',
-        'Vysvětlil, že čísla ve Win + 1..9 odpovídají pořadí ikon na hlavním panelu.',
+        'Předvedl plynulou práci bez sahání na myš (Win + 1..3, Alt + Tab, Win + E / I, Ctrl + Shift + Esc, Win + X).',
+        'Vysvětlil, že čísla ve Win + 1..9 odpovídají pořadí ikon na hlavním panelu, a zmínil bezpečnostní návyk Win + L.',
       ],
     },
   },
@@ -237,9 +238,9 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     description:
       'Oddělení pracovních světů (např. Škola vs. Programování vs. Osobní) na jednom monitoru tak, aby tě nic nerozptylovalo.',
     mustShow: [
-      'Vytvoření plochy (Win + Ctrl + D), rychlé přepínání (Win + Ctrl + ← / →) a zavření (Win + Ctrl + F4).',
+      'Vytvoření plochy (Win + Ctrl + D), rychlé přepínání (Win + Ctrl + ← / → nebo 4 prsty na touchpadu) a zavření (Win + Ctrl + F4).',
       'Přejmenování ploch, nastavení odlišného pozadí a přesun okna z jedné plochy na druhou (Win + Tab).',
-      'Kdy se hodí volba „Zobrazit toto okno na všech plochách“ (např. hudba nebo poznámky).',
+      'Volba „Zobrazit toto okno na všech plochách“ a nastavení hlavního panelu pro plochy (Nastavení ➔ Multitasking ➔ Plochy).',
     ],
     solution: {
       openingExample:
@@ -252,15 +253,16 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
           steps: [
             'Na Ploše 1 otevři Poznámkový blok / Word (školní práce).',
             'Stiskni Win + Ctrl + D — vytvoří se nová čistá Plocha 2. Otevři na ní Prohlížeč (např. hudba nebo zprávy).',
-            'Přepínej plynule mezi plochami klávesami Win + Ctrl + ← a Win + Ctrl + →.',
+            'Přepínej plynule mezi plochami klávesami Win + Ctrl + ← a Win + Ctrl + → (na notebooku funguje i přejetí 4 prsty po touchpadu).',
           ],
         },
         {
-          title: 'Úkol B: Správa ve Win + Tab, přejmenování a připnutí na všechny plochy',
+          title: 'Úkol B: Správa ve Win + Tab, připnutí okna a chování hlavního panelu',
           steps: [
             'Stiskni Win + Tab, klikni na název Plocha 1 / Plocha 2 a přejmenuj je na „Škola“ a „Volný čas“.',
             'Přetáhni jedno okno myší z plochy „Volný čas“ na plochu „Škola“.',
-            'Klikni ve Win + Tab pravým tlačítkem na okno (např. Poznámkový blok) ➔ Zobrazit toto okno na všech plochách. Na závěr zavři druhou plochu (Win + Ctrl + F4) a ukaž, že okna se nezavřou, jen se přesunou zpět na Plochu 1.',
+            'Klikni ve Win + Tab pravým tlačítkem na okno (např. Poznámkový blok) ➔ Zobrazit toto okno na všech plochách. Ukaž i v Nastavení ➔ Systém ➔ Multitasking ➔ Plochy volbu, zda hlavní panel zobrazuje jen okna aktuální plochy.',
+            'Na závěr zavři druhou plochu (Win + Ctrl + F4) a ukaž, že okna se nezavřou, jen se přesunou zpět na Plochu 1.',
           ],
         },
       ],
@@ -278,7 +280,7 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     description:
       'Jak si nastavit okamžitý přístup k oblíbeným programům a složkám a nechat vybrané aplikace automaticky otevřít hned po přihlášení do Windows.',
     mustShow: [
-      'Vytvoření zástupce (.lnk) na ploše, rozdíl oproti skutečnému souboru (šipka v rohu, pole Cíl ve Vlastnostech) a vlastní klávesová zkratka zástupce.',
+      'Vytvoření zástupce (.lnk) na ploše (tip: Shift + pravý klik hned otevře klasické menu), rozdíl oproti skutečnému souboru (pole Cíl) a vlastní klávesová zkratka zástupce.',
       'Připnutí nejpoužívanějších aplikací na hlavní panel (Taskbar) a jejich přehledné seřazení.',
       'Automatické spuštění programu nebo dokumentu po startu Windows přes složku shell:startup (Win + R).',
     ],
@@ -291,23 +293,23 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
         {
           title: 'Úkol A: Zástupce na ploše (.lnk) a připnutí na hlavní panel',
           steps: [
-            'Najdi v Průzkumníku testovací složku (např. Skola_Test) nebo program (notepad.exe), klikni pravým ➔ Zobrazit další možnosti ➔ Odeslat ➔ Plocha (vytvořit zástupce).',
-            'Otevři Vlastnosti zástupce (Alt + Enter): ukaž malou velikost (pár KB), pole Cíl (kde skutečně leží soubor) a nastav vlastní spouštěcí zkratku (např. Ctrl + Alt + P).',
+            'Najdi v Průzkumníku testovací složku (např. Skola_Test) nebo program (notepad.exe). Stiskni Shift + pravý klik (okamžitě otevře klasické menu bez klikání na „Zobrazit další možnosti“) ➔ Odeslat ➔ Plocha (vytvořit zástupce).',
+            'Otevři Vlastnosti zástupce (Alt + Enter): ukaž malou velikost (pár KB), pole Cíl (kde skutečně leží soubor) a nastav vlastní klávesovou zkratku (např. Ctrl + Alt + P). Důležitá poznámka: vlastní zkratka funguje jen tehdy, když zástupce leží na Ploše nebo v nabídce Start!',
             'Spusť Poznámkový blok, klikni na jeho ikonu na hlavním panelu pravým tlačítkem ➔ Připnout na hlavní panel (vysvětli, proč je lišta přehlednější než přeplněná plocha).',
           ],
         },
         {
           title: 'Úkol B: Automatické spuštění po startu přes shell:startup',
           steps: [
-            'Stiskni Win + R, napiš shell:startup a potvrď Enterem — otevře se skrytá složka Po spuštění pro aktuálního uživatele.',
+            'Stiskni Win + R, napiš shell:startup a potvrď Enterem — otevře se skrytá složka Po spuštění pro aktuálního uživatele (pozn.: shell:common startup platí pro všechny uživatele PC a vyžaduje správce).',
             'Zkopíruj do této složky vytvořeného zástupce (např. Poznámkový blok nebo konkrétní soubor ukoly.txt) — při příštím přihlášení se automaticky otevře.',
             'Otevři Správce úloh (Ctrl + Shift + Esc) ➔ Aplikace po spuštění a ověř, že se tam položka objevila. Na závěr zástupce ze shell:startup zase smaž, aby zůstalo školní PC čisté.',
           ],
         },
       ],
       teacherChecklist: [
-        'Vysvětlil jasně rozdíl mezi zástupcem (.lnk) a skutečným souborem (smazání zástupce nesmaže program).',
-        'Předvedl příkaz shell:startup přes Win + R, vložení zástupce i následné ověření a úklid.',
+        'Vysvětlil jasně rozdíl mezi zástupcem (.lnk) a skutečným souborem (smazání zástupce nesmaže program) i podmínku umístění zástupce pro funkční klávesovou zkratku.',
+        'Předvedl Shift + pravý klik, příkaz shell:startup přes Win + R, vložení zástupce i následné ověření a úklid.',
       ],
     },
   },
@@ -319,8 +321,8 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     description:
       'Jak udržet Windows 11 svižné a čisté čistě vestavěnými nástroji — bez instalace pochybných „čističů“ z internetu.',
     mustShow: [
-      'Nastavení automatického úklidu dočasných souborů a Koše v Inteligentním úložišti (Storage Sense).',
-      'Kontrola, co zabírá nejvíc místa na disku v Nastavení ➔ Systém ➔ Úložiště.',
+      'Kontrola, co zabírá nejvíc místa na disku (Systém ➔ Úložiště + seřazení Nainstalovaných aplikací podle velikosti).',
+      'Nastavení automatického úklidu dočasných souborů a Koše v Inteligentním úložišti (Storage Sense) + trvalé smazání bez Koše (Shift + Delete).',
       'Zkrocení programů po startu (Aplikace po spuštění + dopad na spuštění ve Správci úloh).',
     ],
     solution: {
@@ -330,10 +332,10 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
         'Předchází zaplnění systémového disku C: a pomalému startu OS čistě nativními nástroji bez rizika malwaru z pochybných „optimalizátorů“.',
       tasks: [
         {
-          title: 'Úkol A: Audit místa na disku a Inteligentní úložiště',
+          title: 'Úkol A: Audit místa na disku, Koš a Inteligentní úložiště',
           steps: [
-            'Otevři Nastavení (Win + I) ➔ Systém ➔ Úložiště a ukaž rozpad místa (Nainstalované aplikace, Dočasné soubory, Ostatní).',
-            'Rozklikni Dočasné soubory — ukaž, kolik GB lze bezpečně uvolnit (Koš, cache aktualizací, náhledy).',
+            'Otevři Nastavení (Win + I) ➔ Systém ➔ Úložiště a ukaž rozpad místa (Nainstalované aplikace — ukaž seřazení podle velikosti pro rychlé nalezení „žroutů“ disku, dále Dočasné soubory a Ostatní).',
+            'Rozklikni Dočasné soubory — ukaž, kolik GB lze bezpečně uvolnit (Koš, cache, náhledy; upozorni na rozdíl Delete vs. Shift + Delete bez Koše). Pozn.: na školních PC bez admin práv se některé systémové položky jen zobrazí.',
             'Otevři Inteligentní úložiště (Storage Sense) a ukaž automatické pravidlo pro mazání Koše a dočasných souborů (např. starších než 30 dní).',
           ],
         },
@@ -347,8 +349,8 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
         },
       ],
       teacherChecklist: [
-        'Ukázal reálný rozpad úložiště a nastavení Inteligentního úložiště v Nastavení.',
-        'Rozlišil ve Správci úloh zbytečné aplikace po startu od důležitých systémových/bezpečnostních položek.',
+        'Ukázal reálný rozpad úložiště, seřazení aplikací podle velikosti a nastavení Inteligentního úložiště.',
+        'Rozlišil ve Správci úloh zbytečné aplikace po startu od důležitých systémových/bezpečnostních položek (s respektem k právům ve školní učebně).',
       ],
     },
   },
@@ -360,9 +362,9 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     description:
       'Jistota při připojení externího monitoru, projektoru nebo televize při prezentaci a k tomu přesné ovládání zvuku pro jednotlivé aplikace zvlášť.',
     mustShow: [
-      'Správné nastavení více monitorů (např. notebook + externí monitor) a všechny 4 módy Win + P (Pouze PC, Duplikovat, Rozšířit, Pouze druhá obrazovka) včetně uspořádání polohy a DPI.',
+      'Správné nastavení více monitorů a 4 módy Win + P (Pouze PC, Duplikovat, Rozšířit, Pouze druhá obrazovka) včetně uspořádání polohy, DPI a okamžitého přesunu okna na druhý monitor přes Win + Shift + ← / →.',
       'Praktické využití externí televize nebo projektoru při prezentaci (režim Rozšířit: prezentace běží na TV/projektoru, poznámky máš na notebooku).',
-      'Moderní Směšovač hlasitosti v Rychlém nastavení (Win + A) — rozdílná hlasitost a jiné výstupní zařízení pro různé aplikace.',
+      'Moderní Směšovač hlasitosti v Rychlém nastavení (Win + A nebo přímo Win + Ctrl + V) — rozdílná hlasitost a výstupní zařízení pro různé aplikace.',
     ],
     solution: {
       openingExample:
@@ -371,25 +373,25 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
         'Odstraňuje nejčastější technické trapasy při prezentování na projektoru/TV, špatném seřazení dvou monitorů a zmatku se zvukovými výstupy.',
       tasks: [
         {
-          title: 'Úkol A: Více monitorů, módy Win + P a prezentace na externí TV/projektoru',
+          title: 'Úkol A: Více monitorů, módy Win + P a přesun okna Win + Shift + šipky',
           steps: [
             'Stiskni Win + P a projdi všechny 4 režimy: Pouze obrazovka počítače, Duplikovat (stejný obraz na obou), Rozšířit (dvě nezávislé plochy vedle sebe), Pouze druhá obrazovka (zhasne displej notebooku).',
-            'Otevři Nastavení (Win + I) ➔ Systém ➔ Obrazovka: ukaž tlačítko Identifikovat (čísla 1 a 2), přetažení monitorů podle skutečné polohy na stole a volbu „Nastavit tento displej jako hlavní“ + Měřítko (DPI).',
-            'Scénář prezentace na TV/projektoru: přepni na Rozšířit — na TV/projektor přesuň prezentaci (nebo zapni Zobrazení prezentujícího v PowerPointu), na displeji notebooku vidíš poznámky a časovač, které publikum nevidí.',
+            'Otevři Nastavení (Win + I) ➔ Systém ➔ Obrazovka: ukaž tlačítko Identifikovat (čísla 1 a 2), přetažení monitorů podle skutečné polohy na stole, volbu „Nastavit tento displej jako hlavní“ a Měřítko (DPI).',
+            'Scénář prezentace na TV/projektoru: přepni na Rozšířit — okno s prezentací „přehodíš“ na projektor jedním stiskem Win + Shift + → (nemusíš ho lovit myší za okraj!) a na notebooku necháš poznámky prezentujícího.',
           ],
         },
         {
-          title: 'Úkol B: Směšovač hlasitosti pro jednotlivé aplikace (Win + A)',
+          title: 'Úkol B: Směšovač hlasitosti pro jednotlivé aplikace (Win + Ctrl + V)',
           steps: [
-            'Otevři Rychlé nastavení (Win + A) a klikni na ikonu směšovače vedle posuvníku hlasitosti (příp. Ctrl + Win + V).',
+            'Otevři přímo výběr výstupu a směšovač přes Win + Ctrl + V (nebo přes Rychlé nastavení Win + A ➔ ikona směšovače vedle hlasitosti).',
             'Ukaž rychlé přepnutí výstupního zařízení (např. z reproduktorů notebooku na HDMI televizi nebo sluchátka).',
-            'Ukaž individuální posuvníky hlasitosti: ztiš prohlížeč s hudbou na 20 %, zatímco hovor nebo systémové zvuky nech na 80 %.',
+            'Měj otevřené alespoň 2 aplikace se zvukem (např. prohlížeč + systémové zvuky) a ukaž individuální posuvníky hlasitosti: prohlížeč s hudbou ztiš na 20 %, zatímco hovor nebo výklad nech na 80 %.',
           ],
         },
       ],
       teacherChecklist: [
-        'Vysvětlil všechny 4 módy Win + P a praktický rozdíl Duplikovat vs. Rozšířit při prezentaci na TV/projektoru.',
-        'Ukázal fyzické srovnání polohy monitorů v Nastavení a moderní Směšovač hlasitosti v Win + A.',
+        'Vysvětlil všechny 4 módy Win + P, rozdíl Duplikovat vs. Rozšířit při prezentaci a zkratku Win + Shift + ← / → (panel Win + P lze ukázat i v učebně s 1 monitorem).',
+        'Předvedl Win + Ctrl + V / Win + A se skutečným zobrazením individuálních posuvníků hlasitosti pro spuštěné aplikace.',
       ],
     },
   },
@@ -401,9 +403,9 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
     description:
       'Jak efektivně vyřešit a dotáhnout konkrétní úkol bez rozptylování — práce v soustředěných časových blocích a chytré blokování rušivých oznámení.',
     mustShow: [
-      'Jak efektivně řešit zadaný úkol pomocí Focus Sessions v aplikaci Hodiny (rozdělení na soustředěné bloky + krátké pauzy, přiřazení konkrétního úkolu a práce bez přepínání na jiné věci).',
-      'Co systém během relace Soustředění automaticky udělá (ztlumí oznámení, skryje blikání a odznaky na hlavním panelu).',
-      'Automatická pravidla režimu Nerušit (při prezentaci / sdílení obrazovky) a nastavení Prioritních oznámení.',
+      'Rychlé spuštění relace Soustředění na 2 kliknutí přes Kalendář vpravo dole (Win + N ➔ Soustředění) i detailní práce v aplikaci Hodiny (bloky + pauzy + konkrétní úkol).',
+      'Co systém během relace Soustředění automaticky udělá (zapne Nerušit, skryje blikání a odznaky na hlavním panelu — viz Nastavení ➔ Systém ➔ Soustředění).',
+      'Automatická pravidla režimu Nerušit (při prezentaci / duplikování displeje) a nastavení Prioritních oznámení.',
     ],
     solution: {
       openingExample:
@@ -412,12 +414,11 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
         'Řeší prokrastinaci a neustálé vyrušování — učí techniku hluboké práce (jeden konkrétní úkol v ohraničeném časovém bloku + automatické ztišení rušivých podnětů v OS).',
       tasks: [
         {
-          title: 'Úkol A: Efektivní dotažení úkolu přes Focus Sessions (aplikace Hodiny)',
+          title: 'Úkol A: Efektivní dotažení úkolu přes Soustředění (Win + N i Hodiny)',
           steps: [
-            'Otevři aplikaci Hodiny (Start ➔ Hodiny) ➔ záložka Relace soustředění (Focus Sessions).',
-            'Rozděl větší úkol (např. „Napsat protokol do OSS 1“) na konkrétní 25–30minutový blok (metoda Pomodoro — automaticky vloží 5min přestávku) a zapiš si tento 1 cíl.',
-            'Spusť relaci Soustředění a ukaž 3 věci, které Windows 11 udělají samy: zapnou režim Nerušit, skryjí blikání aplikací na liště a schovají odznaky nepřečtených zpráv.',
-            'Vysvětli pracovní pravidlo: během odpočtu řeším jen ten 1 úkol; teprve v 5min pauze odepisuji na zprávy.',
+            'Ukaž nejrychlejší cestu: stiskni Win + N (Centrum oznámení a Kalendář vpravo dole) — úplně dole nastav délku (např. 30 min) a klikni na Soustředění.',
+            'Pak otevři aplikaci Hodiny ➔ Relace soustředění (Focus Sessions): ukaž rozdělení většího úkolu na bloky (metoda Pomodoro — automaticky vloží 5min přestávky) a zapsání 1 konkrétního cíle.',
+            'V Nastavení (Win + I) ➔ Systém ➔ Soustředění ukaž 3 věci, které Windows 11 udělají samy: zapnou Nerušit, skryjí blikání aplikací na liště a schovají odznaky nepřečtených zpráv.',
           ],
         },
         {
@@ -430,8 +431,91 @@ export const PRESENTATION_TOPICS: PresentationTopic[] = [
         },
       ],
       teacherChecklist: [
-        'Nezůstal jen u „vypnutí notifikací“, ale ukázal celý postup efektivního řešení 1 úkolu v časovém bloku s pauzou.',
+        'Ukázal jak rychlé spuštění přes Kalendář (Win + N), tak práci s konkrétním úkolem a přestávkami v aplikaci Hodiny.',
         'Předvedl automatická pravidla Nerušit (zejména při duplikování obrazovky / prezentaci) a prioritní oznámení.',
+      ],
+    },
+  },
+  {
+    id: 11,
+    title: 'Lupa a prezentační triky pro živé ukázky (Win + +)',
+    frequency: 'Při prezentaci',
+    frequencyColor: 'bg-purple-50 text-purple-700 border-purple-200',
+    description:
+      'Když ukazuješ kód, tabulku nebo nastavení na projektoru, zadní lavice drobný text nepřečtou. Nauč třídu profi práci s vestavěnou Lupou a zvýrazněním kurzoru myši.',
+    mustShow: [
+      'Okamžité zapnutí a ovládání Lupy klávesnicí: Win + + (přiblížení), Win + - (oddálení) a Win + Esc (vypnutí).',
+      'Přepínání 3 režimů Lupy: Celá obrazovka (Ctrl + Alt + F), Čočka kolem kurzoru (Ctrl + Alt + L) a Ukotvený pruh nahoře (Ctrl + Alt + D).',
+      'Zvýraznění kurzoru myši pro prezentace: větší barevný ukazatel v Přístupnosti + „radar“ (kruh kolem myši po stisku klávesy Ctrl).',
+    ],
+    solution: {
+      openingExample:
+        '„Znáte ten moment, kdy prezentujete svůj program nebo nastavení na projektoru, lidé v zadních lavicích mžourají na maličký text a vůbec nevidí, kam zrovna klikáte myší? Pojďme si ukázat, jak to ve Windows 11 vyřešit chytře a za pár sekund — otevřete si počítače, zkusíme si to hned společně.“',
+      problemSolved:
+        'Dělá živé ukázky kódu, tabulek a systémových dialogů perfektně čitelné i ze zadních lavic nebo při sdílení obrazovky v Teams — bez nutnosti měnit rozlišení monitoru.',
+      tasks: [
+        {
+          title: 'Úkol A: Živé přiblížení detailu pomocí Lupy a jejích 3 režimů',
+          steps: [
+            'Otevři okno s drobným textem (např. Správce úloh, kód nebo Nastavení) a stiskni Win + + (plus) — Lupa se okamžitě zapne a přiblíží oblast kolem kurzoru.',
+            'Zkus krok přiblížení a oddálení přes Win + + a Win + - (v nastavení Lupy lze upravit krok zvětšení např. na jemných 25 % nebo 50 %).',
+            'Přepni mezi všemi 3 režimy: Ctrl + Alt + F (Celá obrazovka — nejlepší pro kód), Ctrl + Alt + L (Čočka — chová se jako lupa jen kolem myši), Ctrl + Alt + D (Ukotvená — horní pruh ukazuje zvětšený detail).',
+            'Okamžitě Lupu vypni zkratkou Win + Esc (a jako bonus ukaž předčítání vybraného textu od kurzoru: Ctrl + Alt + levý klik).',
+          ],
+        },
+        {
+          title: 'Úkol B: Viditelný kurzor myši a „radar“ po stisku Ctrl',
+          steps: [
+            'Otevři Nastavení (Win + I) ➔ Přístupnost ➔ Ukazatel myši a dotyk — ukaž zvětšení kurzoru a přepnutí na výraznou barvu (např. žlutou nebo inverzní), aby byl na projektoru neztratitelný.',
+            'V Nastavení ➔ Bluetooth a zařízení ➔ Myš ➔ Další nastavení myši ➔ záložka Možnosti ukazatele zaškrtni „Ukázat umístění ukazatele po stisku klávesy CTRL“.',
+            'Potvrď OK a ťukni na levý Ctrl — kolem kurzoru se zobrazí soustředný kruh („radar“), kterým publiku okamžitě ukážeš, kde na obrazovce jsi. (Na závěr na školním PC vrať kurzor do původního stavu.)',
+          ],
+        },
+      ],
+      teacherChecklist: [
+        'Předvedl rychlé ovládání Lupy čistě klávesnicí (Win + +, Win + -, Win + Esc) a přepnutí mezi režimy Celá obrazovka / Čočka / Ukotvená.',
+        'Ukázal alespoň jeden prezentační trik s kurzorem (zvětšení/barva v Přístupnosti nebo „radar“ po stisku Ctrl) a po ukázce vše vrátil do výchozího stavu.',
+      ],
+    },
+  },
+  {
+    id: 12,
+    title: 'Nativní archivy (ZIP, 7z, TAR), hromadné přejmenování a náhled',
+    frequency: 'Několikrát týdně',
+    frequencyColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    description:
+      'Windows 11 dnes umí vytvářet i rozbalovat archivy ZIP, 7z a TAR bez instalace WinRARu. K tomu přidej bleskové hromadné přejmenování souborů a čtení obsahu bez otevírání aplikací.',
+    mustShow: [
+      'Nativní tvorba archivu pravým klikem ➔ Komprimovat do (ZIP, 7z, TAR) a rozbalení archivu (Extrahovat vše) bez instalace cizích programů.',
+      'Hromadné přejmenování více souborů najednou v Průzkumníku (označit ➔ F2 ➔ společný základ ➔ automatické číslování).',
+      'Podokno náhledu (Alt + P) a Podokno podrobností (Alt + Shift + P) — rychlá kontrola obrázků, textů a PDF bez jejich spouštění.',
+    ],
+    solution: {
+      openingExample:
+        '„Znáte ten moment, kdy máte odevzdat deset souborů najednou, potřebujete rozbalit .7z archiv na cizím PC bez WinRARu, nebo máte přejmenovat dvacet fotek z projektu? Pojďme si ukázat, jak to ve Windows 11 vyřešit chytře a za pár sekund — otevřete si počítače, zkusíme si to hned společně.“',
+      problemSolved:
+        'Šetří minuty při hromadné práci se soubory, eliminuje potřebu instalovat externí archivační programy pro běžné formáty a umožňuje bleskový náhled dokumentů.',
+      tasks: [
+        {
+          title: 'Úkol A: Nativní komprese do ZIP, 7z a TAR (bez WinRARu)',
+          steps: [
+            'Vytvoř testovací složku Archivy_Test a vlož do ní 4–5 drobných souborů (např. textové soubory a obrázek).',
+            'Označ všechny soubory (Ctrl + A), klikni pravým tlačítkem ➔ Komprimovat do... a ukaž volby Soubor ZIP, Soubor 7z a Soubor TAR (příp. Další možnosti pro úroveň komprese).',
+            'Vytvoř jeden archiv .zip a jeden .7z, porovnej jejich velikost a ukaž rozbalení do nové složky přes pravý klik ➔ Extrahovat vše.',
+          ],
+        },
+        {
+          title: 'Úkol B: Hromadné přejmenování (F2) + Podokno náhledu (Alt + P)',
+          steps: [
+            'V téže složce označ 4 testovací soubory stejného typu (např. fotky nebo .txt), stiskni F2, napiš společný základ „Protokol_OSS1“ a potvrď Enterem.',
+            'Ukaž výsledek: Windows automaticky přejmenují všechny označené soubory na Protokol_OSS1 (1), Protokol_OSS1 (2), Protokol_OSS1 (3)... (a přes Ctrl + Z lze hromadné přejmenování hned vrátit zpět!).',
+            'Zapni Podokno náhledu zkratkou Alt + P a projížděj soubory šipkami ↑/↓ — obsah .txt, obrázků či PDF vidíš vpravo okamžitě bez otevírání aplikace. Zkus i Podokno podrobností (Alt + Shift + P) pro metadata souboru.',
+          ],
+        },
+      ],
+      teacherChecklist: [
+        'Předvedl nativní tvorbu i rozbalení archivu přímo v Průzkumníku (včetně rozlišení ZIP vs. 7z/TAR; pozn.: 7z/TAR vyžaduje Windows 11 24H2+, ve starším buildu ukázat alespoň ZIP).',
+        'Ukázal hromadné přejmenování přes F2 (včetně kroku zpět přes Ctrl + Z) a rychlé procházení souborů s Podoknem náhledu (Alt + P).',
       ],
     },
   },

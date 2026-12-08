@@ -148,10 +148,10 @@ export default function GuiPresentationsTab() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <h2 className="text-2xl font-black text-slate-800 flex items-center gap-3">
             <span className="w-3 h-7 rounded-full bg-purple-600" />
-            Nabídka 10 témat (seřazeno podle každodenní použitelnosti)
+            Nabídka 12 témat (seřazeno podle každodenní použitelnosti)
           </h2>
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-            #1 nejpoužívanější ➔ #10 doplňkové
+            #1 nejpoužívanější ➔ #12 doplňkové
           </span>
         </div>
 
