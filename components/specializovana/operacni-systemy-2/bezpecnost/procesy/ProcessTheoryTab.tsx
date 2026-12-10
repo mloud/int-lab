@@ -54,10 +54,10 @@ export default function ProcessTheoryTab() {
           </span>
           <div>
             <h3 className="text-xl font-black text-slate-800">
-              1. Třífázový filtr: Co dělá Windows při spuštění .exe souboru?
+              1. Tři ochranné vrstvy: Jak Windows chrání spuštění .exe souboru?
             </h3>
             <p className="text-xs text-slate-500 font-medium">
-              Operační systém nepustí cizí kód do procesoru okamžitě – provede bleskový řetězec prověrek
+              Zjednodušený model 3 kontrol (1. a 2. hlavně u stažených / nových souborů, 3. vždy před spuštěním i za běhu)
             </p>
           </div>
         </div>
@@ -80,12 +80,11 @@ export default function ProcessTheoryTab() {
                 <Fingerprint className="w-4 h-4 text-blue-600" /> Integrita &amp; Digitální podpis
               </div>
               <p className="text-slate-600 leading-relaxed text-xs mt-1.5">
-                Procesor spočítá <strong>hash (otisk)</strong> souboru a porovná ho s hashem v digitálním podpisu. 
-                Pokud byl kód změněn (např. virem), hash nesouhlasí a systém soubor <strong>okamžitě zablokuje</strong>.
+                U stažených programů, ovladačů nebo při spuštění jako správce (UAC) systém ověří <strong>digitální podpis</strong> pomocí hashe. Pokud byl kód změněn nebo podpis chybí, Windows uživatele varují (příp. spuštění zablokují).
               </p>
             </div>
             <div className="text-[10px] text-blue-700 font-bold bg-blue-100/60 p-2 rounded-xl border border-blue-200/60">
-              ✓ Podpis platí ➔ postup do Fáze 2
+              ✓ Podpis v pořádku ➔ 2. vrstva
             </div>
           </div>
 
@@ -102,7 +101,7 @@ export default function ProcessTheoryTab() {
                 2
               </span>
               <span className="text-[10px] font-black text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-indigo-200">
-                Online (Cloud)
+                Hlavně stažené (Cloud)
               </span>
             </div>
             <div>
@@ -110,12 +109,12 @@ export default function ProcessTheoryTab() {
                 <ShieldAlert className="w-4 h-4 text-indigo-600" /> Prověrka reputace
               </div>
               <p className="text-slate-600 leading-relaxed text-xs mt-1.5">
-                Systém se zeptá cloudové databáze (SmartScreen / Smart App Control): 
-                <em> Známe tento program? Běží na milionech PC, nebo vznikl před minutou?</em>
+                Hlavně u nových souborů stažených z internetu se Windows zeptají cloudu (SmartScreen / Smart App Control): 
+                <em> Známe tento program, nebo vznikl před minutou?</em>
               </p>
             </div>
             <div className="text-[10px] text-indigo-700 font-bold bg-indigo-100/60 p-2 rounded-xl border border-indigo-200/60">
-              ✓ Reputace v pořádku ➔ postup do Fáze 3
+              ✓ Reputace v pořádku ➔ 3. vrstva
             </div>
           </div>
 
@@ -132,7 +131,7 @@ export default function ProcessTheoryTab() {
                 3
               </span>
               <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-emerald-200">
-                Před spuštěním
+                Vždy (před i za běhu)
               </span>
             </div>
             <div>
@@ -140,7 +139,7 @@ export default function ProcessTheoryTab() {
                 <ShieldCheck className="w-4 h-4 text-emerald-600" /> Antivirový štít
               </div>
               <p className="text-slate-600 leading-relaxed text-xs mt-1.5">
-                Antivirus zkontroluje, zda soubor neobsahuje známý vir. Pokud je čistý, systém nahraje program do paměti RAM, přidělí mu identifikační číslo <strong>PID</strong> a procesor začne vykonávat jeho instrukce.
+                Antivirus hlídá každé spuštění — zkontroluje soubor ještě před nahráním do RAM (vznikne proces s <strong>PID</strong>) a poté sleduje jeho chování i za běhu.
               </p>
             </div>
             <div className="text-[10px] text-emerald-700 font-bold bg-emerald-100/60 p-2 rounded-xl border border-emerald-200/60">

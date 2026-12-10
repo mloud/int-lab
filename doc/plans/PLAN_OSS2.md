@@ -20,7 +20,7 @@ Posunout žáka do role **pokročilého administrátora klientských systémů (
 | Blok | Měsíce & Týdny | Tematický celek | Dotace | Stav na portálu | Odkaz na webu |
 |:---:|:---:|---|:---:|:---:|---|
 | **1** | **Září – Říjen** (1.–5. týden) | **Správa podnikových dat a zálohování** | 10 h | ✅ Hotovo (Pravidlo 3-2-1, robocopy, VSS stínové kopie, cloud, Cobian) | `/zalohovani/*` (B1–B5) |
-| **2** | **Říjen – Leden** (6.–15. týden) | **Bezpečnost koncových zařízení, inspekce a audit** | 20 h | ✅ 10 podtémat (BZ1–BZ4 plné moduly, BZ5–BZ10 osnovy) | `/bezpecnost/*` (BZ1–BZ10) |
+| **2** | **Říjen – Leden** (6.–15. týden) | **Bezpečnost koncových zařízení, inspekce a audit** | 20 h | ✅ 10 podtémat (BZ1–BZ5 plné moduly, BZ6–BZ10 osnovy) | `/bezpecnost/*` (BZ1–BZ10) |
 | **3** | **Únor – Březen** (16.–23. týden) | **Systémové služby a administrační skriptování v PowerShellu** | 16 h | ✅ 5 kapitol s osnovami (služby, MMC, cmdlety, skripty .ps1, reporty) | `/pokrocila-konfigurace/*` (PK1–PK5) |
 | **4** | **Duben – Červen** (24.–33. týden) | **Síťové sdílení prostředků, vzdálená správa a doména** | 20 h | ✅ 7 kapitol s osnovami (SMB, RDP, OpenSSH, doména, klient, GPO, projekt) | `/active-directory/*` (AD1–AD7) |
 | **Σ** | **Celý školní rok (33 týdnů)** | **Celkem** | **66 h** | **100% soulad s ŠVP InspIS** | |
@@ -42,8 +42,8 @@ Posunout žáka do role **pokročilého administrátora klientských systémů (
 * [x] **BZ2 Správa procesů & Certifikáty** (`/bezpecnost/procesy-a-certifikaty`, 2 h) – *Plně interaktivní modul (dekomponováno v podsložce `procesy/`)*
 * [x] **Hodnocená práce: Malware a správa procesů** (`/bezpecnost/test`, PINy: `ZAK2026` / `OS2026`, 6 úloh, 20 b)
 * [x] **BZ3 Systémový registr a automatické spouštění po startu** (`/bezpecnost/registr`, 2 h) – *Plně interaktivní modul (dekomponováno v podsložce `registr/`)*
-* [x] **BZ4 Systémový žurnál událostí a bezpečnostní audit** (`/bezpecnost/udalosti`, 2 h) – *Plně interaktivní modul (teorie, CLI simulátor bezpečnostního logu a 9úlohový praktický list v `udalosti/`)*
-* [x] **BZ5 Izolované prostředí (Sandbox) a antivirus** (`/bezpecnost/izolace`, 2 h) – *Signatury, heuristika, chování v RAM, test EICAR*
+* [x] **BZ4 Systémový žurnál událostí a bezpečnostní audit** (`/bezpecnost/udalosti`, 2 h) – *Plně interaktivní modul (teorie, CLI simulátor bezpečnostního logu a 10úlohový praktický list s detektivní analýzou a 2 bonusy `9*` `runas` / `10*` `hlidac.bat` v `udalosti/`)*
+* [x] **BZ5 Antivirus** (`/bezpecnost/antivirus`, 2 h) – *Plně interaktivní modul v `izolace/` (Teorie: 3 ochranné vrstvy, diagram Statická analýza ➔ Heuristika ➔ Behaviorální analýza, karanténa & výjimky, Tamper Protection, Řízený přístup ke složkám, Windows vs. Online Sandbox, EICAR; Praktický list pro vlastní NB Home i Pro: audit AV, EICAR + Event ID 1116/1117, experiment výjimek, VirusTotal, bonusy `5*` živý Sandbox pro Pro a `6*` Řízený přístup ke složkám)*
 * [x] **BZ6 Paketový firewall na koncovém zařízení** (`/bezpecnost/firewall`, 2 h) – *Příchozí/odchozí pravidla, sledování spojení netstat*
 * [x] **BZ7 Diskové šifrování a TPM čip** (`/bezpecnost/sifrovani`, 2 h) – *BitLocker, ochrana klíčů čipem TPM 2.0, obnovovací klíče*
 * [x] **BZ8 Správa aktualizací a bezpečnostní záplaty** (`/bezpecnost/ucty`, 2 h) – *Záplaty, servisní cykly, balíčkovač winget*

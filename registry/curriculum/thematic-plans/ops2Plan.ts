@@ -123,12 +123,12 @@ export const OPS2_THEMATIC_PLAN: ThematicPlan = {
           },
           {
             id: 'oss2-b2-5',
-            title: 'Izolované testovací prostředí (Sandbox) a antivirus',
+            title: 'Antivirus',
             hours: 2,
             type: 'laborator',
-            description: 'Hyper-V jednorázový kontejner Windows Sandbox, signatury, heuristika, chování programu v paměti a standardní testovací vzorek EICAR.',
-            practice: 'Spuštění podezřelého programu v Sandboxu, otestování reakce Defenderu pomocí EICAR a správa výjimek.',
-            route: '/specializovana/operacni-systemy-2/bezpecnost/izolace'
+            description: 'Statická analýza (signatury), heuristika a cloud antiviru, behaviorální analýza v RAM, karanténa, riziko výjimek, test EICAR a izolovaný Sandbox.',
+            practice: 'Audit antiviru, bezpečný test EICAR + Event ID 1116/1117, experiment s výjimkami, online sandbox a Windows Sandbox.',
+            route: '/specializovana/operacni-systemy-2/bezpecnost/antivirus'
           },
           {
             id: 'oss2-b2-6',

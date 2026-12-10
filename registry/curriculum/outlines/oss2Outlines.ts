@@ -47,13 +47,13 @@ export const OSS2_BEZPECNOST: OutlineGroup = {
       builds: 'BZ2 (procesy), BZ3 (registr).'
     },
     {
-      slug: 'izolace',
+      slug: 'antivirus',
       tag: 'BZ5',
       order: 5,
-      icon: 'Layers',
-      title: 'Izolované testovací prostředí (Sandbox) a antivirus',
+      icon: 'Shield',
+      title: 'Antivirus',
       hours: '2 h',
-      subtitle: 'Bezpečné spuštění podezřelého programu v Sandboxu a ochrana systémovým antivirem.',
+      subtitle: 'Jak antivirus chrání Windows (statická, heuristická a behaviorální analýza), karanténa, výjimky, test EICAR a Sandbox.',
       intro: 'Podezřelý soubor nikdy nespouštíme na ostrém počítači – uzavřeme ho do jednorázového Windows Sandboxu. Seznámíme se s principy detekce antiviru (signatury, heuristika, cloud) a bezpečným testem EICAR.',
       topics: [
         'Princip izolace a karantény: technologie Windows Sandbox (lehký Hyper-V kontejner)',

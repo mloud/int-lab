@@ -30,7 +30,6 @@ export default function GuiEnvironmentChapter({ onBack }: GuiEnvironmentChapterP
       totalChapters={2}
       title="Grafické rozhraní:"
       highlight="Prostředí OS, konfigurace a ergonomie"
-      subtitle="Anatomie plochy Windows 11, procesy explorer.exe a dwm.exe, rychlá konfigurace přes Win+X a .cpl applety a efektivní ovládání oken."
       tabs={tabs}
       activeTab={activeTab}
       onTabChange={(id) => setActiveTab(id as Gui1Tab)}

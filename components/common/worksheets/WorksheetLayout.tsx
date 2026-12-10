@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Trash2, CheckCircle2, Info } from 'lucide-react';
+import { Download, Trash2, CheckCircle2 } from 'lucide-react';
 
 interface WorksheetLayoutProps {
   title: string;
@@ -76,18 +76,6 @@ export const WorksheetLayout: React.FC<WorksheetLayoutProps> = ({
               <span>Vymazat list</span>
             </button>
           )}
-        </div>
-      </div>
-
-      {/* Informační lišta o uložení stavu */}
-      <div className="flex items-start gap-3 p-4 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 text-xs text-indigo-900 leading-relaxed shadow-xs">
-        <Info className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-bold">Praktický laboratorní protokol: {title}</span>
-          <p className="text-slate-600 text-xs mt-0.5">
-            Veškerá zaškrtnutí a vyplněné odpovědi se <strong>automaticky ukládají do paměti vašeho prohlížeče</strong>.
-            Po dokončení všech úkolů klikněte na tlačítko <strong>Exportovat do Wordu (.doc)</strong> a hotový soubor odevzdejte vyučujícímu.
-          </p>
         </div>
       </div>
 

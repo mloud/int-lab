@@ -82,12 +82,6 @@ export function exportGui1LabWord(studentName: string, answers: Gui1LabAnswers) 
       <td>${esc(answers.u2_program)}</td>
     </tr>
   </table>
-
-  <h2>Úloha 3: Ergonomie a produktivita v praxi</h2>
-  <p><strong>3a) Zkratka pro rozložení oken (Snap Layouts) a zkušenost s mřížkou 2×2:</strong></p>
-  <div class="ans">${esc(answers.u3_snap)}</div>
-  <p><strong>3b) Zkratky pro virtuální plochy a historie schránky (Win + V) — k čemu se hodí v praxi?</strong></p>
-  <div class="ans">${esc(answers.u3_ergo)}</div>
 </div>
 </body>
 </html>`;

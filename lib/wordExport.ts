@@ -8,12 +8,25 @@ export interface WorksheetStep {
   id: string;
   /** Text kroku; podporuje `kód` a **tučné**. */
   text: string;
-  /** Volitelné rozbalovací vysvětlení kroku pro studenta. */
+  /** Volitelné vysvětlení nebo nápověda ke kroku pro studenta. */
   explanation?: string;
+  /** Volitelný víceřádkový blok kódu / promptu (s tlačítkem Kopírovat). */
+  code?: string;
+  /** Volitelný popisek bloku kódu (např. název souboru nebo promptu). */
+  codeLabel?: string;
 }
 
 export type WorksheetQuestion =
   | { id: string; type: 'text' | 'textarea'; label: string; placeholder?: string; description?: string; solution?: string }
+  | {
+      id: string;
+      type: 'choice';
+      label: string;
+      options: string[];
+      description?: string;
+      reasonLabel?: string;
+      reasonPlaceholder?: string;
+    }
   | { id: string; type: 'table'; label: string; columns: string[]; rows: string[] };
 
 export interface WorksheetTask {
@@ -23,6 +36,8 @@ export interface WorksheetTask {
   subtitle?: string;
   /** Rozšiřující úloha (hvězdička v číslování). */
   bonus?: boolean;
+  /** Volitelné upozornění / metodická poznámka pod kroky (není checkbox). */
+  note?: string;
   steps?: WorksheetStep[];
   questions?: WorksheetQuestion[];
 }
@@ -51,6 +66,9 @@ export const EMPTY_WORKSHEET_STATE: WorksheetState = { studentName: '', answers:
 /** Klíč buňky tabulky v answers. */
 export const tableCellKey = (questionId: string, row: number, col: number) => `${questionId}__${row}_${col}`;
 
+/** Klíč doplňujícího zdůvodnění u výběrové otázky (choice) v answers. */
+export const choiceReasonKey = (questionId: string) => `${questionId}__reason`;
+
 export const escapeHtml = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -68,8 +86,11 @@ export const buildWorksheetHtml = (schema: WorksheetSchema, state: WorksheetStat
   const tasksHtml = schema.tasks.map(task => {
     const steps = (task.steps ?? []).map(step => {
       const done = state.checked[step.id];
-      return `<div class="step"><span class="${done ? 'checked' : 'unchecked'}">[ ${done ? 'X' : ' '} ]</span> ${inlineToHtml(step.text)}</div>`;
+      const codeHtml = step.code ? `<pre class="code">${escapeHtml(step.code)}</pre>` : '';
+      return `<div class="step"><span class="${done ? 'checked' : 'unchecked'}">[ ${done ? 'X' : ' '} ]</span> ${inlineToHtml(step.text)}${codeHtml}</div>`;
     }).join('');
+
+    const noteHtml = task.note ? `<div class="note">${inlineToHtml(task.note)}</div>` : '';
 
     const questions = (task.questions ?? []).map(q => {
       if (q.type === 'table') {
@@ -81,10 +102,23 @@ export const buildWorksheetHtml = (schema: WorksheetSchema, state: WorksheetStat
         }).join('');
         return `<div class="question">${inlineToHtml(q.label)}</div><table border="1"><tr>${head}</tr>${rows}</table>`;
       }
+      if (q.type === 'choice') {
+        const selected = state.answers[q.id] || '';
+        const optsHtml = q.options
+          .map(opt => {
+            const isSel = selected === opt;
+            return `<div class="step"><span class="${isSel ? 'checked' : 'unchecked'}">[ ${isSel ? 'X' : ' '} ]</span> ${inlineToHtml(opt)}</div>`;
+          })
+          .join('');
+        const reasonHtml = q.reasonLabel
+          ? `<div class="question" style="font-weight:normal;margin-top:6px;">${inlineToHtml(q.reasonLabel)}</div><div class="answer">${multiline(state.answers[choiceReasonKey(q.id)] || '')}</div>`
+          : '';
+        return `<div class="question">${inlineToHtml(q.label)}</div>${optsHtml}${reasonHtml}`;
+      }
       return `<div class="question">${inlineToHtml(q.label)}</div><div class="answer">${multiline(state.answers[q.id] || '')}</div>`;
     }).join('');
 
-    return `<h2>${escapeHtml(task.number)}. ${escapeHtml(task.title)}</h2><div class="task">${steps}${questions}</div>`;
+    return `<h2>${escapeHtml(task.number)}. ${escapeHtml(task.title)}</h2><div class="task">${steps}${noteHtml}${questions}</div>`;
   }).join('\n');
 
   return `<!DOCTYPE html>
@@ -107,6 +141,8 @@ export const buildWorksheetHtml = (schema: WorksheetSchema, state: WorksheetStat
   th, td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: left; font-size: 10pt; }
   th { background-color: #e0e7ff; }
   code { font-family: Consolas, monospace; background: #f1f5f9; padding: 1px 4px; }
+  pre.code { font-family: Consolas, monospace; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 9.5pt; white-space: pre-wrap; margin: 6px 0 4px 22px; }
+  .note { background: #fffbeb; border: 1px solid #fcd34d; padding: 8px 10px; font-size: 9.5pt; color: #78350f; margin: 8px 0; }
 </style>
 </head>
 <body>

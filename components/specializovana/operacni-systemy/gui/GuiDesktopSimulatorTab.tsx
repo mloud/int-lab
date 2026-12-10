@@ -16,8 +16,6 @@ import {
   Cpu,
   Keyboard,
   Lightbulb,
-  AlertTriangle,
-  RotateCcw,
   Eye,
   CheckCircle2,
   Globe,
@@ -31,7 +29,6 @@ import { DESKTOP_HOTSPOTS, DesktopHotspot, HotspotId } from './guiEnvironmentDat
 export default function GuiDesktopSimulatorTab() {
   const [selectedId, setSelectedId] = useState<HotspotId>('start');
   const [explored, setExplored] = useState<HotspotId[]>(['start']);
-  const [explorerCrashed, setExplorerCrashed] = useState(false);
   const [showGuides, setShowGuides] = useState(false);
 
   const selected: DesktopHotspot =
@@ -43,19 +40,6 @@ export default function GuiDesktopSimulatorTab() {
     if (!explored.includes(id)) {
       setExplored((prev) => [...prev, id]);
     }
-  };
-
-  const handleToggleCrash = () => {
-    setExplorerCrashed((prev) => {
-      const next = !prev;
-      if (next) {
-        setSelectedId('window');
-        if (!explored.includes('window')) {
-          setExplored((e) => [...e, 'window']);
-        }
-      }
-      return next;
-    });
   };
 
   const zoneRing = (id: HotspotId) => {
@@ -104,28 +88,6 @@ export default function GuiDesktopSimulatorTab() {
             <Eye className="w-3.5 h-3.5" />
             <span>{showGuides ? 'Skrýt obrysy zón' : 'Zvýraznit všechny zóny'}</span>
           </button>
-
-          <button
-            type="button"
-            onClick={handleToggleCrash}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black transition-all shadow-sm cursor-pointer ${
-              explorerCrashed
-                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                : 'bg-rose-600 hover:bg-rose-700 text-white'
-            }`}
-          >
-            {explorerCrashed ? (
-              <>
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Restartovat explorer.exe</span>
-              </>
-            ) : (
-              <>
-                <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Simulovat pád explorer.exe</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 
@@ -136,43 +98,26 @@ export default function GuiDesktopSimulatorTab() {
           <div className="bg-slate-900 p-2.5 sm:p-3 rounded-[1.75rem] shadow-2xl border-4 border-slate-800 h-full flex flex-col">
             {/* OBRAZOVKA */}
             <div
-              onClick={() => !explorerCrashed && handleSelect('desktop')}
-              className={`relative w-full h-[380px] sm:h-[430px] lg:flex-1 lg:min-h-[430px] rounded-2xl overflow-hidden select-none transition-all duration-500 ${
-                explorerCrashed
-                  ? 'bg-slate-950'
-                  : 'bg-gradient-to-br from-[#0f2b66] via-[#1b56b3] to-[#38bdf8] cursor-pointer'
-              } ${!explorerCrashed && selectedId === 'desktop' ? 'ring-2 ring-inset ring-amber-400' : ''}`}
+              onClick={() => handleSelect('desktop')}
+              className={`relative w-full h-[380px] sm:h-[430px] lg:flex-1 lg:min-h-[430px] rounded-2xl overflow-hidden select-none transition-all duration-500 bg-gradient-to-br from-[#0f2b66] via-[#1b56b3] to-[#38bdf8] cursor-pointer ${selectedId === 'desktop' ? 'ring-2 ring-inset ring-amber-400' : ''}`}
             >
             {/* Bloom dekorace tapety Windows 11 */}
-            {!explorerCrashed && (
-              <>
-                <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-sky-300/30 blur-3xl" />
-                <div className="pointer-events-none absolute top-1/3 left-1/3 w-72 h-72 rounded-full bg-indigo-500/40 blur-3xl" />
-                <div className="pointer-events-none absolute bottom-12 left-10 w-64 h-64 rounded-full bg-cyan-400/25 blur-2xl" />
-                <div className="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-md text-[10px] font-bold text-white/80 uppercase tracking-wider">
-                  Plocha (Desktop) — klikni kamkoli
-                </div>
-              </>
-            )}
-
-            {/* STAVOVÝ ŠTÍTEK PŘI PÁDU EXPLORER.EXE */}
-            {explorerCrashed && (
-              <div className="absolute top-3 left-3 z-30 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold backdrop-blur-sm">
-                <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
-                <span>Proces explorer.exe je ukončen — plocha, ikony i hlavní panel zmizely!</span>
-              </div>
-            )}
+            <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-sky-300/30 blur-3xl" />
+            <div className="pointer-events-none absolute top-1/3 left-1/3 w-72 h-72 rounded-full bg-indigo-500/40 blur-3xl" />
+            <div className="pointer-events-none absolute bottom-12 left-10 w-64 h-64 rounded-full bg-cyan-400/25 blur-2xl" />
+            <div className="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/30 backdrop-blur-md text-[10px] font-bold text-white/80 uppercase tracking-wider">
+              Plocha (Desktop) — klikni kamkoli
+            </div>
 
             {/* IKONY NA PLOŠE (vlevo) */}
-            {!explorerCrashed && (
-              <button
-                type="button"
-                onClick={(e) => handleSelect('icons', e)}
-                title="Ikony na ploše, zástupci (.lnk) a Koš"
-                className={`absolute top-4 left-4 p-2.5 rounded-2xl grid grid-cols-1 gap-3 text-white text-center transition-all cursor-pointer bg-white/5 hover:bg-white/15 ${zoneRing(
-                  'icons'
-                )}`}
-              >
+            <button
+              type="button"
+              onClick={(e) => handleSelect('icons', e)}
+              title="Ikony na ploše, zástupci (.lnk) a Koš"
+              className={`absolute top-4 left-4 p-2.5 rounded-2xl grid grid-cols-1 gap-3 text-white text-center transition-all cursor-pointer bg-white/5 hover:bg-white/15 ${zoneRing(
+                'icons'
+              )}`}
+            >
                 <div className="flex flex-col items-center gap-1 w-16">
                   <div className="w-9 h-9 rounded-xl bg-sky-500/30 border border-white/30 flex items-center justify-center shadow-sm">
                     <Trash2 className="w-5 h-5 text-sky-100" />
@@ -210,9 +155,8 @@ export default function GuiDesktopSimulatorTab() {
                   </span>
                 </div>
               </button>
-            )}
 
-            {/* OTEVŘENÉ OKNO APLIKACE (přežije i pád explorer.exe!) */}
+            {/* OTEVŘENÉ OKNO APLIKACE */}
             <div
               onClick={(e) => handleSelect('window', e)}
               role="button"
@@ -256,44 +200,16 @@ export default function GuiDesktopSimulatorTab() {
                 <p className="text-slate-500">1. Plocha je složka v C:\Users\...</p>
                 <p className="text-slate-500">2. Zamrzlý panel = restart explorer.exe</p>
                 <p className="text-emerald-700 font-semibold">
-                  {explorerCrashed
-                    ? '✓ explorer.exe spadl, ale já pořád běžím v RAM!'
-                    : '3. Zkus nahoře simulovat pád explorer.exe!'}
+                  3. Klikni na libovolnou část plochy nebo lišty!
                 </p>
               </div>
             </div>
 
-            {/* HLÁŠKA DOLE PŘI PÁDU EXPLORER.EXE */}
-            {explorerCrashed && (
-              <div className="absolute bottom-4 left-4 right-4 z-30 p-3.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-slate-200 text-xs leading-relaxed flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div>
-                  <strong className="text-emerald-400">Vidíš ten rozdíl?</strong> Zmizela tapeta,
-                  ikony i celý hlavní panel (spravoval je <code>explorer.exe</code>). Otevřený
-                  Poznámkový blok ale běží dál v RAM. Ve skutečných Windows teď stiskneš{' '}
-                  <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 font-mono text-[10px]">
-                    Ctrl+Shift+Esc
-                  </kbd>{' '}
-                  ➔ <em>Spustit novou úlohu</em> ➔ <code>explorer.exe</code>.
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleToggleCrash();
-                  }}
-                  className="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer"
-                >
-                  Oživit explorer.exe
-                </button>
-              </div>
-            )}
-
-            {/* HLAVNÍ PANEL (TASKBAR) — pouze když běží explorer.exe */}
-            {!explorerCrashed && (
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="absolute bottom-0 inset-x-0 h-12 bg-slate-900/80 backdrop-blur-xl border-t border-white/15 px-2 flex items-center justify-between text-white"
-              >
+            {/* HLAVNÍ PANEL (TASKBAR) */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute bottom-0 inset-x-0 h-12 bg-slate-900/80 backdrop-blur-xl border-t border-white/15 px-2 flex items-center justify-between text-white"
+            >
                 {/* Levá výplň (jen na velmi širokých displejích) */}
                 <div className="hidden 2xl:flex items-center text-[10px] text-white/50 font-semibold pl-2 w-20">
                   Win 11
@@ -422,7 +338,6 @@ export default function GuiDesktopSimulatorTab() {
                   />
                 </div>
               </div>
-            )}
             </div>
           </div>
         </div>
@@ -497,12 +412,7 @@ export default function GuiDesktopSimulatorTab() {
               <button
                 key={spot.id}
                 type="button"
-                onClick={() => {
-                  if (explorerCrashed && !spot.survivesExplorerCrash) {
-                    setExplorerCrashed(false);
-                  }
-                  handleSelect(spot.id);
-                }}
+                onClick={() => handleSelect(spot.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'

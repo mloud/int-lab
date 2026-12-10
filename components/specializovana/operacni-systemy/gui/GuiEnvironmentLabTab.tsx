@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Download, Trash2, CheckCircle2, Monitor, Sliders, Keyboard } from 'lucide-react';
+import { Download, Trash2, CheckCircle2, Monitor, Sliders } from 'lucide-react';
 import { Gui1LabAnswers } from './guiEnvironmentData';
 import { exportGui1LabWord } from './GuiEnvironmentWordExport';
 
@@ -262,49 +262,6 @@ export default function GuiEnvironmentLabTab() {
               className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
             />
           </div>
-        </div>
-      </section>
-
-      {/* ÚLOHA 3 */}
-      <section className="p-6 bg-white rounded-3xl border-2 border-slate-200 space-y-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-            <Keyboard className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-2xl font-black text-slate-800">
-              Úloha 3: Ergonomie a produktivita v praxi
-            </h2>
-            <p className="text-sm text-slate-500">
-              Vyzkoušej si organizaci oken (2×2), virtuální plochy a historii schránky přímo ve Windows.
-            </p>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <label className="block text-sm font-bold text-slate-700">
-            3a) Otevři 4 okna a poskládej je do mřížky 2×2 pomocí <code>Win + šipky</code>. Jak se tato funkce ve Windows 11 jmenuje a kdy ji využiješ?
-          </label>
-          <input
-            type="text"
-            value={answers.u3_snap || ''}
-            onChange={(e) => setField('u3_snap', e.target.value)}
-            placeholder="Název funkce a praktické využití..."
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label className="block text-sm font-bold text-slate-700">
-            3b) Vytvoř 2. virtuální plochu (<code>Win + Ctrl + D</code>), přepni se zpět a aktivuj historii schránky (<code>Win + V</code>). Zkopíruj postupně 3 slova a vlož první z nich. K čemu se historie schránky hodí správci?
-          </label>
-          <textarea
-            rows={2}
-            value={answers.u3_ergo || ''}
-            onChange={(e) => setField('u3_ergo', e.target.value)}
-            placeholder="Tvé shrnutí z praxe..."
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
-          />
         </div>
       </section>
     </div>
