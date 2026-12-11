@@ -280,4 +280,73 @@ export const PRG1_SCRATCH_LESSONS: LessonUnit[] = [
     },
     componentLoader: () => import('@/components/specializovana/programovani/scratch/ScratchMessagesChapter')
   },
+  {
+    id: 'microbit-uvod',
+    title: 'micro:bit — Úvod: Neznámé zařízení',
+    shortCode: '#mb1',
+    description: 'Objevitelská mise: samostatné prozkoumání BBC micro:bit v2, prostředí pro programování a všech vstupů desky.',
+    domain: 'informatika-specializovana',
+    category: 'hardware-a-pocitace',
+    contentType: 'interactive-chapter',
+    defaultPath: '/specializovana/programovani/microbit/uvod',
+    iconName: 'Cpu',
+    keywords: ['microbit', 'micro:bit', 'v2', 'hardware', 'senzory', 'vstupy', 'makecode'],
+    difficulty: 'easy',
+    targetAudience: ['ss-odborna'],
+    recommendedGrades: [1],
+    estimatedMinutes: 90,
+    educationalPath: {
+      schoolType: 'ss',
+      schoolName: 'Střední škola',
+      trackName: 'Informační technologie',
+      grade: 1,
+      gradeLabel: '1. Ročník',
+      subject: 'Programování a hry 1',
+      thematicBlock: 'Programování hardwarových zařízení (micro:bit) a vývojové diagramy',
+      chapter: 'micro:bit',
+      subchapter: 'Úvod: Neznámé zařízení',
+      lesson: 'Úvod: Neznámé zařízení'
+    },
+    tabs: {
+      hasTheory: false,
+      hasSimulation: false,
+      hasWorksheet: true,
+      worksheetType: 'worksheet'
+    },
+    componentLoader: () => import('@/components/specializovana/programovani/microbit/MicrobitIntroChapter')
+  },
+  {
+    id: 'microbit-led-displej',
+    title: 'micro:bit — LED displej a vývojové diagramy',
+    shortCode: '#mb2',
+    description: 'Souřadnice 5×5 LED matice, vykreslení úhlopříčky cyklem, čtení vývojového diagramu se dvěma cykly a vlastní návrh tvaru.',
+    domain: 'informatika-specializovana',
+    category: 'algoritmy-a-modely',
+    contentType: 'interactive-chapter',
+    defaultPath: '/specializovana/programovani/microbit/led-displej',
+    iconName: 'LayoutGrid',
+    keywords: ['microbit', 'led', 'souřadnice', 'vývojový diagram', 'cyklus', 'flowgorithm'],
+    difficulty: 'medium',
+    targetAudience: ['ss-odborna'],
+    recommendedGrades: [1],
+    estimatedMinutes: 90,
+    educationalPath: {
+      schoolType: 'ss',
+      schoolName: 'Střední škola',
+      trackName: 'Informační technologie',
+      grade: 1,
+      gradeLabel: '1. Ročník',
+      subject: 'Programování a hry 1',
+      thematicBlock: 'Programování hardwarových zařízení (micro:bit) a vývojové diagramy',
+      chapter: 'micro:bit',
+      subchapter: 'LED displej a vývojové diagramy',
+      lesson: 'LED displej a vývojové diagramy'
+    },
+    tabs: {
+      hasTheory: false,
+      hasSimulation: false,
+      hasWorksheet: false
+    },
+    componentLoader: () => import('@/components/specializovana/programovani/microbit/MicrobitLedChapter')
+  },
 ];

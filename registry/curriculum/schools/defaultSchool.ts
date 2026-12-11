@@ -800,6 +800,40 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   ]
                 },
                 {
+                  id: 'microbit',
+                  title: 'micro:bit',
+                  description: 'Programování hardwarového mikrokontroléru BBC micro:bit v2 v kombinaci s vývojovými diagramy.',
+                  tag: 'mb',
+                  icon: 'Cpu',
+                  gradient: 'from-emerald-600 to-teal-600',
+                  route: '/specializovana/programovani/microbit',
+                  hasSubchapters: true,
+                  subchapters: [
+                    {
+                      id: 'mb-uvod',
+                      title: 'Úvod: Neznámé zařízení',
+                      description: 'Samostatné objevení BBC micro:bit v2, způsobu programování a všech vstupů desky.',
+                      tag: 'MB1',
+                      icon: 'Cpu',
+                      gradient: 'from-emerald-600 to-teal-600',
+                      route: '/specializovana/programovani/microbit/uvod',
+                      orderNumber: 1,
+                      actionLabel: 'Otevřít kapitolu'
+                    },
+                    {
+                      id: 'mb-led',
+                      title: 'LED displej a vývojové diagramy',
+                      description: 'Souřadnice 5×5 matice, úhlopříčka cyklem, čtení vývojového diagramu a vlastní návrh tvaru.',
+                      tag: 'MB2',
+                      icon: 'LayoutGrid',
+                      gradient: 'from-emerald-600 to-teal-600',
+                      route: '/specializovana/programovani/microbit/led-displej',
+                      orderNumber: 2,
+                      actionLabel: 'Otevřít kapitolu'
+                    }
+                  ]
+                },
+                {
                   id: 'raycaster',
                   title: '3D Raycaster hra',
                   description: 'Herní retro engine ve stylu Wolfenstein 3D, raycasting a vykreslování stěn.',
