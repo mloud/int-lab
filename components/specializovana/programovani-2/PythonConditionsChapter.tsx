@@ -182,15 +182,51 @@ const PythonConditionsChapter: React.FC<PythonConditionsChapterProps> = ({ onBac
           <p>
             Chceme vytvořit program <code>teplo_zima.py</code>, který by nám řekl, zda je venku teplo nebo zima. Mohlo by to fungovat tak, že do proměnné <code>teplota</code> přiřadíme číslo. Potom by počítač pro teplotu větší než 20 stupňů vypsal, že je teplo. Jinak by nám řekl, že je zima. Takto to naprogramuješ:
           </p>
-          <PythonSnippet
-            code={`teplota = 25\nprint('Je', teplota, 'stupňů.')\nif teplota > 20:\n    print('Dnes je teplo.')\nelse:\n    print('Dnes je zima.')\nprint('Správně se obleč.')`}
-          />
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-slate-700 space-y-1 my-3">
-            <p>
-              • Dvojtečky za <code>if teplota &gt; 20:</code> a <code>else:</code> jsou velmi důležité.
-            </p>
-            <p>
-              • Příkazy <code>print</code> nech odsazené od kraje (Python tam automaticky vložil 4 mezery).
+          {/* Schéma příkazu if/else s dvojtečkami a odsazením přesně dle str. 3 PDF */}
+          <div className="my-4 bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <div className="flex items-start min-w-[540px]">
+              {/* Levé zakřivené šipky na odsazené printy */}
+              <svg width="36" height="162" viewBox="0 0 36 162" className="shrink-0" aria-hidden="true">
+                <defs>
+                  <marker id="py16-arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <path d="M 10 158 C 2 128, 4 82, 32 78" fill="none" stroke="#1e293b" strokeWidth="1.5" markerEnd="url(#py16-arr5)" />
+                <path d="M 10 158 C 14 140, 18 126, 32 122" fill="none" stroke="#1e293b" strokeWidth="1.5" markerEnd="url(#py16-arr5)" />
+              </svg>
+
+              {/* Kód */}
+              <pre className="font-mono text-[13px] leading-[1.68] text-slate-800 m-0">
+teplota = <span className="bg-yellow-200 px-0.5 rounded-xs">25</span>{'\n'}
+print(&apos;Je&apos;, teplota, &apos;stupňů.&apos;){'\n'}
+{'\n'}
+if teplota &gt; 20:{'\n'}
+{'    '}print(&apos;Dnes je teplo.&apos;){'\n'}
+else:{'\n'}
+{'    '}print(&apos;Dnes je zima.&apos;){'\n'}
+{'\n'}
+print(&apos;Správně se obleč.&apos;)
+              </pre>
+
+              {/* Pravé šipky k dvojtečkám */}
+              <div className="relative flex items-center ml-1 mt-[58px]">
+                <svg width="110" height="62" viewBox="0 0 110 62" className="shrink-0 -ml-16" aria-hidden="true">
+                  <defs>
+                    <marker id="py16-arr5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                    </marker>
+                  </defs>
+                  <path d="M 104 34 C 76 18, 42 12, 8 10" fill="none" stroke="#1e293b" strokeWidth="1.4" markerEnd="url(#py16-arr5r)" />
+                  <path d="M 104 34 C 74 44, 34 50, 4 52" fill="none" stroke="#1e293b" strokeWidth="1.4" markerEnd="url(#py16-arr5r)" />
+                </svg>
+                <span className="text-sm text-slate-800 font-medium whitespace-nowrap ml-1">
+                  Dvojtečky jsou velmi důležité
+                </span>
+              </div>
+            </div>
+            <p className="mt-2 text-sm text-slate-800 font-medium">
+              Příkazy <code>print</code> nech odsazené od kraje (Python tam automaticky vložil 4 mezery)
             </p>
           </div>
           <p>Jestli jsi program napsal správně, po jeho spuštění uvidíš:</p>
@@ -214,17 +250,52 @@ const PythonConditionsChapter: React.FC<PythonConditionsChapterProps> = ({ onBac
             Změň v programu <code>teplo_zima.py</code> hodnotu proměnné <code>teplota</code> z <code className="bg-yellow-200 px-1 rounded">25</code> na <code>10</code>. Program spusť. Co se vypíše?
           </p>
           <p className="mt-4 font-semibold text-slate-800">Jak program funguje?</p>
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 my-3 space-y-2 text-sm">
-            <p>
-              <code className="text-blue-700">if ... else ...</code> je nový příkaz pro <span className="text-blue-700 font-semibold">větvení</span> programu
-            </p>
-            <p>
-              <code>teplota &gt; 20</code> — <span className="text-emerald-700 font-semibold">podmínka</span>, podle které se počítač rozhodne, kterou větev dále vykoná
-            </p>
+          {/* Přesné schéma „Jak program funguje?“ dle str. 3 PDF */}
+          <div className="my-3 bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <div className="min-w-[520px]">
+              {/* Popisky nahoře + svislé šipky na if a podmínku */}
+              <div className="text-sm text-slate-800 space-y-1 mb-1">
+                <div>
+                  <code className="text-blue-600 font-semibold">if ... else ...</code> je nový příkaz pro{' '}
+                  <span className="text-blue-600 font-semibold">větvení</span> programu
+                </div>
+                <div className="pl-10">
+                  <span className="text-emerald-600 font-semibold">podmínka</span>, podle které se počítač rozhodne, kterou větev dále vykoná
+                </div>
+              </div>
+              <svg width="260" height="32" viewBox="0 0 260 32" className="block" aria-hidden="true">
+                <defs>
+                  <marker id="py16-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="py16-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                  </marker>
+                </defs>
+                <line x1="8" y1="2" x2="8" y2="28" stroke="#2563eb" strokeWidth="1.6" markerEnd="url(#py16-arr-blue)" />
+                <line x1="62" y1="6" x2="62" y2="28" stroke="#059669" strokeWidth="1.6" markerEnd="url(#py16-arr-green)" />
+              </svg>
+
+              {/* Kód + pravé složené závorky větví if / else */}
+              <div className="flex items-start">
+                <pre className="font-mono text-[13px] leading-[1.7] text-slate-800 m-0">
+teplota = 10{'\n'}
+print(&apos;Je&apos;, teplota, &apos;stupňů.&apos;){'\n'}
+{'\n'}
+<span className="text-blue-600 font-semibold">if</span> <span className="text-emerald-700 font-semibold">teplota &gt; 20</span>:{'\n'}
+{'    '}print(&apos;Dnes je teplo.&apos;){'\n'}
+<span className="text-blue-600 font-semibold">else</span>:{'\n'}
+{'    '}print(&apos;Dnes je zima.&apos;){'\n'}
+{'\n'}
+print(&apos;Správně se obleč.&apos;)
+                </pre>
+                <div className="ml-5 flex flex-col text-sm font-mono text-blue-600 font-semibold pt-[88px] space-y-[22px]">
+                  <div className="leading-[1.7]">{'}'} větev if</div>
+                  <div className="leading-[1.7]">{'}'} větev else</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <PythonSnippet
-            code={`teplota = 10\nprint('Je', teplota, 'stupňů.')\nif teplota > 20:\n    print('Dnes je teplo.')     # větev if\nelse:\n    print('Dnes je zima.')      # větev else\nprint('Správně se obleč.')`}
-          />
           <p className="mt-3">
             Když počítač uvidí příkaz <code>if ... else ...</code>, nejdříve vyhodnotí <span className="text-emerald-700 font-semibold">podmínku</span>. Když je podmínka splněná, vykoná se příkaz ve větvi <code className="text-blue-700">if</code>, jinak se vykoná příkaz ve větvi <code className="text-blue-700">else</code>.
           </p>
@@ -463,13 +534,13 @@ const PythonConditionsChapter: React.FC<PythonConditionsChapterProps> = ({ onBac
           <div className="flex flex-wrap justify-around items-center gap-6 mt-4">
             <div className="text-center">
               <CanvasPreview width={220} height={150} bgColor="#f0f0f0">
-                <Rect x1={55} y1={115} width={70} height={35} fill="red" />
+                <Rect x1={55} y1={107} width={70} height={35} fill="red" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">a = 50, b = 100</div>
             </div>
             <div className="text-center">
               <CanvasPreview width={220} height={150} bgColor="#f0f0f0">
-                <Rect x1={55} y1={101} width={140} height={49} fill="red" />
+                <Rect x1={55} y1={93} width={140} height={49} fill="red" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">a = 200, b = 70</div>
             </div>

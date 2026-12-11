@@ -111,13 +111,13 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
           <div className="flex justify-around items-center mt-4">
             <div className="text-center">
               <CanvasPreview width={200} height={150} bgColor="#f0f0f0">
-                <Oval x1={50} y1={25} width={100} height={100} fill="white" />
+                <Oval x1={75} y1={25} width={50} height={50} fill="white" stroke="#475569" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">pro cas = 4</div>
             </div>
             <div className="text-center">
               <CanvasPreview width={200} height={150} bgColor="#f0f0f0">
-                <Oval x1={50} y1={25} width={100} height={100} fill="yellow" />
+                <Oval x1={75} y1={25} width={50} height={50} fill="yellow" stroke="#475569" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">pro cas = 14</div>
             </div>
@@ -129,21 +129,43 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
           <div className="flex justify-around items-center mt-4">
             <div className="text-center">
               <CanvasPreview width={200} height={150} bgColor="navy">
-                <Oval x1={50} y1={25} width={100} height={100} fill="white" stroke="transparent" />
+                <Oval x1={75} y1={25} width={50} height={50} fill="white" stroke="transparent" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">pro cas = 4</div>
             </div>
             <div className="text-center">
               <CanvasPreview width={200} height={150} bgColor="cyan">
-                <Oval x1={50} y1={25} width={100} height={100} fill="yellow" stroke="transparent" />
+                <Oval x1={75} y1={25} width={50} height={50} fill="yellow" stroke="#475569" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">pro cas = 14</div>
             </div>
           </div>
-          <p className="mt-4">Návod, jak to udělat:</p>
-          <p className="mt-2">Stačí, když do každé větve přidáš příkaz na kreslení velkého obdélníku, který překryje celou grafickou plochu:</p>
-          <PythonSnippet code={`if ..............................:\n    canvas.create_rectangle(.............................., fill='navy')\n    canvas.create_oval(.............................., fill='white')\nelse:\n    canvas.create_rectangle(.............................., fill='cyan')\n    canvas.create_oval(.............................., fill='yellow')`} />
-          <p className="mt-2 text-sm text-slate-600">Příkazy, které tvoří tělo větví <code>if</code> i <code>else</code>, nech odsazené od kraje (Python tam automaticky vložil 4 mezery).</p>
+          <p className="mt-4">Stačí, když do každé větve přidáš příkaz na kreslení velkého obdélníku, který překryje celou grafickou plochu:</p>
+          {/* Schéma odsazení přesně dle str. 4 PDF */}
+          <div className="my-4 bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <div className="relative flex items-start gap-2 min-w-[560px]">
+              <svg width="36" height="148" viewBox="0 0 36 148" className="shrink-0 mt-1" aria-hidden="true">
+                <defs>
+                  <marker id="py17-arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <path d="M 16 144 C 2 115, 2 48, 32 42" fill="none" stroke="#1e293b" strokeWidth="1.5" markerEnd="url(#py17-arr7)" />
+                <path d="M 16 144 C 10 128, 12 112, 32 108" fill="none" stroke="#1e293b" strokeWidth="1.5" markerEnd="url(#py17-arr7)" />
+              </svg>
+              <pre className="font-mono text-[13px] leading-[1.65] text-slate-800 m-0">
+{`if ..............................:
+    canvas.create_rectangle(.............................., fill='navy')
+    canvas.create_oval(.............................., fill='white')
+else:
+    canvas.create_rectangle(.............................., fill='cyan')
+    canvas.create_oval(.............................., fill='yellow')`}
+              </pre>
+            </div>
+            <p className="mt-2 text-sm text-slate-700 font-medium">
+              Příkazy, které tvoří tělo větví <code>if</code> i <code>else</code>, nech odsazené od kraje (Python tam automaticky vložil 4 mezery)
+            </p>
+          </div>
         </TaskCard>
 
         <TaskCard number="8" title="" taskId="8" showTeacher={teacherMode} teacherNote={<p>Řešení:<br/><code>import tkinter</code><br/><code>canvas = tkinter.Canvas()</code><br/><code>canvas.pack()</code><br/><br/><code>cas = 14</code><br/><code>x = 200</code><br/><code>y = 150</code><br/><code>if cas &lt; 8:</code><br/><code>    canvas.create_rectangle(0, 0, 400, 300, fill='navy')</code><br/><code>    canvas.create_oval(x - 50, y - 50, x + 50, y + 50, fill='white')</code><br/><code>else:</code><br/><code>    canvas.create_rectangle(0, 0, 400, 300, fill='cyan')</code><br/><code>    canvas.create_oval(x - 50, y - 50, x + 50, y + 50, fill='yellow')</code><br/><code>canvas.create_rectangle(0, 180, 400, 300, fill='green')</code></p>}>
@@ -151,15 +173,15 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
           <div className="flex justify-around items-center mt-4">
             <div className="text-center">
               <CanvasPreview width={200} height={150} bgColor="navy">
-                <Oval x1={50} y1={75} width={100} height={100} fill="white" stroke="transparent" />
-                <Rect x1={0} y1={120} width={200} height={30} fill="green" stroke="transparent" />
+                <Oval x1={75} y1={50} width={50} height={50} fill="white" stroke="transparent" />
+                <Rect x1={0} y1={90} width={200} height={60} fill="green" stroke="transparent" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">pro cas = 4</div>
             </div>
             <div className="text-center">
               <CanvasPreview width={200} height={150} bgColor="cyan">
-                <Oval x1={50} y1={75} width={100} height={100} fill="yellow" stroke="transparent" />
-                <Rect x1={0} y1={120} width={200} height={30} fill="green" stroke="transparent" />
+                <Oval x1={75} y1={50} width={50} height={50} fill="yellow" stroke="#475569" />
+                <Rect x1={0} y1={90} width={200} height={60} fill="green" stroke="transparent" />
               </CanvasPreview>
               <div className="font-mono text-sm mt-2">pro cas = 14</div>
             </div>
@@ -177,12 +199,12 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
           <p className="mt-4">Program několikrát spusť a sleduj, zda se krajinky vytváří dle tvého očekávání:</p>
           <div className="flex flex-wrap justify-around items-center gap-6 mt-4">
             <CanvasPreview width={200} height={150} bgColor="navy">
-              <Oval x1={105} y1={72} width={52} height={52} fill="white" stroke="transparent" />
-              <Rect x1={0} y1={102} width={200} height={48} fill="green" stroke="transparent" />
+              <Oval x1={105} y1={62} width={50} height={50} fill="white" stroke="transparent" />
+              <Rect x1={0} y1={90} width={200} height={60} fill="green" stroke="transparent" />
             </CanvasPreview>
             <CanvasPreview width={200} height={150} bgColor="cyan">
-              <Oval x1={110} y1={80} width={52} height={52} fill="yellow" stroke="black" />
-              <Rect x1={0} y1={102} width={200} height={48} fill="green" stroke="transparent" />
+              <Oval x1={110} y1={68} width={50} height={50} fill="yellow" stroke="#475569" />
+              <Rect x1={0} y1={90} width={200} height={60} fill="green" stroke="transparent" />
             </CanvasPreview>
           </div>
         </TaskCard>
@@ -192,10 +214,37 @@ const PythonBranchingChapter: React.FC<PythonBranchingChapterProps> = ({ onBack 
           <PythonSnippet code={`for i in range(8):\n    print(i, 'ještě spím')\nfor i in range(6):\n    print(8 + i, 'jsem ve škole')`} />
           <p>Diskutuj se spolužákem, co konkrétně program vypíše. Poté program spusť v Pythonu a zkontroluj, zda byla Tvá domněnka správná.</p>
           <p className="mt-4">Předchozí program se dá zapsat i takto, jen pomocí jediného cyklu:</p>
-          <PythonSnippet code={`for i in range(14):\n    if i < 8:\n        print(i, 'ještě spím')\n    else:\n        print(i, 'jsem ve škole')`} />
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm text-slate-700 space-y-1 my-3">
-            <p>• <code>if ... else ...</code> tvoří tělo cyklu – je potřeba jej odsadit od kraje.</p>
-            <p>• Příkazy <code>print(...)</code> uvnitř větví je potřeba odsadit od kraje ještě více.</p>
+          {/* Schéma vnoření a odsazení přesně dle str. 5 PDF */}
+          <div className="my-4 bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <div className="flex items-start min-w-[540px]">
+              <svg width="42" height="128" viewBox="0 0 42 128" className="shrink-0" aria-hidden="true">
+                <defs>
+                  <marker id="py17-arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                  </marker>
+                </defs>
+                <path d="M 28 124 C 6 105, 6 58, 38 56" fill="none" stroke="#1e293b" strokeWidth="1.5" markerEnd="url(#py17-arr10)" />
+                <path d="M 28 124 C 18 112, 20 102, 38 98" fill="none" stroke="#1e293b" strokeWidth="1.5" markerEnd="url(#py17-arr10)" />
+              </svg>
+              <pre className="font-mono text-[13px] leading-[1.65] text-slate-800 m-0">
+<span className="text-amber-700 font-semibold">for</span> i <span className="text-amber-700 font-semibold">in</span> <span className="text-purple-700">range</span>(14):{'\n'}
+{'    '}<span className="text-amber-700 font-semibold">if</span> i &lt; 8:{'\n'}
+{'        '}<span className="text-purple-700">print</span>(i, <span className="text-emerald-700">&apos;ještě spím&apos;</span>){'\n'}
+{'    '}<span className="text-amber-700 font-semibold">else</span>:{'\n'}
+{'        '}<span className="text-purple-700">print</span>(i, <span className="text-emerald-700">&apos;jsem ve škole&apos;</span>)
+              </pre>
+              <div className="flex items-center ml-3 mt-[22px]">
+                <svg width="16" height="86" viewBox="0 0 16 86" className="shrink-0" aria-hidden="true">
+                  <path d="M 2 2 C 9 2, 8 10, 8 20 L 8 34 C 8 40, 12 43, 14 43 C 12 43, 8 46, 8 52 L 8 66 C 8 76, 9 84, 2 84" fill="none" stroke="#1e293b" strokeWidth="1.5" />
+                </svg>
+                <span className="ml-2 text-sm text-slate-700 font-medium whitespace-nowrap">
+                  tělo cyklu – je potřeba jej odsadit od kraje
+                </span>
+              </div>
+            </div>
+            <div className="pl-8 mt-1 text-sm text-slate-700 font-medium">
+              tyto příkazy je potřeba odsadit od kraje ještě více
+            </div>
           </div>
           <p>Tělo cyklu <code>for</code> obsahuje jeden <span className="text-blue-700 font-semibold">vnořený</span> příkaz větvení <code>if else</code>. Vyzkoušej, jak funguje tato verze.</p>
         </TaskCard>
@@ -242,7 +291,7 @@ Mám 90 korun, jsem bohatý
           <p>Uprav předchozí program tak, aby se prvních 8 korálků barvilo náhodně pomocí</p>
           <PythonSnippet code={`random.choice(['red', 'yellow'])`} />
           <p>a zbylých 7 pomocí</p>
-          <PythonSnippet code={`random.choice(['blue', 'green']).`} />
+          <PythonSnippet code={`random.choice(['blue', 'green'])`} />
           <p className="mt-4">Výsledek může vypadat například jako na následujícím obrázku:</p>
           <CanvasPreview width={360} height={100} bgColor="#f0f0f0">
             {(['yellow', 'red', 'red', 'red', 'red', 'yellow', 'yellow', 'yellow', 'blue', 'blue', 'green', 'green', 'green', 'blue', 'blue'] as const).map((color, i) => (
