@@ -20,7 +20,7 @@ Posunout žáka do role **pokročilého administrátora klientských systémů (
 | Blok | Měsíce & Týdny | Tematický celek | Dotace | Stav na portálu | Odkaz na webu |
 |:---:|:---:|---|:---:|:---:|---|
 | **1** | **Září – Říjen** (1.–5. týden) | **Správa podnikových dat a zálohování** | 10 h | ✅ Hotovo (Pravidlo 3-2-1, robocopy, VSS stínové kopie, cloud, Cobian) | `/zalohovani/*` (B1–B5) |
-| **2** | **Říjen – Leden** (6.–15. týden) | **Bezpečnost koncových zařízení, inspekce a audit** | 20 h | ✅ 10 podtémat (BZ1–BZ5 plné moduly, BZ6–BZ10 osnovy) | `/bezpecnost/*` (BZ1–BZ10) |
+| **2** | **Říjen – Leden** (6.–15. týden) | **Bezpečnost koncových zařízení, inspekce a audit** | 20 h | ✅ 10 podtémat (BZ1–BZ6 plné moduly, BZ7–BZ10 osnovy) | `/bezpecnost/*` (BZ1–BZ10) |
 | **3** | **Únor – Březen** (16.–23. týden) | **Systémové služby a administrační skriptování v PowerShellu** | 16 h | ✅ 5 kapitol s osnovami (služby, MMC, cmdlety, skripty .ps1, reporty) | `/pokrocila-konfigurace/*` (PK1–PK5) |
 | **4** | **Duben – Červen** (24.–33. týden) | **Síťové sdílení prostředků, vzdálená správa a doména** | 20 h | ✅ 7 kapitol s osnovami (SMB, RDP, OpenSSH, doména, klient, GPO, projekt) | `/active-directory/*` (AD1–AD7) |
 | **Σ** | **Celý školní rok (33 týdnů)** | **Celkem** | **66 h** | **100% soulad s ŠVP InspIS** | |
@@ -44,7 +44,7 @@ Posunout žáka do role **pokročilého administrátora klientských systémů (
 * [x] **BZ3 Systémový registr a automatické spouštění po startu** (`/bezpecnost/registr`, 2 h) – *Plně interaktivní modul (dekomponováno v podsložce `registr/`)*
 * [x] **BZ4 Systémový žurnál událostí a bezpečnostní audit** (`/bezpecnost/udalosti`, 2 h) – *Plně interaktivní modul (teorie, CLI simulátor bezpečnostního logu a 10úlohový praktický list s detektivní analýzou a 2 bonusy `9*` `runas` / `10*` `hlidac.bat` v `udalosti/`)*
 * [x] **BZ5 Antivirus** (`/bezpecnost/antivirus`, 2 h) – *Plně interaktivní modul v `izolace/` (Teorie: 3 ochranné vrstvy, diagram Statická analýza ➔ Heuristika ➔ Behaviorální analýza, karanténa & výjimky, Tamper Protection, Řízený přístup ke složkám, Windows vs. Online Sandbox, EICAR; Praktický list pro vlastní NB Home i Pro: audit AV, EICAR + Event ID 1116/1117, experiment výjimek, VirusTotal, bonusy `5*` živý Sandbox pro Pro a `6*` Řízený přístup ke složkám)*
-* [x] **BZ6 Paketový firewall na koncovém zařízení** (`/bezpecnost/firewall`, 2 h) – *Příchozí/odchozí pravidla, sledování spojení netstat*
+* [x] **BZ6 Paketový firewall na koncovém zařízení** (`/bezpecnost/firewall`, 2 h) – *Plně interaktivní 3záložkový modul v `firewall/` (Teorie & Schémata: firewall uvnitř OS, zápis `IP:port`, schéma třídění dle portu a známé porty, Příchozí vs. Odchozí, Stavový firewall, 3 síťové profily, `resmon.exe`; Simulátor HTTPS: 5kroková komunikace z pohledu klienta s dočasným portem `:54321` a stavovou tabulkou; Praktický list: 1. audit v Zabezpečení Windows, 2. příchozí pravidlo `wf.msc` + `ping`, 3. odchozí blokace druhého prohlížeče, 4. `resmon.exe`, 5. AI audit příchozích pravidel z `wf.msc`, 6. rozhodovací tabulka a bonus `7*` souboj pravidel)*
 * [x] **BZ7 Diskové šifrování a TPM čip** (`/bezpecnost/sifrovani`, 2 h) – *BitLocker, ochrana klíčů čipem TPM 2.0, obnovovací klíče*
 * [x] **BZ8 Správa aktualizací a bezpečnostní záplaty** (`/bezpecnost/ucty`, 2 h) – *Záplaty, servisní cykly, balíčkovač winget*
 * [x] **BZ9 Webový klient, ochrana identity a obrana proti phishingu** (`/bezpecnost/sit-hesla`, 2 h) – *Konfigurace a zabezpečení prohlížeče, MFA, správci hesel*

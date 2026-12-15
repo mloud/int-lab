@@ -45,8 +45,10 @@ const QuestionField: React.FC<{
   if (question.type === 'table') {
     return (
       <div className="space-y-2">
-        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">{renderInline(question.label)}</label>
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+        {question.label && (
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">{renderInline(question.label)}</label>
+        )}
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
           <table className="w-full text-xs">
             <thead className="bg-slate-50 text-slate-800 border-b border-slate-200">
               <tr>{question.columns.map(c => <th key={c} className="p-3 text-left font-black uppercase tracking-wider">{c}</th>)}</tr>
@@ -82,7 +84,9 @@ const QuestionField: React.FC<{
     const reasonKey = choiceReasonKey(question.id);
     return (
       <div className="space-y-3">
-        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">{renderInline(question.label)}</label>
+        {question.label && (
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">{renderInline(question.label)}</label>
+        )}
         {question.description && (
           <p className="text-xs text-slate-500 leading-relaxed">{renderInline(question.description)}</p>
         )}
@@ -132,7 +136,9 @@ const QuestionField: React.FC<{
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">{renderInline(question.label)}</label>
+      {question.label && (
+        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">{renderInline(question.label)}</label>
+      )}
       {question.description && (
         <p className="text-xs text-slate-500 leading-relaxed">{renderInline(question.description)}</p>
       )}
@@ -256,6 +262,13 @@ const WorksheetTaskCard: React.FC<{
                     <CopyableCodeBox code={step.code} label={step.codeLabel} />
                   </div>
                 )}
+                {step.questions && step.questions.length > 0 && (
+                  <div className="mt-3 pt-3 border-t border-slate-200/80 sm:pl-7 space-y-4">
+                    {step.questions.map(q => (
+                      <QuestionField key={q.id} question={q} answers={state.answers} onChange={onAnswer} />
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}
@@ -290,7 +303,10 @@ type TaskProgressStatus = 'done' | 'in_progress' | 'empty';
 
 const getTaskProgressStatus = (task: WorksheetTask, state: WorksheetState): TaskProgressStatus => {
   const steps = task.steps ?? [];
-  const questions = task.questions ?? [];
+  const questions: WorksheetQuestion[] = [
+    ...steps.flatMap(s => s.questions ?? []),
+    ...(task.questions ?? []),
+  ];
 
   const answerKeys: string[] = [];
   for (const q of questions) {

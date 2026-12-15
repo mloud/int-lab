@@ -1,6 +1,20 @@
 'use client';
-import ChapterOutlinePage from '@/components/curriculum/ChapterOutlinePage';
 
-export default function Page() {
-  return <ChapterOutlinePage chapterId="os2-bezpecnost" slug="firewall" />;
+import React from 'react';
+import { useRouter } from 'next/navigation';
+import FirewallChapter from '@/components/specializovana/operacni-systemy-2/bezpecnost/FirewallChapter';
+import CategoryLayout from '@/components/layout/CategoryLayout';
+
+export default function FirewallPage() {
+  const router = useRouter();
+
+  return (
+    <CategoryLayout
+      title="Paketový firewall na koncovém zařízení"
+      category="specializovana"
+      parent={{ title: 'Bezpečnost 1', path: '/specializovana/operacni-systemy-2/bezpecnost' }}
+    >
+      <FirewallChapter onBack={() => router.push('/specializovana/operacni-systemy-2/bezpecnost')} />
+    </CategoryLayout>
+  );
 }

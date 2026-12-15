@@ -14,6 +14,8 @@ export interface WorksheetStep {
   code?: string;
   /** Volitelný popisek bloku kódu (např. název souboru nebo promptu). */
   codeLabel?: string;
+  /** Volitelné otázky / tabulky / pole vykreslené přímo pod tímto krokem. */
+  questions?: WorksheetQuestion[];
 }
 
 export type WorksheetQuestion =
@@ -80,6 +82,33 @@ const inlineToHtml = (text: string): string =>
 
 const multiline = (s: string): string => escapeHtml(s).replace(/\r?\n/g, '<br/>');
 
+const renderQuestionHtml = (q: WorksheetQuestion, state: WorksheetState): string => {
+  const labelHtml = q.label ? `<div class="question">${inlineToHtml(q.label)}</div>` : '';
+  if (q.type === 'table') {
+    const head = q.columns.map(c => `<th>${escapeHtml(c)}</th>`).join('');
+    const rows = q.rows.map((rowLabel, r) => {
+      const cells = q.columns.slice(1).map((_, c) =>
+        `<td>${multiline(state.answers[tableCellKey(q.id, r, c)] || '')}</td>`).join('');
+      return `<tr><td>${inlineToHtml(rowLabel)}</td>${cells}</tr>`;
+    }).join('');
+    return `${labelHtml}<table border="1"><tr>${head}</tr>${rows}</table>`;
+  }
+  if (q.type === 'choice') {
+    const selected = state.answers[q.id] || '';
+    const optsHtml = q.options
+      .map(opt => {
+        const isSel = selected === opt;
+        return `<div class="step"><span class="${isSel ? 'checked' : 'unchecked'}">[ ${isSel ? 'X' : ' '} ]</span> ${inlineToHtml(opt)}</div>`;
+      })
+      .join('');
+    const reasonHtml = q.reasonLabel
+      ? `<div class="question" style="font-weight:normal;margin-top:6px;">${inlineToHtml(q.reasonLabel)}</div><div class="answer">${multiline(state.answers[choiceReasonKey(q.id)] || '')}</div>`
+      : '';
+    return `${labelHtml}${optsHtml}${reasonHtml}`;
+  }
+  return `${labelHtml}<div class="answer">${multiline(state.answers[q.id] || '')}</div>`;
+};
+
 export const buildWorksheetHtml = (schema: WorksheetSchema, state: WorksheetState): string => {
   const date = new Date().toLocaleDateString('cs-CZ');
 
@@ -87,36 +116,15 @@ export const buildWorksheetHtml = (schema: WorksheetSchema, state: WorksheetStat
     const steps = (task.steps ?? []).map(step => {
       const done = state.checked[step.id];
       const codeHtml = step.code ? `<pre class="code">${escapeHtml(step.code)}</pre>` : '';
-      return `<div class="step"><span class="${done ? 'checked' : 'unchecked'}">[ ${done ? 'X' : ' '} ]</span> ${inlineToHtml(step.text)}${codeHtml}</div>`;
+      const stepQuestionsHtml = (step.questions ?? []).length > 0
+        ? `<div class="step-questions">${(step.questions ?? []).map(q => renderQuestionHtml(q, state)).join('')}</div>`
+        : '';
+      return `<div class="step"><span class="${done ? 'checked' : 'unchecked'}">[ ${done ? 'X' : ' '} ]</span> ${inlineToHtml(step.text)}${codeHtml}${stepQuestionsHtml}</div>`;
     }).join('');
 
     const noteHtml = task.note ? `<div class="note">${inlineToHtml(task.note)}</div>` : '';
 
-    const questions = (task.questions ?? []).map(q => {
-      if (q.type === 'table') {
-        const head = q.columns.map(c => `<th>${escapeHtml(c)}</th>`).join('');
-        const rows = q.rows.map((rowLabel, r) => {
-          const cells = q.columns.slice(1).map((_, c) =>
-            `<td>${multiline(state.answers[tableCellKey(q.id, r, c)] || '')}</td>`).join('');
-          return `<tr><td>${inlineToHtml(rowLabel)}</td>${cells}</tr>`;
-        }).join('');
-        return `<div class="question">${inlineToHtml(q.label)}</div><table border="1"><tr>${head}</tr>${rows}</table>`;
-      }
-      if (q.type === 'choice') {
-        const selected = state.answers[q.id] || '';
-        const optsHtml = q.options
-          .map(opt => {
-            const isSel = selected === opt;
-            return `<div class="step"><span class="${isSel ? 'checked' : 'unchecked'}">[ ${isSel ? 'X' : ' '} ]</span> ${inlineToHtml(opt)}</div>`;
-          })
-          .join('');
-        const reasonHtml = q.reasonLabel
-          ? `<div class="question" style="font-weight:normal;margin-top:6px;">${inlineToHtml(q.reasonLabel)}</div><div class="answer">${multiline(state.answers[choiceReasonKey(q.id)] || '')}</div>`
-          : '';
-        return `<div class="question">${inlineToHtml(q.label)}</div>${optsHtml}${reasonHtml}`;
-      }
-      return `<div class="question">${inlineToHtml(q.label)}</div><div class="answer">${multiline(state.answers[q.id] || '')}</div>`;
-    }).join('');
+    const questions = (task.questions ?? []).map(q => renderQuestionHtml(q, state)).join('');
 
     return `<h2>${escapeHtml(task.number)}. ${escapeHtml(task.title)}</h2><div class="task">${steps}${noteHtml}${questions}</div>`;
   }).join('\n');
@@ -134,6 +142,7 @@ export const buildWorksheetHtml = (schema: WorksheetSchema, state: WorksheetStat
   .question { font-weight: bold; margin: 8px 0 4px; color: #0f172a; font-size: 11pt; }
   .answer { background-color: #ffffff; padding: 10px; border: 1px solid #cbd5e1; min-height: 45px; font-family: monospace; font-size: 10pt; color: #1e1b4b; }
   .step { margin-bottom: 8px; font-size: 10.5pt; }
+  .step-questions { margin: 8px 0 10px 22px; }
   .checked { color: #16a34a; font-weight: bold; }
   .unchecked { color: #94a3b8; }
   .meta { font-size: 11pt; margin-bottom: 20px; color: #475569; }

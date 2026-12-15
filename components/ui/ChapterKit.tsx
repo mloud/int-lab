@@ -30,7 +30,8 @@ export const renderInline = (text: string): React.ReactNode[] => {
       return <code key={i} className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[0.85em]">{part.slice(1, -1)}</code>;
     }
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
+      const inner = part.slice(2, -2);
+      return <strong key={i}>{inner.includes('`') ? renderInline(inner) : inner}</strong>;
     }
     return <React.Fragment key={i}>{part}</React.Fragment>;
   });
