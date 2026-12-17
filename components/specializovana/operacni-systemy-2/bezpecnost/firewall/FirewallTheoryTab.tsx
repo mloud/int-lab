@@ -15,6 +15,7 @@ import {
   FileCode2,
   Cpu,
 } from 'lucide-react';
+import { DefinitionCard } from '@/components/ui/DefinitionCard';
 import {
   FirewallIntroDiagram,
   FirewallPortFilteringDiagram,
@@ -24,19 +25,33 @@ export default function FirewallTheoryTab() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* =====================================================================
-          ÚVOD: CO JE FIREWALL A JAK SE LIŠÍ OD ANTIVIRU?
+          HLAVNÍ DEFINICE: CO JE FIREWALL
+          ===================================================================== */}
+      <DefinitionCard
+        icon={Shield}
+        term="Firewall"
+        definition={
+          <>
+            (brána firewall) je bezpečnostní prvek (součást operačního systému nebo síťové zařízení), který{' '}
+            <strong>kontroluje a filtruje síťový provoz</strong> mezi počítačem a sítí podle nastavených pravidel.
+          </>
+        }
+        note={
+          <>
+            Zjednodušeně funguje jako <strong>vrátný na síťové kartě</strong> — u každého příchozího i odchozího paketu
+            rozhodne, zda ho <strong>pustí dál</strong>, nebo <strong>zablokuje</strong>.
+          </>
+        }
+      />
+
+      {/* =====================================================================
+          ÚVOD: KDE FIREWALL STOJÍ A JAK SE LIŠÍ OD ANTIVIRU?
           ===================================================================== */}
       <div className="p-5 sm:p-6 bg-indigo-50/90 rounded-3xl border-2 border-indigo-200/80 space-y-5">
         <div className="flex items-center gap-2 text-indigo-900 font-black text-xs uppercase tracking-wider">
           <Network className="w-4 h-4 text-indigo-600" />
-          Co je firewall a jak se liší od antiviru?
+          Kde firewall stojí a jak se liší od antiviru?
         </div>
-
-        <p className="text-sm text-slate-700 leading-relaxed bg-white/90 p-4 rounded-2xl border border-indigo-200/80">
-          <strong>Firewall (Brána firewall)</strong> funguje jako <strong>vrátný na síťové kartě</strong>:
-          kontroluje každý síťový balíček (<em>paket</em>), který odchází z počítače do sítě nebo přichází ze sítě
-          dovnitř, a podle nastavených pravidel ho buď <strong>pustí dál</strong>, nebo <strong>zablokuje</strong>.
-        </p>
 
         {/* Obecné schéma: Koncový firewall přímo uvnitř Počítače / OS ⇄ Síť */}
         <FirewallIntroDiagram />

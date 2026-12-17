@@ -89,49 +89,40 @@ export const FIREWALL_WORKSHEET_SCHEMA: WorksheetSchema = {
       id: 'fw-task-3-block-browser',
       number: '3',
       title: 'Odchozí pravidlo v wf.msc (blokace prohlížeče)',
-      subtitle: 'Zablokování jednoho programu při zachování internetu pro zbytek počítače',
+      subtitle: 'Zablokování internetu pouze pro jeden vybraný program',
       steps: [
         {
           id: 'fw3-s1',
-          text: 'Vyberte **druhý webový prohlížeč** (ne ten, ve kterém právě čtete tento list — např. **Microsoft Edge**, pokud pracujete v Chrome, nebo naopak). Ověřte, že v něm web normálně funguje.',
+          text: 'Otevřete **druhý prohlížeč** (jiný než tento — např. **Edge**) a ověřte, že v něm funguje web.',
         },
         {
           id: 'fw3-s2',
-          text: 'V `wf.msc ➔ Odchozí pravidla ➔ Nové pravidlo…` zvolte **`Program`** ➔ vyberte cestu k `.exe` druhého prohlížeče (např. `C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe`) ➔ **`Blokovat připojení`** ➔ ponechte všechny profily ➔ pojmenujte ho **`Test_Blok_Prohlizec`**.',
-          explanation: 'Tip: Přesnou cestu k `.exe` zjistíte kliknutím pravým tlačítkem na zástupce prohlížeče ➔ Vlastnosti ➔ Cíl.',
+          text: 'V `wf.msc ➔ Odchozí pravidla ➔ Nové pravidlo…` nastavte: **`Program`** ➔ `.exe` druhého prohlížeče ➔ **`Blokovat připojení`** ➔ všechny profily ➔ název **`Test_Blok_Prohlizec`**.',
+          explanation: 'Tip: Cestu k `.exe` najdete přes pravý klik na ikonu prohlížeče ➔ Vlastnosti ➔ Cíl (u Edge typicky `C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe`).',
         },
         {
           id: 'fw3-s3',
-          text: 'V zablokovaném prohlížeči otevřete **Anonymní okno (`Ctrl + Shift + N`)** (kvůli vynechání mezipaměti) a zkuste načíst např. `seznam.cz`. Zároveň ověřte, že váš **hlavní prohlížeč** normálně funguje.',
+          text: 'V zablokovaném prohlížeči otevřete **Anonymní okno (`Ctrl + Shift + N`)**, zkuste načíst `seznam.cz` a ověřte, že váš hlavní prohlížeč dál funguje.',
           questions: [
             {
               id: 'q3-blocked-result',
               type: 'text',
-              label: 'Který prohlížeč jste zablokovali a jakou chybu zobrazil v anonymním okně?',
+              label: 'Zablokovaný prohlížeč a zobrazená chyba:',
               placeholder: 'Např. msedge.exe — ERR_NETWORK_ACCESS_DENIED…',
             },
             {
               id: 'q3-other-works',
               type: 'choice',
-              label: 'Fungoval během blokování internet ve vašem druhém (hlavním) prohlížeči?',
-              options: ['Ano, fungoval bez problémů', 'Ne, přestal fungovat i ten'],
+              label: 'Fungoval mezitím hlavní prohlížeč?',
+              options: ['Ano', 'Ne'],
             },
           ],
         },
         {
           id: 'fw3-s4',
-          text: '**Povinný úklid:** V `wf.msc ➔ Odchozí pravidla` pravidlo **`Test_Blok_Prohlizec` ihned smažte** a ověřte, že druhý prohlížeč znovu načítá stránky.',
-          questions: [
-            {
-              id: 'q3-cleanup',
-              type: 'text',
-              label: 'Potvrďte: Je testovací pravidlo `Test_Blok_Prohlizec` smazané a druhý prohlížeč zase funguje?',
-              placeholder: 'Ano, smazáno a ověřeno…',
-            },
-          ],
+          text: '**Úklid:** Pravidlo **`Test_Blok_Prohlizec`** v `wf.msc` smažte a ověřte, že druhý prohlížeč zase funguje.',
         },
       ],
-      note: '**Bezpečnostní pravidlo:** Právě takto může správce při podezření na škodlivý program okamžitě odříznout konkrétní `.exe` od odesílání dat ven (na C2 server), aniž by odpojil celý počítač.',
     },
     {
       id: 'fw-task-4-resmon',
