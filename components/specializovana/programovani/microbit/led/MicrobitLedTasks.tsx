@@ -1,7 +1,8 @@
 "use client";
 
 import React from 'react';
-import { Grid3X3, Compass, PenTool } from 'lucide-react';
+import Link from 'next/link';
+import { Grid3X3, Compass, PenTool, Workflow, ExternalLink } from 'lucide-react';
 import { TaskCard } from '../MicrobitShared';
 import {
   MakeCodeBlock,
@@ -12,6 +13,7 @@ import {
 } from '../MakeCodeBlocks';
 import { FlowchartLegend } from './FlowchartLegend';
 import { FlowchartLetterL } from './FlowchartLetterL';
+import { LedPatternGallery } from './LedPatternGallery';
 
 export const MicrobitLedTasks = ({ teacherMode }: { teacherMode: boolean }) => {
   return (
@@ -166,40 +168,46 @@ export const MicrobitLedTasks = ({ teacherMode }: { teacherMode: boolean }) => {
             </p>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                <strong>Diagram A (2 cykly):</strong> Nejprve v 1. cyklu vykreslí celý levý svislý sloupec{' '}
+                <strong>Diagram 1 (2 cykly):</strong> Nejprve v 1. cyklu vykreslí celý levý svislý sloupec{' '}
                 <code>(0, 0)..(0, 4)</code>, poté znovu vynuluje <code>i = 0</code> a ve 2. cyklu dokreslí
                 spodní řádek <code>(0, 4)..(4, 4)</code>.
               </li>
               <li>
-                <strong>Diagram B (1 cyklus):</strong> V každém kroku cyklu rozsvítí oba body najednou{' '}
+                <strong>Diagram 2 (1 cyklus):</strong> V každém kroku cyklu rozsvítí oba body najednou{' '}
                 (<code>(0, i)</code> i <code>(i, 4)</code>) — dosáhne téhož výsledku kratším a elegantnějším algoritmem.
               </li>
             </ul>
             <p>
-              <strong>Didaktický cíl:</strong> Žáci si nejprve oba diagramy projdou na papíře (trasování proměnné{' '}
-              <code>i</code>), uvědomí si, že <em>stejný problém má více různých řešení</em>, a teprve pak ověří
-              svou předpověď na micro:bitu.
+              <strong>Didaktický cíl:</strong> Žáci si nejprve zakreslí na papír výstup Diagramu 1 a hned ho ověří
+              na micro:bitu, teprve poté totéž udělají pro Diagram 2 a porovnají obě řešení téhož problému.
             </p>
           </div>
         }
       >
         <div className="space-y-5 text-sm text-slate-600 leading-relaxed">
           <p>
-            Níže vidíš <strong>dva vývojové diagramy (Diagram A a Diagram B)</strong>. Tvým cílem je naučit se
-            diagramy číst a porovnávat — <strong>nepřepisuj je hned do počítače</strong>!
+            Níže vidíš <strong>dva vývojové diagramy (Diagram 1 a Diagram 2)</strong>. Postupuj přesně krok za krokem —{' '}
+            <strong>každý diagram nejprve rozlušti na papíře a teprve pak ho naprogramuj</strong>:
           </p>
 
           <ol className="list-decimal pl-5 space-y-2">
             <li>
-              <strong>Analýza na papíře (předpověď):</strong> Projdi nejprve <strong>Diagram A</strong> a poté{' '}
-              <strong>Diagram B</strong> od <code>START</code> po <code>KONEC</code>. Zapisuj si, jak se mění
-              proměnná <code>i</code>, a do mřížky na papíře vybarvi rozsvícené body.{' '}
-              <strong>Co dělají tyto dva diagramy a jaký je mezi nimi rozdíl?</strong>
+              <strong>Diagram 1 na papír:</strong> Projdi <strong>Diagram 1</strong> od <code>START</code> po{' '}
+              <code>KONEC</code>, sleduj změny proměnné <code>i</code> a <strong>zakresli na papír</strong> do mřížky
+              displeje, jak bude vypadat jeho výstup.
             </li>
             <li>
-              <strong>Ověření na micro:bitu:</strong> Přepiš oba diagramy do MakeCode (např. Diagram A na tlačítko{' '}
-              <strong>A</strong> a Diagram B na tlačítko <strong>B</strong>), nahraj program na micro:bit a ověř
-              svoji předpověď.
+              <strong>Diagram 1 na micro:bit:</strong> Naprogramuj <strong>Diagram 1</strong> v MakeCode (např. na
+              tlačítko <strong>A</strong>), nahraj ho na micro:bit a ověř, zda ses trefil se svým nákresem.
+            </li>
+            <li>
+              <strong>Diagram 2 na papír:</strong> Stejně projdi <strong>Diagram 2</strong> a{' '}
+              <strong>zakresli na papír</strong> jeho výsledný výstup.
+            </li>
+            <li>
+              <strong>Diagram 2 na micro:bit &amp; porovnání:</strong> Naprogramuj <strong>Diagram 2</strong> v MakeCode
+              (např. na tlačítko <strong>B</strong>) a ověř výsledek.{' '}
+              <strong>Co dělají tyto dva diagramy a jaký je mezi nimi rozdíl?</strong>
             </li>
           </ol>
 
@@ -226,13 +234,30 @@ export const MicrobitLedTasks = ({ teacherMode }: { teacherMode: boolean }) => {
           <div className="space-y-2.5 text-xs leading-relaxed">
             <p>
               <strong>Povinný postup:</strong> Nejdřív zkontrolujte žákovi nakreslený vývojový diagram (na papíře
-              nebo ve <strong>Flowgorithmu</strong>), a teprve po schválení ať zapne MakeCode!
+              nebo v našem <strong>Editoru vývojových diagramů</strong>), a teprve po schválení ať zapne MakeCode!
             </p>
             <ul className="list-disc pl-5 space-y-1">
-              <li><strong>Písmeno T (2 cykly):</strong> <code>(i, 0)</code> pro <code>i = 0..4</code> + <code>(2, i)</code> pro <code>i = 0..4</code></li>
-              <li><strong>Znak + (2 cykly):</strong> <code>(i, 2)</code> + <code>(2, i)</code> pro <code>i = 0..4</code></li>
-              <li><strong>Písmeno C nebo U (3 cykly):</strong> tři okrajové strany matice</li>
-              <li><strong>Obvodový rámeček čtverce (4 cykly nebo 1 cyklus se 4 příkazy <code>rozsviť</code>):</strong> <code>(i,0)</code>, <code>(i,4)</code>, <code>(0,i)</code>, <code>(4,i)</code>!</li>
+              <li>
+                <strong>1. Základ (1 cyklus <code>i = 0..4</code>):</strong>{' '}
+                <strong>T</strong>: <code>(i, 0)</code> + <code>(2, i)</code> ·{' '}
+                <strong>+</strong>: <code>(i, 2)</code> + <code>(2, i)</code> ·{' '}
+                <strong>Rámeček</strong>: <code>(i, 0)</code>, <code>(i, 4)</code>, <code>(0, i)</code>, <code>(4, i)</code>.
+              </li>
+              <li>
+                <strong>2. Střední (různé meze / krok / podmínka):</strong>{' '}
+                <strong>F</strong>: <code>(0, i)</code> + <code>(i, 0)</code> pro <code>0..4</code> a kratší{' '}
+                <code>(i, 2)</code> jen pro <code>0..2</code> (buď 2. cyklus, nebo podmínka <code>i &lt;= 2 ?</code>) ·{' '}
+                <strong>P</strong>: svislá <code>0..4</code>, vodorovné <code>0..3</code>, pravá <code>0..2</code> ·{' '}
+                <strong>Šipka ↑</strong>: středová osa <code>(2, i)</code> pro <code>0..4</code> + hrot{' '}
+                <code>(2 − i, i)</code> a <code>(2 + i, i)</code> jen pro <code>0..2</code>.
+              </li>
+              <li>
+                <strong>3. Výzva (vnořený cyklus — 2 proměnné <code>x, y</code>):</strong>{' '}
+                <strong>Čtverec 3×3</strong>: <code>y = 1..3</code> a uvnitř <code>x = 1..3</code> ·{' '}
+                <strong>Schody ◣</strong>: <code>y = 0..4</code> a uvnitř <code>x = 0..y</code> (mez závisí na <code>y</code>!) ·{' '}
+                <strong>Šachovnice</strong>: <code>y = 0..4</code>, <code>x = 0..4</code> + podmínka{' '}
+                <code>(x + y) mod 2 == 0 ?</code>.
+              </li>
             </ul>
           </div>
         }
@@ -240,27 +265,15 @@ export const MicrobitLedTasks = ({ teacherMode }: { teacherMode: boolean }) => {
         <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
           <p>
             Teď si role otočíme — <strong>nejdřív budeš architektem a až potom programátorem</strong>.
-            Vyber si jeden z tvarů níže (nebo si vymysli vlastní jednoduché písmeno či obrazec) a navrhni pro něj algoritmus s využitím cyklů:
+            Vyber si tvar z jedné ze <strong>3 úrovní obtížnosti</strong> níže a navrhni pro něj vývojový diagram pomocí cyklů:
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
-              <div className="font-black text-emerald-900 uppercase tracking-wider">Lehčí (2 cykly)</div>
-              <p className="text-slate-600">Písmeno <strong>T</strong> nebo znak <strong>+</strong></p>
-            </div>
-            <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
-              <div className="font-black text-amber-900 uppercase tracking-wider">Střední (3 cykly)</div>
-              <p className="text-slate-600">Písmeno <strong>H</strong>, <strong>C</strong> nebo <strong>Z</strong></p>
-            </div>
-            <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-1">
-              <div className="font-black text-indigo-900 uppercase tracking-wider">Výzva</div>
-              <p className="text-slate-600"><strong>Obvodový rámeček</strong> kolem celého displeje</p>
-            </div>
-          </div>
+          <LedPatternGallery />
 
           <ol className="list-decimal pl-5 space-y-2">
             <li>
-              <strong>Návrh diagramu:</strong> Nakresli na papír (nebo ve <strong>Flowgorithmu</strong>) čistý
+              <strong>Návrh diagramu:</strong> Nakresli na papír (nebo v našem{' '}
+              <strong>Editoru vývojových diagramů</strong> / Flowgorithmu) čistý
               vývojový diagram pomocí cyklů a příkazu <code>rozsviť (x, y)</code>. Nepoužívej ruční výpis jednotlivých bodů bez cyklu!
             </li>
             <li>
@@ -272,6 +285,20 @@ export const MicrobitLedTasks = ({ teacherMode }: { teacherMode: boolean }) => {
               micro:bit a ověř, že se na LED displeji rozsvítil přesně tvůj navržený tvar.
             </li>
           </ol>
+
+          {/* Přímé prokliknutí do nezávislého Editoru vývojových diagramů */}
+          <div className="pt-1">
+            <Link
+              href="/nastroje/vyvojove-diagramy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black uppercase tracking-wider shadow-sm transition-colors"
+            >
+              <Workflow className="w-4 h-4" />
+              <span>Otevřít Editor vývojových diagramů</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+            </Link>
+          </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 text-xs text-slate-600">
             <PenTool className="w-4 h-4 text-emerald-600 shrink-0" />

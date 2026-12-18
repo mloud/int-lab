@@ -15,7 +15,7 @@ export const FlowchartLetterL = () => {
       <div className="p-4 sm:p-5 bg-white rounded-3xl border-2 border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center justify-between border-b border-slate-100 pb-2">
           <span className="text-xs font-black uppercase tracking-wider text-slate-800">
-            Diagram A
+            Diagram 1
           </span>
           <span className="text-[11px] font-bold text-slate-400">2 cykly</span>
         </div>
@@ -24,7 +24,7 @@ export const FlowchartLetterL = () => {
           viewBox="0 0 440 684"
           className="w-full h-auto max-w-[380px] mx-auto block select-none"
           role="img"
-          aria-label="Diagram A: algoritmus se dvěma cykly pro vykreslení tvaru na LED displeji"
+          aria-label="Diagram 1: algoritmus se dvěma cykly pro vykreslení tvaru na LED displeji"
         >
           <defs>
             <marker
@@ -121,7 +121,7 @@ export const FlowchartLetterL = () => {
       <div className="p-4 sm:p-5 bg-white rounded-3xl border-2 border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center justify-between border-b border-slate-100 pb-2">
           <span className="text-xs font-black uppercase tracking-wider text-slate-800">
-            Diagram B
+            Diagram 2
           </span>
           <span className="text-[11px] font-bold text-slate-400">1 cyklus</span>
         </div>
@@ -130,7 +130,7 @@ export const FlowchartLetterL = () => {
           viewBox="0 0 440 452"
           className="w-full h-auto max-w-[380px] mx-auto block select-none"
           role="img"
-          aria-label="Diagram B: algoritmus s jedním cyklem pro vykreslení tvaru na LED displeji"
+          aria-label="Diagram 2: algoritmus s jedním cyklem pro vykreslení tvaru na LED displeji"
         >
           <defs>
             <marker

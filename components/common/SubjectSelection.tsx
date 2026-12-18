@@ -1,13 +1,14 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Sparkles, ArrowRight, Info, Search, ScanFace, Clock, GraduationCap } from 'lucide-react';
+import { Sparkles, ArrowRight, Search, Clock, GraduationCap, Wrench } from 'lucide-react';
 import TechStackSimulation from './TechStackSimulation';
 import { motion, AnimatePresence } from 'motion/react';
 import SearchModal from './SearchModal';
 import SchoolDivisionCard from '@/components/ui/SchoolDivisionCard';
 import { useCurriculum } from '@/components/providers/CurriculumContext';
 import { getCurriculumIcon } from '@/registry/curriculum';
+import { STANDALONE_TOOLS } from '@/registry/tools';
 import LandingFooter from './LandingFooter';
 
 interface SubjectSelectionProps {
@@ -197,32 +198,80 @@ const SubjectSelection: React.FC<SubjectSelectionProps> = ({
             })}
           </AnimatePresence>
         </motion.div>
-        
-        {/* AR Hub Button v hlavním menu */}
-        {onSelectArHub && (
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
+
+        {/* Oddělený skleněný panel: Samostatné nástroje & Laboratoře */}
+        {STANDALONE_TOOLS.length > 0 && (
+          <motion.section
+            id="nastroje"
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-12 w-full max-w-xl"
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="mt-12 w-full max-w-4xl mx-auto"
           >
-            <button
-              onClick={onSelectArHub}
-              className="w-full group relative px-8 py-6 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-black rounded-[2rem] shadow-xl shadow-rose-200/50 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-between overflow-hidden border-4 border-white"
-            >
-              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <div className="flex items-center gap-5 relative">
-                <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm group-hover:rotate-12 transition-transform shadow-inner">
-                  <ScanFace className="w-8 h-8 text-white drop-shadow-md" />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="text-xl sm:text-2xl uppercase tracking-widest text-white drop-shadow-sm">Laboratoř AR</span>
-                  <span className="text-sm font-medium text-rose-100 uppercase tracking-wider">Rozšířená realita do mobilu</span>
-                </div>
+            {/* Jemný centrovaný oddělovač */}
+            <div className="flex items-center gap-4 mb-4">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-300/80 to-slate-300/80" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-slate-200/80 shadow-2xs text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">
+                <Wrench className="w-3.5 h-3.5 text-indigo-500" />
+                <span>Nástroje &amp; Laboratoře</span>
+              </span>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-slate-300/80 to-slate-300/80" />
+            </div>
+
+            {/* Skleněný Tool Dock */}
+            <div className="bg-white/75 backdrop-blur-md rounded-[2rem] border-2 border-white shadow-xl shadow-slate-200/50 p-3 sm:p-4">
+              <div
+                className={`grid gap-3 ${
+                  STANDALONE_TOOLS.length === 1
+                    ? 'grid-cols-1 max-w-md mx-auto'
+                    : STANDALONE_TOOLS.length === 2
+                      ? 'grid-cols-1 sm:grid-cols-2'
+                      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                }`}
+              >
+                {STANDALONE_TOOLS.map((tool) => {
+                  const ToolIcon = tool.icon;
+                  const handleToolClick = () => {
+                    if (tool.id === 'ar-lab' && onSelectArHub) {
+                      onSelectArHub();
+                    } else {
+                      router.push(tool.route);
+                    }
+                  };
+
+                  return (
+                    <button
+                      key={tool.id}
+                      id={`tool-${tool.id}`}
+                      type="button"
+                      onClick={handleToolClick}
+                      className="group w-full flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/70 hover:border-slate-300 hover:shadow-md transition-all text-left cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div
+                          className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${tool.gradient} text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 group-hover:-rotate-3 transition-transform`}
+                        >
+                          <ToolIcon className="w-6 h-6" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-sm sm:text-base font-black text-slate-900 tracking-tight leading-snug truncate">
+                            {tool.title}
+                          </div>
+                          <div className="text-xs font-medium text-slate-500 truncate mt-0.5">
+                            {tool.shortSubtitle}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 group-hover:bg-slate-900 group-hover:border-slate-900 text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
-              <ArrowRight className="w-8 h-8 group-hover:translate-x-2 transition-transform relative text-white" />
-            </button>
-          </motion.div>
+            </div>
+          </motion.section>
         )}
       </div>
       

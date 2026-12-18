@@ -1,14 +1,13 @@
-# Aktivní plánovací tabule: Operační systémy 2 (OSS 2)
+# Aktivní plánovací tabule: Programování a vývoj her 1 (PRG 1 / PVH 1)
 
-*(Přepnuto na OSS 2 dle Pravidla 12. Plný dlouhodobý plán: [`doc/plans/PLAN_OSS2.md`](plans/PLAN_OSS2.md).)*
+*(Přepnuto na PRG 1 dle Pravidla 12. Plný dlouhodobý plán: [`doc/plans/PLAN_PRG1.md`](plans/PLAN_PRG1.md).)*
 
-## Aktuálně rozpracováno: Blok 2 — Bezpečnost koncových zařízení (BZ1–BZ10)
+## Aktuálně rozpracováno: Blok 2 + 3 — Vývojové diagramy a BBC micro:bit v2 (~18 h společně)
 
-- [x] **BZ1–BZ4:** Malware, Procesy & Certifikáty (+ test), Registr a persistence, Systémový žurnál událostí — hotové plné moduly.
-- [x] **BZ5 Antivirus (`/specializovana/operacni-systemy-2/bezpecnost/antivirus`):** Plný 2záložkový modul (Teorie & Praktický list pro vlastní NB: audit AV, EICAR + karanténa + Event ID 1116/1117, vyloučení, Rychlá vs. Vlastní kontrola, VirusTotal OpenTTD + EICAR, bonusy `6*` Sandbox / `7*` Řízený přístup).
-- [x] **BZ6 Paketový firewall na koncovém zařízení (`/specializovana/operacni-systemy-2/bezpecnost/firewall`):** Plný 3záložkový modul v `firewall/` — Teorie & Schémata + krokovatelný Simulátor HTTPS z pohledu klienta (dočasný port + stavový firewall) + 7úlohový Praktický list (1. audit v `Zabezpečení Windows`, 2. příchozí pravidlo `wf.msc` + `ping`, 3. odchozí blokace druhého prohlížeče, 4. `resmon.exe`, 5. AI audit příchozích pravidel z `wf.msc`, 6. rozhodovací tabulka, bonus `7*` souboj Povolit vs. Blokovat).
-- [ ] **Navazující kapitoly Bloku 2 (zatím osnovy):**
-  - [ ] **BZ7:** Diskové šifrování BitLocker a TPM čip (`/bezpecnost/sifrovani`)
-  - [ ] **BZ8:** Správa systémových aktualizací a bezpečnostní záplaty (`/bezpecnost/ucty`)
-  - [ ] **BZ9:** Webový klient, ochrana identity a obrana proti phishingu (`/bezpecnost/sit-hesla`)
-  - [ ] **BZ10:** Řešení bezpečnostního incidentu a protokol o zásahu (`/bezpecnost/ctf`)
+- [x] **Blok 1 — Scratch (`/specializovana/programovani/scratch`):** Dokončeno (Sekvence, Proměnné, Cykly, Podprogramy, Podmínky, Seznamy).
+- [x] **micro:bit — Podkapitola 1: Úvod: Neznámé zařízení (`/specializovana/programovani/microbit/uvod`):** Objevitelská mise pro BBC micro:bit v2 (bez pinů) — studenti si sami najdou MakeCode, prozkoumají vstupy/senzory, přiřadí čísla a zapíší na papír do tabulky.
+- [x] **micro:bit — Podkapitola 2: LED displej a vývojové diagramy (`/specializovana/programovani/microbit/led-displej`):** 3 úlohy — (1) experiment `rozsviť x, y` a úhlopříčky cyklem (A / B) s knihovnou `MakeCodeBlocks.tsx`, (2) čtení a postupné ověření 2 vývojových diagramů (`Diagram 1` na papír ➔ micro:bit ➔ `Diagram 2` na papír ➔ micro:bit — písmeno `L`), (3) vlastní návrh vývojového diagramu tvaru (`T`, `+`, `H`, `C`, `Z`, rámeček) + přímý odkaz do Editoru vývojových diagramů a realizace na micro:bitu.
+- [x] **Samostatný nástroj — Editor vývojových diagramů (`/nastroje/vyvojove-diagramy` + sekce `Nástroje` na homepage):** Plně nezávislý, modulární a konfigurovatelný editor v `components/tools/flowchart/` (5 obecných značek ISO 5807 vč. tvorby a listů podprogramů, 4 konektory s tažením i 2-klikem, pravoúhlé šipky, `ANO`/`NE`, `Ctrl+Z`/`Ctrl+Y`, `localStorage`, export PNG / SVG / JSON).
+- [ ] **Navazující podkapitoly micro:bit + vývojové diagramy:**
+  - [ ] Další podkapitoly dle domluvy s vyučujícím (větvení / senzory, náhoda & stavy, rádio / komunikace mezi micro:bity, minihra…).
+- [ ] **Blok 4 — Přechod na Python (`/specializovana/programovani-2/` ➔ `/programovani/python/`):** 42 h grafický Python (Canvas).
