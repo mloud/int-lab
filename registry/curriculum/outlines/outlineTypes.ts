@@ -28,6 +28,8 @@ export interface OutlineItem {
   order?: number | string;
   /** Přepsání ikony skupiny */
   icon?: string;
+  /** True, pokud už má tato podkapitola plnohodnotnou interaktivní stránku místo osnovy. */
+  implemented?: boolean;
 }
 
 /** Skupina podkapitol patřící do jedné kapitoly předmětu. */
@@ -61,12 +63,14 @@ export function outlineToSubchapters(group: OutlineGroup): SubchapterConfig[] {
     gradient: group.gradient,
     route: outlinePath(group, item),
     orderNumber: item.order ?? idx + 1,
-    actionLabel: 'Otevřít kapitolu',
+    actionLabel: item.implemented ? 'Otevřít kapitolu' : 'Otevřít osnovu',
+    inPreparation: !item.implemented,
   }));
 }
 
 /** Karta nové kapitoly (s podkapitolami) pro DynamicSubjectHub. */
 export function outlineToChapter(group: OutlineGroup): ChapterConfig {
+  const subchapters = outlineToSubchapters(group);
   return {
     id: group.chapterId,
     title: group.chapterTitle,
@@ -76,7 +80,8 @@ export function outlineToChapter(group: OutlineGroup): ChapterConfig {
     gradient: group.gradient,
     route: group.chapterPath,
     hasSubchapters: true,
-    subchapters: outlineToSubchapters(group),
+    subchapters,
+    inPreparation: subchapters.length > 0 && subchapters.every((s) => s.inPreparation),
   };
 }
 

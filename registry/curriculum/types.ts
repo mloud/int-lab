@@ -15,6 +15,10 @@ export interface SubchapterConfig {
   orderNumber?: number | string;
   isTest?: boolean;
   hidden?: boolean;
+  /** Kapitola zatím vede jen na dočasnou osnovu / placeholder nebo není implementována. */
+  inPreparation?: boolean;
+  /** Cílová stránka zatím vůbec neexistuje (zakáže proklik na 404). */
+  unavailable?: boolean;
 }
 
 export interface PracticeGameConfig {
@@ -47,6 +51,10 @@ export interface ChapterConfig {
   variant?: 'default' | 'filled';
   isTest?: boolean;
   hidden?: boolean;
+  /** Kapitola zatím vede jen na dočasnou osnovu / placeholder nebo není implementována. */
+  inPreparation?: boolean;
+  /** Cílová stránka zatím vůbec neexistuje (zakáže proklik na 404). */
+  unavailable?: boolean;
 }
 
 /**
@@ -79,6 +87,8 @@ export interface SubjectConfig {
   actionLabel?: string;
   chapters: ChapterConfig[];
   analysis?: SubjectCurriculumAnalysis;
+  /** Celý předmět zatím obsahuje pouze kapitoly v přípravě. */
+  inPreparation?: boolean;
 }
 
 /**

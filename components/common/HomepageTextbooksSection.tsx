@@ -4,7 +4,11 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import { ArrowRight, BookOpen, Presentation } from 'lucide-react';
-import { STANDALONE_TEXTBOOKS, type StandaloneTextbook } from '@/registry/textbooks';
+import {
+  STANDALONE_TEXTBOOKS,
+  resolveStaticAssetHref,
+  type StandaloneTextbook,
+} from '@/registry/textbooks';
 
 export const HomepageTextbooksSection: React.FC = () => {
   const router = useRouter();
@@ -15,7 +19,7 @@ export const HomepageTextbooksSection: React.FC = () => {
 
   const handleOpen = (book: StandaloneTextbook) => {
     if (book.isStaticHtml) {
-      window.location.assign(book.href);
+      window.location.assign(resolveStaticAssetHref(book.href));
     } else {
       router.push(book.href);
     }

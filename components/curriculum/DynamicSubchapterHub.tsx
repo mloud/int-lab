@@ -88,6 +88,10 @@ export const DynamicSubchapterHub: React.FC<DynamicSubchapterHubProps> = ({ chap
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full mb-4">
           {chapter.subchapters.filter((sub) => !sub.hidden).map((sub, idx) => {
             const SubIcon = getCurriculumIcon(sub.icon);
+            const isInPreparation = Boolean(sub.inPreparation);
+            const label = isInPreparation
+              ? 'Otevřít osnovu'
+              : (sub.actionLabel || 'Otevřít kapitolu');
             return (
               <TechnicalCard
                 key={sub.id}
@@ -96,10 +100,12 @@ export const DynamicSubchapterHub: React.FC<DynamicSubchapterHubProps> = ({ chap
                 description={sub.description}
                 icon={SubIcon}
                 gradient={sub.gradient}
-                actionLabel={sub.actionLabel || 'Otevřít kapitolu'}
+                actionLabel={label}
                 onClick={() => router.push(sub.route)}
                 accentCorner={false}
                 isTest={sub.isTest}
+                inPreparation={isInPreparation}
+                disabled={sub.unavailable}
                 orderNumber={sub.orderNumber !== undefined ? sub.orderNumber : (idx + 1)}
               />
             );

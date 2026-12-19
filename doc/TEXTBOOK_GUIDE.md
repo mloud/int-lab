@@ -49,11 +49,11 @@ public/ucebnice/<slug>/
 ## 3. Integrace nové učebnice do IntLabu (3 povinné kroky)
 
 1. **Registrace v `registry/textbooks.ts`:** Přidat záznam do pole `STANDALONE_TEXTBOOKS`:
-   - Nastavit `href: '/ucebnice/<slug>/index.html'` a **`isStaticHtml: true`** (zajišťuje přímou navigaci prohlížeče přes `window.location.assign`, aby nedošlo ke konfliktu s Next.js App Router RSC).
+   - Nastavit `href: '/ucebnice/<slug>/index.html'` a **`isStaticHtml: true`** (komponenta `HomepageTextbooksSection.tsx` automaticky použije pomocnou funkci `resolveStaticAssetHref`, která doplní Next.js `basePath`, např. `/int-lab` na GitHub Pages, a přejde přes `window.location.assign` mimo Next.js RSC).
    - Popis karty (`description`) i štítek (`badge`) držet **krátké a zaměřené výhradně na obsah učiva** (ne na technickou formu typu 16:9, PDF či PIN).
    - Komponenta `HomepageTextbooksSection.tsx` automaticky upraví rozvržení: 1 učebnice = celošířková reprezentativní karta, 2+ učebnic = responzivní 2/3sloupcová mřížka.
-2. **Čistá vstupní routa `app/ucebnice/<slug>/page.tsx`:** Krátký klientský redirect z `/ucebnice/<slug>` na `/ucebnice/<slug>/index.html` (hezčí a zapamatovatelná URL k promítnutí či sdílení).
-3. **Návrat do portálu:** V horní liště `index.html` i `ucitel/index.html` učebnice musí být vždy odkaz **`← IntLab`** (`href="/"`).
+2. **Čistá vstupní routa `app/ucebnice/<slug>/page.tsx`:** Krátký klientský redirect přes `resolveStaticAssetHref('/ucebnice/<slug>/index.html')`, aby respektoval `basePath` na GitHub Pages i na localhostu.
+3. **Návrat do portálu (vždy relativně!):** V horní liště učebnice musí být vždy odkaz **`← IntLab`** s **relativní** cestou (`href="../../"` v `index.html` a `href="../../../"` v `ucitel/index.html`) — **nikdy** kořenové `href="/"`, které by na GitHub Pages (`/int-lab/`) vyhodilo 404.
 
 ---
 
@@ -156,7 +156,7 @@ Všechny učitelské soubory (`ucitel/index.html` i každé `temata/*/ucitel.htm
 
 - [ ] Adresář založen v `public/ucebnice/<slug>/` se sdílenými styly (`tokens.css`, `hub.css`, `slides.css`, `teacher.css`) bez lokálních `<style>` v lekcích.
 - [ ] Katalog `assets/js/catalog.js` obsahuje všechny `BLOCKS`, `TOPICS` a případné `AIDS`.
-- [ ] Žákovský i učitelský rozcestník mají v horní liště návratový odkaz `← IntLab` (`href="/"`).
+- [ ] Žákovský i učitelský rozcestník mají v horní liště relativní návratový odkaz `← IntLab` (`href="../../"` v `index.html`, `href="../../../"` v `ucitel/index.html` — nikdy kořenové `/`).
 - [ ] `teacher-lock.js` je připojen v `<head>` na `ucitel/index.html` i na **všech** `temata/*/ucitel.html` a PIN `OS2026` funguje včetně offline/HTTP fallbacku.
 - [ ] Každý snímek každé lekce se bez přetečení vejde do `1280×720` a tiskne se čistě na A4 na šířku; metodické listy se tisknou čistě na A4 na výšku.
 - [ ] Učebnice je zaregistrována v `registry/textbooks.ts` (`isStaticHtml: true`) a má čistý redirect v `app/ucebnice/<slug>/page.tsx`.

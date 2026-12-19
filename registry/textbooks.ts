@@ -19,6 +19,25 @@ export interface StandaloneTextbook {
 }
 
 /**
+ * Doplní správný Next.js basePath (např. `/int-lab` na GitHub Pages) ke statickým
+ * cestám v `public/`, na které se přechází mimo Next.js router.
+ */
+export function resolveStaticAssetHref(href: string): string {
+  const clean = href.startsWith('/') ? href : `/${href}`;
+  const envBase = (process.env.__NEXT_ROUTER_BASEPATH || '').replace(/\/$/, '');
+  if (envBase) {
+    return clean.startsWith(`${envBase}/`) ? clean : `${envBase}${clean}`;
+  }
+  if (typeof window !== 'undefined') {
+    const p = window.location.pathname;
+    if (p === '/int-lab' || p.startsWith('/int-lab/')) {
+      return clean.startsWith('/int-lab/') ? clean : `/int-lab${clean}`;
+    }
+  }
+  return clean;
+}
+
+/**
  * Nezávislý registr interaktivních webových učebnic (mimo dělení na ročníky).
  * Každá nová učebnice se zobrazí v sekci „Interaktivní učebnice“ na hlavní stránce.
  */

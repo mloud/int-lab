@@ -756,7 +756,8 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'Cpu',
                   gradient: 'from-purple-600 to-indigo-600',
                   route: '/specializovana/operacni-systemy-1/zarizeni',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true
                 },
                 {
                   id: 'os-scheduler',
@@ -766,7 +767,8 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'Clock',
                   gradient: 'from-purple-600 to-indigo-600',
                   route: '/specializovana/operacni-systemy-1/planovac',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true
                 },
                 outlineToChapter(OSS1_NETWORKS),
                 outlineToChapter(OSS1_PROJECT)
@@ -1199,10 +1201,10 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   route: '/specializovana/robotika-3/iot',
                   hasSubchapters: true,
                   subchapters: [
-                    { id: 'rob3-iot-gpio', title: 'GPIO a digitální signály', description: 'Ovládání pinů, čtení tlačítek a logické úrovně v Pythonu', tag: 'gp', icon: 'Cpu', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/gpio' },
-                    { id: 'rob3-iot-senzor', title: 'Senzory prostředí a analogový vstup', description: 'Vzorkování teploty, světla a čidel IoT sady', tag: 'snz', icon: 'Activity', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/senzory' },
-                    { id: 'rob3-iot-oled', title: 'OLED displej a stavové hlášení', description: 'Zobrazení naměřených dat na displeji SSD1306 a řízení relé', tag: 'oled', icon: 'Monitor', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/oled' },
-                    { id: 'rob3-iot-web', title: 'Přenos telemetrie na web', description: 'Odesílání naměřených hodnot do sítě a webová vizualizace', tag: 'web', icon: 'Radio', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/web' }
+                    { id: 'rob3-iot-gpio', title: 'GPIO a digitální signály', description: 'Ovládání pinů, čtení tlačítek a logické úrovně v Pythonu', tag: 'gp', icon: 'Cpu', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/gpio', inPreparation: true },
+                    { id: 'rob3-iot-senzor', title: 'Senzory prostředí a analogový vstup', description: 'Vzorkování teploty, světla a čidel IoT sady', tag: 'snz', icon: 'Activity', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/senzory', inPreparation: true },
+                    { id: 'rob3-iot-oled', title: 'OLED displej a stavové hlášení', description: 'Zobrazení naměřených dat na displeji SSD1306 a řízení relé', tag: 'oled', icon: 'Monitor', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/oled', inPreparation: true },
+                    { id: 'rob3-iot-web', title: 'Přenos telemetrie na web', description: 'Odesílání naměřených hodnot do sítě a webová vizualizace', tag: 'web', icon: 'Radio', gradient: 'from-emerald-600 to-teal-700', route: '/specializovana/robotika-3/iot/web', inPreparation: true }
                   ]
                 },
                 {
@@ -1215,10 +1217,10 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   route: '/specializovana/robotika-3/cutebot',
                   hasSubchapters: true,
                   subchapters: [
-                    { id: 'rob3-cut-motory', title: 'Řízení motorů a pohyb', description: 'Plynulá regulace rychlosti, zatáčení a manévry v Pythonu', tag: 'mot', icon: 'Cog', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/motory' },
-                    { id: 'rob3-cut-sonar', title: 'Ultrazvuk a bezpečné brzdění', description: 'Bezkontaktní měření vzdálenosti a reakce na překážku', tag: 'us', icon: 'Radio', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/ultrazvuk' },
-                    { id: 'rob3-cut-cara', title: 'Sledování vodicí linie', description: 'Infračervené podvozkové senzory a jízda po černé čáře', tag: 'line', icon: 'Activity', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/cara' },
-                    { id: 'rob3-cut-bludiste', title: 'Autonomní navigace v prostoru', description: 'Kombinace senzorů a řešení překážkových drah', tag: 'nav', icon: 'Compass', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/bludiste' }
+                    { id: 'rob3-cut-motory', title: 'Řízení motorů a pohyb', description: 'Plynulá regulace rychlosti, zatáčení a manévry v Pythonu', tag: 'mot', icon: 'Cog', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/motory', inPreparation: true },
+                    { id: 'rob3-cut-sonar', title: 'Ultrazvuk a bezpečné brzdění', description: 'Bezkontaktní měření vzdálenosti a reakce na překážku', tag: 'us', icon: 'Radio', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/ultrazvuk', inPreparation: true },
+                    { id: 'rob3-cut-cara', title: 'Sledování vodicí linie', description: 'Infračervené podvozkové senzory a jízda po černé čáře', tag: 'line', icon: 'Activity', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/cara', inPreparation: true },
+                    { id: 'rob3-cut-bludiste', title: 'Autonomní navigace v prostoru', description: 'Kombinace senzorů a řešení překážkových drah', tag: 'nav', icon: 'Compass', gradient: 'from-teal-600 to-cyan-700', route: '/specializovana/robotika-3/cutebot/bludiste', inPreparation: true }
                   ]
                 },
                 {
@@ -1231,11 +1233,11 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   route: '/specializovana/robotika-3/vex-aim',
                   hasSubchapters: true,
                   subchapters: [
-                    { id: 'rob3-aim-kinematika', title: 'Kinematika podvozku a Omni kola', description: '3-motorový holonomní pohon a všesměrový pohyb bez otáčení', tag: 'omni', icon: 'Compass', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/kinematika' },
-                    { id: 'rob3-aim-kamera', title: 'AI Vision kamera a AprilTags', description: 'Orientace v aréně podle pozičních značek na mantinelech', tag: 'tag', icon: 'ScanFace', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/kamera' },
-                    { id: 'rob3-aim-objekty', title: 'Detekce herních sudů a magnet', description: 'Barevné podpisy a záchyt herního objektu integrovaným magnetem', tag: 'mag', icon: 'Palette', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/objekty' },
-                    { id: 'rob3-aim-kicker', title: 'Mechanický vykopávač (Kicker)', description: 'Mechanické uvolnění a odkopnutí předmětu do cílové zóny', tag: 'kck', icon: 'Cog', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/kicker' },
-                    { id: 'rob3-aim-arena', title: 'Autonomní herní strategie na čas', description: 'Komplexní mise v aréně: vyhledání, sebrání a odvoz puků', tag: 'arn', icon: 'Bot', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/arena' }
+                    { id: 'rob3-aim-kinematika', title: 'Kinematika podvozku a Omni kola', description: '3-motorový holonomní pohon a všesměrový pohyb bez otáčení', tag: 'omni', icon: 'Compass', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/kinematika', inPreparation: true },
+                    { id: 'rob3-aim-kamera', title: 'AI Vision kamera a AprilTags', description: 'Orientace v aréně podle pozičních značek na mantinelech', tag: 'tag', icon: 'ScanFace', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/kamera', inPreparation: true },
+                    { id: 'rob3-aim-objekty', title: 'Detekce herních sudů a magnet', description: 'Barevné podpisy a záchyt herního objektu integrovaným magnetem', tag: 'mag', icon: 'Palette', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/objekty', inPreparation: true },
+                    { id: 'rob3-aim-kicker', title: 'Mechanický vykopávač (Kicker)', description: 'Mechanické uvolnění a odkopnutí předmětu do cílové zóny', tag: 'kck', icon: 'Cog', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/kicker', inPreparation: true },
+                    { id: 'rob3-aim-arena', title: 'Autonomní herní strategie na čas', description: 'Komplexní mise v aréně: vyhledání, sebrání a odvoz puků', tag: 'arn', icon: 'Bot', gradient: 'from-cyan-600 to-blue-700', route: '/specializovana/robotika-3/vex-aim/arena', inPreparation: true }
                   ]
                 }
               ]
@@ -1257,7 +1259,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'Box',
                   gradient: 'from-violet-600 to-purple-600',
                   route: '/specializovana/programovani-3/unity-uvod',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 },
                 {
                   id: 'prg3-unity-fyzika',
@@ -1267,7 +1271,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'Activity',
                   gradient: 'from-purple-600 to-indigo-600',
                   route: '/specializovana/programovani-3/unity-fyzika',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 },
                 {
                   id: 'prg3-unity-build',
@@ -1277,7 +1283,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'MonitorUp',
                   gradient: 'from-indigo-600 to-blue-600',
                   route: '/specializovana/programovani-3/unity-sestaveni',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 },
                 {
                   id: 'prg3-architektura-klient-server',
@@ -1287,7 +1295,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'Network',
                   gradient: 'from-blue-600 to-cyan-600',
                   route: '/specializovana/programovani-3/klient-server',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 },
                 {
                   id: 'prg3-backend-databaze',
@@ -1297,7 +1307,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'Database',
                   gradient: 'from-cyan-600 to-teal-600',
                   route: '/specializovana/programovani-3/backend-api',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 }
               ]
             }
@@ -1329,10 +1341,10 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   route: '/specializovana/robotika-4/vex-iq',
                   hasSubchapters: true,
                   subchapters: [
-                    { id: 'rob4-iq-motory', title: 'Smart Motory a polohování s enkodéry', description: 'Přesný pohyb, otáčky a snímání polohy v úhlech', tag: 'mot', icon: 'Cog', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/motory' },
-                    { id: 'rob4-iq-senzory', title: 'Laserový ToF senzor a optický senzor barev', description: 'Měření vzdálenosti paprskem a rozpoznávání barev kostek', tag: 'snz', icon: 'Radio', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/senzory' },
-                    { id: 'rob4-iq-chapadlo', title: 'Konstrukce motorizovaného chapadla', description: 'Stavba ramen a kleští Clawbot pro úchop předmětů', tag: 'clw', icon: 'Wrench', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/chapadlo' },
-                    { id: 'rob4-iq-manipulace', title: 'Autonomní prostorová manipulace a třídění', description: 'Přesun břemen v prostoru a třídění podle barvy', tag: 'man', icon: 'Bot', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/manipulace' }
+                    { id: 'rob4-iq-motory', title: 'Smart Motory a polohování s enkodéry', description: 'Přesný pohyb, otáčky a snímání polohy v úhlech', tag: 'mot', icon: 'Cog', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/motory', inPreparation: true },
+                    { id: 'rob4-iq-senzory', title: 'Laserový ToF senzor a optický senzor barev', description: 'Měření vzdálenosti paprskem a rozpoznávání barev kostek', tag: 'snz', icon: 'Radio', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/senzory', inPreparation: true },
+                    { id: 'rob4-iq-chapadlo', title: 'Konstrukce motorizovaného chapadla', description: 'Stavba ramen a kleští Clawbot pro úchop předmětů', tag: 'clw', icon: 'Wrench', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/chapadlo', inPreparation: true },
+                    { id: 'rob4-iq-manipulace', title: 'Autonomní prostorová manipulace a třídění', description: 'Přesun břemen v prostoru a třídění podle barvy', tag: 'man', icon: 'Bot', gradient: 'from-indigo-600 to-purple-700', route: '/specializovana/robotika-4/vex-iq/manipulace', inPreparation: true }
                   ]
                 },
                 {
@@ -1345,11 +1357,11 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   route: '/specializovana/robotika-4/kuka',
                   hasSubchapters: true,
                   subchapters: [
-                    { id: 'rob4-kuka-bezpecnost', title: 'Bezpečnost práce a nouzové zastavení E-STOP', description: 'Pravidla bezpečnosti, ochranné zóny a zastavení ramene', tag: 'safe', icon: 'ShieldCheck', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/bezpecnost' },
-                    { id: 'rob4-kuka-smartpad', title: 'smartPAD panel a Jogging v osách A1–A6', description: 'Ruční pojezd kloubovými osami a ovládání rychlosti', tag: 'jog', icon: 'Compass', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/smartpad' },
-                    { id: 'rob4-kuka-souradnice', title: 'Kartézské souřadnice WORLD a TOOL', description: 'Orientace v prostoru základny a nástrojového bodu', tag: 'xyz', icon: 'Layers', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/souradnice' },
-                    { id: 'rob4-kuka-teachin', title: 'Ukládání bodů Teach-In a trajektorie', description: 'Záznam prostorových pozic, bod-bod (PTP) a lineární pohyb (LIN)', tag: 'tch', icon: 'Activity', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/teachin' },
-                    { id: 'rob4-kuka-pickplace', title: 'Průmyslový cyklus Pick & Place', description: 'Samostatné zvládnutí manipulace a přemístění součástky', tag: 'pnp', icon: 'Bot', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/pickplace' }
+                    { id: 'rob4-kuka-bezpecnost', title: 'Bezpečnost práce a nouzové zastavení E-STOP', description: 'Pravidla bezpečnosti, ochranné zóny a zastavení ramene', tag: 'safe', icon: 'ShieldCheck', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/bezpecnost', inPreparation: true },
+                    { id: 'rob4-kuka-smartpad', title: 'smartPAD panel a Jogging v osách A1–A6', description: 'Ruční pojezd kloubovými osami a ovládání rychlosti', tag: 'jog', icon: 'Compass', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/smartpad', inPreparation: true },
+                    { id: 'rob4-kuka-souradnice', title: 'Kartézské souřadnice WORLD a TOOL', description: 'Orientace v prostoru základny a nástrojového bodu', tag: 'xyz', icon: 'Layers', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/souradnice', inPreparation: true },
+                    { id: 'rob4-kuka-teachin', title: 'Ukládání bodů Teach-In a trajektorie', description: 'Záznam prostorových pozic, bod-bod (PTP) a lineární pohyb (LIN)', tag: 'tch', icon: 'Activity', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/teachin', inPreparation: true },
+                    { id: 'rob4-kuka-pickplace', title: 'Průmyslový cyklus Pick & Place', description: 'Samostatné zvládnutí manipulace a přemístění součástky', tag: 'pnp', icon: 'Bot', gradient: 'from-purple-600 to-pink-700', route: '/specializovana/robotika-4/kuka/pickplace', inPreparation: true }
                   ]
                 },
                 {
@@ -1362,10 +1374,10 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   route: '/specializovana/robotika-4/projekt',
                   hasSubchapters: true,
                   subchapters: [
-                    { id: 'rob4-proj-zadani', title: 'Specifikace zadání a návrh architektury', description: 'Volba technologické platformy a plán realizačních etap', tag: 'req', icon: 'Layers', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/zadani' },
-                    { id: 'rob4-proj-vyvoj', title: 'Vývoj řídicího systému v Pythonu', description: 'Tvorba a optimalizace řídicího softwaru a algoritmů', tag: 'dev', icon: 'Code', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/vyvoj' },
-                    { id: 'rob4-proj-testovani', title: 'Integrace senzorů a ladění chování', description: 'Testování systému v reálných podmínkách a odstranění chyb', tag: 'tst', icon: 'Activity', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/testovani' },
-                    { id: 'rob4-proj-obhajoba', title: 'Technická dokumentace a veřejná obhajoba', description: 'Uživatelská dokumentace, prezentace a praktická demonstrace', tag: 'def', icon: 'Target', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/obhajoba' }
+                    { id: 'rob4-proj-zadani', title: 'Specifikace zadání a návrh architektury', description: 'Volba technologické platformy a plán realizačních etap', tag: 'req', icon: 'Layers', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/zadani', inPreparation: true },
+                    { id: 'rob4-proj-vyvoj', title: 'Vývoj řídicího systému v Pythonu', description: 'Tvorba a optimalizace řídicího softwaru a algoritmů', tag: 'dev', icon: 'Code', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/vyvoj', inPreparation: true },
+                    { id: 'rob4-proj-testovani', title: 'Integrace senzorů a ladění chování', description: 'Testování systému v reálných podmínkách a odstranění chyb', tag: 'tst', icon: 'Activity', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/testovani', inPreparation: true },
+                    { id: 'rob4-proj-obhajoba', title: 'Technická dokumentace a veřejná obhajoba', description: 'Uživatelská dokumentace, prezentace a praktická demonstrace', tag: 'def', icon: 'Target', gradient: 'from-pink-600 to-rose-700', route: '/specializovana/robotika-4/projekt/obhajoba', inPreparation: true }
                   ]
                 }
               ]
@@ -1387,7 +1399,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'Globe',
                   gradient: 'from-emerald-600 to-teal-600',
                   route: '/specializovana/programovani-4/webovy-klient',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 },
                 {
                   id: 'prg4-bezpecnost-autentizace',
@@ -1397,7 +1411,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'ShieldCheck',
                   gradient: 'from-teal-600 to-cyan-600',
                   route: '/specializovana/programovani-4/zabezpeceni',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 },
                 {
                   id: 'prg4-sw-inzenyrstvi',
@@ -1407,7 +1423,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'GitBranch',
                   gradient: 'from-cyan-600 to-blue-600',
                   route: '/specializovana/programovani-4/sw-inzenyrstvi',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 },
                 {
                   id: 'prg4-maturitni-projekt',
@@ -1417,7 +1435,9 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
                   icon: 'FolderKanban',
                   gradient: 'from-blue-600 to-indigo-600',
                   route: '/specializovana/programovani-4/maturitni-projekt',
-                  hasSubchapters: false
+                  hasSubchapters: false,
+                  inPreparation: true,
+                  unavailable: true
                 }
               ]
             }

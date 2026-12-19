@@ -73,6 +73,17 @@ export const DynamicDivisionHub: React.FC<DynamicDivisionHubProps> = ({ division
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full justify-items-center">
                 {grade.subjects.map((subject) => {
                   const SubjectIcon = getCurriculumIcon(subject.icon);
+                  const visibleChapters = subject.chapters.filter((ch) => !ch.hidden);
+                  const isSubjectInPrep = Boolean(
+                    subject.inPreparation ||
+                    (visibleChapters.length > 0 &&
+                      visibleChapters.every((ch) => {
+                        const subs = ch.subchapters?.filter((s) => !s.hidden) ?? [];
+                        return Boolean(
+                          ch.inPreparation || (subs.length > 0 && subs.every((s) => s.inPreparation))
+                        );
+                      }))
+                  );
                   return (
                     <TechnicalCard
                       key={subject.id}
@@ -85,6 +96,7 @@ export const DynamicDivisionHub: React.FC<DynamicDivisionHubProps> = ({ division
                       onClick={() => router.push(subject.route)}
                       accentCorner={false}
                       variant="filled"
+                      inPreparation={isSubjectInPrep}
                     />
                   );
                 })}

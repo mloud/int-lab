@@ -20,6 +20,7 @@ export const OSS1_GUI: OutlineGroup = {
     {
       slug: 'prostredi',
       tag: 'GUI1',
+      implemented: true,
       title: 'Prostředí OS, konfigurace a ergonomie',
       hours: '2 h',
       subtitle: 'Anatomie plochy Windows 11, procesy explorer.exe a dwm.exe, Nastavení vs. Ovládací panely a produktivní zkratky.',

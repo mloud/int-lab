@@ -108,7 +108,14 @@ export const DynamicSubjectHub: React.FC<DynamicSubjectHubProps> = ({ subjectId,
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
           {subject.chapters.filter((chapter) => !chapter.hidden).map((chapter) => {
             const ChapterIcon = getCurriculumIcon(chapter.icon);
-            const hasSub = chapter.hasSubchapters ?? Boolean(chapter.subchapters && chapter.subchapters.length > 0);
+            const visibleSubs = chapter.subchapters?.filter((s) => !s.hidden) ?? [];
+            const hasSub = chapter.hasSubchapters ?? visibleSubs.length > 0;
+            const isInPreparation = Boolean(
+              chapter.inPreparation ||
+              (visibleSubs.length > 0 && visibleSubs.every((s) => s.inPreparation))
+            );
+            const label = chapter.actionLabel
+              || (isInPreparation ? (hasSub ? 'Otevřít přehled' : 'Otevřít osnovu') : 'Otevřít kapitolu');
 
             return (
               <TechnicalCard
@@ -118,11 +125,13 @@ export const DynamicSubjectHub: React.FC<DynamicSubjectHubProps> = ({ subjectId,
                 description={chapter.description}
                 icon={ChapterIcon}
                 gradient={chapter.gradient}
-                actionLabel={chapter.actionLabel || 'Otevřít kapitolu'}
+                actionLabel={label}
                 onClick={() => router.push(chapter.route)}
                 accentCorner={hasSub}
                 variant={chapter.variant}
                 isTest={chapter.isTest}
+                inPreparation={isInPreparation}
+                disabled={chapter.unavailable}
               />
             );
           })}
