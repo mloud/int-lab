@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 · Počítadlo skóre s hudbou</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">03</span>
+      <span class="topbar-title">Počítadlo skóre s hudbou</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 7</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">03 · Tlačítka, proměnné a hudba</div>
+            <h1 class="slide-h1">Počítadlo skóre s hudbou</h1>
+            <p class="slide-subtitle">
+              Počítej body tlačítky A a B, doprovoď změnu smajlíkem a melodií, vyhodnoť výsledek přes A+B a nuluj zatřesením.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Proměnná skóre</span>
+              <span class="hero-pill">Tlačítka A / B / A+B</span>
+              <span class="hero-pill">Melodie na pozadí</span>
+              <span class="hero-pill">Podmínka skóre &gt; 5</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"num5","press":"A","sound":true,"width":350,"accent":"#3b82f6","aria":"Počítadlo na micro:bitu"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Tři otázky předem -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Před vytvořením programu</div>
+            <h2 class="slide-h2">Tři otázky k promyšlení předem</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <div class="step-card">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span class="step-num step-num-blue">1</span>
+                  <h3>Jak si bude micro:bit pamatovat počet bodů?</h3>
+                </div>
+                <p>Vytvoříme proměnnou (např. <span class="code-chip">skóre</span>) a při spuštění ji nastavíme na <strong>0</strong>.</p>
+              </div>
+              <div class="step-card">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span class="step-num step-num-blue">2</span>
+                  <h3>Jak zařídit, aby hodnota svítila na displeji?</h3>
+                </div>
+                <p>Buď ji zobrazíme po každé změně, nebo ji vykreslujeme průběžně v cyklu <span class="code-chip">opakuj stále</span>.</p>
+              </div>
+              <div class="step-card">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span class="step-num step-num-blue">3</span>
+                  <h3>Co se stane po stisknutí tlačítka?</h3>
+                </div>
+                <p>Událost <span class="code-chip">při stisknutí tlačítka</span> změní hodnotu proměnné o <strong>1</strong> nebo <strong>-1</strong>.</p>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"qmark","width":320,"accent":"#3b82f6","aria":"Otazník na displeji"}'></div>
+              <p class="caption-p">Nejprve promyslet, pak skládat</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 1 – Základní počítadlo A -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 1 · Přičítání tlačítkem A</div>
+            <h2 class="slide-h2">Počítadlo stisků tlačítka A</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Vytvoř program, který při startu nastaví proměnnou <span class="code-chip">skóre</span> na <strong>0</strong> a po každém stisku tlačítka <strong>A</strong> přičte 1 a zobrazí aktuální hodnotu.</p>
+              <div class="card-box">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-basic">při spuštění</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div></div>
+                    <div class="mc-cblock-foot mc-basic"></div>
+                  </div>
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">skóre ▾</span> na <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">skóre ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">skóre ▾</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"num5","press":"A","width":330,"accent":"#3b82f6","aria":"Tlačítko A přičítá jedničku"}'></div>
+              <p class="caption-p">Stisk A přičítá jedničku</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 2 – Odečítání B -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 2 · Odečítání tlačítkem B</div>
+            <h2 class="slide-h2">Odečítání bodů tlačítkem B</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"num4","press":"B","width":330,"accent":"#3b82f6","aria":"Tlačítko B odečítá jedničku"}'></div>
+              <p class="caption-p">Stisk B odečítá jedničku</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Přidej druhý scénář, který po stisknutí tlačítka <strong>B</strong> naopak od proměnné <span class="code-chip">skóre</span> jedničku odečte a ukáže novou hodnotu.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Nové bloky</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">skóre ▾</span> o <span class="mc-slot">-1</span></div>
+                </div>
+              </div>
+              <p class="hint-p">Vyzkoušej: co se stane, když stiskneš B dříve než A? Mělo by skóre klesnout pod nulu?</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 3 – Smajlíci a hudba -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 3 · Vizuální a zvuková odezva</div>
+            <h2 class="slide-h2">Smajlíci a melodie na pozadí</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Oživ počítadlo pomocí <strong>ikon</strong> a <strong>melodií</strong> z kategorie Hudba:</p>
+              <div class="rule-list">
+                <div class="rule-item">
+                  <span class="rule-cond">Stisk tlačítka A (+1 bod)</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">veselý smajlík + vzestupná melodie</span>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-cond">Stisk tlačítka B (−1 bod)</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">smutný smajlík + sestupná melodie</span>
+                </div>
+              </div>
+              <div class="card-box">
+                <span class="card-label">Užitečné bloky z kategorií Základní a Hudba</span>
+                <div class="mc-loose">
+                  <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">Veselý ▾</span></div>
+                  <div class="mc-block mc-music">spusť melodii <span class="mc-dropdown">vzestupná ▾</span> na pozadí</div>
+                </div>
+              </div>
+              <p class="hint-p">Proč je dobré zvolit přehrávání <strong>na pozadí</strong>? Program pak nezamrzne a reaguje i na rychlé klikání.</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"happy","sound":"high","width":330,"accent":"#3b82f6","aria":"Veselý smajlík se zvukem"}'></div>
+              <p class="caption-p">Obrázek + melodie při každém bodu</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Krok 4 – Vyhodnocení A+B a Reset -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 4 · Podmínka a nulování</div>
+            <h2 class="slide-h2">Vyhodnocení skóre (A+B) a reset</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-2">
+              <div class="card-box card-box-white">
+                <span class="card-label">1. Ukázání a zhodnocení skóre (A+B)</span>
+                <p class="lead-p" style="font-size:21px;">Po současném stisku <strong>A+B</strong> zkontroluj, zda je <span class="code-chip">skóre &gt; 5</span>:</p>
+                <ul class="bullet-list">
+                  <li><strong>Ano (&gt; 5):</strong> přehraj veselou melodii a zobraz skóre.</li>
+                  <li><strong>Jinak:</strong> přehraj smutnou melodii a zobraz skóre.</li>
+                </ul>
+                <div class="mc-loose">
+                  <div class="mc-block mc-input">při stisknutí tlačítka <span class="mc-dropdown">A+B ▾</span></div>
+                  <span class="mc-hex"><span class="mc-pill mc-pill-var">skóre ▾</span> &gt; <span class="mc-slot">5</span></span>
+                </div>
+              </div>
+              <div class="card-box card-box-white">
+                <span class="card-label">2. Reset zatřesením</span>
+                <p class="lead-p" style="font-size:21px;">Při <strong>zatřesení</strong> vynuluj proměnnou <span class="code-chip">skóre</span> zpět na <strong>0</strong> a zobraz nulu (nebo vymaž displej).</p>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při pohybu došlo k <span class="mc-dropdown">zatřesení ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                </div>
+                <p class="hint-p">Tip: Zvukový efekt při resetu uživateli potvrdí, že se počítadlo vynulovalo.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 7: Využití a výzvy -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Zamyšlení a rozšíření</div>
+            <h2 class="slide-h2">K čemu počítadlo použít a jak ho vylepšit?</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-blue">1</span>
+                <h3>Počítání a hlasování</h3>
+                <p>Rychlé sčítání návštěvníků, předmětů nebo hlasů při anketě ve třídě bez tužky a papíru.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Bodování ve hře</h3>
+                <p>Přičítání bodů tlačítkem A, oprava překlepu tlačítkem B a rychlé vyhodnocení stiskem A+B.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-red">★</span>
+                <h3>Výzva: zákaz záporného skóre</h3>
+                <p>Ošetři tlačítko B podmínkou tak, aby skóre nikdy nekleslo pod <strong>0</strong> (a ozval se varovný tón).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

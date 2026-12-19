@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 01 · LED displej – texty, ikony a první cyklus</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="01-led-zaklady">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 01</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 1 · LED displej a cykly</div>
+      <h1>01 · LED displej – texty, ikony a první cyklus</h1>
+      <p class="teach-hero-sub">
+        Vstupní hodina s micro:bitem v2. Žáci si osvojí nahrávání programu do desky, rozdíl mezi jednorázovým a opakovaným spuštěním, první cyklus s proměnnou a kreslení 5×5 obrázků s inverzí.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Krok 1 (párování + Ahoj): 10 min · Krok 2 (jméno): 8 min · Krok 3 (0–9): 12 min · Krok 4 (inverze) + bonusy: 15 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2 + USB kabel, prohlížeč s MakeCode (Čeština)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>při spuštění × opakuj stále, ASCII znaky, cyklus opakuj N krát, proměnná, inverze</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Cíle lekce</h2>
+        <ul class="teach-list">
+          <li>Nahrát program do micro:bitu (přes WebUSB nebo soubor <span class="code-chip">.hex</span>) a rozlišit <span class="code-chip">při spuštění</span> od <span class="code-chip">opakuj stále</span>.</li>
+          <li>Využít cyklus <span class="code-chip">opakuj N krát</span> a proměnnou k postupnému výpisu čísel 0–9.</li>
+          <li>Pochopit princip 5×5 matice, zhasnutí displeje a inverzního obrazu.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Technická příprava</h2>
+        <ul class="teach-list">
+          <li>Doporučte žákům spárovat micro:bit přes <strong>WebUSB</strong> (tlačítko vedle <em>Stáhnout</em> v Chrome/Edge) – ušetří spoustu času při dalším testování.</li>
+          <li>Ověřte nastavení češtiny v MakeCode (ozubené kolečko → Jazyk → Čeština).</li>
+          <li>Připomeňte tlačítko <strong>RESET</strong> na zadní straně desky pro znovuspuštění bloku <span class="code-chip">při spuštění</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 2-3 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 2–3</span>
+          <h3>Kroky 1–2 · První program a jméno po písmenech</h3>
+        </div>
+        <span class="teach-tag">Úvodní kroky</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (český MakeCode)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Krok 1 · A vs. B</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-basic">při spuštění</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"Ahoj"</span></div></div></div>
+              <div class="mc-cblock-foot mc-basic"></div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">Krok 2 · Jméno „MAT“ po písmenech</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-basic">při spuštění</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"M"</span></div>
+                <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">500</span></div>
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"A"</span></div>
+                <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">500</span></div>
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"T"</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-basic"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč se jedno písmeno neroluje, zatímco slovo ‚Ahoj‘ projíždí zprava doleva?“</li>
+            <li>„Proč micro:bit neumí vypsat Š nebo Ř?“ (Základní 7bitová ASCII sada znaků.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Nechají <span class="code-chip">zobrazit text</span> v obou blocích (<span class="code-chip">při spuštění</span> i <span class="code-chip">opakuj stále</span>) současně.</li>
+            <li>Dvě stejná písmena za sebou (např. „ANNA“): bez krátkého <span class="code-chip">vymaž displej</span> není přechod vidět.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 4 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 4</span>
+          <h3>Krok 3 · Čísla 0 až 9 cyklem a proměnnou</h3>
+        </div>
+        <span class="teach-tag">Cyklus + proměnná</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (+ alternativa s cyklem pro index)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Hlavní řešení</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-basic">při spuštění</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-var">nastav <span class="mc-dropdown">číslo ▾</span> na <span class="mc-slot">0</span></div>
+                <div class="mc-cblock">
+                  <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">10</span> krát</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">číslo ▾</span></div>
+                    <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">400</span></div>
+                    <div class="mc-block mc-var">změň <span class="mc-dropdown">číslo ▾</span> o <span class="mc-slot">1</span></div>
+                  </div></div>
+                  <div class="mc-cblock-foot mc-loops">udělej</div>
+                </div>
+              </div></div>
+              <div class="mc-cblock-foot mc-basic"></div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">Alternativa (Smyčky)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-loops">pro <span class="mc-pill mc-pill-var">index</span> od <span class="mc-slot">0</span> do <span class="mc-slot">9</span></div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">index</span></div>
+                <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">400</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-loops">udělej</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Co se vypíše, když prohodíš <span class="code-chip">zobraz číslo</span> a <span class="code-chip">změň číslo o 1</span>?“ (1 až 10 místo 0 až 9.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Opakování 9× místo 10× (od 0 do 9 je deset čísel).</li>
+            <li>Chybějící <span class="code-chip">změň číslo o 1</span> – stále svítí 0.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 5-6 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 5–6</span>
+          <h3>Krok 4 a bonusy · Ikony, zhasnutí a 3× inverze</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Kreslení + rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení Úkolu A (ikony) a Úkolu B (3× tvar a inverze)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-basic">při spuštění (Úkol A)</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">Srdce ♥ ▾</span></div>
+              <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">500</span></div>
+              <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">Malé srdce ▾</span></div>
+              <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">500</span></div>
+              <div class="mc-block mc-basic">vymaž displej</div>
+            </div></div>
+            <div class="mc-cblock-foot mc-basic"></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-basic">při spuštění (Úkol B)</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">3</span> krát</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-basic">zobraz LED (vlastní tvar)</div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">400</span></div>
+                  <div class="mc-block mc-basic">zobraz LED (inverze)</div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">400</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-loops">udělej</div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-basic"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Zapomenou dát pauzu <span class="code-chip">čekej (ms)</span> i za druhý obrázek uvnitř cyklu.</li>
+            <li>Nevědí, že <span class="code-chip">vymaž displej</span> je v podkategorii <em>Základní → Více</em>.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Navazující lekce</h4>
+          <ul class="teach-list">
+            <li>Plynule navazuje téma <em>02 · LED souřadnice (x, y) a cykly</em>, kde žáci místo celých obrázků ovládají jednotlivé diody.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

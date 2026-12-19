@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09 · Kalkulačka na micro:bitu</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">09</span>
+      <span class="topbar-title">Kalkulačka na micro:bitu</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">09 · Počítáme s proměnnými</div>
+            <h1 class="slide-h1">Kalkulačka na micro:bitu</h1>
+            <p class="slide-subtitle">
+              Zadávání čísel tlačítky A a B, výpočty náklonem, porovnání stiskem A+B a vynulování zatřesením.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Proměnné počet A / B</span>
+              <span class="hero-pill">A + B a A − B</span>
+              <span class="hero-pill">Porovnání A+B</span>
+              <span class="hero-pill">Dělení nulou</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"eq","width":350,"accent":"#7c3aed","badge":"A + B · A − B","aria":"Kalkulačka na micro:bitu"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Krok 1 – Proměnné a tlačítka -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 1 · Vstup hodnot</div>
+            <h2 class="slide-h2">1. Proměnné a tlačítka A / B</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Vytvoř proměnné <span class="code-chip">počet A</span> a <span class="code-chip">počet B</span>. Stiskem <strong>A</strong> nebo <strong>B</strong> zvětši příslušné číslo o <strong>1</strong> a zobraz ho.</p>
+              <div class="card-box">
+                <span class="card-label">Klíčové bloky pro A (B vyřeš obdobně)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">počet A ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+                  <span class="mc-pill mc-pill-var">počet A ▾</span>
+                </div>
+              </div>
+              <p class="hint-p">Tip: Nezapomeň při spuštění nastavit obě proměnné na <strong>0</strong>.</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"num3","press":"A","width":330,"accent":"#7c3aed","aria":"Stisk A zvyšuje počet A"}'></div>
+              <p class="caption-p">Stisk A / B zvětší a vypíše hodnotu</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 2 – Výpočty náklonem -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 2 · Sčítání a odčítání</div>
+            <h2 class="slide-h2">2. Výpočty náklonem</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"off","text":"A−B","tilt":"left","width":330,"accent":"#7c3aed","badge":"← A−B · A+B →","aria":"Výpočty náklonem vlevo a vpravo"}'></div>
+              <p class="caption-p">Vlevo rozdíl (A − B) · Vpravo součet (A + B)</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Nakloněním <strong>vlevo</strong> zobraz rozdíl (<span class="code-chip">A − B</span>), nakloněním <strong>vpravo</strong> zobraz součet (<span class="code-chip">A + B</span>).</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Nové klíčové bloky (zbytek doplň sám)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při pohybu je detekován <span class="mc-dropdown">náklon vlevo ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                  <span class="mc-pill mc-pill-math"><span class="mc-slot">0</span> + <span class="mc-slot">0</span></span>
+                </div>
+              </div>
+              <p class="hint-p">Tip: V rozbalovacím seznamu najdeš i opačný směr náklonu. Zkus také odečíst větší číslo od menšího!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 – Porovnání A+B -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 3 · Samostatná výzva</div>
+            <h2 class="slide-h2">3. Porovnání (tlačítka A+B)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Po současném stisku tlačítek <strong>A+B</strong> porovnej <span class="code-chip">počet A</span> a <span class="code-chip">počet B</span> a podle výsledku zobraz na displeji:</p>
+              <div class="rule-list">
+                <div class="rule-item">
+                  <span class="rule-cond">Pokud je počet A větší (A &gt; B)</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">vypíše se „A“</span>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-cond">Pokud je počet B větší (B &gt; A)</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">vypíše se „B“</span>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-cond">Při rovnosti (A = B)</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">vypíše se „=“</span>
+                </div>
+              </div>
+              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> v kategorii <strong>Logika</strong> zvol podmínku, která rozliší všechny tři případy.</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"eq","press":"AB","width":330,"accent":"#7c3aed","badge":"A · B · =","aria":"Rovnost A = B při stisku A+B"}'></div>
+              <p class="caption-p">Ukázka při rovnosti: zobrazí se „=“</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 4 – Vynulování zatřesením -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 4 · Samostatná výzva</div>
+            <h2 class="slide-h2">4. Vynulování zatřesením</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"off","tilt":"shake","width":330,"accent":"#7c3aed","badge":"A = 0 · B = 0","aria":"Vynulování kalkulačky zatřesením"}'></div>
+              <p class="caption-p">Po zatřesení: A = 0, B = 0, čistý displej</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Naprogramuj reset kalkulačky tak, aby se při <strong>zatřesení</strong> připravila na nový výpočet.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Co musí program udělat při zatřesení</span>
+                <ul class="bullet-list">
+                  <li>Nastavit proměnnou <span class="code-chip">počet A</span> na <strong>0</strong>.</li>
+                  <li>Nastavit proměnnou <span class="code-chip">počet B</span> na <strong>0</strong>.</li>
+                  <li>Vyčistit celý LED displej (<span class="code-chip">vymaž displej</span> v <em>Základní → Více</em>).</li>
+                </ul>
+              </div>
+              <p class="hint-p">Ověř v simulátoru i na micro:bitu: po zatřesení nakloň desku – musí ukázat <strong>0</strong>!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Pro rychlíky -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Rozšíření kalkulačky</div>
+            <h2 class="slide-h2">Násobení a dělení na micro:bitu</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-violet">×</span>
+                <h3>Násobení dotykem loga</h3>
+                <p>Při stisknutí zlatého loga vypočítej a zobraz součin <span class="code-chip">A × B</span>.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">÷</span>
+                <h3>Dělení (A ÷ B)</h3>
+                <p>Zvol vlastní spouštěč (např. otočení displejem dolů nebo dlouhý stisk loga) a zobraz podíl <span class="code-chip">A ÷ B</span>.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-red">!</span>
+                <h3>Pozor na dělení nulou</h3>
+                <p>Co se stane, když je <span class="code-chip">počet B = 0</span>? Ošetři tento případ podmínkou a zobraz varování <span class="code-chip">"!"</span> nebo hluboký tón.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

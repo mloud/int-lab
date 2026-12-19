@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 · Digitální vodováha</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">07</span>
+      <span class="topbar-title">Digitální vodováha</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">07 · Poloha a akcelerometr</div>
+            <h1 class="slide-h1">Digitální vodováha s micro:bitem</h1>
+            <p class="slide-subtitle">
+              Dokážeš to naprogramovat? Rozpoznej náklony ve všech směrech, najdi přesnou rovinu a přidej zvukový alarm.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Akcelerometr</span>
+              <span class="hero-pill">Gesta polohy</span>
+              <span class="hero-pill">Negace „není“</span>
+              <span class="hero-pill">Rotace (°)</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"level","width":350,"accent":"#7c3aed","badge":"ROVINA","aria":"Digitální vodováha v rovině"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Krok 1 – Náklon vlevo a vpravo -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 1 · Náklon do stran</div>
+            <h2 class="slide-h2">1. Náklon vlevo a vpravo</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Když se micro:bit nakloní <strong>vlevo</strong>, ukaž šipku doleva. Když se nakloní <strong>vpravo</strong>, ukaž šipku doprava.</p>
+              <div class="card-box">
+                <span class="card-label">Klíčový blok z kategorie Vstup</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při pohybu je detekován <span class="mc-dropdown">náklon vlevo ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="hint-p">Jakým způsobem na displeji zobrazíš šipku doleva a doprava, vymysli sám (existují dva různé bloky v kategorii Základní).</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"arrowW","tilt":"left","width":330,"accent":"#7c3aed","aria":"Náklon vlevo ukazuje šipku doleva"}'></div>
+              <p class="caption-p">Vyzkoušej náklony na fyzické desce i v simulátoru</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 2 – Rovina -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 2 · Samostatná výzva</div>
+            <h2 class="slide-h2">2. Rovina (displej nahoru)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"level","width":330,"accent":"#7c3aed","aria":"Rámeček s tečkou uprostřed při rovině"}'></div>
+              <p class="caption-p">Rámeček po obvodu + tečka uprostřed</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Když micro:bit leží rovně na stole <strong>displejem nahoru</strong>, vykresli na displeji rámeček s tečkou uprostřed.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Co ověř při testování</span>
+                <ul class="bullet-list">
+                  <li>Po naklonění vlevo či vpravo se objeví příslušná šipka.</li>
+                  <li>Jakmile micro:bit položíš zpět rovně na lavici, šipka zmizí a zobrazí se rámeček s tečkou uprostřed.</li>
+                </ul>
+              </div>
+              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> správnou událost polohy najdeš v rozbalovací nabídce v kategorii <strong>Vstup</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 – Všechny směry a displej dolů -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 3 · Samostatná výzva</div>
+            <h2 class="slide-h2">3. Všechny směry a displej dolů</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Doplň šipky pro zbývající dva směry náklonu a při otočení micro:bitu <strong>vzhůru nohama</strong> zobraz křížek.</p>
+              <div class="rule-list">
+                <div class="rule-item">
+                  <span class="rule-cond">Náklon dopředu / dozadu</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">šipka ↑ / ↓</span>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-cond">Otočení displejem dolů</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">křížek (✕)</span>
+                </div>
+              </div>
+              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> prozkoumej všechny možnosti v rozbalovacím seznamu gest (<span class="code-chip">logo nahoru</span>, <span class="code-chip">logo dolů</span>, <span class="code-chip">displej dolů</span>).</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"cross","tilt":"updown","width":330,"accent":"#7c3aed","badge":"displej dolů → ✕","aria":"Křížek při otočení displejem dolů"}'></div>
+              <p class="caption-p">Vodováha reaguje na všechny směry</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 4 – Zvukový alarm -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 4 · Podmínka a zvuk</div>
+            <h2 class="slide-h2">4. Zvukový alarm mimo rovinu</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"arrowE","tilt":"right","sound":"low","width":330,"accent":"#7c3aed","badge":"MIMO ROVINU → PÍP!","aria":"Zvukový alarm mimo rovinu"}'></div>
+              <p class="caption-p">Není v rovině → přerušovaně pípá</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Do bloku <span class="code-chip">opakuj stále</span> přidej zvukový alarm: micro:bit přerušovaně pípá hlubokým tónem, kdykoliv <strong>NENÍ</strong> v rovině.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Nápověda – dva klíčové bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <span class="mc-hex">není</span>
+                  <span class="mc-hex mc-hex-input">je gesto <span class="mc-dropdown">displej nahoru ▾</span></span>
+                </div>
+              </div>
+              <p class="hint-p">Tip: Zkombinuj je s podmínkou <span class="code-chip">když</span>, hlubokým tónem z kategorie Hudba a krátkou pauzou pro přerušované pípání. Ve třídě nezapomeň snížit hlasitost!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Pro rychlíky -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Vylepšení vodováhy</div>
+            <h2 class="slide-h2">Přepínač zvuku a přesná plynulá bublina</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-violet">A</span>
+                <h3>Přepínač zvuku (tichý režim)</h3>
+                <p>Tlačítkem <strong>A</strong> přepínej proměnnou (zapnuto / vypnuto). Alarm pípá jen tehdy, když je zapnutý <strong>a</strong> deska není v rovině.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">°</span>
+                <h3>Přesná vodováha přes úhel</h3>
+                <p>Zjisti přesný náklon ve stupních (blok <span class="code-chip">rotace (°)</span> ve Vstupu) a posouvej jednu svítící LED „bublinu“ plynule po 5×5 matici.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-amber">♪</span>
+                <h3>Tón pro přesný střed</h3>
+                <p>Když dostaneš bublinu přesně doprostřed na souřadnice <span class="code-chip">(2, 2)</span>, přehraj krátký vysoký tón potvrzení.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

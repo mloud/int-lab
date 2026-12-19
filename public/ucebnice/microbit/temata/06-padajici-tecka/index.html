@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 · Chyť padající tečku</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">06</span>
+      <span class="topbar-title">Chyť padající tečku</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">06 · Samostatný návrh postřehové hry</div>
+            <h1 class="slide-h1">Chyť padající tečku</h1>
+            <p class="slide-subtitle">
+              Využij principy z předchozí hry samostatně: světelná tečka padá shora dolů a ty ji chytáš v pravý okamžik na spodním řádku.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Svislý pohyb po ose y</span>
+              <span class="hero-pill">Zásah na y = 4</span>
+              <span class="hero-pill">Start logem + skóre</span>
+              <span class="hero-pill">Vlastní vylepšení</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"dotFall","coords":true,"width":350,"accent":"#3b82f6","aria":"Padající tečka po ose y"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Princip hry -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Princip hry · Samostatný návrh</div>
+            <h2 class="slide-h2">Jak hra funguje se stejnými principy</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-4">
+              <div class="step-card">
+                <span class="step-num step-num-blue">1</span>
+                <h3>Pohyb po (x, y)</h3>
+                <p>Tečka padá shora dolů v prostředním sloupci (<span class="code-chip">x = 2</span>, mění se <span class="code-chip">y</span> od 0 do 4).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Akce hráče</h3>
+                <p>Stisk tlačítka <strong>B</strong> chytí tečku ve chvíli, kdy dopadne na spodní řádek (<span class="code-chip">y = 4</span>).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-amber">3</span>
+                <h3>Podmínky a zvuk</h3>
+                <p>Ověření polohy <span class="code-chip">y</span>, přičtení bodu a okamžitý tón přehraný na pozadí.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-violet">4</span>
+                <h3>Cyklus a skóre</h3>
+                <p>Kolo spustí dotyk loga, proběhne zvolený počet kroků a na konci se zobrazí skóre.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 1 – Tečka padá shora dolů -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Fáze 1 · Pohyb tečky</div>
+            <h2 class="slide-h2">Krok 1: Tečka padá shora dolů</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Rozpohybuj tečku po svislé ose <strong>y</strong> (sloupec <span class="code-chip">x = 2</span>) a při přetečení přes spodní okraj (<span class="code-chip">y &gt; 4</span>) ji vrať zpět nahoru na <strong>0</strong>.</p>
+              <div class="card-box">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">2</span> y <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-led">zhasni x <span class="mc-slot">2</span> y <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">y ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">y ▾</span> na <span class="mc-slot">0</span></div>
+                  <span class="mc-pill mc-pill-var">y ▾</span>
+                  <span class="mc-hex"><span class="mc-slot">0</span> &gt; <span class="mc-slot">4</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"dotFall","coords":true,"width":330,"accent":"#3b82f6","aria":"Tečka padá shora dolů"}'></div>
+              <p class="caption-p">Výsledek: tečka padá dolů (y: 0 → 4)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 2 – Chytání na spodním řádku -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Fáze 2 · Chytání tečky</div>
+            <h2 class="slide-h2">Krok 2: Akce tlačítkem na spodním řádku</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"dotBottom","coords":true,"press":"B","sound":"high","width":330,"accent":"#3b82f6","aria":"Chycení tečky na spodním řádku y = 4"}'></div>
+              <p class="caption-p">Zásah dole (y = 4) = bod + vysoký tón</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Při stisku <strong>B</strong> zkontroluj, zda je tečka na spodním řádku (<span class="code-chip">y = 4</span>): přičti bod, přehraj tón na pozadí a volitelně vrať tečku hned nahoru.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-block mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">y ▾</span> = <span class="mc-slot">4</span></span> tak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                    <div class="mc-cblock-mid mc-logic">jinak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                    <div class="mc-cblock-foot mc-logic"></div>
+                  </div>
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">skóre ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké C ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 3 – Start logem a výpis skóre -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Fáze 3 · Průběh kola a konec hry</div>
+            <h2 class="slide-h2">Krok 3: Start logem a výpis skóre</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Spusť kolo <strong>dotykem loga</strong>, vynuluj <span class="code-chip">skóre</span> i <span class="code-chip">y</span>, opakuj padání zvolený počet kroků (např. <strong>50×</strong> = 10 pádů) a na závěr vypiš skóre.</p>
+              <div class="card-box">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při <span class="mc-dropdown">stisknutí ▾</span> loga</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">50</span> krát</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                    <div class="mc-cblock-foot mc-loops">udělej</div>
+                  </div>
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">skóre ▾</span> na <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">skóre ▾</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"off","text":"10","press":"logo","width":330,"accent":"#3b82f6","aria":"Start logem a výpis skóre"}'></div>
+              <p class="caption-p">Dotyk loga = start · konec = výpis skóre</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Pro rychlíky -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Vlastní vylepšení hry</div>
+            <h2 class="slide-h2">Rozšiř hru podle vlastního nápadu</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-violet">⇄</span>
+                <h3>Náhodný sloupec x</h3>
+                <p>Při každém návratu nahoru vyber náhodné <span class="code-chip">x</span> od 0 do 4 (nebo rovnou ovládej chytací „košík“ tlačítky A a B).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-amber">⚡</span>
+                <h3>Zrychlování</h3>
+                <p>Ulož pauzu do proměnné <span class="code-chip">rychlost</span> a po každém zásahu ji zkrať (např. o 15 ms, ne však pod 60 ms).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-red">−1</span>
+                <h3>Trest za minutí</h3>
+                <p>Při stisku mimo spodní řádek (<span class="code-chip">jinak</span>) odečti 1 bod a přehraj hluboký tón.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

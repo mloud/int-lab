@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Sdílené designové proměnné (tokens) – Webová učebnice micro:bit × IntLab
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+  /* Typografie sladěná s IntLabem (s bezpečnou offline zálohou) */
+  --font-display: 'Quicksand', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Quicksand', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-block: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* Základní plochy (IntLab světlý základ + prezentační studio tmavá) */
+  --bg-page: #f0f4f8;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-app: #0b1120;
+  --bg-bar: #0f172a;
+  --surface-dark: #0f172a;
+  --surface-dark-2: #1e293b;
+  --surface-light: #ffffff;
+  --surface-alt: #f8fafc;
+  --surface-tint: #f1f5f9;
+
+  /* Ohraničení */
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-dark: #1e293b;
+  --border-dark-2: #334155;
+
+  /* Text */
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #cbd5e1;
+
+  /* Hlavní akcenty (IntLab paleta) */
+  --accent-teal: #0d9488;
+  --accent-teal-dark: #0f766e;
+  --accent-teal-bright: #2dd4bf;
+  --accent-teal-soft: #f0fdfa;
+  --accent-red: #e11d48;
+  --accent-red-soft: #fff1f2;
+  --accent-amber: #d97706;
+  --accent-amber-soft: #fffbeb;
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #eff6ff;
+  --accent-violet: #7c3aed;
+  --accent-violet-soft: #f5f3ff;
+
+  /* Barvy tematických bloků */
+  --cat-led: #0d9488;
+  --cat-tlacitka: #2563eb;
+  --cat-poloha: #7c3aed;
+  --cat-svetlo: #d97706;
+
+  /* Autentická paleta českého Microsoft MakeCode (vyladěná pro kontrast na projektoru) */
+  --mc-basic: #1e88e5;
+  --mc-input: #c026b4;
+  --mc-music: #c81e46;
+  --mc-led: #6d2899;
+  --mc-loops: #169c28;
+  --mc-logic: #00979a;
+  --mc-logic-dark: #007578;
+  --mc-var: #dc1f46;
+  --mc-math: #7c3aed;
+
+  /* Zaoblení a moderní měkké stíny (IntLab) */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-2xl: 32px;
+  --shadow-slide: 0 28px 70px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 20px 40px -12px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

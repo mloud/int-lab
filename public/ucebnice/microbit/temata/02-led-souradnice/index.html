@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 · LED souřadnice (x, y) a cykly</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">02</span>
+      <span class="topbar-title">LED souřadnice (x, y) a cykly</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">02 · Souřadnicová soustava a vnořené cykly</div>
+            <h1 class="slide-h1">LED souřadnice (x, y) a cykly</h1>
+            <p class="slide-subtitle">
+              Ovládej každou diodu samostatně pomocí souřadnic x a y, zkrať opakující se kód cyklem a rozsviť celý displej vnořeným cyklem.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Souřadnice (x, y)</span>
+              <span class="hero-pill">Řádek cyklem</span>
+              <span class="hero-pill">Tam a zpět (+1 / −1)</span>
+              <span class="hero-pill">Vnořený cyklus 5×5</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"border","coords":true,"width":360,"accent":"#2dd4bf","aria":"Souřadnice na 5x5 LED displeji"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Krok 1 – Souřadnice x, y -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 1 · Jednotlivé LED diody</div>
+            <h2 class="slide-h2">1. Parametry x, y a první písmeno jména</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p"><strong>A)</strong> Zjisti, co dělá blok <span class="code-chip">rozsviť</span> a co přesně mění čísla <strong>x</strong> a <strong>y</strong>.</p>
+              <p class="lead-p"><strong>B)</strong> Postupně (diodu po diodě s krátkou pauzou) rozsvěcuj první písmeno svého jména.</p>
+              <div class="card-box">
+                <span class="card-label">Nové klíčové bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">200</span></div>
+                </div>
+              </div>
+              <p class="hint-p">Tip: Fialový blok <span class="code-chip">rozsviť</span> najdeš v kategorii <strong>LED</strong>. Kde leží bod (0, 0), kde střed a kde (4, 4)?</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"corner00","coords":true,"width":340,"aria":"Souřadnice x a y na LED displeji"}'></div>
+              <p class="caption-p">Bod (0, 0) leží vlevo nahoře</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 2 – První řádek cyklem -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 2 · Opakování s proměnnou</div>
+            <h2 class="slide-h2">2. První řádek pomocí opakování</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"topRow","coords":true,"width":340,"aria":"První řádek y = 0"}'></div>
+              <p class="caption-p">y zůstává 0, x se mění: 0 → 1 → 2 → 3 → 4</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Postupně rozsviť <strong>první řádek</strong> zleva doprava, ale bez opisování 5 bloků pod sebou – využij cyklus <span class="code-chip">opakuj 5 krát</span> a proměnnou <span class="code-chip">x</span>.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Klíčové bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">5</span> krát</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                    <div class="mc-cblock-foot mc-loops">udělej</div>
+                  </div>
+                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                  <span class="mc-pill mc-pill-var">x ▾</span>
+                </div>
+              </div>
+              <p class="hint-p">Jakou hodnotu musí mít proměnná <span class="code-chip">x</span> před začátkem cyklu a o kolik se změní v každém kroku?</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 – Prostřední řádek tam a zpět -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 3 · Směr tam a zpět (+1 / −1)</div>
+            <h2 class="slide-h2">3. Prostřední řádek tam a zpět</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Postupně rozsviť celý <strong>prostřední řádek</strong> (<span class="code-chip">y = 2</span>) zleva doprava a pak ho zprava doleva postupně zhasni. Použij cyklus a proměnnou!</p>
+              <div class="card-box">
+                <span class="card-label">Klíčové bloky (rozložené) · Povinně s cyklem</span>
+                <div class="mc-loose">
+                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-led">zhasni x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                </div>
+              </div>
+              <p class="hint-p"><strong>Podmínka úkolu:</strong> bez ručního opisování 10 bloků pod sebou – rozsvěcuj s <span class="code-chip">změň x o 1</span> a zhasínej od pravého kraje s <span class="code-chip">změň x o -1</span>.</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"midRow","coords":true,"width":340,"badge":"→ rozsviť · ← zhasni","aria":"Prostřední řádek y = 2"}'></div>
+              <p class="caption-p">Zleva doprava rozsviť, zprava doleva zhasni</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 4 – Všechny řádky (vnořený cyklus) -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 4 · Vnořený cyklus</div>
+            <h2 class="slide-h2">4. Všechny řádky (celý displej 5×5)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"all","coords":true,"width":340,"aria":"Všech 25 svítících LED diod"}'></div>
+              <p class="caption-p">Řádek po řádku až k bodu (4, 4)</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Uprav program z kroku 2 tak, aby se postupně rozsvítily <strong>všechny řádky odshora dolů</strong> (všech 25 diod).</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Jak na to bez opisování 5 cyklů pod sebou</span>
+                <ul class="bullet-list">
+                  <li>Přidej druhou proměnnou <span class="code-chip">y</span> pro číslo řádku.</li>
+                  <li>Vlož cyklus pro jeden řádek <strong>dovnitř druhého cyklu</strong> <span class="code-chip">opakuj 5 krát</span>.</li>
+                  <li><strong>Pozor:</strong> na začátku každého nového řádku se proměnná <span class="code-chip">x</span> musí vrátit zpět na <strong>0</strong>!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Pro rychlíky – Okrajové diody -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Závěrečná výzva</div>
+            <h2 class="slide-h2">Okrajové diody po směru hodinových ručiček</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Vytvoř program, který postupně rozsvítí všechny <strong>krajní diody po směru hodinových ručiček</strong> vždy po <strong>200 ms</strong>.</p>
+              <div class="card-box">
+                <span class="card-label">Tip – potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">4</span> krát</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                    <div class="mc-cblock-foot mc-loops">udělej</div>
+                  </div>
+                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">200</span></div>
+                  <span class="mc-pill mc-pill-var">pořadí ▾</span>
+                </div>
+              </div>
+              <p class="hint-p">Rozděl si obvod na 4 strany (horní, pravá, spodní, levá). <strong>Bonus:</strong> po rozsvícení okraj stejným směrem zhasni, nebo vytvoř spirálu až do středu (2, 2)!</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"border","coords":true,"width":340,"badge":"16 diod dokola","aria":"Okrajové LED diody"}'></div>
+              <p class="caption-p">16 krajních diod dokola po 200 ms</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

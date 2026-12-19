@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 04 · Rozhodčí pro Kámen, nůžky, papír</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="04-rozhodci-knp">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 04</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 2 · Tlačítka, hudba a hry</div>
+      <h1>04 · Rozhodčí pro Kámen, nůžky, papír</h1>
+      <p class="teach-hero-sub">
+        Rozšíření počítadla pro dva soupeře hrající duel na 3 vítězné body. Klíčovým novým principem je stavová proměnná, která zablokuje další změny skóre po skončení partie.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Zadání 5 min · Body A/B + výhra 18 min · Zákaz klikání 12 min · Turnaj/bonus 10 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2, ideálně bateriový zdroj pro testování ve dvojicích</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>dvě nezávislé proměnné, podmínka ukončení, stavový příznak (boolean)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Cíle lekce</h2>
+        <ul class="teach-list">
+          <li>Spravovat dvě nezávislé číselné proměnné (<span class="code-chip">body A</span>, <span class="code-chip">body B</span>) a společný reset.</li>
+          <li>Využít logickou stavovou proměnnou (<span class="code-chip">konec</span>) k řízení platnosti událostí.</li>
+          <li>Otestovat okrajové případy programu (klikání po výhře, okamžitý restart).</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Tip do výuky</h2>
+        <ul class="teach-list">
+          <li>Nechte žáky nejprve naprogramovat kroky 1–2 bez zámku a pak se jich zeptejte, jak by se dal rozhodčí „ošidit“ po výhře – přirozeně tak objeví potřebu kroku 3.</li>
+          <li>Pro motivaci uzavřete hodinu krátkým tříminutovým duelem ve dvojicích přímo s jejich micro:bitem jako rozhodčím.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 3-5 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 3–5</span>
+          <h3>Kompletní řešení rozhodčího se zámkem konce hry a restartem</h3>
+        </div>
+        <span class="teach-tag">Kompletní řešení</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (český MakeCode – tlačítko B je symetrické k A)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-basic">při spuštění</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">body A ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">body B ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">konec ▾</span> na <span class="mc-hex">nepravda</span></div>
+              <div class="mc-block mc-basic">vymaž displej</div>
+            </div></div>
+            <div class="mc-cblock-foot mc-basic"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-logic">když <span class="mc-hex">není <span class="mc-pill mc-pill-var">konec ▾</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">body A ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-math"><span class="mc-pill mc-pill-var">body A ▾</span> + <span class="mc-pill mc-pill-var">body B ▾</span></span></div>
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">body A ▾</span> = <span class="mc-slot">3</span></span> tak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                      <div class="mc-block mc-var">nastav <span class="mc-dropdown">konec ▾</span> na <span class="mc-hex">pravda</span></div>
+                      <div class="mc-block mc-music">spusť melodii <span class="mc-dropdown">fanfára ▾</span> <span class="mc-dropdown">na pozadí ▾</span></div>
+                      <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"A"</span></div>
+                    </div></div>
+                    <div class="mc-cblock-foot mc-logic"></div>
+                  </div>
+                </div></div>
+                <div class="mc-cblock-foot mc-logic"></div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu došlo k <span class="mc-dropdown">zatřesení ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">body A ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">body B ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">konec ▾</span> na <span class="mc-hex">nepravda</span></div>
+              <div class="mc-block mc-basic">vymaž displej</div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč musíme proměnnou <span class="code-chip">konec</span> vrátit na <span class="code-chip">nepravda</span> i při zatřesení?“ (Jinak by tlačítka zůstala trvale zablokovaná.)</li>
+            <li>„Jak zobrazíš skóre obou hráčů najednou, aniž by se roloval text?“ (Dvěma sloupci LED na <span class="code-chip">x = 0</span> a <span class="code-chip">x = 4</span>.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Zapomenou resetovat proměnnou <span class="code-chip">konec</span> při zatřesení.</li>
+            <li>Použijí v podmínce <span class="code-chip">konec = 0</span>, ale při výhře nastaví <span class="code-chip">pravda</span> (míchání čísel a logických hodnot).</li>
+            <li>Při duplikování větve A na B nechají podmínku <span class="code-chip">body A = 3</span> nebo výpis <span class="code-chip">"A"</span>.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Diferenciace</h4>
+          <ul class="teach-list">
+            <li><strong>Podpora:</strong> Místo <span class="code-chip">pravda/nepravda</span> lze použít čísla <span class="code-chip">0</span> (běží) a <span class="code-chip">1</span> (konec).</li>
+            <li><strong>Rychlíci (Snímek 6):</strong> Sloupcové LED ukazatele (<span class="code-chip">rozsviť x 0 y (5 - body A)</span>) a blikání vítěze <span class="code-chip">opakuj 3 krát</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

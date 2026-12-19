@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 · Kámen, nůžky, papír</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">08</span>
+      <span class="topbar-title">Kámen, nůžky, papír</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">08 · Náhoda, proměnná a podmínky</div>
+            <h1 class="slide-h1">Kámen, nůžky, papír s micro:bitem</h1>
+            <p class="slide-subtitle">
+              Naprogramuj náhodný výběr symbolu při zatřesení a utkej se se spolužákem ve hře bez ukazování rukama.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Zatřesení</span>
+              <span class="hero-pill">Náhodné číslo 0–2</span>
+              <span class="hero-pill">Proměnná volba</span>
+              <span class="hero-pill">Vícenásobná podmínka</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"scissors","tilt":"shake","width":350,"accent":"#7c3aed","badge":"K · N · P","aria":"Kámen, nůžky, papír na micro:bitu"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Krok 1 – Náhodné číslo -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 1 · Náhodný výběr</div>
+            <h2 class="slide-h2">1. Náhodné číslo při zatřesení</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Při <strong>zatřesení</strong> zobraz náhodné číslo <strong>od 0 do 2</strong>. Pak vyzkoušej změnit hranice (třeba na hrací kostku od 1 do 6).</p>
+              <div class="card-box">
+                <span class="card-label">Klíčové bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při pohybu došlo k <span class="mc-dropdown">zatřesení ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+                  <span class="mc-pill mc-pill-math">náhodné číslo od <span class="mc-slot">0</span> do <span class="mc-slot">2</span></span>
+                </div>
+              </div>
+              <p class="hint-p">Tip: Fialový blok pro náhodné číslo najdeš v kategorii <strong>Matematika</strong>.</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"num2","tilt":"shake","width":330,"accent":"#7c3aed","badge":"0 · 1 · 2","aria":"Náhodné číslo při zatřesení"}'></div>
+              <p class="caption-p">Zatřesení vypíše náhodné 0, 1 nebo 2</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 2 – Proměnná pro uložení volby -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 2 · Samostatná výzva</div>
+            <h2 class="slide-h2">2. Proměnná pro uložení volby</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-diag="var-box"></div>
+              <p class="caption-p">Proměnná si pamatuje vylosované číslo</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Vytvoř proměnnou <span class="code-chip">volba</span> a uprav program tak, aby do ní při zatřesení uložil náhodné číslo od 0 do 2.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Zamysli se před stavbou</span>
+                <ul class="bullet-list">
+                  <li>Proč potřebujeme náhodné číslo <strong>uložit do proměnné</strong>, místo abychom ho losovali v každé podmínce zvlášť?</li>
+                  <li>Jak si ověříš, že se do proměnné <span class="code-chip">volba</span> číslo opravdu správně ukládá?</li>
+                </ul>
+              </div>
+              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> potřebné bloky najdeš v červené kategorii <strong>Proměnné</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 – K, N, P -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 3 · Samostatná výzva</div>
+            <h2 class="slide-h2">3. Kámen, nůžky, papír (K, N, P)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Místo samotného čísla vypiš na displej podle hodnoty proměnné <span class="code-chip">volba</span> příslušné písmeno:</p>
+              <div class="rule-list">
+                <div class="rule-item">
+                  <span class="rule-cond">Pokud je volba = 0</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">vypíše se „K“ (Kámen)</span>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-cond">Pokud je volba = 1</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">vypíše se „N“ (Nůžky)</span>
+                </div>
+                <div class="rule-item">
+                  <span class="rule-cond">Pokud je volba = 2</span>
+                  <span class="rule-arrow">→</span>
+                  <span class="rule-res">vypíše se „P“ (Papír)</span>
+                </div>
+              </div>
+              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> v kategorii <strong>Logika</strong> zvol podmínku pro tři možné případy a ověř, že padají všechna tři písmena!</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"letterK","tilt":"shake","width":330,"accent":"#7c3aed","badge":"0 = K · 1 = N · 2 = P","aria":"Ukázka písmena K"}'></div>
+              <p class="caption-p">Ukázka: při volbě 0 se vypíše „K“</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 4 – Hrajeme ve dvojici -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 4 · Testování ve dvojici</div>
+            <h2 class="slide-h2">4. Hrajeme: Člověk vs. člověk</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div style="display:flex;gap:12px;align-items:center;">
+                <div data-mb='{"leds":"letterK","tilt":"shake","width":185,"accent":"#7c3aed","aria":"Hráč 1: Kámen"}'></div>
+                <span style="font-family:var(--font-display);font-size:28px;font-weight:700;color:#7c3aed;">VS</span>
+                <div data-mb='{"leds":"letterP","tilt":"shake","width":185,"accent":"#0d9488","aria":"Hráč 2: Papír"}'></div>
+              </div>
+              <p class="caption-p">Zatřeste oba naráz bez ukazování rukama!</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Stáhni hotový program do micro:bitu, najdi si spolužáka a odehrajte partii bez ukazování rukama.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Jak hrát a otestovat program</span>
+                <ul class="bullet-list">
+                  <li>Odpočítejte „Kámen, nůžky, papír, teď!“ a současně zatřeste.</li>
+                  <li>Porovnejte displeje (<strong>K</strong> tupí <strong>N</strong>, <strong>N</strong> stříhají <strong>P</strong>, <strong>P</strong> balí <strong>K</strong>).</li>
+                  <li>Zkontrolujte, že poznáte nové losování i tehdy, když dvakrát po sobě padne stejný symbol!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Pro rychlíky -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Vylepšení hry</div>
+            <h2 class="slide-h2">Vlastní obrázky, zvuk a počítadlo výher</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-violet">1</span>
+                <h3>Vlastní 5×5 LED obrázky</h3>
+                <p>Nahraď písmena K, N, P vlastními obrázky kamene, nůžek a papíru na 5×5 LED matici (nebo vestavěnými ikonami).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Zvuk při zatřesení</h3>
+                <p>Přidej krátký tón nebo zvukový efekt na pozadí, který doprovodí každé losování symbolu.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-amber">3</span>
+                <h3>Počítadlo výher (A / B)</h3>
+                <p>Stiskem <strong>A</strong> přičítej vyhraná kola do proměnné <span class="code-chip">body</span> a stiskem <strong>B</strong> (nebo logem) skóre zobraz či vynuluj.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 · Kompas na micro:bitu</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">10</span>
+      <span class="topbar-title">Kompas na micro:bitu</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 7</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <a class="nav-btn" href="../../pomucky/smerova-ruzice.pdf" target="_blank" rel="noopener" title="Otevřít směrovou růžici k tisku">Růžice (PDF)</a>
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">10 · Magnetometr a orientace v prostoru</div>
+            <h1 class="slide-h1">Kompas na micro:bitu</h1>
+            <p class="slide-subtitle">
+              Zjisti, jak micro:bit měří azimut ve stupních, zorientuj směrovou růžici ve třídě a naprogramuj zobrazení světových stran.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Kalibrace kompasu</span>
+              <span class="hero-pill">Úhly 0°–359°</span>
+              <span class="hero-pill">Podmínky S / V / J / Z</span>
+              <span class="hero-pill">Kompas pro nevidomé</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"letterS","width":350,"accent":"#7c3aed","badge":"0° = SEVER","aria":"Kompas ukazuje sever"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Krok 1 – Kalibrace kompasu -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 1 · Příprava senzoru</div>
+            <h2 class="slide-h2">1. Při spuštění a kalibrace kompasu</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Před prvním měřením musí micro:bit poznat magnetické pole kolem sebe. Vlož do <span class="code-chip">při spuštění</span> blok <span class="code-chip">zkalibruj kompas</span> a nakláněním desky vyplň celý LED displej.</p>
+              <div class="card-box">
+                <span class="card-label">Potřebné bloky</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-basic">při spuštění</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div></div>
+                    <div class="mc-cblock-foot mc-basic"></div>
+                  </div>
+                  <div class="mc-block mc-input">zkalibruj kompas</div>
+                </div>
+              </div>
+              <p class="hint-p">Tip: Blok <span class="code-chip">zkalibruj kompas</span> najdeš v kategorii <strong>Vstup → Více</strong>. Po dokončení kalibrace se objeví smajlík.</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"all","tilt":"shake","width":330,"accent":"#7c3aed","badge":"Nakláněním vyplň 5×5","aria":"Kalibrace kompasu nakláněním"}'></div>
+              <p class="caption-p">Nakláněním vyplň všechny diody</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 2 – Co vypisuje program -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 2 · Čtení hodnot a význam čísel</div>
+            <h2 class="slide-h2">2. Co vypisuje program (0°–359°)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"off","text":"90","width":330,"accent":"#7c3aed","badge":"90° = Východ","aria":"Ukázka hodnoty kompasu 90 stupňů"}'></div>
+              <p class="caption-p">Ukázka zobrazené hodnoty: 90° (Východ)</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">V cyklu <span class="code-chip">opakuj stále</span> zobrazuj hodnotu kompasu. Otáčej micro:bitem vodorovně a zkoumej, jaké číslo odpovídá kterému směru.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Bloky programu</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-basic">opakuj stále</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div></div>
+                    <div class="mc-cblock-foot mc-basic"></div>
+                  </div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+                  <span class="mc-pill mc-pill-input">nasměrování kompasu (°)</span>
+                </div>
+              </div>
+              <p class="hint-p">Pozor: Při otáčení sleduj, kam míří <strong>horní hrana micro:bitu</strong> (se zlatým logem).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 – Směrová růžice a rušení -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 3 · Orientace v prostoru</div>
+            <h2 class="slide-h2">3. Směrová růžice na podlaze a porovnání</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Polož na podlahu tištěnou <strong>směrovou růžici</strong> a správně ji zorientuj podle micro:bitu (natoč desku na <strong>0° = Sever</strong>).</p>
+              <div class="card-box">
+                <span class="card-label">Otázky k porovnání ve třídě</span>
+                <ul class="bullet-list">
+                  <li>Ukazují všichni spolužáci ve třídě sever <strong>stejným směrem</strong>?</li>
+                  <li>Co může měření kompasu v učebně rušit (kovová konstrukce lavic, počítače, telefony, magnety)?</li>
+                  <li>Jak se změní hodnota, když micro:bit zvedneš od kovové lavice do ruky?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-diag="compass-4"></div>
+              <p class="caption-p">Směrová růžice (0°–360°)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 4 – Mezikrok Východ nebo Západ -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 4 · Jednoduchá podmínka</div>
+            <h2 class="slide-h2">4. Východ nebo Západ (když – jinak)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-diag="compass-vz"></div>
+              <p class="caption-p">Rozdělení kruhu na dvě poloviny (180°)</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Než vyřešíš všechny 4 směry, zobraz nejprve pouze <strong>V</strong> (Východ) nebo <strong>Z</strong> (Západ) pomocí jednoduché podmínky <span class="code-chip">když – jinak</span>.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-slot">0</span> &lt; <span class="mc-slot">180</span></span> tak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                    <div class="mc-cblock-mid mc-logic">jinak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                    <div class="mc-cblock-foot mc-logic"></div>
+                  </div>
+                  <span class="mc-pill mc-pill-input">nasměrování kompasu (°)</span>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"V"</span></div>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"Z"</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Krok 5 – Všechny 4 světové strany -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 5 · Vícenásobná podmínka</div>
+            <h2 class="slide-h2">5. Všechny 4 světové strany (S, V, J, Z)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Rozšiř program na všechny 4 světové strany pomocí vícenásobné podmínky podle úhlových hranic <strong>45°, 135°, 225° a 315°</strong>.</p>
+              <div class="card-box">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-slot">0</span> &lt; <span class="mc-slot">45</span></span> tak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                    <div class="mc-cblock-mid mc-logic">jinak když … tak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                    <div class="mc-cblock-mid mc-logic">jinak</div>
+                    <div class="mc-cblock-foot mc-logic"></div>
+                  </div>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"S"</span> / <span class="mc-slot">"V"</span> / <span class="mc-slot">"J"</span> / <span class="mc-slot">"Z"</span></div>
+                </div>
+              </div>
+              <p class="hint-p"><strong>Chyták na severu:</strong> Sever leží v rozmezí <strong>0°–44°</strong> i <strong>315°–359°</strong>! Jak šikovně seřadit větve, aby to fungovalo jednoduše?</p>
+            </div>
+            <div class="col-vis">
+              <div data-diag="compass-4"></div>
+              <p class="caption-p">Hranice: 45° · 135° · 225° · 315°</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 7: Pro rychlíky -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Rozšíření kompasu</div>
+            <h2 class="slide-h2">Kompas pro nevidomé, 8 směrů a rekalibrace</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-violet">♪</span>
+                <h3>Kompas pro nevidomé</h3>
+                <p>Přehraj tón (nebo melodii), když micro:bit míří blízko severu (např. &lt; 15° nebo &gt; 345°). Vyzkoušej najít sever se zavřenýma očima ve dvojici!</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">8×</span>
+                <h3>Mezisvěty (SV, JV, JZ, SZ)</h3>
+                <p>Rozšiř podmínky na všech <strong>8 světových stran</strong> podle růžice (každá výseč má šířku 45°, hranice po 22,5°).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-amber">↻</span>
+                <h3>Znovu zkalibrovat</h3>
+                <p>Přidej možnost spustit <span class="code-chip">zkalibruj kompas</span> kdykoli znovu po stisku tlačítek <strong>A+B</strong>, když se přesuneš do jiné místnosti.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

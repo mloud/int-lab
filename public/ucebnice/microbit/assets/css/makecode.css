@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Moderní styly českých MakeCode bloků (bezpatkové písmo, vysoký kontrast)
+   ========================================================================== */
+
+.mc-loose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 12px;
+}
+
+.mc-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.mc-stack > .mc-block + .mc-block,
+.mc-stack > .mc-block + .mc-cblock,
+.mc-stack > .mc-cblock + .mc-block,
+.mc-stack > .mc-cblock + .mc-cblock {
+  margin-top: -2px;
+}
+
+.mc-solutions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 22px;
+}
+
+/* Základní příkazový blok */
+.mc-block {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 -2.5px 0 rgba(0, 0, 0, 0.2), 0 2px 6px rgba(15, 23, 42, 0.1);
+  color: #ffffff;
+  font-family: var(--font-block);
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  user-select: none;
+}
+
+/* Obalující C-blok (při spuštění, opakuj, když–jinak, při stisknutí…) */
+.mc-cblock {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: #ffffff;
+  font-family: var(--font-block);
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  user-select: none;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.08));
+}
+
+.mc-cblock-head {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9px 9px 9px 0;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-bottom: none;
+}
+
+.mc-cblock-body {
+  display: flex;
+  align-items: stretch;
+  min-height: 22px;
+}
+
+.mc-cblock-spine {
+  width: 18px;
+  flex-shrink: 0;
+  align-self: stretch;
+  border-left: 1px solid rgba(0, 0, 0, 0.14);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.mc-cblock-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 0 4px 5px;
+  gap: 0;
+}
+
+.mc-cblock-inner > .mc-block + .mc-block,
+.mc-cblock-inner > .mc-block + .mc-cblock,
+.mc-cblock-inner > .mc-cblock + .mc-block,
+.mc-cblock-inner > .mc-cblock + .mc-cblock {
+  margin-top: -2px;
+}
+
+.mc-cblock-mid {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 14px;
+  border-left: 1px solid rgba(0, 0, 0, 0.14);
+  border-right: 1px solid rgba(0, 0, 0, 0.14);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.mc-cblock-foot {
+  min-height: 16px;
+  min-width: 132px;
+  padding: 2px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  border-radius: 0 9px 9px 9px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-top: none;
+  box-shadow: inset 0 -2.5px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Kategorie barev MakeCode */
+.mc-basic { background: var(--mc-basic); }
+.mc-input { background: var(--mc-input); }
+.mc-music { background: var(--mc-music); }
+.mc-led   { background: var(--mc-led); }
+.mc-loops { background: var(--mc-loops); }
+.mc-logic { background: var(--mc-logic); }
+.mc-var   { background: var(--mc-var); }
+.mc-math  { background: var(--mc-math); }
+
+/* Vstupní pole (hodnoty a řetězce v čistém monospace pro odlišení od textu bloku) */
+.mc-slot {
+  display: inline-block;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Rozbalovací nabídka uvnitř bloku */
+.mc-dropdown {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-family: var(--font-block);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Reportéry (oválné hodnoty: proměnné, senzory, matematika) */
+.mc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  padding: 4px 13px;
+  font-family: var(--font-block);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 2px 4px rgba(15, 23, 42, 0.1);
+}
+
+.mc-pill-var   { background: var(--mc-var); }
+.mc-pill-input { background: var(--mc-input); }
+.mc-pill-math  { background: var(--mc-math); }
+.mc-pill-led   { background: var(--mc-led); }
+
+/* Šestiúhelníkové logické bloky (podmínky, porovnání, gesta) */
+.mc-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--mc-logic-dark);
+  color: #ffffff;
+  padding: 3px 15px;
+  clip-path: polygon(9px 0%, calc(100% - 9px) 0%, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0% 50%);
+  font-family: var(--font-block);
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+
+.mc-hex-input {
+  background: #9c1a91;
+}
+
+/* Mini 5×5 LED matice uvnitř bloku zobraz LED */
+.mc-led-block {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.led-matrix-block {
+  display: inline-grid;
+  grid-template-columns: repeat(5, 13px);
+  gap: 3px;
+  background: #0c4a6e;
+  padding: 6px;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.led-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.led-cell.on {
+  background: #ffffff;
+  box-shadow: 0 0 6px #fef08a;
+}
+
+/* Kompaktní varianta bloků (učitelské listy, hutné přehledy) */
+.mc-sm .mc-block,
+.mc-sm .mc-cblock {
+  font-size: 13.5px;
+}
+
+.mc-sm .mc-block,
+.mc-sm .mc-cblock-head {
+  padding: 5px 10px;
+  gap: 5px;
+}
+
+.mc-sm .mc-cblock-mid {
+  padding: 4px 10px;
+}
+
+.mc-sm .mc-cblock-spine {
+  width: 15px;
+}
+
+.mc-sm .mc-cblock-foot {
+  min-height: 13px;
+  min-width: 100px;
+  font-size: 12px;
+}
+
+.mc-sm .mc-slot,
+.mc-sm .mc-dropdown,
+.mc-sm .mc-pill,
+.mc-sm .mc-hex {
+  font-size: 12.5px;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+.mc-sm .led-matrix-block {
+  grid-template-columns: repeat(5, 10px);
+  gap: 2.5px;
+  padding: 4px;
+}
+
+.mc-sm .led-cell {
+  width: 10px;
+  height: 10px;
+}
+
+/* Popisek nad samostatným blokem/řešením */
+.mc-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}

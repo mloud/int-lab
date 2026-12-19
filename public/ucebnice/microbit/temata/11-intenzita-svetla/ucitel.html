@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 11 · Měření intenzity světla</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="11-intenzita-svetla">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 11</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="../../pomucky/pravitko.html">Pravítko 60 cm (tisk)</a>
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 4 · Senzory a badatelské měření</div>
+      <h1>11 · Měření intenzity světla</h1>
+      <p class="teach-hero-sub">
+        Badatelská mezipředmětová úloha propojující informatiku, fyziku a datovou gramotnost: sběr dat senzorem micro:bitu, metodika přesného měření, tvorba grafu v tabulce a kritický rozbor fyzikálního průběhu s pomocí AI.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1–2 vyučovací hodiny (45–90 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Tisková pomůcka</strong>
+          <span>Skládací měřítko 60 cm (tisknout v měřítku 100 % – 2 měřítka na jednu A4)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2 + baterie, svítilna (mobil), tabulkový procesor, přístup k AI</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>světelný senzor 0–255, saturace senzoru, tabulka a graf, zákon převrácených čtverců</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Jak funguje senzor světla na micro:bitu</h2>
+        <ul class="teach-list">
+          <li>Micro:bit nemá samostatnou fotodiodu – jako senzor světla využívá samotnou <strong>5×5 LED matici</strong> (v závěrném směru).</li>
+          <li><strong>První čtení po zapnutí může vrátit 0</strong>, dokud se senzor neinicializuje – upozorněte žáky, aby při prvním měření stiskli tlačítko A dvakrát.</li>
+          <li>Rozsah hodnot je <strong>0 až 255</strong> (8bitové číslo – pěkná připomínka binárního kódování dat).</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Tipy pro vydařený experiment ve třídě</h2>
+        <ul class="teach-list">
+          <li><strong>Zatemnění / stín:</strong> Při silném denním světle může mít třída už „pozadí“ kolem 120–150, takže rozsah pro svítilnu bude malý. Zatažení žaluzií nebo měření v tmavším koutě výrazně zpřesní tvar křivky.</li>
+          <li><strong>Saturace na 255:</strong> Velmi blízko u silné LED svítilny (0–5 cm) senzor naráží na strop 255. Doporučte měřit až do 40–60 cm po 5 cm, aby krásně vynikl nelineární pokles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímek 3 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 3</span>
+          <h3>Krok 1 · Program pro měření světla (+ bonus sloupcový graf)</h3>
+        </div>
+        <span class="teach-tag">Programování senzoru</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (český MakeCode)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Základní program</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-input">úroveň světla</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-input"></div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">Bonus pro rychlíky (živý graf + A pro přesné číslo)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-basic">opakuj stále</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-led">vykresli sloupcový graf <span class="mc-pill mc-pill-input">úroveň světla</span> do <span class="mc-slot">255</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-basic"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč měříme po stisku tlačítka A a ne v <span class="code-chip">opakuj stále</span>?“ (Trojciferné číslo roluje a při stisku A si žák přesně v danou chvíli odečte hodnotu bez překrývání.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Při mačkání tlačítka A si prstem zastíní LED matici – připomeňte držet desku za okraje.</li>
+            <li>Měří proti svítilně pod různým úhlem místo kolmo na displej.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 4-6 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 4–6</span>
+          <h3>Kroky 2–4 · Zpracování dat, graf a kritické využití AI</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Data + fyzika + AI</span>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Fyzikální podstata křivky</h4>
+          <ul class="teach-list">
+            <li>Osvětlení klesá přibližně s <strong>druhou mocninou vzdálenosti</strong> (1 / r²): když zdvojnásobíš vzdálenost, světlo se rozprostře na 4× větší plochu.</li>
+            <li>Křivka se ve větší vzdálenosti ustálí na hodnotě <strong>okolního světla v místnosti</strong> (neklesne na 0).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby při práci s grafem a AI</h4>
+          <ul class="teach-list">
+            <li>Žáci vloží špatný typ grafu (např. sloupcový bez zachování měřítka osy X, pokud vynechají některé vzdálenosti) – nejlepší je <strong>bodový (XY) graf</strong>.</li>
+            <li>Slepé zkopírování odpovědi AI bez kontroly proti vlastním naměřeným datům – žáci by měli porovnat obecné vysvětlení AI se svými anomáliemi (např. strop 255 na 0 cm nebo šum pozadí).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Ukázkový prompt pro žáky a diferenciace</h4>
+          <ul class="teach-list">
+            <li><strong>Prompt:</strong> <em>„Měřili jsme micro:bitem intenzitu světla (0–255) od svítilny po 5 cm: [vložit tabulku]. Vysvětli jednoduše, proč hodnoty neklesají lineárně a proč na začátku zůstaly na 255.“</em></li>
+            <li><strong>Rychlíci:</strong> Změřit pro srovnání stejnou vzdálenost přes barevnou fólii / bílý papír nebo přidat automatické zapnutí „noční lampičky“ (všech 25 LED), když <span class="code-chip">úroveň světla &lt; 40</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

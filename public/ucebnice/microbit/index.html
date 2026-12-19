@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webová učebnice – BBC micro:bit | IntLab</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/hub.css">
+</head>
+<body class="hub-page" data-hub-mode="student" data-base-prefix="">
+  <header class="hub-topbar">
+    <div class="hub-topbar-inner">
+      <a class="hub-brand" href="index.html">
+        <span class="hub-logo-mark">µ:b</span>
+        <span class="hub-brand-text">Učebnice micro:bit</span>
+      </a>
+      <nav class="hub-top-actions" aria-label="Hlavní navigace">
+        <a class="hub-top-btn" href="/" title="Zpět na hlavní stránku portálu IntLab">← IntLab</a>
+        <a class="hub-top-btn" href="#pomucky">Tiskové pomůcky</a>
+        <a class="hub-top-btn hub-top-btn-teacher" href="ucitel/index.html" title="Metodické listy a vzorová řešení pro učitele">🔒 Pro učitele</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hub-hero">
+    <div class="hub-hero-inner">
+      <div class="hub-hero-copy">
+        <div class="hub-eyebrow">Interaktivní výukové prezentace · MakeCode</div>
+        <h1>Programování s BBC micro:bitem</h1>
+        <p>
+          Vyber kapitolu nebo rovnou spusť libovolný úkol v režimu prezentace připraveném k promítání na tabuli i k samostatné práci.
+        </p>
+      </div>
+      <div class="hub-hero-vis" data-mb='{"theme":"dark","leds":"heart","width":185,"accent":"#2dd4bf","aria":"BBC micro:bit se srdcem na displeji"}'></div>
+    </div>
+  </section>
+
+  <nav class="chapter-bar-wrap" aria-label="Výběr kapitoly">
+    <div class="chapter-bar-inner">
+      <div class="chapter-bar-label">Výběr kapitoly</div>
+      <div class="filter-bar" id="filterBar" role="tablist"></div>
+    </div>
+  </nav>
+
+  <main class="hub-main">
+    <div id="catalogRoot"></div>
+
+    <section class="block-section" id="pomucky">
+      <div class="block-header">
+        <div class="block-title-wrap">
+          <span class="block-pill" style="background:#0f172a;" aria-hidden="true"></span>
+          <h2 class="block-title">Tiskové pomůcky k vybraným tématům</h2>
+        </div>
+        <span class="block-desc">Materiály k tisku na A4 pro praktická měření a orientaci ve třídě.</span>
+      </div>
+      <div class="aids-grid" id="aidsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <div class="hub-footer-inner">
+      <span>Ovládání prezentace: <kbd class="hub-kbd">←</kbd><kbd class="hub-kbd">→</kbd> nebo <kbd class="hub-kbd">Mezerník</kbd> · <kbd class="hub-kbd">F</kbd> celá obrazovka · <kbd class="hub-kbd">G</kbd> přehled snímků</span>
+      <a class="hub-footer-btn" href="ucitel/index.html">🔒 Metodické listy pro učitele →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/microbit-svg.js"></script>
+  <script src="assets/js/hub.js"></script>
+</body>
+</html>

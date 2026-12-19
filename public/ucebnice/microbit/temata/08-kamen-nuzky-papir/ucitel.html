@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 08 · Kámen, nůžky, papír</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="08-kamen-nuzky-papir">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 08</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 3 · Poloha, akcelerometr a kompas</div>
+      <h1>08 · Kámen, nůžky, papír s micro:bitem</h1>
+      <p class="teach-hero-sub">
+        Klasická úloha zaměřená na náhodná čísla, smysl uložení hodnoty do proměnné před větvením, kódování dat (0/1/2 → K/N/P) a přirozené testování programu ve dvojicích.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Úvod 5 min · Krok 1: 8 min · Kroky 2–3: 15–20 min · Hra + bonusy: 15 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2 + bateriové boxy (pro hru ve dvojicích bez kabelu)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>zatřesení, náhodné číslo, proměnná před podmínkou, vícenásobná podmínka</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Úvod a organizace</h2>
+        <ul class="teach-list">
+          <li>Zahrajte si se třídou jedno rychlé kolo rukama a zeptejte se: „Jak si symbol vybere počítač, když neumí přemýšlet jako člověk?“</li>
+          <li>Upozorněte na opatrné zacházení při zatřesení (nešvihat deskou o lavici); v simulátoru MakeCode slouží tlačítko <strong>SHAKE</strong>.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Klíčový didaktický moment (Krok 2)</h2>
+        <ul class="teach-list">
+          <li>Část žáků zkusí losovat <span class="code-chip">náhodné číslo od 0 do 2</span> znovu v každém <span class="code-chip">když</span>. Nechte je to vyzkoušet a proberte, proč pak někdy nepadne nic nebo padnou dva symboly najednou!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 2-4 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 2–4</span>
+          <h3>Kroky 1–3 · Náhodné číslo, proměnná volba a výpis K / N / P</h3>
+        </div>
+        <span class="teach-tag">Hlavní řešení</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (včetně krátkého bliknutí pro odlišení dvou stejných symbolů za sebou)</div>
+        <div class="mc-cblock">
+          <div class="mc-cblock-head mc-input">při pohybu došlo k <span class="mc-dropdown">zatřesení ▾</span></div>
+          <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+            <div class="mc-block mc-basic">vymaž displej</div>
+            <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">100</span></div>
+            <div class="mc-block mc-var">nastav <span class="mc-dropdown">volba ▾</span> na <span class="mc-pill mc-pill-math">náhodné číslo od <span class="mc-slot">0</span> do <span class="mc-slot">2</span></span></div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">volba ▾</span> = <span class="mc-slot">0</span></span> tak</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"K"</span></div>
+              </div></div>
+              <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">volba ▾</span> = <span class="mc-slot">1</span></span> tak</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"N"</span></div>
+              </div></div>
+              <div class="mc-cblock-mid mc-logic">jinak</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"P"</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-logic"></div>
+            </div>
+          </div></div>
+          <div class="mc-cblock-foot mc-input"></div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Kolik různých čísel může padnout od 0 do 2? Proč tři?“ (Obě krajní hodnoty jsou zahrnuty.)</li>
+            <li>„Proč u třetí větve (<span class="code-chip">jinak</span>) už nemusíme psát <span class="code-chip">volba = 2</span>?“</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Zapomenou přepsat výchozí rozsah <span class="code-chip">0 až 10</span> na <span class="code-chip">0 až 2</span> – pak téměř vždy padá „P“.</li>
+            <li>Použijí <span class="code-chip">změň volba o náhodné číslo</span> místo <span class="code-chip">nastav</span>.</li>
+            <li>Záměna <span class="code-chip">zobraz číslo</span> × <span class="code-chip">zobrazit text</span>.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Otázka ke hře (Snímek 5)</h4>
+          <ul class="teach-list">
+            <li>„Jak bys poznal, že spolužák svůj micro:bit ‚cinknul‘ (např. aby mu častěji padal kámen)?“ – výborný můstek k pravděpodobnosti a statistice.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 6 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 6</span>
+          <h3>Pro rychlíky · 5×5 obrázky, zvuk a počítadlo výher</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení rozšíření (obrázky + zvuk + počítadlo výher)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-stack">
+            <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Střední C ▾</span> po <span class="mc-dropdown">1/8 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
+            <div class="mc-block mc-basic" style="margin-top:4px;">0 → <span class="mc-dropdown">Malý čtverec (Kámen)</span> · 1 → <span class="mc-dropdown">Nůžky ✂</span> · 2 → <span class="mc-dropdown">Čtverec □ (Papír)</span></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">změň <span class="mc-dropdown">body ▾</span> o <span class="mc-slot">1</span></div>
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">body ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při <span class="mc-dropdown">stisknutí ▾</span> loga</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">body ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-basic">vymaž displej</div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col diff">
+          <h4>Extra výzva</h4>
+          <ul class="teach-list">
+            <li>Rozšíření na 5 symbolů (<em>Kámen, nůžky, papír, tapír, Spock</em>) – náhodné číslo 0–4 a 5 větví podmínky.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · LED displej – texty, ikony a první cyklus</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">01</span>
+      <span class="topbar-title">LED displej – texty, ikony a první cyklus</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">01 · Začínáme s 5×5 maticí</div>
+            <h1 class="slide-h1">LED displej – texty, ikony a první cyklus</h1>
+            <p class="slide-subtitle">
+              První program v MakeCode, rozdíl mezi jednorázovým a trvalým spuštěním, výpis čísel 0–9 cyklem a kreslení vlastních 5×5 obrázků.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">při spuštění × opakuj stále</span>
+              <span class="hero-pill">Jméno po písmenech</span>
+              <span class="hero-pill">Cyklus 0 až 9</span>
+              <span class="hero-pill">Ikony a inverze</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"heart","width":360,"accent":"#2dd4bf","aria":"Micro:bit se srdcem na displeji"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Krok 1 -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 1 · Co se ukáže na displeji?</div>
+            <h2 class="slide-h2">1. První program a opakování stále</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p"><strong>A)</strong> Zobraz text <strong>„Ahoj“</strong> při spuštění a nahraj program do micro:bitu.</p>
+              <p class="lead-p"><strong>B)</strong> Přesuň blok do <strong>opakuj stále</strong> a porovnej rozdíl v chování.</p>
+              <div class="card-box">
+                <span class="card-label">Klíčové bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-basic">při spuštění</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div></div>
+                    <div class="mc-cblock-foot mc-basic"></div>
+                  </div>
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-basic">opakuj stále</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div></div>
+                    <div class="mc-cblock-foot mc-basic"></div>
+                  </div>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"Ahoj"</span></div>
+                </div>
+              </div>
+              <p class="hint-p">Tip: Jak spustíš program z části A znovu, aniž bys ho musel znovu nahrávat?</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"off","text":"Ahoj","width":330,"aria":"Text Ahoj na displeji micro:bitu"}'></div>
+              <p class="caption-p">Jednou při spuštění × pořád dokola</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 2 -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 2 · Samostatná výzva</div>
+            <h2 class="slide-h2">2. Jméno po písmenech</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"letterM","width":330,"aria":"Jedno písmeno M na displeji"}'></div>
+              <p class="caption-p">Písmena se střídají staticky na místě</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Vypiš své jméno po jednotlivých písmenech tak, aby text neprojížděl ze strany na stranu, ale písmena se postupně střídala.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Na co si dát pozor</span>
+                <ul class="bullet-list">
+                  <li>Co se stane, když napíšeš jen <strong>jedno písmeno</strong> do bloku <span class="code-chip">zobrazit text</span>?</li>
+                  <li>Potřebuješ mezi písmeny krátkou pauzu, aby se dala dobře přečíst?</li>
+                  <li>Co když máš ve jméně dvě stejná písmena hned za sebou?</li>
+                </ul>
+              </div>
+              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> vyzkoušej také, zda micro:bit umí českou diakritiku (háčky a čárky).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 3 · Cyklus a proměnná</div>
+            <h2 class="slide-h2">3. Čísla 0 až 9 (opakuj 10 krát)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Vypiš postupně čísla <strong>0 až 9</strong> pomocí bloku <span class="code-chip">opakuj 10 krát</span> a vlastní proměnné <span class="code-chip">číslo</span>.</p>
+              <div class="card-box">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">10</span> krát</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                    <div class="mc-cblock-foot mc-loops">udělej</div>
+                  </div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+                  <span class="mc-pill mc-pill-var">číslo ▾</span>
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">číslo ▾</span> o <span class="mc-slot">1</span></div>
+                </div>
+              </div>
+              <p class="hint-p">Zamysli se: záleží na pořadí bloků uvnitř cyklu, aby výpis začal od 0 a skončil číslem 9?</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"num5","width":330,"badge":"0 → 1 → … → 9","aria":"Výpis čísel 0 až 9"}'></div>
+              <p class="caption-p">Postupný výpis: 0, 1, 2, …, 9</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 4 -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 4 · Kreslení na displej</div>
+            <h2 class="slide-h2">4. Ikony, zhasnutí a vlastní inverze</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-2">
+              <div class="card-box card-box-white">
+                <span class="card-label">Úkol A · Ikony a zhasnutí</span>
+                <p class="lead-p" style="font-size:21px;">Zobraz postupně několik ikon pomocí bloku <span class="code-chip">zobraz ikonu</span> a na konci celý displej zhasni.</p>
+                <div class="mc-loose">
+                  <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">♥ ▾</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div>
+                <p class="hint-p">Tip: Blok pro vymazání displeje najdeš v kategorii <strong>Základní → Více</strong>.</p>
+              </div>
+              <div class="card-box card-box-white">
+                <span class="card-label">Úkol B · Vlastní tvar a jeho inverze</span>
+                <p class="lead-p" style="font-size:21px;">Vytvoř vlastní 5×5 tvar a jeho <strong>inverzi</strong> (přehozené svítící a zhasnuté diody). Každý zobraz <strong>třikrát</strong>!</p>
+                <div class="mc-loose" style="align-items:center;">
+                  <div class="mc-block mc-basic mc-led-block">
+                    <span>zobraz LED</span>
+                    <div class="led-matrix-block" data-led="00100,01110,11111,01110,00100"></div>
+                  </div>
+                  <span style="font-size:28px;font-weight:700;color:#0d9488;">⇄</span>
+                  <div class="mc-block mc-basic mc-led-block">
+                    <span>inverze</span>
+                    <div class="led-matrix-block" data-led="11011,10001,00000,10001,11011"></div>
+                  </div>
+                </div>
+                <p class="hint-p">Jak zajistíš, aby oba tvary blikly 3× bez zbytečného kopírování?</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Pro rychlíky -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Kreativní výzvy</div>
+            <h2 class="slide-h2">Odpočet, diakritika a vlastní animace</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num">9→0</span>
+                <h3>Odpočet rakety</h3>
+                <p>Uprav program z kroku 3 tak, aby odpočítával pozpátku od <strong>9 do 0</strong> (<span class="code-chip">změň o -1</span>) a na nule ukázal obrázek výbuchu nebo rakety.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-amber">Č, Š</span>
+                <h3>Vlastní česká písmena</h3>
+                <p>Pokud tvé jméno obsahuje háček nebo čárku (např. Š, Č, Ř), nakresli chybějící písmeno přesně na 5×5 matici pomocí <span class="code-chip">zobraz LED</span>.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-violet">▶</span>
+                <h3>Krátká 5×5 animace</h3>
+                <p>Vytvoř 4–6snímkovou animaci (běžící panáček, tlukoucí srdce, startující raketa) a nech ji plynule běžet v cyklu.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

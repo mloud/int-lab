@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 10 · Kompas na micro:bitu</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="10-kompas">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 10</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="../../pomucky/smerova-ruzice.pdf" target="_blank" rel="noopener">Směrová růžice (PDF)</a>
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 3 · Poloha, akcelerometr a kompas</div>
+      <h1>10 · Kompas na micro:bitu</h1>
+      <p class="teach-hero-sub">
+        Práce s magnetometrem, pochopení kalibrace a vlivu kovových předmětů v učebně, postupné budování vícenásobné podmínky (od V/Z ke 4 a 8 směrům) a přístupná varianta zvukového kompasu pro nevidomé.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1–2 vyučovací hodiny (45–90 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Tisková pomůcka</strong>
+          <span>Směrová růžice (4× na A4) – nastříhat před hodinou do dvojic</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2 + bateriový box (kabel i počítač ovlivňují magnetické pole!)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>azimut 0°–359°, kalibrace, magnetické rušení, kaskáda podmínek, přechod 0°/360°</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Příprava a provozní upozornění</h2>
+        <ul class="teach-list">
+          <li>V počítačové učebně bývá silné <strong>magnetické rušení</strong> (monitory, ocelové rámy lavic, radiátory). Právě porovnání směru u lavice vs. uprostřed místnosti na podlaze je skvělým badatelským prvkem snímku 4!</li>
+          <li>Pokud žák nechá desku na USB kabelu, může kabel desku přetáčet a počítač zkreslovat hodnoty – pro testování na podlaze doporučujeme <strong>bateriové zdroje</strong>.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Klíčový algoritmický moment (přechod 0° / 360°)</h2>
+        <ul class="teach-list">
+          <li>Sever leží v intervalu <strong>&lt; 45° NEBO ≥ 315°</strong>. V kaskádě <span class="code-chip">když–jinak když–jinak</span> to má dvě elegantní řešení: buď uložit azimut do proměnné <span class="code-chip">směr</span> a sever dát jako první větev s operátorem <span class="code-chip">nebo</span>, nebo otestovat postupně <span class="code-chip">&lt; 45</span> (S), <span class="code-chip">&lt; 135</span> (V), <span class="code-chip">&lt; 225</span> (J), <span class="code-chip">&lt; 315</span> (Z) a zbytek <span class="code-chip">jinak</span> (315–359°) je opět <strong>S</strong>!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 2-6 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 2–6</span>
+          <h3>Kroky 1–5 · Kalibrace, mezikrok V/Z a všechny 4 světové strany</h3>
+        </div>
+        <span class="teach-tag">Hlavní řešení</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení 4 světových stran (s uložením do proměnné směr)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-basic">při spuštění</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-input">zkalibruj kompas</div>
+            </div></div>
+            <div class="mc-cblock-foot mc-basic"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-basic">opakuj stále</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">směr ▾</span> na <span class="mc-pill mc-pill-input">nasměrování kompasu (°)</span></div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">směr ▾</span> &lt; <span class="mc-slot">45</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"S"</span></div></div></div>
+                <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">směr ▾</span> &lt; <span class="mc-slot">135</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"V"</span></div></div></div>
+                <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">směr ▾</span> &lt; <span class="mc-slot">225</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"J"</span></div></div></div>
+                <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">směr ▾</span> &lt; <span class="mc-slot">315</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"Z"</span></div></div></div>
+                <div class="mc-cblock-mid mc-logic">jinak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"S"</span></div></div></div>
+                <div class="mc-cblock-foot mc-logic"></div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-basic"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč je lepší uložit <span class="code-chip">nasměrování kompasu (°)</span> nejdřív do proměnné <span class="code-chip">směr</span>?“ (Kratší, přehlednější bloky a stejná hodnota v celém testu.)</li>
+            <li>„Proč ve větvi <span class="code-chip">jinak když směr &lt; 135</span> nemusíme psát i <span class="code-chip">směr ≥ 45</span>?“ (Protože hodnoty pod 45 už zachytila první větev!)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Zapomenou na druhou polovinu severu (315°–359°) a mezi 315° a 359° jim svítí „Z“.</li>
+            <li>Prohodí pořadí hranic (např. dají <span class="code-chip">&lt; 315</span> na první místo) – pak se splní hned první větev.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Diferenciace</h4>
+          <ul class="teach-list">
+            <li><strong>Podpora:</strong> Nechte žáka vyzkoušet nejdříve jen snímek 5 (<span class="code-chip">&lt; 180 → "V" jinak "Z"</span>), teprve pak přidávat další větve tlačítkem <strong>+</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 7 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 7</span>
+          <h3>Pro rychlíky · Kompas pro nevidomé a rekalibrace</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení zvukového kompasu (sever s tolerancí ±15°) + rekalibrace A+B</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-hex"><span class="mc-pill mc-pill-var">směr ▾</span> &lt; <span class="mc-slot">15</span></span> nebo <span class="mc-hex"><span class="mc-pill mc-pill-var">směr ▾</span> &gt; <span class="mc-slot">345</span></span></span> tak</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké C ▾</span> po <span class="mc-dropdown">1/8 ▾</span> doby</div>
+              <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">150</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-logic"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A+B ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-input">zkalibruj kompas</div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Aktivita ve dvojici</h4>
+          <ul class="teach-list">
+            <li>Jeden žák zavře oči, pomalu se otáčí s micro:bitem v ruce a podle pípání najde sever; spolužák ověří výsledek podle směrové růžice na podlaze.</li>
+            <li>Pro pokročilejší: čím blíže severu, tím rychlejší pípání (případně dva tóny – hrubý ±45° a přesný ±10°).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

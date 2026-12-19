@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skládací měřítko 60 cm k tisku (2× na A4)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #0f172a;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .print-toolbar {
+      width: 100%;
+      max-width: 820px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .print-toolbar h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .print-toolbar p {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-btn:hover { background: #334155; }
+
+    .print-btn {
+      background: #0d9488;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .print-btn:hover { background: #0f766e; }
+
+    .sheets-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .sheet {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 6mm 5mm;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .sheet-header {
+      border-bottom: 1px solid #0f172a;
+      padding-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .sheet-title { font-size: 13px; font-weight: 700; color: #0f172a; }
+    .sheet-sub { font-size: 11px; color: #0f172a; font-weight: 600; }
+
+    .meters-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .meter-block {
+      flex: 1;
+      border-top: 1px dashed #0f172a;
+      padding-top: 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .meter-block:first-child { border-top: none; padding-top: 0; }
+
+    .rulers-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 1px;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .ruler-row {
+      width: 200mm;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ruler-svg {
+      width: 200mm;
+      max-width: 100%;
+      height: 23mm;
+      display: block;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; padding: 0 !important; gap: 0 !important; display: block !important; }
+      .print-toolbar { display: none !important; }
+      .sheets-wrap { gap: 0 !important; display: block !important; }
+      .sheet {
+        width: 210mm;
+        max-width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        padding: 5mm 5mm;
+        border: none;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <div>
+      <h1>Jedna strana A4 · Celkem 2 měřítka do 60 cm</h1>
+      <p>
+        Při tisku nastavte <strong>100 % / Skutečná velikost</strong> – každý ze 3 úseků má přesně <strong>200 mm (20 cm)</strong>.
+      </p>
+    </div>
+    <div class="toolbar-actions">
+      <a class="back-btn" href="../index.html">← Rozcestník</a>
+      <a class="back-btn" href="../temata/11-intenzita-svetla/index.html">Slajdy: Světlo</a>
+      <button type="button" class="print-btn" id="printBtn">Vytisknout / Uložit jako PDF</button>
+    </div>
+  </div>
+
+  <div class="sheets-wrap" id="sheetsWrap"></div>
+
+  <script>
+    (function () {
+      var ns = 'http://www.w3.org/2000/svg';
+      var sheetsWrap = document.getElementById('sheetsWrap');
+      var meterSegments = [
+        { startCm: 0, endCm: 20 },
+        { startCm: 20, endCm: 40 },
+        { startCm: 40, endCm: 60 }
+      ];
+
+      function createRulerSvg(segment) {
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('class', 'ruler-svg');
+        svg.setAttribute('viewBox', '0 0 800 108');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'Pravítko od ' + segment.startCm + ' do ' + segment.endCm + ' cm');
+
+        var bg = document.createElementNS(ns, 'rect');
+        bg.setAttribute('x', '0'); bg.setAttribute('y', '0');
+        bg.setAttribute('width', '800'); bg.setAttribute('height', '108');
+        bg.setAttribute('fill', '#ffffff');
+        svg.appendChild(bg);
+
+        var startX = 2, topY = 8, rulerWidth = 796, rulerHeight = 87;
+        var pxPerMm = rulerWidth / 200;
+
+        var bodyRect = document.createElementNS(ns, 'rect');
+        bodyRect.setAttribute('x', String(startX));
+        bodyRect.setAttribute('y', String(topY));
+        bodyRect.setAttribute('width', String(rulerWidth));
+        bodyRect.setAttribute('height', String(rulerHeight));
+        bodyRect.setAttribute('fill', '#ffffff');
+        bodyRect.setAttribute('stroke', '#0f172a');
+        bodyRect.setAttribute('stroke-width', '2.5');
+        svg.appendChild(bodyRect);
+
+        for (var mm = 0; mm <= 200; mm++) {
+          var x = startX + mm * pxPerMm;
+          var isCm = mm % 10 === 0;
+          var isHalfCm = !isCm && mm % 5 === 0;
+          var tickHeight = isCm ? 32 : (isHalfCm ? 21 : 12);
+          var strokeWidth = isCm ? 2.2 : (isHalfCm ? 1.5 : 1.1);
+
+          var line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', String(x));
+          line.setAttribute('y1', String(topY));
+          line.setAttribute('x2', String(x));
+          line.setAttribute('y2', String(topY + tickHeight));
+          line.setAttribute('stroke', '#0f172a');
+          line.setAttribute('stroke-width', String(strokeWidth));
+          svg.appendChild(line);
+
+          if (mm % 50 === 0) {
+            var cmValue = segment.startCm + mm / 10;
+            var text = document.createElementNS(ns, 'text');
+            text.setAttribute('x', String(x));
+            text.setAttribute('y', String(topY + 68));
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('fill', '#0f172a');
+            text.setAttribute('font-family', 'JetBrains Mono, Consolas, monospace');
+            text.setAttribute('font-size', '20');
+            text.setAttribute('font-weight', '700');
+            text.textContent = mm === 200 ? (cmValue + ' cm') : String(cmValue);
+            svg.appendChild(text);
+          }
+        }
+        return svg;
+      }
+
+      var sheet = document.createElement('section');
+      sheet.className = 'sheet';
+      sheet.innerHTML =
+        '<div class="sheet-header">' +
+          '<div class="sheet-title">Měřítka pro měření světla · 2× 60 cm na stránku A4</div>' +
+          '<div class="sheet-sub">Tisk 100 % · Skutečná velikost</div>' +
+        '</div>';
+
+      var metersGrid = document.createElement('div');
+      metersGrid.className = 'meters-grid';
+
+      for (var m = 1; m <= 2; m++) {
+        var meterBlock = document.createElement('div');
+        meterBlock.className = 'meter-block';
+        var stack = document.createElement('div');
+        stack.className = 'rulers-stack';
+
+        meterSegments.forEach(function (seg) {
+          var row = document.createElement('div');
+          row.className = 'ruler-row';
+          row.appendChild(createRulerSvg(seg));
+          stack.appendChild(row);
+        });
+
+        meterBlock.appendChild(stack);
+        metersGrid.appendChild(meterBlock);
+      }
+
+      sheet.appendChild(metersGrid);
+      sheetsWrap.appendChild(sheet);
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

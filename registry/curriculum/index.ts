@@ -5,14 +5,14 @@ export * from './schools/zsSchool';
 
 import { SchoolConfig, DivisionConfig, SubjectConfig, ChapterConfig, GradeConfig } from './types';
 import { DEFAULT_SCHOOL } from './schools/defaultSchool';
-import { ZS_SCHOOL } from './schools/zsSchool';
 
 /**
- * Seznam všech dostupných škol v systému.
+ * Seznam všech dostupných profilů škol v systému.
+ * Jediný výchozí profil sdružuje Základní školu, Střední školu a Specializovanou IT
+ * bez horního přepínače na hlavní stránce.
  */
 export const AVAILABLE_SCHOOLS: SchoolConfig[] = [
   DEFAULT_SCHOOL,
-  ZS_SCHOOL,
 ];
 
 // Aktuálně zvolená škola (do budoucna možnost přepínat z cookie/localstorage/env)

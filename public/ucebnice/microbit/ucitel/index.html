@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro učitele – Metodické listy micro:bit | IntLab</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/hub.css">
+  <script src="../assets/js/teacher-lock.js"></script>
+</head>
+<body class="hub-page" data-hub-mode="teacher" data-base-prefix="../">
+  <header class="hub-topbar">
+    <div class="hub-topbar-inner">
+      <a class="hub-brand" href="../index.html">
+        <span class="hub-logo-mark">µ:b</span>
+        <span class="hub-brand-text">Učebnice micro:bit · Pro učitele</span>
+      </a>
+      <nav class="hub-top-actions" aria-label="Navigace učitele">
+        <a class="hub-top-btn" href="/" title="Zpět na hlavní stránku portálu IntLab">← IntLab</a>
+        <a class="hub-top-btn" href="#pomucky">Tiskové pomůcky</a>
+        <a class="hub-top-btn hub-top-btn-accent" href="../index.html">← Žákovský rozcestník</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hub-hero hub-hero-teacher">
+    <div class="hub-hero-inner">
+      <div class="hub-hero-copy">
+        <div class="hub-eyebrow">Samostatná učitelská sekce · Tisk na A4</div>
+        <h1>Metodické listy a vzorová řešení</h1>
+        <p>
+          Samostatné učitelské listy k vytištění na A4 – časové dotace, poskládaná řešení v českém MakeCode, návodné otázky a časté chyby žáků.
+        </p>
+      </div>
+      <div class="hub-hero-vis" data-mb='{"theme":"dark","leds":"check","width":185,"accent":"#f59e0b","aria":"Micro:bit metodický přehled"}'></div>
+    </div>
+  </section>
+
+  <nav class="chapter-bar-wrap" aria-label="Výběr kapitoly">
+    <div class="chapter-bar-inner">
+      <div class="chapter-bar-label">Výběr kapitoly</div>
+      <div class="filter-bar" id="filterBar" role="tablist"></div>
+    </div>
+  </nav>
+
+  <main class="hub-main">
+    <div id="catalogRoot"></div>
+
+    <section class="block-section" id="pomucky">
+      <div class="block-header">
+        <div class="block-title-wrap">
+          <span class="block-pill" style="background:#d97706;" aria-hidden="true"></span>
+          <h2 class="block-title">Tiskové pomůcky pro přípravu hodiny</h2>
+        </div>
+        <span class="block-desc">Doporučujeme vytisknout před hodinou (u pravítka v měřítku 100 %).</span>
+      </div>
+      <div class="aids-grid" id="aidsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <div class="hub-footer-inner">
+      <span>Metodické listy micro:bit · určené pro přípravu učitele a tisk na A4</span>
+      <a class="hub-footer-btn" href="../index.html">← Zpět na slajdy pro výuku</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/catalog.js"></script>
+  <script src="../assets/js/microbit-svg.js"></script>
+  <script src="../assets/js/hub.js"></script>
+</body>
+</html>

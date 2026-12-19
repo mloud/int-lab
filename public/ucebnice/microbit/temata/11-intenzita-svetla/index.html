@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 · Měření intenzity světla</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">11</span>
+      <span class="topbar-title">Měření intenzity světla</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <a class="nav-btn" href="../../pomucky/pravitko.html" title="Otevřít tiskové měřítko 60 cm">Pravítko (60 cm)</a>
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">11 · Senzor světla a badatelské měření</div>
+            <h1 class="slide-h1">Měření intenzity světla</h1>
+            <p class="slide-subtitle">
+              Jak moc svítí? Změř světlo v místnosti, zaznamenej pokles světla se vzdáleností od svítilny a rozklíčuj výsledný graf s pomocí AI.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Rozsah 0 až 255</span>
+              <span class="hero-pill">MAX a MIN v místnosti</span>
+              <span class="hero-pill">Měření po 5 cm</span>
+              <span class="hero-pill">Tabulka, graf a AI</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-mb='{"theme":"dark","leds":"off","text":"185","light":true,"width":350,"accent":"#f59e0b","badge":"0 = tma · 255 = silné světlo","aria":"Micro:bit měřící úroveň světla"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Přehled čtyř kroků -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Přehled úlohy</div>
+            <h2 class="slide-h2">Čtyři kroky měření světla</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-4">
+              <div class="step-card">
+                <span class="step-num step-num-amber">1</span>
+                <h3>Program</h3>
+                <p>Výpis aktuální úrovně světla na LED displej po stisku tlačítka <strong>A</strong>.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>MAX a MIN</h3>
+                <p>Vyhledání nejsvětlejšího a nejtmavšího místa v místnosti a porovnání hodnot.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-blue">3</span>
+                <h3>Měření se svítilnou</h3>
+                <p>Měření poklesu světla po <strong>5 cm</strong> podle měřítka a zápis do tabulky.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-violet">4</span>
+                <h3>Graf a rozbor AI</h3>
+                <p>Sestrojení grafu v tabulkovém procesoru a vysvětlení tvaru křivky pomocí AI.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 1 – Program -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Krok 1 · Program</div>
+            <h2 class="slide-h2">1. Výpis intenzity světla na displej</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Vytvoř program, který po stisknutí tlačítka <strong>A</strong> změří a zobrazí aktuální <strong>úroveň světla</strong> (hodnota od 0 do 255).</p>
+              <div class="card-box">
+                <span class="card-label">Potřebné bloky (rozložené)</span>
+                <div class="mc-loose">
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                    <div class="mc-cblock-foot mc-input"></div>
+                  </div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+                  <span class="mc-pill mc-pill-input">úroveň světla</span>
+                </div>
+              </div>
+              <p class="hint-p">Zajímavost: micro:bit používá jako světelný senzor samotnou <strong>5×5 LED matici</strong>! Při měření ji proto nezakrývej rukou.</p>
+            </div>
+            <div class="col-vis">
+              <div data-mb='{"leds":"off","text":"142","press":"A","light":true,"width":330,"accent":"#f59e0b","aria":"Stisk tlačítka A vypíše úroveň světla"}'></div>
+              <p class="caption-p">Stisk A zobrazí hodnotu 0–255</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 2 – MAX a MIN v místnosti -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Krok 2 · Průzkum prostředí</div>
+            <h2 class="slide-h2">2. Maximum a minimum v místnosti</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"off","text":"185","light":true,"width":330,"accent":"#f59e0b","badge":"MAX 185 · MIN 12","aria":"Porovnání maximální a minimální úrovně světla"}'></div>
+              <p class="caption-p">Porovnání světlých a tmavých míst</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Prozkoumej třídu a změř <strong>nejvyšší (MAX)</strong> a <strong>nejnižší (MIN)</strong> hodnotu intenzity světla v místnosti.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Co vyzkoušet při měření</span>
+                <ul class="bullet-list">
+                  <li>U okna nebo pod stropním světlem vs. ve stínu pod lavicí či v rohu místnosti.</li>
+                  <li>Zkus, zda dostaneš přesně hodnotu <strong>0</strong> (úplná tma) a hodnotu <strong>255</strong> (přímý zdroj světla).</li>
+                  <li>Zapiš si naměřené hodnoty MAX a MIN i místa, kde jsi je naměřil.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 3 – Měření se svítilnou -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Krok 3 · Systematický experiment</div>
+            <h2 class="slide-h2">3. Měření se svítilnou po 5 cm</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Zapni svítilnu na mobilu, měř intenzitu světla každých <strong>5 cm</strong> podle přiloženého měřítka (0 až 40–60 cm) a hodnoty zapisuj do tabulky.</p>
+              <div class="card-box">
+                <span class="card-label">Pravidla přesného měření</span>
+                <ul class="bullet-list">
+                  <li>Udržuj <strong>stejný směr</strong> svícení kolmo na LED displej micro:bitu.</li>
+                  <li>Měř pravidelně po 5 cm (např. 5, 10, 15, 20, 25, 30… cm), dokud hodnoty klesají.</li>
+                  <li>Pozor na okolní světlo – snaž se, aby na senzor nestínila ruka ani nepadal přímý sluneční paprsek.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-diag="light-measure"></div>
+              <p class="caption-p">Zapiš dvojice: vzdálenost (cm) → úroveň světla</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Krok 4 – Graf a vysvětlení AI -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Krok 4 · Zpracování dat a interpretace</div>
+            <h2 class="slide-h2">4. Graf v tabulce a rozbor výsledků s AI</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-diag="light-chart"></div>
+              <p class="caption-p">Intenzita světla klesá se vzdáleností nelineárně</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Vytvoř v tabulkovém procesoru (Excel / Tabulky Google) <strong>bodový nebo spojnicový graf</strong> a nech si naměřené hodnoty vysvětlit pomocí <strong>AI</strong>.</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Otázky k ověření s pomocí AI</span>
+                <ul class="bullet-list">
+                  <li>Proč křivka neklesá úplně rovně (přímkou), ale nejdřív prudce a pak pozvolna?</li>
+                  <li>Proč u nulové nebo malé vzdálenosti zůstává hodnota na <strong>255</strong> a ve velké vzdálenosti neklesne na <strong>0</strong>?</li>
+                  <li>Jak by se graf změnil při silnější svítilně nebo v úplně zatemněné místnosti?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

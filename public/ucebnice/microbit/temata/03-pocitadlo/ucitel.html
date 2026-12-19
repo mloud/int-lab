@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 03 · Počítadlo skóre s hudbou</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="03-pocitadlo">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 03</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 2 · Tlačítka, hudba a hry</div>
+      <h1>03 · Počítadlo skóre s hudbou</h1>
+      <p class="teach-hero-sub">
+        Spojená lekce z původního základního počítadla a rozšíření s hudbou a smajlíky. Žáci pochopí událostmi řízené programování, práci s proměnnou, přehrávání melodie na pozadí a podmínku.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Úvod 5 min · A/B 12 min · Hudba 10 min · A+B + reset 13 min · Reflexe 5 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2 (vestavěný reproduktor), MakeCode v češtině</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>události A/B/A+B/zatřesení, proměnná, melodie na pozadí, když–jinak</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Cíle lekce</h2>
+        <ul class="teach-list">
+          <li>Navrhnout rozložení problému ještě před skládáním bloků (3 otázky na snímku 2).</li>
+          <li>Správně inicializovat, inkrementovat, dekrementovat a nulovat proměnnou.</li>
+          <li>Rozlišit přehrávání hudby <em>dokud neskončí</em> a <em>na pozadí</em>.</li>
+          <li>Vyhodnotit prahovou podmínku (<span class="code-chip">skóre &gt; 5</span>).</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Organizace ve třídě</h2>
+        <ul class="teach-list">
+          <li>Při práci s hudbou doporučte hned v <span class="code-chip">při spuštění</span> nastavit nižší hlasitost (<span class="code-chip">nastav hlasitost na 60</span>), aby se třída nepřehlušila.</li>
+          <li>Při kroku 1–2 můžete nechat žáky porovnat zobrazování čísla v <span class="code-chip">opakuj stále</span> vs. po stisku tlačítka (při přidání smajlíků v kroku 3 je zobrazování v události čistší, protože smajlík hned nepřepíše číslo).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 3-5 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 3–5</span>
+          <h3>Kroky 1–3 · Start, tlačítka A / B, smajlíci a melodie</h3>
+        </div>
+        <span class="teach-tag">Události + hudba</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (český MakeCode)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-basic">při spuštění</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-music">nastav hlasitost na <span class="mc-slot">60</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">skóre ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">skóre ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-basic"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">změň <span class="mc-dropdown">skóre ▾</span> o <span class="mc-slot">1</span></div>
+              <div class="mc-block mc-music">spusť melodii <span class="mc-dropdown">vzestupná ▾</span> <span class="mc-dropdown">na pozadí ▾</span></div>
+              <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">Veselý ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">změň <span class="mc-dropdown">skóre ▾</span> o <span class="mc-slot">-1</span></div>
+              <div class="mc-block mc-music">spusť melodii <span class="mc-dropdown">sestupná ▾</span> <span class="mc-dropdown">na pozadí ▾</span></div>
+              <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">Smutný ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč nestačí blok <span class="code-chip">nastav skóre na 1</span>?“ (Stále by nastavoval jedničku místo přičítání.)</li>
+            <li>„Jak poznáš rozdíl mezi přehráváním melodie <em>dokud neskončí</em> a <em>na pozadí</em>?“</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Nechají zobrazování čísla v <span class="code-chip">opakuj stále</span> i po přidání smajlíka – číslo okamžitě přebije smajlíka.</li>
+            <li>Při duplikování události A na B zapomenou přepnout <span class="code-chip">1</span> na <span class="code-chip">-1</span>.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Diferenciace</h4>
+          <ul class="teach-list">
+            <li><strong>Podpora:</strong> Ukažte pravý klik → <em>Duplikovat</em> pro rychlou tvorbu větve tlačítka B.</li>
+            <li><strong>Rychlíci:</strong> Po krátké pauze (300 ms) za smajlíkem mohou rovnou vypsat aktuální číslo skóre.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 6-7 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 6–7</span>
+          <h3>Krok 4 a výzva · Vyhodnocení A+B, reset a zákaz záporných bodů</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Podmínka + rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (vyhodnocení A+B, reset zatřesením a ochrana skóre ≥ 0)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A+B ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">skóre ▾</span> &gt; <span class="mc-slot">5</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-music">spusť melodii <span class="mc-dropdown">veselá ▾</span> <span class="mc-dropdown">na pozadí ▾</span></div>
+                </div></div>
+                <div class="mc-cblock-mid mc-logic">jinak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-music">spusť melodii <span class="mc-dropdown">smutná ▾</span> <span class="mc-dropdown">na pozadí ▾</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-logic"></div>
+              </div>
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">skóre ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu došlo k <span class="mc-dropdown">zatřesení ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">skóre ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div>
+            <div class="mc-label">Bonus: ochrana u tlačítka B</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">skóre ▾</span> &gt; <span class="mc-slot">0</span></span> tak</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-var">změň <span class="mc-dropdown">skóre ▾</span> o <span class="mc-slot">-1</span></div>
+              </div></div>
+              <div class="mc-cblock-mid mc-logic">jinak</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké C ▾</span> po <span class="mc-dropdown">1/8 ▾</span> doby</div>
+              </div></div>
+              <div class="mc-cblock-foot mc-logic"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Jaká melodie zahraje, když je skóre přesně 5?“ (Smutná – operátor <span class="code-chip">&gt;</span> neobsahuje rovnost; porovnejte s <span class="code-chip">≥</span>.)</li>
+            <li>„Proč je <span class="code-chip">zobraz číslo skóre</span> za podmínkou elegantnější než v obou větvích?“ (Neopakujeme stejný kód dvakrát.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Při resetu dají <span class="code-chip">změň skóre o 0</span> místo <span class="code-chip">nastav skóre na 0</span>.</li>
+            <li>Melodii nespustí <em>na pozadí</em>, takže číslo skóre se vypíše až po dohrání celé melodie.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Diferenciace</h4>
+          <ul class="teach-list">
+            <li><strong>Rychlíci:</strong> Přidat ochranu proti zápornému skóre a vlastní 3stupňové hodnocení (0–3, 4–7, 8+).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

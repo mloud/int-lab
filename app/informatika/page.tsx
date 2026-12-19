@@ -7,7 +7,7 @@ import CategoryLayout from '@/components/layout/CategoryLayout';
 export default function Page() {
   const router = useRouter();
   return (
-    <CategoryLayout title="Obecná Informatika" category="informatika">
+    <CategoryLayout title="Základní škola" category="informatika">
       <DynamicDivisionHub divisionId="obecna-it" onBack={() => router.push('/')} />
     </CategoryLayout>
   );

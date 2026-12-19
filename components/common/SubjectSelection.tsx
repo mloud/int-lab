@@ -1,14 +1,15 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Sparkles, ArrowRight, Search, Clock, GraduationCap, Wrench } from 'lucide-react';
+import { Sparkles, Search, Clock, GraduationCap } from 'lucide-react';
 import TechStackSimulation from './TechStackSimulation';
 import { motion, AnimatePresence } from 'motion/react';
 import SearchModal from './SearchModal';
 import SchoolDivisionCard from '@/components/ui/SchoolDivisionCard';
+import { HomepageTextbooksSection } from './HomepageTextbooksSection';
+import { HomepageToolsSection } from './HomepageToolsSection';
 import { useCurriculum } from '@/components/providers/CurriculumContext';
 import { getCurriculumIcon } from '@/registry/curriculum';
-import { STANDALONE_TOOLS } from '@/registry/tools';
 import LandingFooter from './LandingFooter';
 
 interface SubjectSelectionProps {
@@ -100,23 +101,23 @@ const SubjectSelection: React.FC<SubjectSelectionProps> = ({
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="mb-14 flex flex-col items-center text-center"
+          className="mb-10 flex flex-col items-center text-center"
         >
           <motion.div 
             whileHover={{ rotate: 180, scale: 1.1 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center justify-center p-4 bg-white rounded-3xl border border-slate-200/60 shadow-xl shadow-slate-200/50 mb-8"
+            className="inline-flex items-center justify-center p-3.5 bg-white rounded-3xl border border-slate-200/60 shadow-xl shadow-slate-200/50 mb-5"
           >
-            <Sparkles className="w-8 h-8 text-indigo-500" />
+            <Sparkles className="w-7 h-7 text-indigo-500" />
           </motion.div>
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black text-slate-900 mb-6 tracking-tighter">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 mb-3 tracking-tighter">
             INTERAKTIVNÍ{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600">
               LAB
             </span>
           </h1>
-          <p className="text-base sm:text-xl text-slate-500 font-bold tracking-[0.35em] uppercase">
-            Mezioborový výukový portál
+          <p className="text-sm sm:text-base text-slate-500 font-bold tracking-[0.3em] uppercase">
+            Výukový portál informatiky
           </p>
 
           {/* Přepínač školy (ZŠ vs Kompletní škola) */}
@@ -154,12 +155,12 @@ const SubjectSelection: React.FC<SubjectSelectionProps> = ({
         {/* Selection Cards (dynamicky generované z konfigurace aktivní školy) */}
         <motion.div 
           layout
-          className={`grid gap-8 w-full transition-all duration-300 ${
+          className={`grid gap-5 w-full transition-all duration-300 ${
             divisions.length === 1 
-              ? 'grid-cols-1 max-w-xl mx-auto' 
+              ? 'grid-cols-1 max-w-md mx-auto' 
               : divisions.length === 2 
               ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto' 
-              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+              : 'grid-cols-1 md:grid-cols-3 max-w-5xl mx-auto'
           }`}
         >
           <AnimatePresence mode="popLayout">
@@ -187,6 +188,7 @@ const SubjectSelection: React.FC<SubjectSelectionProps> = ({
                 >
                   <SchoolDivisionCard
                     title={division.title}
+                    subtitle={division.subtitle}
                     description={division.description}
                     icon={DivisionIcon}
                     watermarkIcon={Watermark}
@@ -199,80 +201,11 @@ const SubjectSelection: React.FC<SubjectSelectionProps> = ({
           </AnimatePresence>
         </motion.div>
 
-        {/* Oddělený skleněný panel: Samostatné nástroje & Laboratoře */}
-        {STANDALONE_TOOLS.length > 0 && (
-          <motion.section
-            id="nastroje"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-12 w-full max-w-4xl mx-auto"
-          >
-            {/* Jemný centrovaný oddělovač */}
-            <div className="flex items-center gap-4 mb-4">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-slate-300/80 to-slate-300/80" />
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-slate-200/80 shadow-2xs text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">
-                <Wrench className="w-3.5 h-3.5 text-indigo-500" />
-                <span>Nástroje &amp; Laboratoře</span>
-              </span>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-slate-300/80 to-slate-300/80" />
-            </div>
+        {/* Zóna 2: Interaktivní učebnice (nezávislé na ročnících) */}
+        <HomepageTextbooksSection />
 
-            {/* Skleněný Tool Dock */}
-            <div className="bg-white/75 backdrop-blur-md rounded-[2rem] border-2 border-white shadow-xl shadow-slate-200/50 p-3 sm:p-4">
-              <div
-                className={`grid gap-3 ${
-                  STANDALONE_TOOLS.length === 1
-                    ? 'grid-cols-1 max-w-md mx-auto'
-                    : STANDALONE_TOOLS.length === 2
-                      ? 'grid-cols-1 sm:grid-cols-2'
-                      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                }`}
-              >
-                {STANDALONE_TOOLS.map((tool) => {
-                  const ToolIcon = tool.icon;
-                  const handleToolClick = () => {
-                    if (tool.id === 'ar-lab' && onSelectArHub) {
-                      onSelectArHub();
-                    } else {
-                      router.push(tool.route);
-                    }
-                  };
-
-                  return (
-                    <button
-                      key={tool.id}
-                      id={`tool-${tool.id}`}
-                      type="button"
-                      onClick={handleToolClick}
-                      className="group w-full flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/70 hover:border-slate-300 hover:shadow-md transition-all text-left cursor-pointer"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div
-                          className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${tool.gradient} text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 group-hover:-rotate-3 transition-transform`}
-                        >
-                          <ToolIcon className="w-6 h-6" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-sm sm:text-base font-black text-slate-900 tracking-tight leading-snug truncate">
-                            {tool.title}
-                          </div>
-                          <div className="text-xs font-medium text-slate-500 truncate mt-0.5">
-                            {tool.shortSubtitle}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 group-hover:bg-slate-900 group-hover:border-slate-900 text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.section>
-        )}
+        {/* Zóna 3: Samostatné nástroje & Laboratoře */}
+        <HomepageToolsSection onSelectArHub={onSelectArHub} />
       </div>
       
       {/* Elegantní patička s chráněným kontaktem a informacemi */}

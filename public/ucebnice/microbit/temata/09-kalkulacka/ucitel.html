@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 09 · Kalkulačka na micro:bitu</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="09-kalkulacka">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 09</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 3 · Poloha, akcelerometr a kompas</div>
+      <h1>09 · Kalkulačka na micro:bitu</h1>
+      <p class="teach-hero-sub">
+        Syntetická úloha propojující více typů vstupů (A, B, A+B, náklony, zatřesení, dotykové logo), dvě číselné proměnné, aritmetické operace, trojvětvé porovnání a matematické ošetření dělení nulou.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Úvod 5 min · Kroky 1–2: 15 min · Kroky 3–4: 15 min · Bonusy + ukázky: 10 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2, MakeCode v češtině</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>dvě proměnné, aritmetika (+, −, ×, ÷), porovnání tří stavů, ošetření dělení 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Snímky 2-5 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 2–5</span>
+          <h3>Kroky 1–4 · Zadávání, výpočty náklonem, porovnání A+B a reset</h3>
+        </div>
+        <span class="teach-tag">Hlavní řešení</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové poskládané řešení (český MakeCode – tlačítko B je symetrické k A)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-basic">při spuštění</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet A ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet B ▾</span> na <span class="mc-slot">0</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-basic"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">změň <span class="mc-dropdown">počet A ▾</span> o <span class="mc-slot">1</span></div>
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">počet A ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">náklon vlevo ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-math"><span class="mc-pill mc-pill-var">počet A ▾</span> − <span class="mc-pill mc-pill-var">počet B ▾</span></span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">náklon vpravo ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-math"><span class="mc-pill mc-pill-var">počet A ▾</span> + <span class="mc-pill mc-pill-var">počet B ▾</span></span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A+B ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">počet A ▾</span> &gt; <span class="mc-pill mc-pill-var">počet B ▾</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"A"</span></div></div></div>
+                <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">počet B ▾</span> &gt; <span class="mc-pill mc-pill-var">počet A ▾</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"B"</span></div></div></div>
+                <div class="mc-cblock-mid mc-logic">jinak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner"><div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"="</span></div></div></div>
+                <div class="mc-cblock-foot mc-logic"></div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">zatřesení ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet A ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet B ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-basic">vymaž displej</div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Záleží na pořadí proměnných při sčítání? A co při odčítání?“</li>
+            <li>„Jaký je rozdíl mezi tím, že vymažu displej, a tím, že vynuluji proměnné?“</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Pouze dvě větve u A+B (<span class="code-chip">když A &gt; B … jinak "B"</span>) – při rovnosti chybně vypíše „B“.</li>
+            <li>Při resetu jen vymažou displej, takže při dalším stisku A hodnota pokračuje od starého čísla.</li>
+            <li>V simulátoru nevědí, že náklon se testuje najetím myší na levý/pravý okraj micro:bitu.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Diferenciace</h4>
+          <ul class="teach-list">
+            <li><strong>Podpora:</strong> Napište na tabuli jen slovní pseudokód tří větví: <em>když A &gt; B … jinak když B &gt; A … jinak …</em></li>
+            <li><strong>Ověření:</strong> Žáci otestují všechny 3 stavy (A=3, B=1; A=1, B=4; A=2, B=2) i nuly po resetu.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 6 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 6</span>
+          <h3>Pro rychlíky · Násobení logem a dělení s ochranou proti nule</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení rozšíření</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při <span class="mc-dropdown">stisknutí ▾</span> loga</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-math"><span class="mc-pill mc-pill-var">počet A ▾</span> × <span class="mc-pill mc-pill-var">počet B ▾</span></span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">displej dolů ▾</span> (nebo dlouhý stisk loga)</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">počet B ▾</span> = <span class="mc-slot">0</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"!"</span></div>
+                  <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké C ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby</div>
+                </div></div>
+                <div class="mc-cblock-mid mc-logic">jinak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-math">zaokrouhli (<span class="mc-pill mc-pill-var">počet A ▾</span> ÷ <span class="mc-pill mc-pill-var">počet B ▾</span>)</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-logic"></div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Vadí při dělení A ÷ B, když je nula <span class="code-chip">počet A</span>?“ (0 ÷ 5 = 0 je v pořádku; 5 ÷ 0 nesmí nastat.)</li>
+            <li>„Jak zkrátíš dlouhý desetinný výsledek 1 ÷ 3?“ (Blok <span class="code-chip">zaokrouhli</span> nebo <span class="code-chip">celočíselné dělení</span> a <span class="code-chip">zbytek z</span> v Matematice.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Testují <span class="code-chip">počet A = 0</span> místo <span class="code-chip">počet B = 0</span> (záměna dělence a dělitele).</li>
+            <li>Při současném použití krátkého i dlouhého stisku loga se při uvolnění někdy spustí i krátký stisk – čistší je použít pro dělení <span class="code-chip">displej dolů</span> nebo dotyk pinu P0.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

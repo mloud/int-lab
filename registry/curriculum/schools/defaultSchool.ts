@@ -19,28 +19,28 @@ import {
 } from '../outlines';
 
 export const DEFAULT_SCHOOL: SchoolConfig = {
-  id: 'gymnazium-sos-it',
-  name: 'Gymnázium a Střední odborná škola IT',
-  shortName: 'Gymnázium & SOŠ IT',
-  description: 'Kompletní výukový portál všeobecné i odborné informatiky pro základní i střední školy',
+  id: 'intlab-default',
+  name: 'IntLab – Výukový portál informatiky',
+  shortName: 'IntLab',
+  description: 'Kompletní výukový portál informatiky pro základní školy, střední školy a specializované IT obory',
   divisions: [
     // =========================================================================
-    // 1. DIVIZE: OBECNÁ INFORMATIKA (ZŠ)
+    // 1. DIVIZE: ZÁKLADNÍ ŠKOLA (6.–9. ročník)
     // =========================================================================
     {
       id: 'obecna-it',
-      title: 'Nižší Gymnázium',
-      subtitle: 'Nižší Gymnázium',
+      title: 'Základní škola',
+      subtitle: '2. stupeň ZŠ (6.–9. ročník)',
       description: 'Objevte základy digitálního světa. Od binární soustavy, přes barvy, kompresi a algoritmy až po fungování moderního internetu.',
       icon: 'Binary',
       watermarkIcon: 'Code',
       colorScheme: 'blue',
       route: '/informatika',
       grades: [
-        // 6. ROČNÍK (PRIMA)
+        // 6. ROČNÍK
         {
           grade: 6,
-          gradeLabel: 'Prima (6. ročník)',
+          gradeLabel: '6. Třída',
           pillColor: 'bg-blue-600',
           subjects: [
             {
@@ -132,10 +132,10 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
           ]
         },
 
-        // 7. ROČNÍK (SEKUNDA)
+        // 7. ROČNÍK
         {
           grade: 7,
-          gradeLabel: 'Sekunda (7. ročník)',
+          gradeLabel: '7. Třída',
           pillColor: 'bg-teal-600',
           subjects: [
             {
@@ -179,10 +179,10 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
           ]
         },
 
-        // 8. ROČNÍK (TERCIE)
+        // 8. ROČNÍK
         {
           grade: 8,
-          gradeLabel: 'Tercie (8. ročník)',
+          gradeLabel: '8. Třída',
           pillColor: 'bg-indigo-600',
           subjects: [
             {
@@ -213,10 +213,10 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
           ]
         },
 
-        // 9. ROČNÍK (KVARTA)
+        // 9. ROČNÍK
         {
           grade: 9,
-          gradeLabel: 'Kvarta (9. ročník)',
+          gradeLabel: '9. Třída',
           pillColor: 'bg-rose-600',
           subjects: [
             {
@@ -367,12 +367,12 @@ export const DEFAULT_SCHOOL: SchoolConfig = {
     },
 
     // =========================================================================
-    // 2. DIVIZE: VŠEOBECNÁ INFORMATIKA SŠ (Gymnázium / Střední škola)
+    // 2. DIVIZE: STŘEDNÍ ŠKOLA (Všeobecná informatika SŠ)
     // =========================================================================
     {
       id: 'stredni-skola',
-      title: 'Všeobecná informatika SŠ',
-      subtitle: 'Gymnázium a všeobecné SŠ',
+      title: 'Střední škola',
+      subtitle: 'Všeobecná informatika SŠ',
       description: 'Pokročilé matematické a algoritmické principy kódování, stromové struktury a teorie informací.',
       icon: 'BoxSelect',
       watermarkIcon: 'Cpu',

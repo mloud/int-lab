@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 07 · Digitální vodováha</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="07-vodovaha">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 07</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 3 · Poloha, akcelerometr a kompas</div>
+      <h1>07 · Digitální vodováha s micro:bitem</h1>
+      <p class="teach-hero-sub">
+        Seznámení s vestavěným akcelerometrem, událostmi gest polohy, logickou negací <em>není</em> a v rozšíření i se souvislým čtením úhlu náklonu (rotace ve stupních) a funkcí <em>mapuj</em>.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Úvod 5 min · Kroky 1–3: 15–20 min · Krok 4: 10 min · Bonusy: 10–15 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2 (vestavěný reproduktor), ideálně bateriový box (USB kabel tahá desku)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>akcelerometr, gesta polohy, negace „není“, složená podmínka „a“, mapování hodnot</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Jak hodinu uvést</h2>
+        <ul class="teach-list">
+          <li>Ukažte klasickou vodováhu (nebo ji popište) a ptejte se: „Jak pozná mobil nebo micro:bit, že je nakloněný nebo otočený vzhůru nohama?“</li>
+          <li>Zaveďte pojem <strong>akcelerometr</strong> (senzor zrychlení a gravitace) na zadní straně desky.</li>
+          <li>Diskutujte fyzikální konvenci směru šipky: může ukazovat směr sklonu („kam se kutálí kulička“), nebo opačný směr („kam plave bublina“) – důležitá je konzistence ve všech 4 směrech.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Praktický tip do třídy</h2>
+        <ul class="teach-list">
+          <li>V kroku 4 upozorněte na snížení hlasitosti (<span class="code-chip">nastav hlasitost na 50</span> v <span class="code-chip">při spuštění</span>), jinak bude pípání mnoha micro:bitů velmi hlasité.</li>
+          <li>Těžší USB kabel dokáže desku lehce nadzvednout – při testování roviny je vhodné desku přidržet naplocho nebo použít bateriový zdroj.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 2-4 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 2–4</span>
+          <h3>Kroky 1–3 · Gesta polohy ve všech směrech</h3>
+        </div>
+        <span class="teach-tag">Akcelerometr</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (český MakeCode – lze použít zobraz šipku i vlastní zobraz LED)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu je detekován <span class="mc-dropdown">náklon vlevo ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz šipku <span class="mc-dropdown">Západ ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu je detekován <span class="mc-dropdown">náklon vpravo ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz šipku <span class="mc-dropdown">Východ ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">displej nahoru ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic mc-led-block">
+                <span>zobraz LED</span>
+                <div class="led-matrix-block" data-led="11111,10001,10101,10001,11111"></div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">logo nahoru ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz šipku <span class="mc-dropdown">Jih ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">logo dolů ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz šipku <span class="mc-dropdown">Sever ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při pohybu <span class="mc-dropdown">displej dolů ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">Ne (✕) ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Jak moc musíš micro:bit naklonit, než přestane hlásit rovinu?“ (Gesta mají toleranci cca 20–30° – skvělý most k bonusu s úhlem!)</li>
+            <li>„Kde najdeš blok <span class="code-chip">zobraz šipku</span>?“ (<em>Základní → Více</em>.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Záměna <span class="code-chip">logo nahoru</span> (deska na výšku kolmo ke stolu) × <span class="code-chip">displej nahoru</span> (vodorovně na stole).</li>
+            <li>Záměna světových stran u <span class="code-chip">zobraz šipku</span> (Západ = doleva, Východ = doprava).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Diferenciace</h4>
+          <ul class="teach-list">
+            <li>Nechte žáky svobodně volit mezi <span class="code-chip">zobraz LED</span> a <span class="code-chip">zobraz šipku</span> a porovnejte obě řešení.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 5-6 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 5–6</span>
+          <h3>Krok 4 a bonusy · Zvukový alarm, přepínač a plynulá bublina</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Logika + rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení alarmu, přepínače zvuku a přesné bubliny přes rotaci (°)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Krok 4 · Základní alarm</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-basic">opakuj stále</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+                <div class="mc-cblock">
+                  <div class="mc-cblock-head mc-logic">když <span class="mc-hex">není <span class="mc-hex mc-hex-input">je gesto <span class="mc-dropdown">displej nahoru ▾</span></span></span> tak</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké C ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby</div>
+                    <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">300</span></div>
+                  </div></div>
+                  <div class="mc-cblock-foot mc-logic"></div>
+                </div>
+              </div></div>
+              <div class="mc-cblock-foot mc-basic"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="mc-label">Bonus 1 · Přepínač zvuku tlačítkem A</div>
+            <div class="mc-stack">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">alarm ▾</span> na <span class="mc-hex">není <span class="mc-pill mc-pill-var">alarm ▾</span></span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+              <div class="mc-block mc-logic" style="margin-top:6px;">podmínka: <span class="mc-hex"><span class="mc-pill mc-pill-var">alarm ▾</span> a není je gesto displej nahoru</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="mc-label">Bonus 2 · Plynulá bublina (rotace + mapuj)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-basic">opakuj stále</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">vymaž displej</div>
+                <div class="mc-block mc-var">nastav <span class="mc-dropdown">x ▾</span> na <span class="mc-pill mc-pill-math">mapuj rotace(°) naklonění z -30 do 30 na 0 až 4</span></div>
+                <div class="mc-block mc-var">nastav <span class="mc-dropdown">y ▾</span> na <span class="mc-pill mc-pill-math">mapuj rotace(°) sklon z -30 do 30 na 0 až 4</span></div>
+                <div class="mc-block mc-led">rozsviť x <span class="mc-pill mc-pill-var">x ▾</span> y <span class="mc-pill mc-pill-var">y ▾</span></div>
+                <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">100</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-basic"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Co se stane, když za blok <span class="code-chip">přehraj tón</span> nedáš pauzu <span class="code-chip">čekej</span>?“ (Tón se slije v nepřetržité bzučení.)</li>
+            <li>„Jak bys podmínku zapsal bez bloku <span class="code-chip">není</span>?“ (<span class="code-chip">když je gesto displej nahoru tak [nic] jinak [pípej]</span>.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Volba <em>na pozadí</em> bez dostatečné pauzy – tóny se překrývají; zde je vhodnější výchozí <em>dokud neskončí</em> + <span class="code-chip">čekej 300</span>.</li>
+            <li>U bubliny přes <span class="code-chip">mapuj</span> při náklonu nad 30° hodnota vyjede z rozsahu 0..4 – lze ošetřit blokem <span class="code-chip">omezit</span> (Matematika).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Závěrečná reflexe</h4>
+          <ul class="teach-list">
+            <li>Nechte žáky ověřit rovinu lavice, parapetu či knihy a porovnat citlivost gest oproti přesnému měření úhlu ve stupních.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

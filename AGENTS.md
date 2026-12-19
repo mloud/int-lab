@@ -129,3 +129,11 @@ Vždy dodržuj následující pravidla pro design a rozložení prvků v aplikac
       - **Claude Opus 5.5 (High):** Složité interaktivní simulátory, hluboká matematika (Raycaster, PID, robotika), těžké bugy.
       - **Gemini 4 Argon (Medium/High):** Celoprojektové audity, synchronizace kurikula ŠVP napříč ročníky, 1M kontext.
       - **GPT-OSS 120B (Medium):** Nezávislá kontrola Python kódu a algoritmických testů.
+
+17. **Standard pro tvorbu nezávislých interaktivních učebnic (Textbook Standard):**
+    - Kdykoli uživatel požaduje vytvoření nové interaktivní učebnice nebo úpravu existující učebnice (sekce **Interaktivní učebnice** na hlavní stránce, mimo dělení na ročníky), **VŽDY nejprve přečti a dodrž celý standard v `doc/TEXTBOOK_GUIDE.md`** (vychází z referenční učebnice `public/ucebnice/microbit/`).
+    - **Klíčové zásady:**
+      - **Architektura:** Statické, 100% offline přenositelné HTML/CSS/JS v `public/ucebnice/<slug>/` se sdílenými centrálními styly (`tokens.css`, `hub.css`, `slides.css`, `teacher.css`) bez lokálních `<style>` v lekcích + centrální katalog `assets/js/catalog.js` (`BLOCKS`, `TOPICS`, `AIDS`).
+      - **Integrace do IntLabu:** Registrace v `registry/textbooks.ts` (`isStaticHtml: true`), čistý redirect v `app/ucebnice/<slug>/page.tsx` a návratový odkaz `← IntLab` (`href="/"`) v žákovském i učitelském rozcestníku.
+      - **Design (IntLab × projekce):** Font `Quicksand` (UI/nadpisy) + `Plus Jakarta Sans` (vysoce kontrastní bezpatkové bloky/štítky) + `JetBrains Mono` (kód/čísla), světlé pozadí `#f0f4f8` s mřížkou, skleněný topbar, kompaktní zaoblená Hero karta, pilulkový filtr kapitol, svislé barevné pilulky u sekcí, čisté karty bez 3D okrajů, 16:9 prezentace (`1280×720`) s živým progress barem, fullscreenem (`F`), přehledem (`G`) a A4 PDF tiskem.
+      - **Didaktika a PIN zámek:** Žákovské slajdy gradované po krocích s rozloženými stavebními prvky bez spoilerů + výzvy *Pro rychlíky*; samostatná učitelská sekce (`ucitel/index.html` + `temata/*/ucitel.html`) se vzorovými řešeními, časovým rozvrhem, návodnými otázkami a častými chybami, chráněná synchronním SHA-256 PIN zámkem (`teacher-lock.js`, výchozí PIN `OS2026`, včetně pure-JS SHA-256 fallbacku pro lokální HTTP síť a blokace tisku před odemčením).

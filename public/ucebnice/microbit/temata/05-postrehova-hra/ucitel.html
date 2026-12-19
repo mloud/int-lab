@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 05 · Postřehová hra (běžící tečka)</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="05-postrehova-hra">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 05</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 2 · Tlačítka, hudba a hry</div>
+      <h1>05 · Postřehová hra (běžící tečka)</h1>
+      <p class="teach-hero-sub">
+        Komplexní projekt spojující souřadnice (x, y), cyklus s pevným počtem opakování, souběžnou událost tlačítka, dotykové logo micro:bitu v2 a zvuk na pozadí.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1–2 vyučovací hodiny (45–90 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Fáze 1 (pohyb): 20 min · Fáze 2 (chytání): 10 min · Fáze 3–4 (logo + skóre): 15 min · Turnaj/bonusy: 15+ min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>micro:bit v2 (vyžaduje dotykové logo a vestavěný reproduktor)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>souběh smyčky a události, návrat na okraj displeje, zvuk na pozadí, proměnná skóre</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Doporučení k obtížnosti a rychlosti</h2>
+        <ul class="teach-list">
+          <li>V kroku 1–4 doporučte pauzu <strong>100–150 ms</strong>, aby žáci pohodlně stihli ověřit funkčnost zásahu.</li>
+          <li>Pro závěrečný třídní turnaj si společně dohodněte jednotnou pauzu (např. <strong>60 ms</strong> nebo <strong>80 ms</strong>: při 60 ms svícení + 60 ms zhasnutí trvá 150 kroků přesně 18 sekund).</li>
+          <li>Připomeňte snížení hlasitosti (<span class="code-chip">nastav hlasitost na 60</span> v <span class="code-chip">při spuštění</span>).</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Pedagogický přínos</h2>
+        <ul class="teach-list">
+          <li>Žáci staví program <strong>iterativně</strong> po malých funkčních krocích a po každém kroku testují.</li>
+          <li>Pochopí, proč musí znít tón <strong>na pozadí</strong> (jinak zablokuje nebo zpozdí reakci).</li>
+          <li>Hra plynule připravuje půdu pro navazující samostatnou lekci <em>05 · Chyť padající tečku</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Kompletní řešení -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 3–8</span>
+          <h3>Kroky 1–6 · Kompletní řešení postřehové hry</h3>
+        </div>
+        <span class="teach-tag">Hlavní řešení</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové poskládané řešení (český MakeCode)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při <span class="mc-dropdown">stisknutí ▾</span> loga</div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-block mc-basic">vymaž displej</div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">x ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-block mc-var">nastav <span class="mc-dropdown">skóre ▾</span> na <span class="mc-slot">0</span></div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">150</span> krát</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-led">rozsviť x <span class="mc-pill mc-pill-var">x ▾</span> y <span class="mc-slot">2</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">60</span></div>
+                  <div class="mc-block mc-led">zhasni x <span class="mc-pill mc-pill-var">x ▾</span> y <span class="mc-slot">2</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">60</span></div>
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">x ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-cblock">
+                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">x ▾</span> &gt; <span class="mc-slot">4</span></span> tak</div>
+                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                      <div class="mc-block mc-var">nastav <span class="mc-dropdown">x ▾</span> na <span class="mc-slot">0</span></div>
+                    </div></div>
+                    <div class="mc-cblock-foot mc-logic"></div>
+                  </div>
+                </div></div>
+                <div class="mc-cblock-foot mc-loops">udělej</div>
+              </div>
+              <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">skóre ▾</span></div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">x ▾</span> = <span class="mc-slot">2</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">skóre ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké H ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
+                </div></div>
+                <div class="mc-cblock-mid mc-logic">jinak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké C ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-logic"></div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-input"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč testujeme <span class="code-chip">x = 2</span> a ne <span class="code-chip">x = 3</span>, když je to třetí dioda?“ (Počítáme od nuly: 0, 1, <strong>2</strong>, 3, 4.)</li>
+            <li>„Co se stane, když blok <span class="code-chip">zobraz číslo skóre</span> omylem vložíš dovnitř cyklu <span class="code-chip">opakuj 150 krát</span>?“</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Zhasínají pevnou souřadnici <span class="code-chip">x 0</span> místo proměnné <span class="code-chip">x</span> – za tečkou zůstává svítící „had“.</li>
+            <li>Podmínka <span class="code-chip">x = 4</span> místo <span class="code-chip">x &gt; 4</span> (nebo <span class="code-chip">x = 5</span>) – pravá okrajová dioda se nikdy nerozsvítí.</li>
+            <li>Klikání tlačítka B ještě po skončení hry (když hra skončila a <span class="code-chip">x</span> zůstalo náhodou na 2 – zde je po 150 krocích <span class="code-chip">x = 0</span>, takže je to bezpečné!).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Diferenciace a bonusy (Snímek 9)</h4>
+          <ul class="teach-list">
+            <li><strong>Trest za chybu:</strong> Ve větvi <span class="code-chip">jinak</span> přidat <span class="code-chip">změň skóre o -1</span> (skvěle brání podvádění bezmyšlenkovitým mačkáním).</li>
+            <li><strong>Vizuální zaměřovač:</strong> Na začátku kola (za <span class="code-chip">vymaž displej</span>) přidat <span class="code-chip">rozsviť x 2 y 0</span> a <span class="code-chip">rozsviť x 2 y 4</span>.</li>
+            <li><strong>Dvě obtížnosti:</strong> Proměnná <span class="code-chip">pauza</span> vložená do obou bloků <span class="code-chip">čekej</span>, přepínaná tlačítkem A mezi 120 ms a 60 ms.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>
