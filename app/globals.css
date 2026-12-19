@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Lehké vstupní animace používané napříč portálem (náhrada tailwindcss-animate bez další závislosti) */
+@keyframes intlab-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intlab-zoom-in-95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  .animate-in.fade-in {
+    animation: intlab-fade-in 0.25s ease-out both;
+  }
+  .animate-in.zoom-in,
+  .animate-in.zoom-in-95 {
+    animation: intlab-zoom-in-95 0.2s ease-out both;
+  }
+}

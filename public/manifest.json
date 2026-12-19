@@ -1,0 +1,10 @@
+{
+  "name": "IntLab – Výukový portál informatiky",
+  "short_name": "IntLab",
+  "description": "Interaktivní simulátory, praktické laboratoře, webové učebnice a nástroje pro výuku informatiky.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#4f46e5",
+  "lang": "cs"
+}
