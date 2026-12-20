@@ -51,7 +51,7 @@ public/ucebnice/<slug>/
 1. **Registrace v `registry/textbooks.ts`:** Přidat záznam do pole `STANDALONE_TEXTBOOKS`:
    - Nastavit `href: '/ucebnice/<slug>/index.html'` a **`isStaticHtml: true`** (komponenta `HomepageTextbooksSection.tsx` automaticky použije pomocnou funkci `resolveStaticAssetHref`, která doplní Next.js `basePath`, např. `/int-lab` na GitHub Pages, a přejde přes `window.location.assign` mimo Next.js RSC).
    - Popis karty (`description`) i štítek (`badge`) držet **krátké a zaměřené výhradně na obsah učiva** (ne na technickou formu typu 16:9, PDF či PIN).
-   - Komponenta `HomepageTextbooksSection.tsx` automaticky upraví rozvržení: 1 učebnice = celošířková reprezentativní karta, 2+ učebnic = responzivní 2/3sloupcová mřížka.
+   - Komponenta `HomepageTextbooksSection.tsx` zobrazuje učebnice jako kompaktní sekundární dlaždice (vizuálně menší a lehčí než hlavní karty ročníků), automaticky zarovnané do 1–3 sloupců podle počtu položek.
 2. **Čistá vstupní routa `app/ucebnice/<slug>/page.tsx`:** Krátký klientský redirect přes `resolveStaticAssetHref('/ucebnice/<slug>/index.html')`, aby respektoval `basePath` na GitHub Pages i na localhostu.
 3. **Návrat do portálu (vždy relativně!):** V horní liště učebnice musí být vždy odkaz **`← IntLab`** s **relativní** cestou (`href="../../"` v `index.html` a `href="../../../"` v `ucitel/index.html`) — **nikdy** kořenové `href="/"`, které by na GitHub Pages (`/int-lab/`) vyhodilo 404.
 

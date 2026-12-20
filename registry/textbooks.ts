@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { Cpu } from 'lucide-react';
+import { Cpu, Layers } from 'lucide-react';
 
 export interface StandaloneTextbook {
   id: string;
@@ -55,6 +55,21 @@ export const STANDALONE_TEXTBOOKS: StandaloneTextbook[] = [
     icon: Cpu,
     gradient: 'from-teal-600 via-emerald-600 to-cyan-700',
     accentText: 'text-teal-700',
+    actionLabel: 'Otevřít učebnici',
+  },
+  {
+    id: 'ai-tvorba',
+    badge: '3 metody · Google AI',
+    title: 'Tvorba aplikací s AI',
+    subtitle: 'Rozhodovací průvodce tvorbou interaktivních webových aplikací',
+    description:
+      'Výběr AI nástroje podle složitosti projektu, šablony promptů, hotové vzory a nasazení na web či offline.',
+    highlights: ['Gemini Canvas', 'AI Studio', 'Antigravity', 'Prompty & Export'],
+    href: '/ucebnice/ai-tvorba/index.html',
+    isStaticHtml: true,
+    icon: Layers,
+    gradient: 'from-blue-600 via-indigo-600 to-violet-600',
+    accentText: 'text-indigo-700',
     actionLabel: 'Otevřít učebnici',
   },
 ];

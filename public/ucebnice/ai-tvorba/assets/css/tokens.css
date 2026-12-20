@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Sdílené designové proměnné (tokens) – Učebnice Tvorba aplikací s AI × IntLab
+   Offline odolné fonty (Google Fonts s bezpečnou systémovou zálohou).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+  /* Typografie sladěná s IntLabem */
+  --font-display: 'Quicksand', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Quicksand', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+
+  /* Základní světlé plochy (IntLab paleta) */
+  --bg-page: #f0f4f8;
+  --bg-surface: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-subtle: #f8fafc;
+  --bg-tint: #f1f5f9;
+
+  /* Text a ohraničení */
+  --text-main: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Dynamická aktivní barva zvolené metody (nastavuje engine.js z meta.js) */
+  --accent-main: #2563eb;
+  --accent-dark: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --accent-glow: rgba(37, 99, 235, 0.13);
+
+  /* Stavové barvy */
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --success-border: #a7f3d0;
+  --danger-bg: #fff1f2;
+  --danger-text: #be123c;
+  --danger-border: #fecdd3;
+  --warn-bg: #fffbeb;
+  --warn-text: #92400e;
+  --warn-border: #fde68a;
+
+  /* Štítky tematických oblastí */
+  --subj-it-bg: #e0f2fe;
+  --subj-it-text: #0369a1;
+  --subj-mat-bg: #dcfce7;
+  --subj-mat-text: #15803d;
+  --subj-cj-bg: #fef3c7;
+  --subj-cj-text: #b45309;
+  --subj-fyz-bg: #ede9fe;
+  --subj-fyz-text: #6d28d9;
+  --subj-hra-bg: #ffe4e6;
+  --subj-hra-text: #be123c;
+
+  /* Zaoblení a moderní IntLab stíny */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 12px 30px -12px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 22px 42px -14px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-window: 0 24px 56px -18px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(15, 23, 42, 0.04);
+
+  --nav-height: 62px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  line-height: 1.58;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -6%, var(--accent-glow), transparent 65%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  transition: background-image 0.35s ease;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-weight: 700;
+  background: var(--bg-tint);
+  color: var(--text-main);
+  padding: 1px 6px;
+  border-radius: 6px;
+}

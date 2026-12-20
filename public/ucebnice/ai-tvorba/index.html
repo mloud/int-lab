@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tvorba webových aplikací s AI | IntLab</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/tree.css">
+</head>
+<body>
+  <!-- ========================================================================
+       HORNÍ SKLENĚNÁ NAVIGACE (IntLab návrat + 4krokový stepper)
+       ======================================================================== -->
+  <header class="top-nav" role="banner">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a class="intlab-back-link" href="../../" title="Zpět na hlavní stránku portálu IntLab">← IntLab</a>
+        <button type="button" class="brand" id="brandResetBtn" title="Zpět na úvodní výběr metody">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </span>
+          <span class="brand-text">Tvorba aplikací s AI</span>
+        </button>
+      </div>
+
+      <nav class="stepper" aria-label="Postup rozhodovacím stromem">
+        <button type="button" class="step-btn unlocked active" data-step="1" id="navStep1">
+          <span class="step-num">1</span>
+          <span id="navStep1Label">Metoda</span>
+        </button>
+        <span class="step-sep" aria-hidden="true">→</span>
+        <button type="button" class="step-btn" data-step="2" id="navStep2" disabled>
+          <span class="step-num">2</span>
+          <span id="navStep2Label">Šablona</span>
+        </button>
+        <span class="step-sep" aria-hidden="true">→</span>
+        <button type="button" class="step-btn" data-step="3" id="navStep3" disabled>
+          <span class="step-num">3</span>
+          <span id="navStep3Label">Prompty</span>
+        </button>
+        <span class="step-sep" aria-hidden="true">→</span>
+        <button type="button" class="step-btn" data-step="4" id="navStep4" disabled>
+          <span class="step-num">4</span>
+          <span id="navStep4Label">Export</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- ======================================================================
+         PATRO 1: VÝBĚR METODY / NÁSTROJE (karty se generují z metody/*/meta.js)
+         ====================================================================== -->
+    <section id="slide-1" class="slide" aria-labelledby="slide1-title">
+      <div class="slide-window">
+        <div class="slide-header centered">
+          <span class="level-pill">Krok 1 / 4 • Výběr metody</span>
+          <h1 id="slide1-title" class="slide-title">Tvorba interaktivních webových aplikací s AI</h1>
+          <p class="slide-subtitle">
+            Vyberte nástroj podle složitosti projektu. Rozhodovací strom vás krok za krokem dovede k šabloně promptu, vzoru i nasazení.
+          </p>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid" role="list"></div>
+
+        <div class="intro-note" role="note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <div>
+            <strong>AI jen při tvorbě:</strong> Hotová aplikace pak běží v prohlížeči samostatně — <strong>zdarma, bez přihlášení k AI a bez poplatků.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PATRO 2: DETAIL METODY + VOLBA ŠABLONY
+         ====================================================================== -->
+    <section id="slide-2" class="slide is-hidden" aria-labelledby="slide2-title">
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="slide-window">
+        <div class="slide-top-bar">
+          <button type="button" class="back-btn" id="backToSlide1">
+            <span aria-hidden="true">↑</span>
+            <span>Zpět na metody</span>
+          </button>
+          <span class="level-pill" id="slide2-pill">Krok 2 / 4 • Detail metody</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 id="slide2-title" class="slide-title"></h2>
+          <p id="slide2-subtitle" class="slide-subtitle"></p>
+        </div>
+
+        <div class="pros-cons-grid">
+          <div class="info-panel pros-panel">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              Kdy se hodí
+            </h3>
+            <ul class="pros-cons-list" id="slide2-pros"></ul>
+          </div>
+
+          <div class="info-panel cons-panel">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              Na co pamatovat
+            </h3>
+            <ul class="pros-cons-list" id="slide2-cons"></ul>
+          </div>
+        </div>
+
+        <div class="section-divider-row">
+          <h3 class="section-divider-title" id="slide2-types-heading">Šablony podle tématu</h3>
+          <p class="section-divider-sub">Kliknutím otevřete šablonu promptu a hotový vzor.</p>
+        </div>
+
+        <div class="types-grid" id="slide2-types"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PATRO 3: PRAKTICKÝ SCÉNÁŘ + ŠABLONA PROMPTU & VZOROVÝ PROMPT
+         ====================================================================== -->
+    <section id="slide-3" class="slide is-hidden" aria-labelledby="slide3-title">
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="slide-window">
+        <div class="slide-top-bar">
+          <button type="button" class="back-btn" id="backToSlide2">
+            <span aria-hidden="true">↑</span>
+            <span>Zpět na šablony</span>
+          </button>
+          <span class="level-pill" id="slide3-pill">Krok 3 / 4 • Prompty</span>
+        </div>
+
+        <div class="slide-header">
+          <div id="slide3-subject-wrap" style="margin-bottom: 0.6rem;"></div>
+          <h2 id="slide3-title" class="slide-title"></h2>
+          <p id="slide3-subtitle" class="slide-subtitle"></p>
+        </div>
+
+        <div class="prompt-tabs-shell">
+          <article class="prompt-card" role="tabpanel" aria-labelledby="tabSampleBtn" id="promptTabPanel">
+            <div class="prompt-card-header">
+              <div class="prompt-seg-tabs" role="tablist" aria-label="Volba typu promptu">
+                <button type="button" class="prompt-seg-btn active" id="tabSampleBtn" role="tab" aria-selected="true" data-tab="sample">
+                  Vzorový prompt
+                </button>
+                <button type="button" class="prompt-seg-btn" id="tabTemplateBtn" role="tab" aria-selected="false" data-tab="template">
+                  Šablona pro vlastní téma
+                </button>
+              </div>
+              <div class="prompt-header-right">
+                <span class="prompt-inline-hint" id="slide3-prompt-hint">Ihned ke vložení do AI bez úprav</span>
+                <button type="button" class="copy-btn copy-btn-prominent" id="copyActivePromptBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Kopírovat prompt</span>
+                </button>
+              </div>
+            </div>
+            <div class="prompt-sample-bar is-hidden" id="slide3-sample-bar">
+              <span class="prompt-sample-label" id="slide3-sample-label">Vzorová hra:</span>
+              <div class="prompt-sample-pills" id="slide3-sample-pills" role="group" aria-label="Výběr vzorového promptu"></div>
+            </div>
+            <pre class="prompt-code" id="slide3-prompt-code"></pre>
+          </article>
+        </div>
+
+        <div class="iterate-bar" id="slide3-iterate-bar">
+          <span class="iterate-label">Doladění v chatu:</span>
+          <div class="iterate-chips" id="slide3-iterate-chips"></div>
+        </div>
+
+        <div class="slide-footer-cta">
+          <p>
+            <strong>Máte vygenerováno?</strong> Další patro ukazuje, jak výstup uložit, spustit offline nebo publikovat na web.
+          </p>
+          <button type="button" class="primary-btn" id="goToSlide4Btn">
+            <span>Export a nasazení</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PATRO 4: EXPORT A NASAZENÍ
+         ====================================================================== -->
+    <section id="slide-4" class="slide is-hidden" aria-labelledby="slide4-title">
+      <div class="tree-connector" aria-hidden="true"></div>
+      <div class="slide-window">
+        <div class="slide-top-bar">
+          <button type="button" class="back-btn" id="backToSlide3">
+            <span aria-hidden="true">↑</span>
+            <span>Zpět na prompty</span>
+          </button>
+          <span class="level-pill" id="slide4-pill">Krok 4 / 4 • Export</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 id="slide4-title" class="slide-title"></h2>
+          <p id="slide4-subtitle" class="slide-subtitle"></p>
+        </div>
+
+        <div id="slide4-alert" class="alert-box warn is-hidden" role="note"></div>
+
+        <div class="export-grid" id="slide4-methods"></div>
+
+        <div id="slide4-detail" class="export-detail-panel is-hidden" aria-live="polite"></div>
+
+        <div class="final-actions">
+          <div class="final-actions-note">
+            Chcete zkusit jinou šablonu nebo jinou metodu?
+          </div>
+          <div class="final-actions-btns">
+            <button type="button" class="secondary-btn" id="changeTypeBtn">
+              <span aria-hidden="true">↑</span>
+              <span>Jiná šablona</span>
+            </button>
+            <button type="button" class="primary-btn" id="restartTopBtn">
+              <span aria-hidden="true">↺</span>
+              <span>Zpět na začátek</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notifikace -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Zkopírováno do schránky</span>
+  </div>
+
+  <!-- 1. Sdílený registr a ikony -->
+  <script src="assets/js/registry.js"></script>
+  <script src="assets/js/icons.js"></script>
+
+  <!-- 2. Modulární data jednotlivých metod (pro přidání nové metody stačí přidat podsložku v metody/) -->
+  <script src="metody/canvas/meta.js"></script>
+  <script src="metody/canvas/sablony.js"></script>
+  <script src="metody/canvas/export.js"></script>
+
+  <script src="metody/studio/meta.js"></script>
+  <script src="metody/studio/sablony.js"></script>
+  <script src="metody/studio/export.js"></script>
+
+  <script src="metody/antigravity/meta.js"></script>
+  <script src="metody/antigravity/sablony.js"></script>
+  <script src="metody/antigravity/export.js"></script>
+
+  <!-- 3. Engine vertikálního rozhodovacího stromu -->
+  <script src="assets/js/engine.js"></script>
+</body>
+</html>
