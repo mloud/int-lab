@@ -43,7 +43,7 @@
             <div class="hero-pills">
               <span class="hero-pill">při spuštění × opakuj stále</span>
               <span class="hero-pill">Jméno po písmenech</span>
-              <span class="hero-pill">Cyklus 0 až 9</span>
+              <span class="hero-pill">Čísla 0 až 9</span>
               <span class="hero-pill">Ikony a inverze</span>
             </div>
           </div>
@@ -99,16 +99,25 @@
               <p class="caption-p">Písmena se střídají staticky na místě</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Vypiš své jméno po jednotlivých písmenech tak, aby text neprojížděl ze strany na stranu, ale písmena se postupně střídala.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Na co si dát pozor</span>
-                <ul class="bullet-list">
-                  <li>Co se stane, když napíšeš jen <strong>jedno písmeno</strong> do bloku <span class="code-chip">zobrazit text</span>?</li>
-                  <li>Potřebuješ mezi písmeny krátkou pauzu, aby se dala dobře přečíst?</li>
-                  <li>Co když máš ve jméně dvě stejná písmena hned za sebou?</li>
-                </ul>
+              <p class="lead-p">Vypiš své jméno po jednotlivých písmenech tak, aby text neprojížděl ze strany na stranu, ale písmena se postupně střídala na místě.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t1-k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t1-k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t1-k2-hint" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Na co si dát pozor</span>
+                    <ul class="bullet-list">
+                      <li>Co se stane, když napíšeš jen <strong>jedno písmeno</strong> do bloku <span class="code-chip">zobrazit text</span>?</li>
+                      <li>Mezi písmeny přidej krátkou pauzu — a co když máš ve jméně dvě stejná písmena hned za sebou?</li>
+                      <li>Vyzkoušej také, zda micro:bit umí českou diakritiku (háčky a čárky).</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> vyzkoušej také, zda micro:bit umí českou diakritiku (háčky a čárky).</p>
             </div>
           </div>
         </section>
@@ -116,26 +125,44 @@
         <!-- Snímek 4: Krok 3 -->
         <section class="slide-container slide-light">
           <div class="slide-header">
-            <div class="eyebrow">Krok 3 · Cyklus a proměnná</div>
-            <h2 class="slide-h2">3. Čísla 0 až 9 (opakuj 10 krát)</h2>
+            <div class="eyebrow">Krok 3 · Úsporný zápis</div>
+            <h2 class="slide-h2">3. Výpis čísel 0 až 9</h2>
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Vypiš postupně čísla <strong>0 až 9</strong> pomocí bloku <span class="code-chip">opakuj 10 krát</span> a vlastní proměnné <span class="code-chip">číslo</span>.</p>
-              <div class="card-box">
-                <span class="card-label">Potřebné bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">10</span> krát</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
-                    <div class="mc-cblock-foot mc-loops">udělej</div>
+              <p class="lead-p">Vypiš postupně na displej čísla <strong>0 až 9</strong> tak, abys nemusel skládat deset bloků pod sebe.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t1-k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t1-k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t1-k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t1-k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t1-k3-hint" hidden>
+                  <p class="hint-p">Použij cyklus <span class="code-chip">opakuj 10 krát</span> a vlastní proměnnou <span class="code-chip">číslo</span>. Záleží na pořadí bloků uvnitř cyklu, aby výpis začal od 0 a skončil číslem 9?</p>
+                </div>
+
+                <div class="reveal-panel" id="t1-k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">10</span> krát</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                        <div class="mc-cblock-foot mc-loops">udělej</div>
+                      </div>
+                      <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+                      <span class="mc-pill mc-pill-var">číslo ▾</span>
+                      <div class="mc-block mc-var">změň <span class="mc-dropdown">číslo ▾</span> o <span class="mc-slot">1</span></div>
+                    </div>
                   </div>
-                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
-                  <span class="mc-pill mc-pill-var">číslo ▾</span>
-                  <div class="mc-block mc-var">změň <span class="mc-dropdown">číslo ▾</span> o <span class="mc-slot">1</span></div>
                 </div>
               </div>
-              <p class="hint-p">Zamysli se: záleží na pořadí bloků uvnitř cyklu, aby výpis začal od 0 a skončil číslem 9?</p>
             </div>
             <div class="col-vis">
               <div data-mb='{"leds":"num5","width":330,"badge":"0 → 1 → … → 9","aria":"Výpis čísel 0 až 9"}'></div>
@@ -154,12 +181,28 @@
             <div class="grid-2">
               <div class="card-box card-box-white">
                 <span class="card-label">Úkol A · Ikony a zhasnutí</span>
-                <p class="lead-p" style="font-size:21px;">Zobraz postupně několik ikon pomocí bloku <span class="code-chip">zobraz ikonu</span> a na konci celý displej zhasni.</p>
-                <div class="mc-loose">
-                  <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">♥ ▾</span></div>
-                  <div class="mc-block mc-basic">vymaž displej</div>
+                <p class="lead-p" style="font-size:21px;">Zobraz postupně několik obrázků (ikon) a na konci celý displej úplně zhasni.</p>
+                <div class="reveal-stack">
+                  <div class="reveal-controls">
+                    <button type="button" class="reveal-btn reveal-btn-sm reveal-btn-hint" data-reveal-target="t1-k4a-hint" data-label-closed="Nápověda" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t1-k4a-hint">
+                      <span class="reveal-icon" aria-hidden="true">💡</span>
+                      <span class="reveal-label">Nápověda</span>
+                    </button>
+                    <button type="button" class="reveal-btn reveal-btn-sm reveal-btn-blocks" data-reveal-target="t1-k4a-blocks" data-label-closed="Použité bloky" data-label-open="Skrýt bloky" aria-expanded="false" aria-controls="t1-k4a-blocks">
+                      <span class="reveal-icon" aria-hidden="true">🧩</span>
+                      <span class="reveal-label">Použité bloky</span>
+                    </button>
+                  </div>
+                  <div class="reveal-panel" id="t1-k4a-hint" hidden>
+                    <p class="hint-p">Blok pro vymazání displeje najdeš v kategorii <strong>Základní → Více</strong>.</p>
+                  </div>
+                  <div class="reveal-panel" id="t1-k4a-blocks" hidden>
+                    <div class="mc-loose">
+                      <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">♥ ▾</span></div>
+                      <div class="mc-block mc-basic">vymaž displej</div>
+                    </div>
+                  </div>
                 </div>
-                <p class="hint-p">Tip: Blok pro vymazání displeje najdeš v kategorii <strong>Základní → Více</strong>.</p>
               </div>
               <div class="card-box card-box-white">
                 <span class="card-label">Úkol B · Vlastní tvar a jeho inverze</span>
@@ -175,7 +218,17 @@
                     <div class="led-matrix-block" data-led="11011,10001,00000,10001,11011"></div>
                   </div>
                 </div>
-                <p class="hint-p">Jak zajistíš, aby oba tvary blikly 3× bez zbytečného kopírování?</p>
+                <div class="reveal-stack">
+                  <div class="reveal-controls">
+                    <button type="button" class="reveal-btn reveal-btn-sm reveal-btn-hint" data-reveal-target="t1-k4b-hint" data-label-closed="Nápověda" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t1-k4b-hint">
+                      <span class="reveal-icon" aria-hidden="true">💡</span>
+                      <span class="reveal-label">Nápověda</span>
+                    </button>
+                  </div>
+                  <div class="reveal-panel" id="t1-k4b-hint" hidden>
+                    <p class="hint-p">Aby oba tvary blikly 3× bez zbytečného kopírování, obal je cyklem <span class="code-chip">opakuj 3 krát</span>.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

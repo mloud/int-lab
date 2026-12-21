@@ -71,7 +71,17 @@
                   </div>
                 </div>
               </div>
-              <p class="hint-p">Jakým způsobem na displeji zobrazíš šipku doleva a doprava, vymysli sám (existují dva různé bloky v kategorii Základní).</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t7-k1-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t7-k1-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t7-k1-hint" hidden>
+                  <p class="hint-p">Šipku doleva a doprava zobrazíš blokem <span class="code-chip">zobraz šipku</span> nebo vlastní 5×5 maticí <span class="code-chip">zobraz LED</span> (v kategorii <strong>Základní</strong>). Opačný směr náklonu vybereš v rozbalovací nabídce.</p>
+                </div>
+              </div>
             </div>
             <div class="col-vis">
               <div data-mb='{"leds":"arrowW","tilt":"left","width":330,"accent":"#7c3aed","aria":"Náklon vlevo ukazuje šipku doleva"}'></div>
@@ -100,7 +110,17 @@
                   <li>Jakmile micro:bit položíš zpět rovně na lavici, šipka zmizí a zobrazí se rámeček s tečkou uprostřed.</li>
                 </ul>
               </div>
-              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> správnou událost polohy najdeš v rozbalovací nabídce v kategorii <strong>Vstup</strong>.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t7-k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t7-k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t7-k2-hint" hidden>
+                  <p class="hint-p">Správnou událost polohy (<span class="code-chip">displej nahoru</span>) najdeš v rozbalovací nabídce bloku <span class="code-chip">při pohybu</span> v kategorii <strong>Vstup</strong>.</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -126,7 +146,17 @@
                   <span class="rule-res">křížek (✕)</span>
                 </div>
               </div>
-              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> prozkoumej všechny možnosti v rozbalovacím seznamu gest (<span class="code-chip">logo nahoru</span>, <span class="code-chip">logo dolů</span>, <span class="code-chip">displej dolů</span>).</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t7-k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t7-k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t7-k3-hint" hidden>
+                  <p class="hint-p">Prozkoumej všechny možnosti v rozbalovacím seznamu gest: <span class="code-chip">logo nahoru</span>, <span class="code-chip">logo dolů</span> a <span class="code-chip">displej dolů</span>.</p>
+                </div>
+              </div>
             </div>
             <div class="col-vis">
               <div data-mb='{"leds":"cross","tilt":"updown","width":330,"accent":"#7c3aed","badge":"displej dolů → ✕","aria":"Křížek při otočení displejem dolů"}'></div>
@@ -147,15 +177,31 @@
               <p class="caption-p">Není v rovině → přerušovaně pípá</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Do bloku <span class="code-chip">opakuj stále</span> přidej zvukový alarm: micro:bit přerušovaně pípá hlubokým tónem, kdykoliv <strong>NENÍ</strong> v rovině.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Nápověda – dva klíčové bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <span class="mc-hex">není</span>
-                  <span class="mc-hex mc-hex-input">je gesto <span class="mc-dropdown">displej nahoru ▾</span></span>
+              <p class="lead-p">Přidej zvukový alarm: kdykoliv micro:bit <strong>NENÍ</strong> v rovině na stole, začne přerušovaně pípat hlubokým tónem, dokud ho znovu nesrovnáš.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t7-k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t7-k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t7-k4-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t7-k4-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t7-k4-hint" hidden>
+                  <p class="hint-p">Do bloku <span class="code-chip">opakuj stále</span> vlož podmínku <span class="code-chip">když</span> s negací <span class="code-chip">není</span>, hlubokým tónem z Hudby a krátkou pauzou. Ve třídě nezapomeň snížit hlasitost!</p>
+                </div>
+                <div class="reveal-panel" id="t7-k4-blocks" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Použité bloky pro podmínku (rozložené)</span>
+                    <div class="mc-loose">
+                      <span class="mc-hex">není</span>
+                      <span class="mc-hex mc-hex-input">je gesto <span class="mc-dropdown">displej nahoru ▾</span></span>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <p class="hint-p">Tip: Zkombinuj je s podmínkou <span class="code-chip">když</span>, hlubokým tónem z kategorie Hudba a krátkou pauzou pro přerušované pípání. Ve třídě nezapomeň snížit hlasitost!</p>
             </div>
           </div>
         </section>

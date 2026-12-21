@@ -81,8 +81,8 @@
         <!-- Snímek 3: Krok 2 – První řádek cyklem -->
         <section class="slide-container slide-alt">
           <div class="slide-header">
-            <div class="eyebrow">Krok 2 · Opakování s proměnnou</div>
-            <h2 class="slide-h2">2. První řádek pomocí opakování</h2>
+            <div class="eyebrow">Krok 2 · Úsporný zápis řádku</div>
+            <h2 class="slide-h2">2. Rozsvícení prvního řádku</h2>
           </div>
           <div class="slide-row">
             <div class="col-vis">
@@ -90,20 +90,38 @@
               <p class="caption-p">y zůstává 0, x se mění: 0 → 1 → 2 → 3 → 4</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Postupně rozsviť <strong>první řádek</strong> zleva doprava, ale bez opisování 5 bloků pod sebou – využij cyklus <span class="code-chip">opakuj 5 krát</span> a proměnnou <span class="code-chip">x</span>.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Klíčové bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">5</span> krát</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
-                    <div class="mc-cblock-foot mc-loops">udělej</div>
+              <p class="lead-p">Postupně rozsviť celý <strong>první řádek</strong> zleva doprava — ale bez ručního opisování pěti bloků <span class="code-chip">rozsviť</span> pod sebe.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t2-k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t2-k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t2-k2-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t2-k2-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t2-k2-hint" hidden>
+                  <p class="hint-p">Využij cyklus <span class="code-chip">opakuj 5 krát</span> a proměnnou <span class="code-chip">x</span>. Jakou hodnotu musí mít <span class="code-chip">x</span> před začátkem cyklu a o kolik se v každém kroku změní?</p>
+                </div>
+
+                <div class="reveal-panel" id="t2-k2-blocks" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">5</span> krát</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                        <div class="mc-cblock-foot mc-loops">udělej</div>
+                      </div>
+                      <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                      <span class="mc-pill mc-pill-var">x ▾</span>
+                    </div>
                   </div>
-                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
-                  <span class="mc-pill mc-pill-var">x ▾</span>
                 </div>
               </div>
-              <p class="hint-p">Jakou hodnotu musí mít proměnná <span class="code-chip">x</span> před začátkem cyklu a o kolik se změní v každém kroku?</p>
             </div>
           </div>
         </section>
@@ -111,20 +129,39 @@
         <!-- Snímek 4: Krok 3 – Prostřední řádek tam a zpět -->
         <section class="slide-container slide-light">
           <div class="slide-header">
-            <div class="eyebrow">Krok 3 · Směr tam a zpět (+1 / −1)</div>
+            <div class="eyebrow">Krok 3 · Tam a zpět</div>
             <h2 class="slide-h2">3. Prostřední řádek tam a zpět</h2>
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Postupně rozsviť celý <strong>prostřední řádek</strong> (<span class="code-chip">y = 2</span>) zleva doprava a pak ho zprava doleva postupně zhasni. Použij cyklus a proměnnou!</p>
-              <div class="card-box">
-                <span class="card-label">Klíčové bloky (rozložené) · Povinně s cyklem</span>
-                <div class="mc-loose">
-                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
-                  <div class="mc-block mc-led">zhasni x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+              <p class="lead-p">Postupně rozsviť celý <strong>prostřední řádek</strong> (<span class="code-chip">y = 2</span>) zleva doprava a pak ho zprava doleva postupně zhasni — bez ručního opisování 10 bloků pod sebe.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t2-k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t2-k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t2-k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t2-k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t2-k3-hint" hidden>
+                  <p class="hint-p">Použij dva cykly za sebou: při rozsvěcování zleva měň <span class="code-chip">x</span> o <strong>1</strong>, při zhasínání od pravého kraje nastav <span class="code-chip">x = 4</span> a měň ho o <strong>-1</strong>.</p>
+                </div>
+
+                <div class="reveal-panel" id="t2-k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky pro rozsvícení a zhasnutí</span>
+                    <div class="mc-loose">
+                      <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                      <div class="mc-block mc-led">zhasni x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                      <div class="mc-block mc-var">změň <span class="mc-dropdown">x ▾</span> o <span class="mc-slot">-1</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <p class="hint-p"><strong>Podmínka úkolu:</strong> bez ručního opisování 10 bloků pod sebou – rozsvěcuj s <span class="code-chip">změň x o 1</span> a zhasínej od pravého kraje s <span class="code-chip">změň x o -1</span>.</p>
             </div>
             <div class="col-vis">
               <div data-mb='{"leds":"midRow","coords":true,"width":340,"badge":"→ rozsviť · ← zhasni","aria":"Prostřední řádek y = 2"}'></div>
@@ -136,7 +173,7 @@
         <!-- Snímek 5: Krok 4 – Všechny řádky (vnořený cyklus) -->
         <section class="slide-container slide-alt">
           <div class="slide-header">
-            <div class="eyebrow">Krok 4 · Vnořený cyklus</div>
+            <div class="eyebrow">Krok 4 · Celý displej</div>
             <h2 class="slide-h2">4. Všechny řádky (celý displej 5×5)</h2>
           </div>
           <div class="slide-row">
@@ -145,14 +182,25 @@
               <p class="caption-p">Řádek po řádku až k bodu (4, 4)</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Uprav program z kroku 2 tak, aby se postupně rozsvítily <strong>všechny řádky odshora dolů</strong> (všech 25 diod).</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Jak na to bez opisování 5 cyklů pod sebou</span>
-                <ul class="bullet-list">
-                  <li>Přidej druhou proměnnou <span class="code-chip">y</span> pro číslo řádku.</li>
-                  <li>Vlož cyklus pro jeden řádek <strong>dovnitř druhého cyklu</strong> <span class="code-chip">opakuj 5 krát</span>.</li>
-                  <li><strong>Pozor:</strong> na začátku každého nového řádku se proměnná <span class="code-chip">x</span> musí vrátit zpět na <strong>0</strong>!</li>
-                </ul>
+              <p class="lead-p">Uprav program z kroku 2 tak, aby se postupně rozsvítily <strong>všechny řádky odshora dolů</strong> (všech 25 diod) — bez opisování 5 cyklů pod sebe.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t2-k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t2-k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t2-k4-hint" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Jak na to pomocí vnořeného cyklu</span>
+                    <ul class="bullet-list">
+                      <li>Přidej druhou proměnnou <span class="code-chip">y</span> pro číslo řádku.</li>
+                      <li>Vlož cyklus pro jeden řádek <strong>dovnitř druhého cyklu</strong> <span class="code-chip">opakuj 5 krát</span>.</li>
+                      <li><strong>Pozor:</strong> na začátku každého nového řádku se proměnná <span class="code-chip">x</span> musí vrátit zpět na <strong>0</strong>!</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -167,20 +215,38 @@
           <div class="slide-row">
             <div class="col-text">
               <p class="lead-p">Vytvoř program, který postupně rozsvítí všechny <strong>krajní diody po směru hodinových ručiček</strong> vždy po <strong>200 ms</strong>.</p>
-              <div class="card-box">
-                <span class="card-label">Tip – potřebné bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">4</span> krát</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
-                    <div class="mc-cblock-foot mc-loops">udělej</div>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t2-k5-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t2-k5-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t2-k5-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t2-k5-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t2-k5-hint" hidden>
+                  <p class="hint-p">Rozděl si obvod na 4 strany (horní, pravá, spodní, levá). <strong>Bonus:</strong> po rozsvícení okraj stejným směrem zhasni, nebo vytvoř spirálu až do středu (2, 2)!</p>
+                </div>
+
+                <div class="reveal-panel" id="t2-k5-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">4</span> krát</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                        <div class="mc-cblock-foot mc-loops">udělej</div>
+                      </div>
+                      <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
+                      <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">200</span></div>
+                      <span class="mc-pill mc-pill-var">pořadí ▾</span>
+                    </div>
                   </div>
-                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">0</span></div>
-                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">200</span></div>
-                  <span class="mc-pill mc-pill-var">pořadí ▾</span>
                 </div>
               </div>
-              <p class="hint-p">Rozděl si obvod na 4 strany (horní, pravá, spodní, levá). <strong>Bonus:</strong> po rozsvícení okraj stejným směrem zhasni, nebo vytvoř spirálu až do středu (2, 2)!</p>
             </div>
             <div class="col-vis">
               <div data-mb='{"leds":"border","coords":true,"width":340,"badge":"16 diod dokola","aria":"Okrajové LED diody"}'></div>

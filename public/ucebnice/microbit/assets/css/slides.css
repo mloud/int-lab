@@ -524,6 +524,17 @@ body {
   box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.22);
 }
 
+.reveal-btn-sm {
+  padding: 7px 13px;
+  font-size: 14px;
+  border-radius: 11px;
+  gap: 6px;
+}
+
+.reveal-btn-sm .reveal-icon {
+  font-size: 14px;
+}
+
 .reveal-btn-hint {
   background: #fffbeb;
   border-color: #fcd34d;

@@ -110,8 +110,10 @@ Katalog je jediný zdroj dat pro žákovský i učitelský rozcestník i spodní
 2. **Volitelný snímek 2 – Přehled fází projektu (`grid-4`):** U větších projektů/her ukáže 4 srozumitelné milníky, aby žák věděl, kam směřuje.
 3. **Gradované pracovní kroky (`Krok 1 .. Krok N`):**
    - Každý snímek řeší **jeden jasný přírůstek funkcionality** (žádné zahlcení textem).
-   - **Zásada bez spoilerů:** V boxu *Potřebné bloky / prvky* se žákům ukazují **rozložené stavební kameny**, nikoli hotové poskládané řešení. U pokročilejších kroků se nápověda postupně ubírá (*„Bez nápovědy bloků…“*).
-   - Každý krok má názorný vizuál očekávaného chování (`col-vis` + `.caption-p`) a krátkou návodnou otázku nebo praktický tip (`.hint-p`).
+   - **Rozlišení úvodu a samostatné práce (Stupňovaná podpora / Scaffolding):**
+     - **Úvodní krok nového konceptu či senzoru** (první setkání s MakeCode, novým senzorem či kategorií — např. `01` Krok 1, `02` Krok 1, `03` Krok 1 a 3, `07` Krok 1, `08` Krok 1, `10` Kroky 1–3, `11` Krok 1): potřebné stavební bloky zůstávají viditelné (vždy však rozložené, nikoli poskládané).
+     - **Samostatné a aplikační kroky:** nadpis i zadání popisují čistě požadované chování bez spoilerů (bez prozrazení proměnných, cyklů či podmínek). Textová nápověda (**`💡 Zobrazit nápovědu`**) i rozložené bloky (**`🧩 Zobrazit použité bloky`**) jsou ve výchozím stavu skryté pod tlačítky (`.reveal-stack`, `data-reveal-target` v `slides.css` / `slides.js`). U čistého přenosu (např. tlačítko B po A v `03`, `04` a `09`) se ukazuje jen volitelná textová nápověda bez bloků.
+   - Každý krok má názorný vizuál očekávaného chování (`col-vis` + `.caption-p`).
 4. **Snímek „Pro rychlíky“ (`eyebrow-red`, `grid-3`):** 3 kreativní rozšiřující výzvy s odlišnými barevnými odznaky (`.step-num`) pro rychlejší žáky.
 5. **Volitelný závěrečný tmavý slajd:** Shrnutí, testování ve dvojicích nebo třídní turnaj.
 

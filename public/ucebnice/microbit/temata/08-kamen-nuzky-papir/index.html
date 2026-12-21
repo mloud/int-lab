@@ -82,27 +82,30 @@
           </div>
         </section>
 
-        <!-- Snímek 3: Krok 2 – Proměnná pro uložení volby -->
+        <!-- Snímek 3: Krok 2 – Zapamatování vylosovaného čísla -->
         <section class="slide-container slide-alt">
           <div class="slide-header">
             <div class="eyebrow eyebrow-violet">Krok 2 · Samostatná výzva</div>
-            <h2 class="slide-h2">2. Proměnná pro uložení volby</h2>
+            <h2 class="slide-h2">2. Zapamatování vylosovaného čísla</h2>
           </div>
           <div class="slide-row">
             <div class="col-vis">
               <div data-diag="var-box"></div>
-              <p class="caption-p">Proměnná si pamatuje vylosované číslo</p>
+              <p class="caption-p">Vylosované číslo si program musí zapamatovat</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Vytvoř proměnnou <span class="code-chip">volba</span> a uprav program tak, aby do ní při zatřesení uložil náhodné číslo od 0 do 2.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Zamysli se před stavbou</span>
-                <ul class="bullet-list">
-                  <li>Proč potřebujeme náhodné číslo <strong>uložit do proměnné</strong>, místo abychom ho losovali v každé podmínce zvlášť?</li>
-                  <li>Jak si ověříš, že se do proměnné <span class="code-chip">volba</span> číslo opravdu správně ukládá?</li>
-                </ul>
+              <p class="lead-p">Než převedeme náhodné číslo 0, 1 nebo 2 na symboly K, N, P, musíme si ho po zatřesení <strong>nejprve zapamatovat</strong>, aby se v každé podmínce nelosovalo znovu. Uprav program tak, aby vylosované číslo uložil a pak vypsal.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t8-k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t8-k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t8-k2-hint" hidden>
+                  <p class="hint-p">V červené kategorii <strong>Proměnné</strong> vytvoř proměnnou <span class="code-chip">volba</span>, při zatřesení do ní nastav náhodné číslo 0–2 a pak zobraz hodnotu <span class="code-chip">volba</span>, aby sis ověřil ukládání.</p>
+                </div>
               </div>
-              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> potřebné bloky najdeš v červené kategorii <strong>Proměnné</strong>.</p>
             </div>
           </div>
         </section>
@@ -115,25 +118,35 @@
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Místo samotného čísla vypiš na displej podle hodnoty proměnné <span class="code-chip">volba</span> příslušné písmeno:</p>
+              <p class="lead-p">Místo samotného čísla vypiš na displej podle zapamatovaného výsledku příslušné písmeno:</p>
               <div class="rule-list">
                 <div class="rule-item">
-                  <span class="rule-cond">Pokud je volba = 0</span>
+                  <span class="rule-cond">Pokud padla 0</span>
                   <span class="rule-arrow">→</span>
                   <span class="rule-res">vypíše se „K“ (Kámen)</span>
                 </div>
                 <div class="rule-item">
-                  <span class="rule-cond">Pokud je volba = 1</span>
+                  <span class="rule-cond">Pokud padla 1</span>
                   <span class="rule-arrow">→</span>
                   <span class="rule-res">vypíše se „N“ (Nůžky)</span>
                 </div>
                 <div class="rule-item">
-                  <span class="rule-cond">Pokud je volba = 2</span>
+                  <span class="rule-cond">Pokud padla 2</span>
                   <span class="rule-arrow">→</span>
                   <span class="rule-res">vypíše se „P“ (Papír)</span>
                 </div>
               </div>
-              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> v kategorii <strong>Logika</strong> zvol podmínku pro tři možné případy a ověř, že padají všechna tři písmena!</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t8-k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t8-k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t8-k3-hint" hidden>
+                  <p class="hint-p">V kategorii <strong>Logika</strong> zvol trojvětvou podmínku (<span class="code-chip">když … jinak když … jinak</span>) nad proměnnou <span class="code-chip">volba</span> a ověř, že padají všechna tři písmena!</p>
+                </div>
+              </div>
             </div>
             <div class="col-vis">
               <div data-mb='{"leds":"letterK","tilt":"shake","width":330,"accent":"#7c3aed","badge":"0 = K · 1 = N · 2 = P","aria":"Ukázka písmena K"}'></div>

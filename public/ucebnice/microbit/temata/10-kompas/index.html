@@ -140,29 +140,46 @@
         <!-- Snímek 5: Krok 4 – Mezikrok Východ nebo Západ -->
         <section class="slide-container slide-alt">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-violet">Krok 4 · Jednoduchá podmínka</div>
-            <h2 class="slide-h2">4. Východ nebo Západ (když – jinak)</h2>
+            <div class="eyebrow eyebrow-violet">Krok 4 · První dvě světové strany</div>
+            <h2 class="slide-h2">4. Východ nebo Západ</h2>
           </div>
           <div class="slide-row">
             <div class="col-vis">
               <div data-diag="compass-vz"></div>
-              <p class="caption-p">Rozdělení kruhu na dvě poloviny (180°)</p>
+              <p class="caption-p">Rozdělení kruhu na východní a západní polovinu</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Než vyřešíš všechny 4 směry, zobraz nejprve pouze <strong>V</strong> (Východ) nebo <strong>Z</strong> (Západ) pomocí jednoduché podmínky <span class="code-chip">když – jinak</span>.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Potřebné bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-slot">0</span> &lt; <span class="mc-slot">180</span></span> tak</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
-                    <div class="mc-cblock-mid mc-logic">jinak</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
-                    <div class="mc-cblock-foot mc-logic"></div>
+              <p class="lead-p">Než vyřešíš všechny 4 směry, uprav program tak, aby na displeji zobrazoval pouze <strong>V</strong> (když míří na východní polovinu) nebo <strong>Z</strong> (když míří na západní polovinu).</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t10-k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t10-k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t10-k4-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t10-k4-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t10-k4-hint" hidden>
+                  <p class="hint-p">Podívej se na růžici: východní polovina má úhly menší než <strong>180°</strong>. Použij jednoduchou podmínku <span class="code-chip">když … jinak</span>.</p>
+                </div>
+                <div class="reveal-panel" id="t10-k4-blocks" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-slot">0</span> &lt; <span class="mc-slot">180</span></span> tak</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                        <div class="mc-cblock-mid mc-logic">jinak</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                        <div class="mc-cblock-foot mc-logic"></div>
+                      </div>
+                      <span class="mc-pill mc-pill-input">nasměrování kompasu (°)</span>
+                      <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"V"</span></div>
+                      <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"Z"</span></div>
+                    </div>
                   </div>
-                  <span class="mc-pill mc-pill-input">nasměrování kompasu (°)</span>
-                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"V"</span></div>
-                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"Z"</span></div>
                 </div>
               </div>
             </div>
@@ -172,31 +189,47 @@
         <!-- Snímek 6: Krok 5 – Všechny 4 světové strany -->
         <section class="slide-container slide-light">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-violet">Krok 5 · Vícenásobná podmínka</div>
+            <div class="eyebrow eyebrow-violet">Krok 5 · Všechny směry</div>
             <h2 class="slide-h2">5. Všechny 4 světové strany (S, V, J, Z)</h2>
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Rozšiř program na všechny 4 světové strany pomocí vícenásobné podmínky podle úhlových hranic <strong>45°, 135°, 225° a 315°</strong>.</p>
-              <div class="card-box">
-                <span class="card-label">Potřebné bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-slot">0</span> &lt; <span class="mc-slot">45</span></span> tak</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
-                    <div class="mc-cblock-mid mc-logic">jinak když … tak</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
-                    <div class="mc-cblock-mid mc-logic">jinak</div>
-                    <div class="mc-cblock-foot mc-logic"></div>
+              <p class="lead-p">Rozšiř program na všechny <strong>4 světové strany (S, V, J, Z)</strong>. Úhlové hranice mezi jednotlivými výsečemi odečti ze své směrové růžice.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t10-k5-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t10-k5-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t10-k5-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t10-k5-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t10-k5-hint" hidden>
+                  <p class="hint-p">Hranice výsečí jsou <strong>45°, 135°, 225° a 315°</strong>. <strong>Chyták na severu:</strong> Sever leží v rozmezí <strong>0°–44°</strong> i <strong>315°–359°</strong> — když větve seřadíš vzestupně (<span class="code-chip">&lt; 45</span>, <span class="code-chip">&lt; 135</span>, <span class="code-chip">&lt; 225</span>, <span class="code-chip">&lt; 315</span>), zbytek (<span class="code-chip">jinak</span>) spadne zpět na Sever!</p>
+                </div>
+                <div class="reveal-panel" id="t10-k5-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-slot">0</span> &lt; <span class="mc-slot">45</span></span> tak</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                        <div class="mc-cblock-mid mc-logic">jinak když … tak</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                        <div class="mc-cblock-mid mc-logic">jinak</div>
+                        <div class="mc-cblock-foot mc-logic"></div>
+                      </div>
+                      <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"S"</span> / <span class="mc-slot">"V"</span> / <span class="mc-slot">"J"</span> / <span class="mc-slot">"Z"</span></div>
+                    </div>
                   </div>
-                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"S"</span> / <span class="mc-slot">"V"</span> / <span class="mc-slot">"J"</span> / <span class="mc-slot">"Z"</span></div>
                 </div>
               </div>
-              <p class="hint-p"><strong>Chyták na severu:</strong> Sever leží v rozmezí <strong>0°–44°</strong> i <strong>315°–359°</strong>! Jak šikovně seřadit větve, aby to fungovalo jednoduše?</p>
             </div>
             <div class="col-vis">
               <div data-diag="compass-4"></div>
-              <p class="caption-p">Hranice: 45° · 135° · 225° · 315°</p>
+              <p class="caption-p">Odečti úhlové hranice výsečí z růžice</p>
             </div>
           </div>
         </section>

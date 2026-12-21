@@ -127,16 +127,32 @@
               <p class="caption-p">Výsledek: tečka jede doprava</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Vytvoř proměnnou <span class="code-chip">x</span>, vlož ji do bloků <span class="code-chip">rozsviť</span> a <span class="code-chip">zhasni</span> a po každém zhasnutí posuň tečku o jedno pole doprava.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Potřebné bloky</span>
-                <div class="mc-loose">
-                  <div class="mc-block mc-var">změň <span class="mc-dropdown">x ▾</span> o <span class="mc-slot">1</span></div>
-                  <span class="mc-pill mc-pill-var">x ▾</span>
-                  <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">2</span></div>
+              <p class="lead-p">Uprav blikající tečku tak, aby se po každém zhasnutí posunula o <strong>jedno pole doprava</strong> po prostředním řádku (<span class="code-chip">y = 2</span>).</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t5-k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t5-k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t5-k2-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t5-k2-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t5-k2-hint" hidden>
+                  <p class="hint-p">Vytvoř proměnnou <span class="code-chip">x</span>, vlož ji do bloků <span class="code-chip">rozsviť</span> a <span class="code-chip">zhasni</span> a po zhasnutí ji zvětši o <strong>1</strong>. Co se stane po pátém kroku?</p>
+                </div>
+                <div class="reveal-panel" id="t5-k2-blocks" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Použité bloky</span>
+                    <div class="mc-loose">
+                      <div class="mc-block mc-var">změň <span class="mc-dropdown">x ▾</span> o <span class="mc-slot">1</span></div>
+                      <span class="mc-pill mc-pill-var">x ▾</span>
+                      <div class="mc-block mc-led">rozsviť x <span class="mc-slot">0</span> y <span class="mc-slot">2</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <p class="hint-p">Vyzkoušej v simulátoru: co se stane s tečkou po pátém kroku?</p>
             </div>
           </div>
         </section>
@@ -149,18 +165,35 @@
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Když tečka vyjede za pravý okraj displeje (<span class="code-chip">x = 5</span> nebo <span class="code-chip">x &gt; 4</span>), vrať ji zpět na začátek řádku.</p>
-              <div class="card-box">
-                <span class="card-label">Potřebné bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex">pravda ▾</span> tak</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
-                    <div class="mc-cblock-foot mc-logic"></div>
+              <p class="lead-p">Jakmile tečka vyjede za pravý okraj displeje, zařiď, aby se okamžitě vrátila zpět na levý začátek řádku a běhala stále dokola.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t5-k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t5-k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t5-k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t5-k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t5-k3-hint" hidden>
+                  <p class="hint-p">Podmínkou zkontroluj, zda je <span class="code-chip">x &gt; 4</span> (nebo <span class="code-chip">x = 5</span>), a pokud ano, nastav <span class="code-chip">x</span> zpět na <strong>0</strong>.</p>
+                </div>
+                <div class="reveal-panel" id="t5-k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-logic">když <span class="mc-hex">pravda ▾</span> tak</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                        <div class="mc-cblock-foot mc-logic"></div>
+                      </div>
+                      <span class="mc-hex"><span class="mc-slot">0</span> &gt; <span class="mc-slot">4</span></span>
+                      <span class="mc-pill mc-pill-var">x ▾</span>
+                      <div class="mc-block mc-var">nastav <span class="mc-dropdown">x ▾</span> na <span class="mc-slot">0</span></div>
+                    </div>
                   </div>
-                  <span class="mc-hex"><span class="mc-slot">0</span> &gt; <span class="mc-slot">4</span></span>
-                  <span class="mc-pill mc-pill-var">x ▾</span>
-                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">x ▾</span> na <span class="mc-slot">0</span></div>
                 </div>
               </div>
             </div>
@@ -183,14 +216,31 @@
               <p class="caption-p">Stisk B na středu (x = 2) = vysoký tón</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Při stisku tlačítka <strong>B</strong> ověř, zda je tečka přesně uprostřed (<span class="code-chip">x = 2</span>), a podle toho přehraj tón <strong>na pozadí</strong>.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Potřebné bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-block mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
-                  <span class="mc-hex"><span class="mc-pill mc-pill-var">x ▾</span> = <span class="mc-slot">2</span></span>
-                  <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké H ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
-                  <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké C ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
+              <p class="lead-p">Při stisku tlačítka <strong>B</strong> vyhodnoť, zda jsi tečku chytil <strong>přesně uprostřed</strong> displeje. Zásah potvrď vysokým tónem, chybu nízkým tónem (aniž by se pohyb tečky zasekl).</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t5-k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t5-k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t5-k4-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t5-k4-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t5-k4-hint" hidden>
+                  <p class="hint-p">V události tlačítka <strong>B</strong> otestuj podmínkou <span class="code-chip">když x = 2 … jinak</span> a oba tóny přehrávej <strong>na pozadí</strong>, aby tečka nezamrzla.</p>
+                </div>
+                <div class="reveal-panel" id="t5-k4-blocks" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-block mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+                      <span class="mc-hex"><span class="mc-pill mc-pill-var">x ▾</span> = <span class="mc-slot">2</span></span>
+                      <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké H ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
+                      <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké C ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby <span class="mc-dropdown">na pozadí ▾</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -205,27 +255,44 @@
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Hru spusť <strong>dotykem loga</strong> a celý pohyb přesuň z <span class="code-chip">opakuj stále</span> do omezeného cyklu <span class="code-chip">opakuj 150 krát</span> (= 30 průchodů × 5 kroků).</p>
-              <div class="card-box">
-                <span class="card-label">Potřebné bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-input">při <span class="mc-dropdown">stisknutí ▾</span> loga</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
-                    <div class="mc-cblock-foot mc-input"></div>
+              <p class="lead-p">Hru spusť <strong>dotykem zlatého loga</strong> tak, aby tečka neběžela donekonečna, ale proběhla celý řádek přesně <strong>30krát</strong> od začátku a pak se hra zastavila.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t5-k5-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t5-k5-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t5-k5-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t5-k5-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t5-k5-hint" hidden>
+                  <p class="hint-p">Přesuň pohyb z <span class="code-chip">opakuj stále</span> do <span class="code-chip">při stisknutí loga</span> a obal ho cyklem <span class="code-chip">opakuj 150 krát</span> (30 průchodů × 5 pozic). Před startem vymaž displej a nastav <span class="code-chip">x = 0</span>.</p>
+                </div>
+                <div class="reveal-panel" id="t5-k5-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-input">při <span class="mc-dropdown">stisknutí ▾</span> loga</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                        <div class="mc-cblock-foot mc-input"></div>
+                      </div>
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">150</span> krát</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
+                        <div class="mc-cblock-foot mc-loops">udělej</div>
+                      </div>
+                      <div class="mc-block mc-basic">vymaž displej</div>
+                      <div class="mc-block mc-var">nastav <span class="mc-dropdown">x ▾</span> na <span class="mc-slot">0</span></div>
+                    </div>
                   </div>
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-loops">opakuj <span class="mc-slot">150</span> krát</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-loops"></div></div>
-                    <div class="mc-cblock-foot mc-loops">udělej</div>
-                  </div>
-                  <div class="mc-block mc-basic">vymaž displej</div>
-                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">x ▾</span> na <span class="mc-slot">0</span></div>
                 </div>
               </div>
             </div>
             <div class="col-vis">
-              <div data-mb='{"leds":"dot02","press":"logo","width":330,"accent":"#3b82f6","badge":"150 kroků = 30 průchodů","aria":"Start hry stiskem loga"}'></div>
+              <div data-mb='{"leds":"dot02","press":"logo","width":330,"accent":"#3b82f6","badge":"30 průchodů","aria":"Start hry stiskem loga"}'></div>
               <p class="caption-p">Dotyk zlatého loga spustí kolo</p>
             </div>
           </div>
@@ -243,22 +310,39 @@
               <p class="caption-p">Na konci kola micro:bit vypíše skóre</p>
             </div>
             <div class="col-text">
-              <p class="lead-p">Vytvoř proměnnou <span class="code-chip">skóre</span> a doplň ji na tři správná místa v programu:</p>
-              <div class="rule-list">
-                <div class="rule-item">
-                  <span class="rule-cond">1. Na startu logem</span>
-                  <span class="rule-arrow">→</span>
-                  <span class="mc-block mc-var" style="padding:4px 10px;font-size:15px;">nastav skóre ▾ na 0</span>
+              <p class="lead-p">Doplň počítání skóre: za každý úspěšný zásah uprostřed získej <strong>1 bod</strong> a po skončení celého kola zobraz výsledné skóre. Při novém spuštění hry musí skóre začínat zase od <strong>0</strong>.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t5-k6-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t5-k6-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t5-k6-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t5-k6-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
                 </div>
-                <div class="rule-item">
-                  <span class="rule-cond">2. Při zásahu (x = 2)</span>
-                  <span class="rule-arrow">→</span>
-                  <span class="mc-block mc-var" style="padding:4px 10px;font-size:15px;">změň skóre ▾ o 1</span>
+                <div class="reveal-panel" id="t5-k6-hint" hidden>
+                  <p class="hint-p">Vytvoř proměnnou <span class="code-chip">skóre</span> a doplň ji na 3 místa: <strong>1)</strong> na startu logem ji vynuluj, <strong>2)</strong> při zásahu (<span class="code-chip">x = 2</span>) přičti 1, <strong>3)</strong> až za cyklem zobraz výsledné číslo.</p>
                 </div>
-                <div class="rule-item">
-                  <span class="rule-cond">3. Po skončení cyklu</span>
-                  <span class="rule-arrow">→</span>
-                  <span class="mc-block mc-basic" style="padding:4px 10px;font-size:15px;">zobraz číslo skóre ▾</span>
+                <div class="reveal-panel" id="t5-k6-blocks" hidden>
+                  <div class="rule-list">
+                    <div class="rule-item">
+                      <span class="rule-cond">1. Na startu logem</span>
+                      <span class="rule-arrow">→</span>
+                      <span class="mc-block mc-var" style="padding:4px 10px;font-size:15px;">nastav skóre ▾ na 0</span>
+                    </div>
+                    <div class="rule-item">
+                      <span class="rule-cond">2. Při zásahu (x = 2)</span>
+                      <span class="rule-arrow">→</span>
+                      <span class="mc-block mc-var" style="padding:4px 10px;font-size:15px;">změň skóre ▾ o 1</span>
+                    </div>
+                    <div class="rule-item">
+                      <span class="rule-cond">3. Po skončení cyklu</span>
+                      <span class="rule-arrow">→</span>
+                      <span class="mc-block mc-basic" style="padding:4px 10px;font-size:15px;">zobraz číslo skóre ▾</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

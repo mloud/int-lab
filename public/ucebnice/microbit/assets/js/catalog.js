@@ -88,8 +88,8 @@
       num: '04',
       block: 'tlacitka',
       title: 'Rozhodčí pro Kámen, nůžky, papír',
-      desc: 'Duel dvou hráčů na 3 vítězné body s ohlášením vítěze, restartem a ochranou po konci hry.',
-      slides: 6,
+      desc: 'Duel dvou hráčů na 3 vítězné body (hráč A + samostatně B) s ohlášením vítěze, restartem a ochranou po konci hry.',
+      slides: 7,
       duration: '1 vyučovací hodina',
       tags: ['duel na 3 body', 'dvě proměnné', 'stav hry'],
       led: ['00000', '00000', '10000', '10001', '10001']

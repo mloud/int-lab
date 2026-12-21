@@ -17,7 +17,7 @@
     </div>
     <div class="topbar-center">
       <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
-      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 7</button>
       <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
     </div>
     <div class="topbar-right">
@@ -95,90 +95,163 @@
           </div>
         </section>
 
-        <!-- Snímek 3: Krok 1 – Dvě proměnné a počítání bodů -->
+        <!-- Snímek 3: Krok 1 – Body pro hráče A -->
         <section class="slide-container slide-light">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-blue">Krok 1 · Evidence skóre obou hráčů</div>
-            <h2 class="slide-h2">1. Dvě proměnné a přičítání bodů</h2>
+            <div class="eyebrow eyebrow-blue">Krok 1 · První hráč</div>
+            <h2 class="slide-h2">1. Přičítání bodů pro hráče A</h2>
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Vytvoř proměnné <span class="code-chip">body A</span> a <span class="code-chip">body B</span>. Při spuštění obě nastav na <strong>0</strong> a tlačítky <strong>A</strong> / <strong>B</strong> přičítej body příslušnému hráči.</p>
-              <div class="card-box">
-                <span class="card-label">Klíčové bloky (rozložené)</span>
-                <div class="mc-loose">
-                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">body A ▾</span> na <span class="mc-slot">0</span></div>
-                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">body B ▾</span> na <span class="mc-slot">0</span></div>
-                  <div class="mc-block mc-var">změň <span class="mc-dropdown">body A ▾</span> o <span class="mc-slot">1</span></div>
-                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">body A ▾</span></div>
+              <p class="lead-p">Naprogramuj počítání bodů pro <strong>hráče A</strong>: na začátku má <strong>0 bodů</strong>, každý stisk tlačítka <strong>A</strong> mu přidá 1 bod a zobrazí průběžný stav na displeji.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t4-k1-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t4-k1-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t4-k1-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t4-k1-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t4-k1-hint" hidden>
+                  <p class="hint-p">Vytvoř proměnnou <span class="code-chip">body A</span> a při spuštění ji nastav na <strong>0</strong>. Stav můžeš vypsat číslem, nebo rozsvěcet LED diody v levém sloupci (<span class="code-chip">x = 0</span>).</p>
+                </div>
+
+                <div class="reveal-panel" id="t4-k1-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky pro hráče A</span>
+                    <div class="mc-loose">
+                      <div class="mc-block mc-var">nastav <span class="mc-dropdown">body A ▾</span> na <span class="mc-slot">0</span></div>
+                      <div class="mc-block mc-var">změň <span class="mc-dropdown">body A ▾</span> o <span class="mc-slot">1</span></div>
+                      <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">body A ▾</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <p class="hint-p"><strong>Tip k zobrazení:</strong> Můžeš zobrazit součet bodů (<span class="code-chip">body A + body B</span>), vypsat aktuální skóre hráče, nebo rozsvěcet LED diody ve dvou sloupcích (vlevo pro A, vpravo pro B).</p>
             </div>
             <div class="col-vis">
-              <div data-mb='{"leds":"duelScore","coords":true,"width":330,"accent":"#3b82f6","aria":"Sloupce bodů vlevo pro A a vpravo pro B"}'></div>
-              <p class="caption-p">Levý okraj (x = 0) pro A · pravý (x = 4) pro B</p>
+              <div data-mb='{"leds":"duelScore","coords":true,"press":"A","width":330,"accent":"#3b82f6","aria":"Body hráče A na micro:bitu"}'></div>
+              <p class="caption-p">Stisk A přidá bod hráči A</p>
             </div>
           </div>
         </section>
 
-        <!-- Snímek 4: Krok 2 – Vyhlášení vítěze -->
+        <!-- Snímek 4: Krok 2 – Samostatný úkol: Hráč B -->
         <section class="slide-container slide-alt">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-blue">Krok 2 · Podmínka výhry</div>
-            <h2 class="slide-h2">2. Kdo první získá 3 body, vyhrává</h2>
+            <div class="eyebrow eyebrow-blue">Krok 2 · Samostatný úkol</div>
+            <h2 class="slide-h2">2. Druhý hráč (tlačítko B)</h2>
           </div>
           <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"duelScore","coords":true,"press":"B","width":330,"accent":"#2563eb","aria":"Body hráče B na micro:bitu"}'></div>
+              <p class="caption-p">Levý okraj (x = 0) pro A · pravý (x = 4) pro B</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Stejným způsobem nyní samostatně přidej počítání bodů pro <strong>hráče B</strong> pomocí tlačítka <strong>B</strong>. Oba hráči musí mít vlastní nezávislé skóre začínající na <strong>0</strong>.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t4-k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t4-k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t4-k2-hint" hidden>
+                  <p class="hint-p">Vytvoř druhou proměnnou <span class="code-chip">body B</span>, nastav ji při spuštění na <strong>0</strong> a vytvoř obdobnou událost pro tlačítko <strong>B</strong> (volitelně rozsvěcej sloupeček na <span class="code-chip">x = 4</span>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 3 – Vyhlášení vítěze -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 3 · Podmínka výhry a restart</div>
+            <h2 class="slide-h2">3. Kdo první získá 3 body, vyhrává</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Jakmile kterýkoli z hráčů získá <strong>3 body</strong>, ohlásí micro:bit vítěze písmenem <strong>„A“</strong> nebo <strong>„B“</strong>. Přidej také <strong>zatřesení</strong> pro zahájení nové partie od 0.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t4-k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t4-k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t4-k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t4-k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t4-k3-hint" hidden>
+                  <p class="hint-p">Po každém přičtení bodu ověř podmínkou, zda má hráč už <strong>3 body</strong>. Při zatřesení nezapomeň vynulovat obě proměnné i vyčistit displej!</p>
+                </div>
+
+                <div class="reveal-panel" id="t4-k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Podmínka výhry (obdobně doplň pro B)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">body A ▾</span> = <span class="mc-slot">3</span></span> tak</div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
+                        <div class="mc-cblock-foot mc-logic"></div>
+                      </div>
+                      <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"A"</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="col-vis">
               <div data-mb='{"leds":"letterB","sound":"high","width":330,"accent":"#3b82f6","badge":"3 body = VÍTĚZ","aria":"Vítěz B na displeji"}'></div>
               <p class="caption-p">Po dosažení 3 bodů se ukáže „A“ nebo „B“</p>
             </div>
-            <div class="col-text">
-              <p class="lead-p">Po každém přičtení bodu ověř podmínkou, zda hráč dosáhl <strong>3 bodů</strong>. Pokud ano, zobraz jeho písmeno (<span class="code-chip">"A"</span> nebo <span class="code-chip">"B"</span>).</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Podmínka výhry (doplň pro oba hráče)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">body A ▾</span> = <span class="mc-slot">3</span></span> tak</div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div></div>
-                    <div class="mc-cblock-foot mc-logic"></div>
-                  </div>
-                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"A"</span></div>
-                </div>
-              </div>
-              <p class="hint-p">Bez nápovědy pro B: nezapomeň na <strong>zatřesení</strong>, které vynuluje obě proměnné i displej pro novou partii!</p>
-            </div>
           </div>
         </section>
 
-        <!-- Snímek 5: Krok 3 – Zákaz klikání po konci hry -->
-        <section class="slide-container slide-light">
+        <!-- Snímek 6: Krok 4 – Zákaz klikání po konci hry -->
+        <section class="slide-container slide-alt">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-blue">Krok 3 · Stavová proměnná</div>
-            <h2 class="slide-h2">3. Zákaz klikání po skončení partie</h2>
+            <div class="eyebrow eyebrow-blue">Krok 4 · Ochrana po konci hry</div>
+            <h2 class="slide-h2">4. Zákaz klikání po skončení partie</h2>
           </div>
           <div class="slide-row">
-            <div class="col-text">
-              <p class="lead-p">Vyzkoušej, co se stane, když po výhře hráče A někdo ještě omylem zmáčkne <strong>A</strong> nebo <strong>B</strong>. Jak tomu zabránit?</p>
-              <div class="card-box">
-                <span class="card-label">Řešení pomocí proměnné „konec“ (pravda / nepravda)</span>
-                <ul class="bullet-list">
-                  <li>Při startu a zatřesení nastav <span class="code-chip">konec = nepravda</span> (nebo <span class="code-chip">0</span>).</li>
-                  <li>Body přičítej <strong>jen tehdy</strong>, když <span class="code-chip">konec = nepravda</span>.</li>
-                  <li>Jakmile jeden hráč získá 3 body, přepni <span class="code-chip">konec = pravda</span>.</li>
-                </ul>
-              </div>
-              <p class="hint-p">Tímto jsi právě vytvořil jednoduchý <strong>stavový automat</strong> (hra běží × hra skončila)!</p>
-            </div>
             <div class="col-vis">
               <div data-mb='{"leds":"letterA","tilt":"shake","width":330,"accent":"#3b82f6","badge":"Zatřesení = nová hra","aria":"Restart hry zatřesením"}'></div>
               <p class="caption-p">Další hra začne až po zatřesení</p>
             </div>
+            <div class="col-text">
+              <p class="lead-p">Vyzkoušej, co se stane, když po výhře hráče A někdo ještě omylem zmáčkne <strong>A</strong> nebo <strong>B</strong>. Uprav program tak, aby po skončení partie už tlačítka nepřičítala body až do <strong>zatřesení</strong>.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t4-k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t4-k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="t4-k4-hint" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Řešení pomocí stavové proměnné „konec“</span>
+                    <ul class="bullet-list">
+                      <li>Při startu a zatřesení nastav <span class="code-chip">konec = nepravda</span> (nebo <span class="code-chip">0</span>).</li>
+                      <li>Body přičítej <strong>jen tehdy</strong>, když <span class="code-chip">konec = nepravda</span>.</li>
+                      <li>Jakmile jeden hráč získá 3 body, přepni <span class="code-chip">konec = pravda</span>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- Snímek 6: Pro rychlíky -->
-        <section class="slide-container slide-alt">
+        <!-- Snímek 7: Pro rychlíky -->
+        <section class="slide-container slide-light">
           <div class="slide-header">
             <div class="eyebrow eyebrow-red">Pro rychlíky · Vylepšení rozhodčího</div>
             <h2 class="slide-h2">Fanfára, blikání vítěze a herní turnaj</h2>
