@@ -257,6 +257,7 @@
     /* Podpora gesta swipu pro dotykové tabule a tablety */
     var touchStartX = null;
     stageWrapper.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.reveal-btn')) return;
       touchStartX = e.clientX;
     });
     stageWrapper.addEventListener('pointerup', function (e) {
@@ -266,6 +267,36 @@
       if (Math.abs(dx) > 60) {
         goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
       }
+    });
+
+    /* Stupňovaná rozbalovací nápověda a bloky na snímcích (data-reveal-target) */
+    var revealButtons = Array.prototype.slice.call(document.querySelectorAll('.reveal-btn[data-reveal-target]'));
+    revealButtons.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var targetId = btn.getAttribute('data-reveal-target');
+        var panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) return;
+
+        var isOpening = panel.hasAttribute('hidden');
+        if (isOpening) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+        btn.classList.toggle('is-open', isOpening);
+        btn.setAttribute('aria-expanded', String(isOpening));
+
+        var labelEl = btn.querySelector('.reveal-label');
+        var nextLabel = isOpening
+          ? btn.getAttribute('data-label-open')
+          : btn.getAttribute('data-label-closed');
+        if (labelEl && nextLabel) {
+          labelEl.textContent = nextLabel;
+        }
+
+        /* Po kliknutí myší uvolní fokus, aby klávesa Mezerník dál posouvala snímky */
+        if (e.detail > 0) btn.blur();
+      });
     });
 
     window.addEventListener('resize', resizeStage);

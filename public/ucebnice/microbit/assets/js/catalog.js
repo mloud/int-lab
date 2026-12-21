@@ -143,8 +143,8 @@
       num: '09',
       block: 'poloha',
       title: 'Kalkulačka na micro:bitu',
-      desc: 'Zadávání čísel tlačítky A a B, sčítání a odčítání náklonem, porovnání A+B a dělení nulou.',
-      slides: 6,
+      desc: 'Zadávání čísel tlačítkem A (a samostatně B), sčítání a odčítání náklonem, porovnání A+B a dělení nulou.',
+      slides: 7,
       duration: '1 vyučovací hodina',
       tags: ['počet A / B', 'výpočty náklonem', 'dělení 0'],
       led: ['00000', '11111', '00000', '11111', '00000']

@@ -17,7 +17,7 @@
     </div>
     <div class="topbar-center">
       <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
-      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 6</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 7</button>
       <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
     </div>
     <div class="topbar-right">
@@ -35,13 +35,13 @@
         <!-- Snímek 1: Úvodní -->
         <section class="slide-container slide-dark">
           <div class="col-text">
-            <div class="eyebrow">09 · Počítáme s proměnnými</div>
+            <div class="eyebrow">09 · Počítáme na micro:bitu</div>
             <h1 class="slide-h1">Kalkulačka na micro:bitu</h1>
             <p class="slide-subtitle">
               Zadávání čísel tlačítky A a B, výpočty náklonem, porovnání stiskem A+B a vynulování zatřesením.
             </p>
             <div class="hero-pills">
-              <span class="hero-pill">Proměnné počet A / B</span>
+              <span class="hero-pill">Tlačítko A + samostatně B</span>
               <span class="hero-pill">A + B a A − B</span>
               <span class="hero-pill">Porovnání A+B</span>
               <span class="hero-pill">Dělení nulou</span>
@@ -52,83 +52,153 @@
           </div>
         </section>
 
-        <!-- Snímek 2: Krok 1 – Proměnné a tlačítka -->
+        <!-- Snímek 2: Krok 1 – Tlačítko A -->
         <section class="slide-container slide-light">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-violet">Krok 1 · Vstup hodnot</div>
-            <h2 class="slide-h2">1. Proměnné a tlačítka A / B</h2>
+            <div class="eyebrow eyebrow-violet">Krok 1 · První číslo</div>
+            <h2 class="slide-h2">1. Počítání stisků tlačítka A</h2>
           </div>
           <div class="slide-row">
             <div class="col-text">
-              <p class="lead-p">Vytvoř proměnné <span class="code-chip">počet A</span> a <span class="code-chip">počet B</span>. Stiskem <strong>A</strong> nebo <strong>B</strong> zvětši příslušné číslo o <strong>1</strong> a zobraz ho.</p>
-              <div class="card-box">
-                <span class="card-label">Klíčové bloky pro A (B vyřeš obdobně)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
-                    <div class="mc-cblock-foot mc-input"></div>
+              <p class="lead-p">Cílem je počítat počet stisků tlačítka <strong>A</strong>. Po spuštění programu má být hodnota <strong>0</strong>. Po každém stisku tlačítka <strong>A</strong> se číslo zvětší o <strong>1</strong> a ihned se vypíše aktuální hodnota na displej.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k1-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k1-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k1-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k1-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k1-hint" hidden>
+                  <p class="hint-p">Vytvoř proměnnou <span class="code-chip">počet A</span> a při spuštění ji nastav na <strong>0</strong>. Při stisku tlačítka <strong>A</strong> změň <span class="code-chip">počet A</span> o <strong>1</strong> a zobraz jeho hodnotu na displeji.</p>
+                </div>
+
+                <div class="reveal-panel" id="k1-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Použité bloky pro tlačítko A</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                        <div class="mc-cblock-foot mc-input"></div>
+                      </div>
+                      <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet A ▾</span> na <span class="mc-slot">0</span></div>
+                      <div class="mc-block mc-var">změň <span class="mc-dropdown">počet A ▾</span> o <span class="mc-slot">1</span></div>
+                      <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
+                      <span class="mc-pill mc-pill-var">počet A ▾</span>
+                    </div>
                   </div>
-                  <div class="mc-block mc-var">změň <span class="mc-dropdown">počet A ▾</span> o <span class="mc-slot">1</span></div>
-                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-slot">0</span></div>
-                  <span class="mc-pill mc-pill-var">počet A ▾</span>
                 </div>
               </div>
-              <p class="hint-p">Tip: Nezapomeň při spuštění nastavit obě proměnné na <strong>0</strong>.</p>
             </div>
             <div class="col-vis">
-              <div data-mb='{"leds":"num3","press":"A","width":330,"accent":"#7c3aed","aria":"Stisk A zvyšuje počet A"}'></div>
-              <p class="caption-p">Stisk A / B zvětší a vypíše hodnotu</p>
+              <div data-mb='{"leds":"num3","press":"A","width":330,"accent":"#7c3aed","aria":"Stisk A zvyšuje první číslo"}'></div>
+              <p class="caption-p">Stisk A zvětší číslo o 1 a ihned ho vypíše</p>
             </div>
           </div>
         </section>
 
-        <!-- Snímek 3: Krok 2 – Výpočty náklonem -->
+        <!-- Snímek 3: Krok 2 – Samostatný úkol: Tlačítko B -->
         <section class="slide-container slide-alt">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-violet">Krok 2 · Sčítání a odčítání</div>
-            <h2 class="slide-h2">2. Výpočty náklonem</h2>
+            <div class="eyebrow eyebrow-blue">Krok 2 · Samostatný úkol</div>
+            <h2 class="slide-h2">2. Druhé číslo (tlačítko B)</h2>
           </div>
           <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"num2","press":"B","width":330,"accent":"#2563eb","aria":"Stisk B zvyšuje druhé číslo"}'></div>
+              <p class="caption-p">Stisk B nezávisle počítá druhé číslo</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Nyní samostatně doplň počítání pro druhé číslo pomocí tlačítka <strong>B</strong>. Má se chovat stejně jako tlačítko <strong>A</strong> — po spuštění začíná na <strong>0</strong>, každý stisk <strong>B</strong> jej zvětší o <strong>1</strong> a ihned vypíše aktuální hodnotu.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k2-hint" hidden>
+                  <p class="hint-p">Vytvoř druhou proměnnou <span class="code-chip">počet B</span>, při spuštění ji také nastav na <strong>0</strong> a vytvoř obdobnou událost pro tlačítko <strong>B</strong>. Ověř, že stisky A a B se navzájem neovlivňují.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 – Výpočty náklonem -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 3 · Sčítání a odčítání</div>
+            <h2 class="slide-h2">3. Výpočty náklonem</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Nakloněním micro:bitu <strong>vlevo</strong> zobraz rozdíl obou čísel (<span class="code-chip">A − B</span>), nakloněním <strong>vpravo</strong> zobraz jejich součet (<span class="code-chip">A + B</span>).</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k3-hint" hidden>
+                  <p class="hint-p">V kategorii <strong>Vstup</strong> najdi událost pro náklon desky (v seznamu přepneš vlevo/vpravo) a v kategorii <strong>Matematika</strong> blok pro odčítání a sčítání obou proměnných. Zkus také odečíst větší číslo od menšího!</p>
+                </div>
+
+                <div class="reveal-panel" id="k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Nové použité bloky (druhý směr doplň obdobně)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-input">při pohybu je detekován <span class="mc-dropdown">náklon vlevo ▾</span></div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                        <div class="mc-cblock-foot mc-input"></div>
+                      </div>
+                      <span class="mc-pill mc-pill-math"><span class="mc-slot">0</span> + <span class="mc-slot">0</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="col-vis">
               <div data-mb='{"leds":"off","text":"A−B","tilt":"left","width":330,"accent":"#7c3aed","badge":"← A−B · A+B →","aria":"Výpočty náklonem vlevo a vpravo"}'></div>
               <p class="caption-p">Vlevo rozdíl (A − B) · Vpravo součet (A + B)</p>
             </div>
-            <div class="col-text">
-              <p class="lead-p">Nakloněním <strong>vlevo</strong> zobraz rozdíl (<span class="code-chip">A − B</span>), nakloněním <strong>vpravo</strong> zobraz součet (<span class="code-chip">A + B</span>).</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Nové klíčové bloky (zbytek doplň sám)</span>
-                <div class="mc-loose">
-                  <div class="mc-cblock">
-                    <div class="mc-cblock-head mc-input">při pohybu je detekován <span class="mc-dropdown">náklon vlevo ▾</span></div>
-                    <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
-                    <div class="mc-cblock-foot mc-input"></div>
-                  </div>
-                  <span class="mc-pill mc-pill-math"><span class="mc-slot">0</span> + <span class="mc-slot">0</span></span>
-                </div>
-              </div>
-              <p class="hint-p">Tip: V rozbalovacím seznamu najdeš i opačný směr náklonu. Zkus také odečíst větší číslo od menšího!</p>
-            </div>
           </div>
         </section>
 
-        <!-- Snímek 4: Krok 3 – Porovnání A+B -->
-        <section class="slide-container slide-light">
+        <!-- Snímek 5: Krok 4 – Porovnání A+B -->
+        <section class="slide-container slide-alt">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-violet">Krok 3 · Samostatná výzva</div>
-            <h2 class="slide-h2">3. Porovnání (tlačítka A+B)</h2>
+            <div class="eyebrow eyebrow-violet">Krok 4 · Samostatná výzva</div>
+            <h2 class="slide-h2">4. Porovnání (tlačítka A+B)</h2>
           </div>
           <div class="slide-row">
+            <div class="col-vis">
+              <div data-mb='{"leds":"eq","press":"AB","width":330,"accent":"#7c3aed","badge":"A · B · =","aria":"Rovnost A = B při stisku A+B"}'></div>
+              <p class="caption-p">Ukázka při rovnosti: zobrazí se „=“</p>
+            </div>
             <div class="col-text">
-              <p class="lead-p">Po současném stisku tlačítek <strong>A+B</strong> porovnej <span class="code-chip">počet A</span> a <span class="code-chip">počet B</span> a podle výsledku zobraz na displeji:</p>
+              <p class="lead-p">Po současném stisku tlačítek <strong>A+B</strong> porovnej obě zadaná čísla a podle výsledku zobraz na displeji:</p>
               <div class="rule-list">
                 <div class="rule-item">
-                  <span class="rule-cond">Pokud je počet A větší (A &gt; B)</span>
+                  <span class="rule-cond">Pokud je první číslo větší (A &gt; B)</span>
                   <span class="rule-arrow">→</span>
                   <span class="rule-res">vypíše se „A“</span>
                 </div>
                 <div class="rule-item">
-                  <span class="rule-cond">Pokud je počet B větší (B &gt; A)</span>
+                  <span class="rule-cond">Pokud je druhé číslo větší (B &gt; A)</span>
                   <span class="rule-arrow">→</span>
                   <span class="rule-res">vypíše se „B“</span>
                 </div>
@@ -138,43 +208,60 @@
                   <span class="rule-res">vypíše se „=“</span>
                 </div>
               </div>
-              <p class="hint-p"><strong>Bez nápovědy bloků:</strong> v kategorii <strong>Logika</strong> zvol podmínku, která rozliší všechny tři případy.</p>
-            </div>
-            <div class="col-vis">
-              <div data-mb='{"leds":"eq","press":"AB","width":330,"accent":"#7c3aed","badge":"A · B · =","aria":"Rovnost A = B při stisku A+B"}'></div>
-              <p class="caption-p">Ukázka při rovnosti: zobrazí se „=“</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k4-hint" hidden>
+                  <p class="hint-p">V kategorii <strong>Logika</strong> zvol podmínku se třemi větvemi (<span class="code-chip">když … jinak když … jinak</span>), aby program rozlišil všechny tři případy včetně rovnosti.</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Snímek 5: Krok 4 – Vynulování zatřesením -->
-        <section class="slide-container slide-alt">
+        <!-- Snímek 6: Krok 5 – Vynulování zatřesením -->
+        <section class="slide-container slide-light">
           <div class="slide-header">
-            <div class="eyebrow eyebrow-violet">Krok 4 · Samostatná výzva</div>
-            <h2 class="slide-h2">4. Vynulování zatřesením</h2>
+            <div class="eyebrow eyebrow-violet">Krok 5 · Samostatná výzva</div>
+            <h2 class="slide-h2">5. Vynulování zatřesením</h2>
           </div>
           <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Naprogramuj reset kalkulačky: po <strong>zatřesení</strong> micro:bitem musí být připravena na nový výpočet od začátku a displej musí zůstat čistý.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k5-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k5-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k5-hint" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Co musí program udělat při zatřesení</span>
+                    <ul class="bullet-list">
+                      <li>Nastavit proměnnou <span class="code-chip">počet A</span> na <strong>0</strong>.</li>
+                      <li>Nastavit proměnnou <span class="code-chip">počet B</span> na <strong>0</strong>.</li>
+                      <li>Vyčistit celý LED displej (<span class="code-chip">vymaž displej</span> v <em>Základní → Více</em>) a ověřit náklonem, že ukáže <strong>0</strong>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="col-vis">
               <div data-mb='{"leds":"off","tilt":"shake","width":330,"accent":"#7c3aed","badge":"A = 0 · B = 0","aria":"Vynulování kalkulačky zatřesením"}'></div>
               <p class="caption-p">Po zatřesení: A = 0, B = 0, čistý displej</p>
             </div>
-            <div class="col-text">
-              <p class="lead-p">Naprogramuj reset kalkulačky tak, aby se při <strong>zatřesení</strong> připravila na nový výpočet.</p>
-              <div class="card-box card-box-white">
-                <span class="card-label">Co musí program udělat při zatřesení</span>
-                <ul class="bullet-list">
-                  <li>Nastavit proměnnou <span class="code-chip">počet A</span> na <strong>0</strong>.</li>
-                  <li>Nastavit proměnnou <span class="code-chip">počet B</span> na <strong>0</strong>.</li>
-                  <li>Vyčistit celý LED displej (<span class="code-chip">vymaž displej</span> v <em>Základní → Více</em>).</li>
-                </ul>
-              </div>
-              <p class="hint-p">Ověř v simulátoru i na micro:bitu: po zatřesení nakloň desku – musí ukázat <strong>0</strong>!</p>
-            </div>
           </div>
         </section>
 
-        <!-- Snímek 6: Pro rychlíky -->
-        <section class="slide-container slide-light">
+        <!-- Snímek 7: Pro rychlíky -->
+        <section class="slide-container slide-alt">
           <div class="slide-header">
             <div class="eyebrow eyebrow-red">Pro rychlíky · Rozšíření kalkulačky</div>
             <h2 class="slide-h2">Násobení a dělení na micro:bitu</h2>
