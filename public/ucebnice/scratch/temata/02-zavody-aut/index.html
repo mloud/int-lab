@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 · Závody aut ve Scratchi</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/scratchblocks.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">02</span>
+      <span class="topbar-title">Závody aut ve Scratchi</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 10</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">02 · Scratch 3.0 · Arkádová hra pro 2 hráče</div>
+            <h1 class="slide-h1">Závody aut ve Scratchi</h1>
+            <p class="slide-subtitle">
+              Vytvoř si vlastní závodní okruh pro 2 hráče na jedné klávesnici! Auto na trávě zpomalí, od červené překážky se odrazí zpět a na žlutém zrychlovači vystřelí vpřed.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Závodní okruh</span>
+              <span class="hero-pill">Šipky × W, A, D</span>
+              <span class="hero-pill">Tráva &amp; Cíl</span>
+              <span class="hero-pill">Překážka &amp; Turbo</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-sc='{"scene":"race-complete","width":464,"aria":"Náhled hotové závodní hry Závody aut ve Scratchi"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Přehled 4 fází projektu -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Přehled projektu · Jak hra vznikne</div>
+            <h2 class="slide-h2">4 fáze tvých závodů aut</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-4">
+              <div class="step-card">
+                <span class="step-num step-num-blue">1</span>
+                <h3>Trať &amp; Auto</h3>
+                <p>Nakreslíš zelenou trávu, černou uzavřenou dráhu, bílou cílovou čáru a postavu <strong>Fialové auto</strong>.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Jízda &amp; Zatáčení</h3>
+                <p>Nastavíš startovní pozici vpravo od čáry a plynulé ovládání klávesami šipek (vpřed, vlevo, vpravo).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-teal">3</span>
+                <h3>Pravidla trati</h3>
+                <p>Doplníš zpomalení na trávě, konec závodu na bílé čáře, červené překážky (odraz) a žlutý zrychlovač.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-violet">4</span>
+                <h3>Oponent &amp; Závod</h3>
+                <p>Zkopíruješ hotové auto do <strong>Žlutého auta</strong>, přepneš ho na klávesy <strong>W, A, D</strong> a rozjedete souboj!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 1 – Kreslení pozadí a závodní dráhy -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-teal">Krok 1 · Pozadí a trať</div>
+            <h2 class="slide-h2">1. Nakresli závodní okruh</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Otevři nový projekt ve Scratchi, smaž výchozí <strong>Kočku</strong> a přepni se vpravo dole na <strong>Pozadí</strong>.</li>
+                <li>Nástrojem <strong>obdélník</strong> nakresli <strong>zelenou trávu</strong> přes celou plochu plátna.</li>
+                <li>Nástrojem <strong>štětec</strong> (černá výplň, tloušťka cca <strong>100</strong>) nakresli libovolnou <strong>uzavřenou závodní dráhu</strong>.</li>
+                <li>Nástrojem <strong>úsečka</strong> (bílá barva) nakresli napříč tratí <strong>startovní a cílovou čáru</strong>.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k1-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k1-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k1-hint" hidden>
+                  <p class="hint-p">Hlídej, aby byla černá dráha dostatečně široká pro dvě auta vedle sebe a nikde se nezužovala. Bílou čáru nakresli rovně přes horní rovinku, ať mají obě auta vpravo od ní pohodlné místo na start.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-track","width":452,"aria":"Nakreslené pozadí: zelená tráva, černý závodní okruh a bílá startovní čára"}'></div>
+              <p class="caption-p">Zelená tráva + černý okruh (štětec 100) + bílá čára</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 2 – Fialové auto a startovní pozice -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 2 · První postava</div>
+            <h2 class="slide-h2">2. Fialové auto a startovní pozice</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-car-costume","width":452,"aria":"Kostým Fialového auta na středu kostýmu směrem doprava a startovní pozice vpravo od bílé čáry"}'></div>
+              <p class="caption-p">Auto na středu ⊕ směrem doprava, start vpravo od čáry</p>
+            </div>
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Vytvoř novou postavu (tlačítko <strong>Kreslit</strong>) a pojmenuj ji <span class="code-chip">Fialové auto</span>.</li>
+                <li>V záložce <strong>Kostýmy</strong> nakresli z obdélníků malé autíčko přesně na <strong>středu kostýmu (⊕)</strong> — předkem otočené <strong>doprava</strong>!</li>
+                <li>V záložce <strong>Scénáře</strong> zařiď, aby se auto po každém kliknutí na zelenou vlajku postavilo <strong>vpravo za bílou čáru</strong> (nesmí se jí dotýkat) a mířilo doprava.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k2-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k2-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k2-hint" hidden>
+                  <p class="hint-p">Nejdřív myší přesuň auto na scéně na správné startovní místo vpravo od bílé čáry — Scratch automaticky doplní jeho souřadnice do modrého bloku <span class="code-chip">skoč na x: y:</span>. Směr jízdy doprava je <strong>90°</strong>.</p>
+                </div>
+
+                <div class="reveal-panel" id="k2-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro start postavy Fialové auto</span>
+                    <div class="sb-loose">
+                      <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag" aria-label="zelenou vlajku"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+                      <div class="sb-block sb-motion">skoč na x: <span class="sb-slot">100</span> y: <span class="sb-slot">158</span></div>
+                      <div class="sb-block sb-motion">nastav směr <span class="sb-slot">90</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 3 – Jízda vpřed a zatáčení šipkami -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 3 · Ovládání klávesami</div>
+            <h2 class="slide-h2">3. Jízda vpřed a zatáčení šipkami</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Naprogramuj plynulé řízení postavy <span class="code-chip">Fialové auto</span> tak, aby během hry reagovala na tři klávesy (i současně při zatáčení):</p>
+              <ul class="bullet-list">
+                <li><strong>Šipka nahoru:</strong> auto jede dopředu (o <strong>3</strong> kroky).</li>
+                <li><strong>Šipka vpravo:</strong> auto se otáčí doprava (o <strong>15°</strong>).</li>
+                <li><strong>Šipka vlevo:</strong> auto se otáčí doleva (o <strong>15°</strong>).</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k3-hint" hidden>
+                  <p class="hint-p">Pod nastavení startovní pozice připoj nekonečný cyklus <span class="code-chip">opakuj stále</span> a do něj dej <strong>tři samostatné podmínky</strong> pod sebe (vždy jednu pro každou klávesu). Test stisku klávesy najdeš ve <strong>Vnímání</strong>.</p>
+                </div>
+
+                <div class="reveal-panel" id="k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro řízení (druhou stranu doplň obdobně)</span>
+                    <div class="sb-loose sb-sm">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">opakuj stále</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"><span class="sb-loop-arrow" aria-hidden="true">↺</span></div>
+                      </div>
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex-empty"></span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                      <span class="sb-hex sb-sensing">klávesa <span class="sb-dropdown">šipka nahoru ▾</span> stisknuta?</span>
+                      <div class="sb-block sb-motion">dopředu o <span class="sb-slot">3</span> kroků</div>
+                      <div class="sb-block sb-motion">otoč se ↻ o <span class="sb-slot">15</span> stupňů</div>
+                      <div class="sb-block sb-motion">otoč se ↺ o <span class="sb-slot">15</span> stupňů</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-controls","width":452,"aria":"Ukázka řízení auta šipkami nahoru, vlevo a vpravo"}'></div>
+              <p class="caption-p">Vyzkoušej si projet celý okruh šipkami!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Krok 4 – Zpomalení na trávě a cílová čára -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-teal">Krok 4 · Pravidla trati</div>
+            <h2 class="slide-h2">4. Pomalejší jízda po trávě a cíl</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-grass-finish","width":452,"aria":"Zpomalení auta na zelené trávě na 1 krok a ukončení hry při dotyku bílé cílové čáry"}'></div>
+              <p class="caption-p">Tráva zpomalí na 1 krok · Bílá čára ukončí závod</p>
+            </div>
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li><strong>Pomalejší jízda po trávě:</strong> Uprav jízdu vpřed tak, aby při dotyku se <strong>zelenou trávou</strong> jelo auto jen o <strong>1 krok</strong>, jinak normálně o <strong>3 kroky</strong>.</li>
+                <li><strong>Cíl závodu:</strong> Doplň do postavy <span class="code-chip">Fialové auto</span> kontrolu, která při dotyku s <strong>bílou cílovou čárou</strong> okamžitě zastaví celou hru.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k4-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k4-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k4-hint" hidden>
+                  <p class="hint-p">Uvnitř šipky nahoru nahraď <span class="code-chip">dopředu o 3 kroků</span> dvouvětvou podmínkou <strong>když–jinak</strong> s testem zelené barvy (naber ji kapátkem z trávy!). Pro cíl přidej nový spouštěč <span class="code-chip">po kliknutí na ⚑</span> s <span class="code-chip">opakuj stále</span>, testem bílé barvy a příkazem <span class="code-chip">zastav všechno</span>.</p>
+                </div>
+
+                <div class="reveal-panel" id="k4-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Nové rozložené bloky pro trávu a cíl</span>
+                    <div class="sb-loose sb-sm">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex-empty"></span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-mid">jinak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                      <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#65e642;"></span> ?</span>
+                      <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#ffffff;border-color:#cbd5e1;"></span> ?</span>
+                      <div class="sb-block sb-motion">dopředu o <span class="sb-slot">1</span> kroků</div>
+                      <div class="sb-block sb-control">zastav <span class="sb-dropdown">všechno ▾</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 7: Krok 5 – Červená překážka (bumper) -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Krok 5 · Překážky na trati</div>
+            <h2 class="slide-h2">5. Červená překážka (odraz zpět)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Vytvoř novou postavu, pojmenuj ji <span class="code-chip">Překážka</span> a v kostýmu jí nakresli <strong>červený puntík</strong> (nástroj kružnice). Polož ji na okraj zatáčky (můžeš jich později nakopírovat víc).</li>
+                <li>V postavě <span class="code-chip">Fialové auto</span> naprogramuj chování: po nárazu do červené překážky se auto <strong>několikrát rychle odrazí zpět</strong>.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k5-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k5-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k5-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k5-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k5-hint" hidden>
+                  <p class="hint-p">V postavě <span class="code-chip">Fialové auto</span> přidej novou vlaječku s <span class="code-chip">opakuj stále</span>. Při dotyku červené barvy (kapátkem z puntíku) spusť krátký cyklus <strong>opakuj 5 krát</strong> s pohybem zpět (<span class="code-chip">dopředu o -4 kroků</span>).</p>
+                </div>
+
+                <div class="reveal-panel" id="k5-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro odraz od překážky</span>
+                    <div class="sb-loose sb-sm">
+                      <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">opakuj stále</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"><span class="sb-loop-arrow" aria-hidden="true">↺</span></div>
+                      </div>
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex-empty"></span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                      <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#ef4444;"></span> ?</span>
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">opakuj <span class="sb-slot">5</span> krát</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"><span class="sb-loop-arrow" aria-hidden="true">↺</span></div>
+                      </div>
+                      <div class="sb-block sb-motion">dopředu o <span class="sb-slot">-4</span> kroků</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-bumper","width":452,"aria":"Červený puntík na dráze odrážející auto zpět"}'></div>
+              <p class="caption-p">Náraz do červené překážky odrazí auto dozadu</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 8: Krok 6 – Samostatný úkol: Žlutý zrychlovač -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Krok 6 · Samostatný úkol</div>
+            <h2 class="slide-h2">6. Žlutý zrychlovač (turbo pruh)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-boost","width":452,"aria":"Žlutý obdélník zrychlovače na dráze vystřelující auto vpřed"}'></div>
+              <p class="caption-p">Průjezd žlutým obdélníkem auto krátce zrychlí</p>
+            </div>
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Vytvoř novou postavu, pojmenuj ji <span class="code-chip">Zrychlovač</span> a nakresli jí kostým <strong>žlutý obdélník</strong>. Umísti jej na rovinku tratě.</li>
+                <li><strong>Samostatně</strong> v postavě <span class="code-chip">Fialové auto</span> doplň chování: jakmile auto najede na žlutý zrychlovač, <strong>na chvíli se samo několikrát posune rychle dopředu</strong>!</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k6-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k6-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k6-hint" hidden>
+                  <p class="hint-p">Postup je stejný jako u červené překážky, jen s opačným znaménkem! Přidej do <span class="code-chip">Fialového auta</span> novou vlaječku s <span class="code-chip">opakuj stále</span>, otestuj dotyk žluté barvy (nebo postavy <span class="code-chip">Zrychlovač</span>) a uvnitř zopakuj např. <strong>10 krát</strong> posun <span class="code-chip">dopředu o 4 kroků</span>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 9: Krok 7 – Oponent (2. hráč: W, A, D) -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 7 · Režim pro 2 hráče</div>
+            <h2 class="slide-h2">7. Oponent: Žluté auto (W, A, D)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Klikni pravým tlačítkem myši na hotovou postavu <span class="code-chip">Fialové auto</span> a zvol <strong>zkopíruj / duplikovat</strong> — přenesou se tím všechny její scénáře najednou!</p>
+              <ul class="bullet-list">
+                <li>Přejmenuj zkopírovanou postavu na <span class="code-chip">Žluté auto</span> a přebarvi jí kostým.</li>
+                <li>Změň jí ovládací klávesy ze šipek na <strong>W</strong> (vpřed), <strong>A</strong> (vlevo) a <strong>D</strong> (vpravo).</li>
+                <li>Uprav jí startovní souřadnici <strong>y</strong> (např. <span class="code-chip">y: 140</span>), aby auta na startu stála vedle sebe.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k7-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k7-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k7-hint" hidden>
+                  <p class="hint-p"><strong>Chytrý tip:</strong> Nedávej druhému autu úplně stejnou žlutou barvu, jakou má <span class="code-chip">Zrychlovač</span> (zvol např. oranžovo-žlutou nebo modrou), jinak by Fialové auto při srážce se soupeřem zrychlovalo! Nebo můžeš u zrychlovače použít blok <span class="code-chip">dotýkáš se Zrychlovač?</span>.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-opponent","width":452,"aria":"Dvě auta na startu vedle sebe a rozložení kláves šipky versus W A D"}'></div>
+              <p class="caption-p">Hráč 1: Šipky · Hráč 2: W, A, D</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 10: A můžeme hrát & Pro rychlíky -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Hotová hra · A můžeme hrát! &amp; Pro rychlíky</div>
+            <h2 class="slide-h2">Rozjeďte závod ve dvojici + bonusy!</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"race-podium","width":440,"aria":"Hotová závodní dráha připravená ke hře dvou hráčů"}'></div>
+              <p class="caption-p">Vyzkoušejte si závod ve dvojici v režimu celé obrazovky!</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Otestujte trať ve dvou na jedné klávesnici. Chceš svoji hru posunout na profesionální úroveň? Vyber si rozšíření:</p>
+              <div class="challenge-stack">
+                <div class="challenge-row-card">
+                  <span class="step-num step-num-blue">1</span>
+                  <div>
+                    <h3>Stopky závodu (proměnná Čas)</h3>
+                    <p>Vytvoř proměnnou <span class="code-chip">Čas</span>, na startu ji nastav na <strong>0</strong> a každou <span class="code-chip">0.1 s</span> k ní přičítej <strong>0.1</strong> — snadno porovnáte rekord trati!</p>
+                  </div>
+                </div>
+                <div class="challenge-row-card">
+                  <span class="step-num">2</span>
+                  <div>
+                    <h3>Ohlášení vítěze &amp; zvuk</h3>
+                    <p>Před blok <span class="code-chip">zastav všechno</span> nech vítězné auto říct bublinu <strong>„Vyhrálo Fialové / Žluté auto!“</strong> a přidej zvuk fanfáry.</p>
+                  </div>
+                </div>
+                <div class="challenge-row-card">
+                  <span class="step-num step-num-red">3</span>
+                  <div>
+                    <h3>Závod na 3 kola + kontrolní bod</h3>
+                    <p>Přidej proměnnou <span class="code-chip">Kola</span> a uprostřed trati neviditelný kontrolní bod, aby nešlo hned po startu couvnout přes cílovou čáru.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/scratch-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

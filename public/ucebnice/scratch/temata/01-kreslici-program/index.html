@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · Kreslící program ve Scratchi</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/scratchblocks.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">01</span>
+      <span class="topbar-title">Kreslící program ve Scratchi</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 10</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">01 · Scratch 3.0 · Rozšíření Pero</div>
+            <h1 class="slide-h1">Kreslící program ve Scratchi</h1>
+            <p class="slide-subtitle">
+              Vytvoř si vlastní kreslící aplikaci: tužka sleduje myš, kreslí po stisku tlačítka, mění barvy i tloušťku čáry, maže gumou a vyčistí plátno jedním klikem.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Rozšíření Pero</span>
+              <span class="hero-pill">Paleta barev</span>
+              <span class="hero-pill">Tloušťka + / − / R</span>
+              <span class="hero-pill">Guma &amp; Smaž</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-sc='{"scene":"stage-complete","width":464,"aria":"Náhled hotového kreslícího programu ve Scratchi"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Přehled 4 fází projektu -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow">Přehled projektu · Co vytvoříme</div>
+            <h2 class="slide-h2">4 fáze tvého kreslícího programu</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-4">
+              <div class="step-card">
+                <span class="step-num">1</span>
+                <h3>Tužka &amp; kreslení</h3>
+                <p>Přidáš rozšíření <strong>Pero</strong>, zarovnáš hrot na střed kostýmu a rozchodíš kreslení stisknutou myší.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-teal">2</span>
+                <h3>Smaž &amp; Barvy</h3>
+                <p>Vytvoříš tlačítko <strong>SMAŽ</strong> a barevnou paletu koleček, která posílají tužce zprávy o změně barvy.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-blue">3</span>
+                <h3>Tloušťka pera</h3>
+                <p>Přidáš modrá tlačítka <strong>+</strong>, <strong>−</strong> a <strong>R</strong> pro zvětšení, zmenšení i reset síly čáry.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-violet">4</span>
+                <h3>Guma &amp; Kreslíme!</h3>
+                <p>Otočíš druhý kostým tužky gumou na střed, nastavíš bílé mazání a otestuješ hotový program na obrázku.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 1 – Rozšíření Pero a pohyb tužky za myší -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 1 · Příprava tužky</div>
+            <h2 class="slide-h2">1. Rozšíření Pero a pohyb za myší</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Přidej do projektu rozšíření <strong>Pero</strong> (fialové tlačítko <strong>+</strong> vlevo dole).</li>
+                <li>Vlož postavu <strong>Pencil</strong>, pojmenuj ji <span class="code-chip">Tužka</span> a v jejím kostýmu ji posuň tak, aby <strong>hrot tužky ležel přesně na středu kostýmu</strong> (⊕).</li>
+                <li>Naprogramuj postavu <span class="code-chip">Tužka</span> tak, aby po kliknutí na zelenou vlajku neustále sledovala ukazatel myši.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k1-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k1-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k1-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k1-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k1-hint" hidden>
+                  <p class="hint-p">Po spuštění použij nekonečný cyklus z kategorie <strong>Ovládání</strong> a do něj vlož modrý příkaz z <strong>Pohybu</strong>, který přenese postavu na <span class="code-chip">ukazatel myši</span>. Smaž výchozí kočku, ať na plátně nepřekáží.</p>
+                </div>
+
+                <div class="reveal-panel" id="k1-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro postavu Tužka</span>
+                    <div class="sb-loose">
+                      <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag" aria-label="zelenou vlajku"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">opakuj stále</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"><span class="sb-loop-arrow" aria-hidden="true">↺</span></div>
+                      </div>
+                      <div class="sb-block sb-motion">skoč na <span class="sb-dropdown">ukazatel myši ▾</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"costume-pencil","width":452,"aria":"Přidání rozšíření Pero a zarovnání hrotu tužky na střed kostýmu"}'></div>
+              <p class="caption-p">Vyzkoušej: hrot tužky musí přesně kopírovat šipku myši</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 2 – Kreslení stisknutou myší -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-teal">Krok 2 · Kreslení na plátno</div>
+            <h2 class="slide-h2">2. Kresli jen při stisknuté myši</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"stage-draw","width":452,"aria":"Kreslení čáry při stisknuté myši a přesun bez čáry po puštění"}'></div>
+              <p class="caption-p">Stisknutá myš = čára · Puštěná myš = přesun</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Doplň chování postavy <span class="code-chip">Tužka</span> tak, aby kreslila čáru <strong>pouze tehdy, když držíš levé tlačítko myši</strong>. Jakmile tlačítko pustíš, tužka se dál pohybuje za kurzorem, ale nekreslí.</p>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k2-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k2-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k2-hint" hidden>
+                  <p class="hint-p">Dovnitř cyklu <span class="code-chip">opakuj stále</span> přidej dvouvětvou podmínku <strong>když … tak … jinak</strong>. Stav tlačítka myši zjistíš světle modrým blokem z kategorie <strong>Vnímání</strong>, zapnutí a vypnutí pera najdeš v zelené kategorii <strong>Pero</strong>.</p>
+                </div>
+
+                <div class="reveal-panel" id="k2-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Nové rozložené bloky pro kreslení</span>
+                    <div class="sb-loose">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex-empty"></span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-mid">jinak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                      <span class="sb-hex sb-sensing">myš stisknuta?</span>
+                      <div class="sb-block sb-pen"><span class="sb-pen-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>pero zapni</div>
+                      <div class="sb-block sb-pen"><span class="sb-pen-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>pero vypni</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 3 – Tlačítko SMAŽ -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow">Krok 3 · Vyčištění plátna</div>
+            <h2 class="slide-h2">3. Tlačítko SMAŽ</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Vlož novou postavu <strong>Button</strong>, pojmenuj ji <span class="code-chip">Smaž</span> a v editoru kostýmů na ni napiš text <strong>SMAŽ</strong>. Umísti ji do pravého dolního rohu plátna.</p>
+              <p class="lead-p">Naprogramuj tlačítko tak, aby po kliknutí na něj okamžitě zmizely všechny nakreslené čáry na plátně.</p>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k3-hint" hidden>
+                  <p class="hint-p">Skript patří přímo do postavy <span class="code-chip">Smaž</span>. V kategorii <strong>Události</strong> vyber spouštěč kliknutí na samotnou postavu a v kategorii <strong>Pero</strong> příkaz pro smazání všech tahů pera.</p>
+                </div>
+
+                <div class="reveal-panel" id="k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro postavu Smaž</span>
+                    <div class="sb-loose">
+                      <div class="sb-hat sb-events">po kliknutí na mě</div>
+                      <div class="sb-block sb-pen"><span class="sb-pen-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>smaž</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"stage-clear","width":452,"aria":"Úprava kostýmu tlačítka SMAŽ a jeho umístění v pravém dolním rohu"}'></div>
+              <p class="caption-p">Kliknutí na SMAŽ vyčistí celé plátno</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Krok 4 – Přepínání barvy (Červená + Zprávy) -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Krok 4 · Komunikace postav</div>
+            <h2 class="slide-h2">4. První barva: Červená</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"stage-broadcast","width":452,"aria":"Schéma vyslání zprávy červená z tlačítka do postavy Tužka"}'></div>
+              <p class="caption-p">Tlačítko pošle zprávu → Tužka změní barvu pera</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Nakresli novou postavu (červené kolečko) a pojmenuj ji <span class="code-chip">Červená</span>. Zařiď, aby po kliknutí na kolečko začala postava <span class="code-chip">Tužka</span> kreslit <strong>červenou barvou</strong> (a měla svůj kostým tužky).</p>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k4-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k4-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k4-hint" hidden>
+                  <p class="hint-p">Jedna postava nemůže přímo přebarvit pero jiné postavě — musí jí poslat <strong>zprávu</strong>! Postava <span class="code-chip">Červená</span> po kliknutí vyšle zprávu <span class="code-chip">červená</span>. Postava <span class="code-chip">Tužka</span> zprávu přijme, přepne kostým na <span class="code-chip">Tužka</span> a nastaví barvu pera na červenou.</p>
+                </div>
+
+                <div class="reveal-panel" id="k4-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky (rozdělené pro obě postavy)</span>
+                    <div class="sb-group-col sb-sm">
+                      <div class="sb-sprite-group">
+                        <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#ef4444;"></span>Postava Červená</span>
+                        <div class="sb-loose">
+                          <div class="sb-hat sb-events">po kliknutí na mě</div>
+                          <div class="sb-block sb-events">vyšli zprávu <span class="sb-dropdown">červená ▾</span></div>
+                        </div>
+                      </div>
+                      <div class="sb-sprite-group">
+                        <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#eab308;"></span>Postava Tužka</span>
+                        <div class="sb-loose">
+                          <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">červená ▾</span></div>
+                          <div class="sb-block sb-looks">změň kostým na <span class="sb-dropdown">Tužka ▾</span></div>
+                          <div class="sb-block sb-pen"><span class="sb-pen-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav barvu pera na <span class="sb-color" style="background:#ef4444;"></span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 7: Krok 5 – Samostatný úkol: Celá paleta barev -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Krok 5 · Samostatný úkol</div>
+            <h2 class="slide-h2">5. Vlastní paleta barev</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Stejným způsobem samostatně vytvoř celou <strong>paletu alespoň 5–6 barev</strong> (výběr barev je na tobě) a srovnej je přehledně podél spodního okraje plátna.</p>
+              <p class="lead-p">Ověř, že každé barevné tlačítko spolehlivě přepíná na svoji vlastní barvu a neplete se s ostatními.</p>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k5-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k5-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k5-hint" hidden>
+                  <p class="hint-p">Hotovou postavu <span class="code-chip">Červená</span> můžeš kliknutím pravým tlačítkem myši <strong>duplikovat</strong>. U každé kopie přebarvi kolečko, přejmenuj postavu, vytvoř <strong>novou zprávu</strong> (např. <span class="code-chip">modrá</span>, <span class="code-chip">žlutá</span>) a nezapomeň přidat příjem této zprávy v postavě <span class="code-chip">Tužka</span>!</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"stage-palette","width":452,"aria":"Plátno s vyskládanou paletou 6 barev dole a barevnými čarami"}'></div>
+              <p class="caption-p">Paleta barev seřazená dole vedle tlačítka SMAŽ</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 8: Krok 6 – Tloušťka pera (+, − a R) -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 6 · Ovládání tloušťky čáry</div>
+            <h2 class="slide-h2">6. Tlačítka +, − a R (tloušťka pera)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"stage-thickness","width":452,"aria":"Modrá tlačítka plus, R a minus v pravém horním rohu a ukázka tloušťky čar"}'></div>
+              <p class="caption-p">+ zvětšuje · − zmenšuje · R vrací výchozí tloušťku</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Vlož postavu <strong>Button</strong>, pojmenuj ji <span class="code-chip">Plus</span>, uprav jí kostým symbolem <strong>+</strong> a umísti ji do pravého horního rohu. Každé kliknutí na <strong>+</strong> má zvětšit tloušťku pera.</p>
+              <p class="lead-p"><strong>Samostatně pak doplň</strong> tlačítko <strong>−</strong> (zmenšení čáry) a <strong>R</strong> (vrácení tloušťky na původní hodnotu).</p>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k6-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k6-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k6-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k6-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k6-hint" hidden>
+                  <p class="hint-p">Funguje stejně jako barvy: tlačítka <span class="code-chip">Plus</span>, <span class="code-chip">Minus</span> a <span class="code-chip">Reset</span> jen vyšlou zprávu (<span class="code-chip">plus</span>, <span class="code-chip">minus</span>, <span class="code-chip">reset</span>). V postavě <span class="code-chip">Tužka</span> pak měň tloušťku pera o <strong>1</strong> nebo <strong>−1</strong> a při resetu ji nastav zpět na <strong>1</strong>.</p>
+                </div>
+
+                <div class="reveal-panel" id="k6-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro Plus a Reset (Minus doplň samostatně)</span>
+                    <div class="sb-loose sb-sm">
+                      <div class="sb-hat sb-events">po kliknutí na mě</div>
+                      <div class="sb-block sb-events">vyšli zprávu <span class="sb-dropdown">plus ▾</span></div>
+                      <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">plus ▾</span></div>
+                      <div class="sb-block sb-pen"><span class="sb-pen-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>změň tloušťku pera o <span class="sb-slot">1</span></div>
+                      <div class="sb-block sb-pen"><span class="sb-pen-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav tloušťku pera na <span class="sb-slot">1</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 9: Krok 7 – Guma a otočený kostým tužky -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 7 · Guma a dva kostýmy</div>
+            <h2 class="slide-h2">7. Tlačítko GUMA a otočená tužka</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Vlož postavu <strong>Button</strong>, pojmenuj ji <span class="code-chip">Guma</span>, dopiš text <strong>GUMA</strong> a umísti ji vedle tlačítka <strong>SMAŽ</strong>.</li>
+                <li>V postavě <span class="code-chip">Tužka</span> vytvoř kopii kostýmu, <strong>otoč ho gumou na střed (⊕)</strong> a kostýmy pojmenuj <span class="code-chip">Tužka</span> a <span class="code-chip">Guma</span>.</li>
+                <li>Po kliknutí na <strong>GUMA</strong> se má kostým přepnout na <strong>Guma</strong> a kreslit <strong>bílou barvou</strong>. Po kliknutí na jakoukoliv barvu se musí vrátit kostým <strong>Tužka</strong>!</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k7-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k7-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k7-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k7-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k7-hint" hidden>
+                  <p class="hint-p">Tlačítko <span class="code-chip">Guma</span> vyšle zprávu <span class="code-chip">guma</span>. V postavě <span class="code-chip">Tužka</span> na ni reaguj přepnutím kostýmu na <span class="code-chip">Guma</span> a nastavením barvy pera na <strong>bílou</strong> (sytost 0, jas 100). Zkontroluj, že všechny barvy palety přepínají kostým zpět na <span class="code-chip">Tužka</span>.</p>
+                </div>
+
+                <div class="reveal-panel" id="k7-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro reakci na gumu (v postavě Tužka)</span>
+                    <div class="sb-loose sb-sm">
+                      <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">guma ▾</span></div>
+                      <div class="sb-block sb-looks">změň kostým na <span class="sb-dropdown">Guma ▾</span></div>
+                      <div class="sb-block sb-pen"><span class="sb-pen-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav barvu pera na <span class="sb-color" style="background:#ffffff;border-color:#cbd5e1;"></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"costume-eraser","width":452,"aria":"Dva kostýmy postavy Tužka: hrot na středu versus guma na středu"}'></div>
+              <p class="caption-p">Otočený kostým Guma maže přímo růžovým koncem</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 10: Závěrečný úkol (Zkuste nakreslit) & Pro rychlíky -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Hotový program · Zkuste nakreslit &amp; Pro rychlíky</div>
+            <h2 class="slide-h2">Otestuj svůj program a přidej vylepšení!</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"draw-challenge","width":440,"aria":"Předloha veselého kresleného myšáka k vyzkoušení programu"}'></div>
+              <p class="caption-p">Vyzkoušej barvy, tloušťku čáry i gumu na obrázku!</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Otestuj všechny funkce svého malování a zkus nakreslit předlohu (nebo vlastní postavičku). Hotovo? Vyber si bonusovou výzvu:</p>
+              <div class="challenge-stack">
+                <div class="challenge-row-card">
+                  <span class="step-num step-num-blue">1</span>
+                  <div>
+                    <h3>Nekreslit přes lištu tlačítek</h3>
+                    <p>Když klikneš na barvu nebo SMAŽ, udělá tužka tečku pod tlačítkem. Ošetři kreslení podmínkou na souřadnici myši (např. <span class="code-chip">y myši &gt; -120</span>).</p>
+                  </div>
+                </div>
+                <div class="challenge-row-card">
+                  <span class="step-num step-num-teal">2</span>
+                  <div>
+                    <h3>Ukazatel tloušťky (proměnná)</h3>
+                    <p>Ukládej aktuální sílu čáry do proměnné <span class="code-chip">tloušťka</span>, zobraz ji na scéně a hlídej, aby nikdy neklesla pod <strong>1</strong>.</p>
+                  </div>
+                </div>
+                <div class="challenge-row-card">
+                  <span class="step-num step-num-red">3</span>
+                  <div>
+                    <h3>Duhové pero nebo razítko</h3>
+                    <p>Přidej tlačítko <strong>Duha</strong>, které při tahu plynule mění barvu (<span class="code-chip">změň barvu pera o 5</span>), nebo klávesu <span class="code-chip">Mezerník</span> pro otisk razítka.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/scratch-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

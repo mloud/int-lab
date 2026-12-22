@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { Cpu, Layers } from 'lucide-react';
+import { Blocks, Cpu, Layers } from 'lucide-react';
 
 export interface StandaloneTextbook {
   id: string;
@@ -70,6 +70,21 @@ export const STANDALONE_TEXTBOOKS: StandaloneTextbook[] = [
     icon: Layers,
     gradient: 'from-blue-600 via-indigo-600 to-violet-600',
     accentText: 'text-indigo-700',
+    actionLabel: 'Otevřít učebnici',
+  },
+  {
+    id: 'scratch',
+    badge: '2 lekce · Scratch 3.0',
+    title: 'Učebnice Scratch',
+    subtitle: 'Projektové programování v blocích Scratch 3.0 krok za krokem',
+    description:
+      'Tvorba interaktivních projektů ve Scratch 3.0: kreslící program s perem, závody aut pro 2 hráče, zprávy a detekce barev.',
+    highlights: ['Kreslící program', 'Závody aut (2 hráči)', 'Zprávy & kostýmy', 'Detekce barev'],
+    href: '/ucebnice/scratch/index.html',
+    isStaticHtml: true,
+    icon: Blocks,
+    gradient: 'from-amber-500 via-orange-500 to-orange-600',
+    accentText: 'text-orange-700',
     actionLabel: 'Otevřít učebnici',
   },
 ];

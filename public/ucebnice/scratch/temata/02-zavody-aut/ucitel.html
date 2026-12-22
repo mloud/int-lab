@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 02 · Závody aut ve Scratchi</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/scratchblocks.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="02-zavody-aut">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 02</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 2 · Arkádové hry a ovládání postav</div>
+      <h1>02 · Závody aut ve Scratchi</h1>
+      <p class="teach-hero-sub">
+        Klasická závodní arkáda pro dva hráče na jedné klávesnici. Žáci si vyzkouší kreslení herního prostředí, paralelní vlákna událostí, detekci barev (tráva, cíl, překážka, zrychlovač), konečné cykly pro efekty pohybu a chytré duplikování postavy pro druhého hráče.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1–2 vyučovací hodiny (45–90 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Úvod &amp; trať (Krok 1): 12 min · Auto a ovládání (2–3): 12 min · Tráva, cíl, překážka, turbo (4–6): 20 min · Oponent &amp; turnaj (7): 15 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>Scratch 3.0 (online scratch.mit.edu nebo Desktop), čeština</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>ovládání klávesami v cyklu, vnořená podmínka když–jinak, detekce barvy, konečný cyklus opakuj N krát, duplikace postavy</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Cíle lekce</h2>
+        <ul class="teach-list">
+          <li>Žák vytvoří herní pozadí (tráva, dráha, startovní čára) a vycentrovaný kostým auta směrem <strong>90° doprava</strong>.</li>
+          <li>Pochopí, proč se řízení klávesami píše pomocí <strong>samostatných podmínek v cyklu <span class="code-chip">opakuj stále</span></strong> (umožňuje současně jet a zatáčet).</li>
+          <li>Využije vnořenou podmínku <span class="code-chip">když–jinak</span> pro změnu rychlosti podle povrchu a paralelní smyčky pro kolize (cíl, překážka, zrychlovač).</li>
+          <li>Duplikuje plně hotovou postavu pro 2. hráče a přemapuje ovládání na klávesy <span class="code-chip">W, A, D</span>.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Didaktika &amp; klíčová pořadí kroků</h2>
+        <ul class="teach-list">
+          <li><strong>Nejdřív vše dodělat u 1. auta:</strong> Zrychlovač, překážku, trávu i cíl dokončete kompletně u <span class="code-chip">Fialového auta</span> a <strong>teprve v kroku 7 duplikujte</strong> na <span class="code-chip">Žluté auto</span> — žáci tak ušetří polovinu práce a předejdou rozdílnému chování aut.</li>
+          <li><strong>Žádné spoilery:</strong> Krok 6 (<em>Zrychlovač</em>) a Krok 7 (<em>Oponent</em>) mají jen textovou nápovědu pod tlačítkem <span class="code-chip">💡</span> jako samostatný přenos znalostí z předchozích kroků.</li>
+          <li><strong>Závěrečný miniturnaj:</strong> Doporučujeme posledních 5–10 minut nechat dvojice závodit na jednom PC v celoobrazovkovém režimu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 4–6: Hlavní ovládání a zpomalení na trávě -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 4–6</span>
+          <h3>Kroky 2–4 · Start, řízení šipkami, zpomalení na trávě a cíl</h3>
+        </div>
+        <span class="teach-tag">Postava: Fialové auto</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové poskládané řešení (hlavní řízení + paralelní kontrola cíle)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#ec4899;"></span>Řízení a tráva (Fialové auto)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-block sb-motion">skoč na x: <span class="sb-slot">100</span> y: <span class="sb-slot">158</span></div>
+              <div class="sb-block sb-motion">nastav směr <span class="sb-slot">90</span></div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">klávesa <span class="sb-dropdown">šipka nahoru ▾</span> stisknuta?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#65e642;"></span> ?</span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                          <div class="sb-block sb-motion">dopředu o <span class="sb-slot">1</span> kroků</div>
+                        </div></div>
+                        <div class="sb-cblock-mid">jinak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                          <div class="sb-block sb-motion">dopředu o <span class="sb-slot">3</span> kroků</div>
+                        </div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">klávesa <span class="sb-dropdown">šipka vpravo ▾</span> stisknuta?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-motion">otoč se ↻ o <span class="sb-slot">15</span> stupňů</div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">klávesa <span class="sb-dropdown">šipka vlevo ▾</span> stisknuta?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-motion">otoč se ↺ o <span class="sb-slot">15</span> stupňů</div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#64748b;"></span>Cíl závodu (Fialové auto)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#ffffff;border-color:#cbd5e1;"></span> ?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-control">zastav <span class="sb-dropdown">všechno ▾</span></div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč se auto po stisku šipky vlevo a nahoru najednou netočí, když použijeme jen žluté události <span class="code-chip">po stisku klávesy</span> místo cyklu?“</li>
+            <li>„Jak přesně pozná Scratch správný odstín zelené trávy?“ (Použití ikony kapátka přímo na scéně.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li><strong>Okamžité zastavení hry po startu:</strong> Startovní pozice auta leží na bílé startovní čáře (nebo v kostýmu auta zůstaly bílé obrysy/světla dotýkající se bílé). Auto musí začínat s malou mezerou vpravo od čáry!</li>
+            <li>Nakreslí auto v kostýmu „na výšku“ (předkem nahoru), takže po spuštění jezdí bokem.</li>
+            <li>Vloží podmínku pro <span class="code-chip">šipka vpravo</span> dovnitř podmínky pro <span class="code-chip">šipka nahoru</span> — pak nejde otáčet na místě.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 7–9: Překážka, Zrychlovač, Oponent -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 7–9</span>
+          <h3>Kroky 5–7 · Překážka (odraz), Zrychlovač (turbo) a Oponent (W, A, D)</h3>
+        </div>
+        <span class="teach-tag">Fialové auto → duplikace na Žluté auto</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové řešení pro Překážku a Zrychlovač (v obou autech)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#ef4444;"></span>Odraz od červené překážky</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#ef4444;"></span> ?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">opakuj <span class="sb-slot">5</span> krát</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                          <div class="sb-block sb-motion">dopředu o <span class="sb-slot">-4</span> kroků</div>
+                        </div></div>
+                        <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+                      </div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#eab308;"></span>Žlutý zrychlovač (turbo)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#facc15;"></span> ?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">opakuj <span class="sb-slot">10</span> krát</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                          <div class="sb-block sb-motion">dopředu o <span class="sb-slot">4</span> kroků</div>
+                        </div></div>
+                        <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+                      </div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Úpravy pro Žluté auto (po duplikaci)</h4>
+          <ul class="teach-list">
+            <li>Přejmenovat na <span class="code-chip">Žluté auto</span> a přebarvit kostým.</li>
+            <li>Přepnout klávesy: <span class="code-chip">šipka nahoru → w</span>, <span class="code-chip">vlevo → a</span>, <span class="code-chip">vpravo → d</span>.</li>
+            <li>Změnit startovní pozici <span class="code-chip">y</span> (např. ze <span class="code-chip">158</span> na <span class="code-chip">140</span>).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků (důležité!)</h4>
+          <ul class="teach-list">
+            <li><strong>Kolize barvy Žlutého auta se Zrychlovačem:</strong> Pokud má druhé auto přesně stejnou žlutou barvu jako <span class="code-chip">Zrychlovač</span>, při srážce aut se Fialové auto nechtěně zrychlí! Řešení: buď jiný odstín karoserie (oranžová/modrá), nebo nahradit <span class="code-chip">dotýkáš se barvy</span> blokem <span class="code-chip">dotýkáš se Zrychlovač?</span>.</li>
+            <li>Při testu překážky nastaví kladné číslo <span class="code-chip">4</span> místo záporného <span class="code-chip">-4</span> (překážka pak zrychluje místo odrazu).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 10: Pro rychlíky -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 10</span>
+          <h3>Pro rychlíky · Stopky závodu (Čas) a ohlášení vítěze</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Rozšíření</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Ukázka řešení bonusu 1 (stopky na Scéně) a bonusu 2 (ohlášení vítěze)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#f97316;"></span>Stopky (na Pozadí / Scéně)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-block sb-variables">nastav <span class="sb-dropdown">Čas ▾</span> na <span class="sb-slot">0</span></div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-block sb-control">čekej <span class="sb-slot">0.1</span> sekund</div>
+                  <div class="sb-block sb-variables">změň <span class="sb-dropdown">Čas ▾</span> o <span class="sb-slot">0.1</span></div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#2563eb;"></span>Cíl s vyhlášením vítěze</span>
+            <div class="sb-stack">
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se barvy <span class="sb-color" style="background:#ffffff;border-color:#cbd5e1;"></span> ?</span> tak</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-block sb-looks">řekni <span class="sb-slot">Vyhrálo Fialové auto!</span> na <span class="sb-slot">2</span> sek.</div>
+                  <div class="sb-block sb-control">zastav <span class="sb-dropdown">všechno ▾</span></div>
+                </div></div>
+                <div class="sb-cblock-foot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col diff">
+          <h4>Diferenciace a diskuse</h4>
+          <ul class="teach-list">
+            <li>U bonusu se <strong>stopkami</strong> si všimněte, že <span class="code-chip">zastav všechno</span> po dojetí do cíle automaticky zastaví i stopky na scéně, takže zůstane viset přesný vítězný čas.</li>
+            <li>Pro <strong>závod na 3 kola</strong> zaveďte na opačné straně trati neviditelnou postavu <span class="code-chip">Checkpoint</span> a proměnnou <span class="code-chip">projel_pulku</span> (0 → 1) — teprve po jejím projetí smí auto započítat kolo na bílé čáře.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

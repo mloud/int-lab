@@ -1,0 +1,587 @@
+/* ==========================================================================
+   Autentická knihovna českých Scratch 3.0 bloků (100 % offline CSS + SVG)
+   Bezšvové tvary Hat bloků (Události), příkazových bloků, C/E bloků,
+   rozšíření Pero, Boolean šestiúhelníků, reportérů a kompaktní verze (.sb-sm).
+   ========================================================================== */
+
+.sb-loose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 14px;
+  padding-top: 6px;
+}
+
+.sb-group-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.sb-sprite-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.sb-sprite-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-family: var(--font-block);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sb-sprite-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sb-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.12));
+}
+
+.sb-stack > .sb-hat + .sb-block,
+.sb-stack > .sb-hat + .sb-cblock,
+.sb-stack > .sb-block + .sb-block,
+.sb-stack > .sb-block + .sb-cblock,
+.sb-stack > .sb-cblock + .sb-block,
+.sb-stack > .sb-cblock + .sb-cblock {
+  margin-top: -1.5px;
+}
+
+.sb-solutions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 18px 22px;
+}
+
+/* ---------- Základní Scratch 3.0 barvy (bg + okraj) ---------- */
+.sb-motion    { --sb-bg: var(--sb-motion);    --sb-bd: var(--sb-motion-border); }
+.sb-looks     { --sb-bg: var(--sb-looks);     --sb-bd: var(--sb-looks-border); }
+.sb-sound     { --sb-bg: var(--sb-sound);     --sb-bd: var(--sb-sound-border); }
+.sb-events    { --sb-bg: var(--sb-events);    --sb-bd: var(--sb-events-border); }
+.sb-control   { --sb-bg: var(--sb-control);   --sb-bd: var(--sb-control-border); }
+.sb-sensing   { --sb-bg: var(--sb-sensing);   --sb-bd: var(--sb-sensing-border); }
+.sb-operators { --sb-bg: var(--sb-operators); --sb-bd: var(--sb-operators-border); }
+.sb-variables { --sb-bg: var(--sb-variables); --sb-bd: var(--sb-variables-border); }
+.sb-myblocks  { --sb-bg: var(--sb-myblocks);  --sb-bd: var(--sb-myblocks-border); }
+.sb-pen       { --sb-bg: var(--sb-pen);       --sb-bd: var(--sb-pen-border); }
+
+/* ---------- Hat blok (Události — autentický oblouk Scratch 3.0 bez švu) ---------- */
+.sb-hat {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 38px;
+  margin-top: 15px;
+  padding: 8px 15px 8px 14px;
+  border-radius: 0 9px 7px 7px;
+  background: var(--sb-bg);
+  border: 1.5px solid var(--sb-bd);
+  color: #ffffff;
+  font-family: var(--font-block);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+  user-select: none;
+  z-index: 2;
+}
+
+/* Autentická Scratch 3.0 kubická křivka kopule přes inline SVG (100 % bez švu) */
+.sb-hat::before {
+  content: '';
+  position: absolute;
+  left: -1.5px;
+  top: -15.5px;
+  width: 108px;
+  height: 17px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 17' preserveAspectRatio='none'%3E%3Cpath d='M0.75,17 L0.75,15 C26,-2 82,-2 107.25,15 L107.25,17 Z' fill='%23f2b400'/%3E%3Cpath d='M0.75,15.5 C26,-1.5 82,-1.5 107.25,15.5' fill='none' stroke='%23c99200' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Spodní jemný puzzle výstupek (100 % bezšvový — překrývá spodní okraj bloku zevnitř) */
+.sb-hat::after,
+.sb-block::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  bottom: -5.5px;
+  width: 24px;
+  height: 8px;
+  background: var(--sb-bg);
+  border-left: 1.5px solid var(--sb-bd);
+  border-right: 1.5px solid var(--sb-bd);
+  border-bottom: 1.5px solid var(--sb-bd);
+  border-radius: 0 0 4px 4px;
+  box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, 0.14);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Odstranění vnitřního spodního stínu přesně v místě výstupku — nulový šev */
+.sb-stack > .sb-hat,
+.sb-stack > .sb-block:not(:last-child),
+.sb-cblock-inner > .sb-block:not(:last-child) {
+  box-shadow: none;
+}
+
+/* Zakrytí švu spodního výstupku v místě napojení na spodní okraj bloku */
+.sb-stack > .sb-block:last-child::after,
+.sb-cblock-inner > .sb-block:last-child::after {
+  display: none;
+}
+
+.sb-loose .sb-hat::after,
+.sb-loose .sb-block::after {
+  display: none;
+}
+
+/* ---------- Příkazový blok (Stack block) ---------- */
+.sb-block {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  background: var(--sb-bg);
+  border: 1.5px solid var(--sb-bd);
+  color: #ffffff;
+  font-family: var(--font-block);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+  user-select: none;
+  z-index: 2;
+}
+
+/* Uvnitř zásobníku přidáme horní odsazení, aby výstupek z horního bloku nenarážel do textu */
+.sb-stack > .sb-block,
+.sb-cblock-inner > .sb-block {
+  padding-top: 8px;
+}
+
+/* Ikona rozšíření Pero s typickou svislou dělicí čarou */
+.sb-pen-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 8px;
+  margin-right: 2px;
+  border-right: 1.5px solid rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.sb-pen-icon svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+/* Zelená vlajka uvnitř Hat bloku */
+.sb-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.sb-flag svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+/* ---------- Obalující C-blok / E-blok (opakuj stále, když–jinak) — 100 % bez švů ---------- */
+.sb-cblock {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: #ffffff;
+  font-family: var(--font-block);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.2);
+  user-select: none;
+}
+
+.sb-cblock-head {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
+  background: var(--sb-bg);
+  border: 1.5px solid var(--sb-bd);
+  border-radius: 7px 7px 7px 0;
+  z-index: 2;
+}
+
+/* Bezšvové napojení hlavičky C-bloku na levý sloupek */
+.sb-cblock-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2.5px;
+  width: 15px;
+  height: 4px;
+  background: var(--sb-bg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sb-cblock-body {
+  display: flex;
+  align-items: stretch;
+  min-height: 24px;
+  margin-top: -1.5px;
+}
+
+.sb-cblock-spine {
+  width: 18px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: var(--sb-bg);
+  border-left: 1.5px solid var(--sb-bd);
+  border-right: 1.5px solid var(--sb-bd);
+  z-index: 1;
+}
+
+.sb-cblock-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  margin-left: -1.5px;
+  gap: 0;
+}
+
+.sb-cblock-inner > .sb-block:first-child,
+.sb-cblock-inner > .sb-cblock:first-child {
+  margin-top: -1.5px;
+}
+
+.sb-cblock-inner > .sb-block:last-child,
+.sb-cblock-inner > .sb-cblock:last-child {
+  margin-bottom: -1.5px;
+}
+
+.sb-cblock-inner > .sb-block + .sb-block,
+.sb-cblock-inner > .sb-block + .sb-cblock,
+.sb-cblock-inner > .sb-cblock + .sb-block {
+  margin-top: -1.5px;
+}
+
+.sb-cblock-mid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 14px;
+  margin-top: -1.5px;
+  background: var(--sb-bg);
+  border: 1.5px solid var(--sb-bd);
+  border-radius: 0 7px 7px 0;
+  z-index: 2;
+}
+
+/* Bezšvové napojení střední lišty (jinak) na horní i dolní část levého sloupku */
+.sb-cblock-mid::before,
+.sb-cblock-mid::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 15px;
+  height: 4px;
+  background: var(--sb-bg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sb-cblock-mid::before { top: -2.5px; }
+.sb-cblock-mid::after { bottom: -2.5px; }
+
+.sb-cblock-foot {
+  position: relative;
+  min-height: 22px;
+  min-width: 132px;
+  padding: 2px 12px;
+  margin-top: -1.5px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  background: var(--sb-bg);
+  border: 1.5px solid var(--sb-bd);
+  border-radius: 0 7px 7px 7px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+  z-index: 2;
+}
+
+/* Bezšvové napojení spodního ramene C-bloku na levý sloupek */
+.sb-cblock-foot::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -2.5px;
+  width: 15px;
+  height: 4px;
+  background: var(--sb-bg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sb-loop-arrow {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.94;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ---------- Vstupy, dropdowny, barevná kolečka, boolean, reportéry ---------- */
+.sb-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.sb-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-family: var(--font-block);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.sb-color {
+  display: inline-block;
+  width: 28px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  vertical-align: middle;
+}
+
+/* Prázdný šestiúhelníkový slot uvnitř podmínky */
+.sb-hex-empty {
+  display: inline-block;
+  width: 46px;
+  height: 22px;
+  background: rgba(0, 0, 0, 0.22);
+  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+}
+
+/* Šestiúhelníkový boolean blok (myš stisknuta?, logické operátory) */
+.sb-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  background: var(--sb-bg);
+  color: #ffffff;
+  padding: 3px 16px;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+  font-family: var(--font-block);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.2);
+}
+
+/* Zřetelné oddělení vnořeného zeleného operátoru uvnitř jiného operátoru */
+.sb-hex.sb-operators .sb-hex.sb-operators {
+  background: #3ea83e;
+}
+
+/* Oválný reportér (souřadnice y, proměnná) */
+.sb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--sb-bg);
+  border: 1.5px solid var(--sb-bd);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 2px 11px;
+  font-family: var(--font-block);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- Kompaktní varianta pro metodické listy a husté bloky (.sb-sm) ---------- */
+.sb-sm .sb-hat,
+.sb-sm .sb-block,
+.sb-sm .sb-cblock {
+  font-size: 13px;
+}
+
+.sb-sm .sb-hat {
+  min-height: 32px;
+  margin-top: 13px;
+  padding: 6px 12px 6px 11px;
+}
+
+.sb-sm .sb-hat::before {
+  width: 86px;
+  height: 14px;
+  top: -12.5px;
+}
+
+.sb-sm .sb-block {
+  min-height: 30px;
+  padding: 5px 11px;
+  gap: 5px;
+}
+
+.sb-sm .sb-stack > .sb-block,
+.sb-sm .sb-cblock-inner > .sb-block {
+  padding-top: 6px;
+}
+
+.sb-sm .sb-hat::after,
+.sb-sm .sb-block::after {
+  left: 14px;
+  width: 20px;
+  height: 7px;
+  bottom: -4.5px;
+}
+
+.sb-sm .sb-cblock-head {
+  min-height: 30px;
+  padding: 5px 11px;
+  gap: 5px;
+}
+
+.sb-sm .sb-cblock-spine {
+  width: 14px;
+}
+
+.sb-sm .sb-cblock-head::after,
+.sb-sm .sb-cblock-mid::before,
+.sb-sm .sb-cblock-mid::after,
+.sb-sm .sb-cblock-foot::before {
+  width: 11px;
+}
+
+.sb-sm .sb-cblock-mid {
+  min-height: 24px;
+  padding: 4px 11px;
+}
+
+.sb-sm .sb-cblock-foot {
+  min-height: 18px;
+  min-width: 104px;
+}
+
+.sb-sm .sb-slot,
+.sb-sm .sb-dropdown,
+.sb-sm .sb-pill {
+  font-size: 12px;
+  padding: 1.5px 8px;
+}
+
+.sb-sm .sb-hex {
+  min-height: 23px;
+  font-size: 12px;
+  padding: 2px 13px;
+  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+}
+
+.sb-sm .sb-color {
+  width: 22px;
+  height: 16px;
+}
+
+.sb-sm .sb-pen-icon {
+  padding-right: 6px;
+}
+
+.sb-sm .sb-pen-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sb-sm .sb-flag {
+  width: 16px;
+  height: 16px;
+}
+
+.sb-sm .sb-flag svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sb-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}

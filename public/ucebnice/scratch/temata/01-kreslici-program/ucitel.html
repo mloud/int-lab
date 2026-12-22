@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 01 · Kreslící program ve Scratchi</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/scratchblocks.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="01-kreslici-program">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 01</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 1 · Grafika, pero a interaktivní nástroje</div>
+      <h1>01 · Kreslící program ve Scratchi</h1>
+      <p class="teach-hero-sub">
+        Praktický projekt propojující rozšíření Pero, práci se středem kostýmů, událostní programování myší, dvouvětvou podmínku a komunikaci mezi více postavami prostřednictvím zpráv (Broadcast).
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1–2 vyučovací hodiny (45–90 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Úvod 5 min · Tužka a kreslení (Kroky 1–2): 12 min · Smaž &amp; Barvy (3–5): 18 min · Tloušťka &amp; Guma (6–7): 18 min · Kreslení &amp; bonusy: 15 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>Scratch 3.0 (online scratch.mit.edu nebo Desktop), čeština</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>rozšíření Pero, střed kostýmu, podmínka když–jinak, zprávy mezi postavami, práce s kostýmy</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Cíle lekce</h2>
+        <ul class="teach-list">
+          <li>Žák přidá rozšíření <strong>Pero</strong> a pochopí význam <strong>středu kostýmu (⊕)</strong> pro přesné kreslení hrotem i gumou.</li>
+          <li>Navrhne smyčku sledování myši s dvouvětvou podmínkou <span class="code-chip">když myš stisknuta? tak … jinak …</span>.</li>
+          <li>Využije <strong>zprávy (Broadcast)</strong> k propojení ovládacích tlačítek (barvy, tloušťka, guma) s hlavní postavou <span class="code-chip">Tužka</span>.</li>
+          <li>Samostatně přenese princip na celou paletu barev i tlačítka <span class="code-chip">Minus</span> a <span class="code-chip">Reset</span>.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Didaktika &amp; příprava hodiny</h2>
+        <ul class="teach-list">
+          <li><strong>Žádné spoilery na slajdech:</strong> Každý krok žákům nejprve ukáže čisté zadání chování. Nápověda (<span class="code-chip">💡</span>) i rozložené bloky (<span class="code-chip">🧩</span>) jsou schované pod tlačítky — odkrývejte je až po chvilce samostatného zkoušení.</li>
+          <li><strong>Uspořádání scény:</strong> Připomeňte žákům smazat výchozí kočku a hlídat, aby tlačítka dole a vpravo nahoře nebyla zbytečně obrovská (velikost např. 60–80 %).</li>
+          <li><strong>Testování v malém:</strong> Nejdřív plně rozchodit jen <span class="code-chip">Červenou</span> a teprve potom ji duplikovat pro ostatní barvy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 3–4: Tužka -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 3–4</span>
+          <h3>Kroky 1–2 · Postava Tužka (pohyb za myší a kreslení)</h3>
+        </div>
+        <span class="teach-tag">Postava: Tužka</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové poskládané řešení (český Scratch 3.0)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-stack">
+            <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+            <div class="sb-block sb-looks">změň kostým na <span class="sb-dropdown">Tužka ▾</span></div>
+            <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav tloušťku pera na <span class="sb-slot">3</span></div>
+            <div class="sb-cblock sb-control">
+              <div class="sb-cblock-head">opakuj stále</div>
+              <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                <div class="sb-block sb-motion">skoč na <span class="sb-dropdown">ukazatel myši ▾</span></div>
+                <div class="sb-cblock sb-control">
+                  <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">myš stisknuta?</span> tak</div>
+                  <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                    <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>pero zapni</div>
+                  </div></div>
+                  <div class="sb-cblock-mid">jinak</div>
+                  <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                    <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>pero vypni</div>
+                  </div></div>
+                  <div class="sb-cblock-foot"></div>
+                </div>
+              </div></div>
+              <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč tužka bez posunutí kostýmu kreslí uprostřed svého těla místo špičkou?“</li>
+            <li>„Co se stane, když dáš místo <span class="code-chip">když–jinak</span> jen jednoduché <span class="code-chip">když</span> bez <span class="code-chip">pero vypni</span>?“</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>V editoru kostýmu posunou jen část tužky (neoznačí celý obrázek šipkou výběru) a tužka se rozpadne.</li>
+            <li>Podmínku <span class="code-chip">když myš stisknuta?</span> přilepí <em>pod</em> <span class="code-chip">opakuj stále</span> místo <em>dovnitř</em>.</li>
+            <li>V režimu editoru Scratch mohou postavy při tažení myší „odtahovat“ — upozorněte, že nejlepší test je v režimu celé obrazovky scény.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 5–7: Smaž a Barvy -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 5–7</span>
+          <h3>Kroky 3–5 · Tlačítko SMAŽ a Paleta barev (zprávy)</h3>
+        </div>
+        <span class="teach-tag">Postavy: Smaž, Červená… + Tužka</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové řešení (ostatní barvy palety jsou symetrické k Červené)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#64748b;"></span>Postava Smaž</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na mě</div>
+              <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>smaž</div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#ef4444;"></span>Postava Červená</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na mě</div>
+              <div class="sb-block sb-events">vyšli zprávu <span class="sb-dropdown">červená ▾</span></div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#eab308;"></span>Postava Tužka (příjem barvy)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">červená ▾</span></div>
+              <div class="sb-block sb-looks">změň kostým na <span class="sb-dropdown">Tužka ▾</span></div>
+              <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav barvu pera na <span class="sb-color" style="background:#ef4444;"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Proč nestačí dát blok <span class="code-chip">nastav barvu pera</span> přímo do červeného kolečka?“ (Každá postava má vlastní pero — kreslí jen Tužka.)</li>
+            <li>„Proč je chytré vložit <span class="code-chip">změň kostým na Tužka</span> už teď do každé barvy?“ (Připraví nám návrat z kostýmu Gumy v kroku 7.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Po duplikování postavy <span class="code-chip">Červená</span> přebarví kolečko na modro, ale nechají vysílat starou zprávu <span class="code-chip">červená</span>.</li>
+            <li>Při testování kliknou na barvu, ale tužka „překrývá“ tlačítko, protože hrot je přesně pod kurzorem — řeší se přesunutím tužky o vrstvu dozadu nebo o kousek posunutým hrotem (2 px od středu), případně kliknutím při zastaveném/běžícím projektu v přední vrstvě tlačítek!</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Praktický tip pro učitele (vrstvy!)</h4>
+          <ul class="teach-list">
+            <li><strong>Zásadní detail ve Scratchi:</strong> Pokud leží postava <span class="code-chip">Tužka</span> v <em>přední vrstvě</em> přesně pod kurzorem myši, zachytí kliknutí ona místo tlačítek! Řešení: buď posunout hrot o 2–3 px od středu ⊕, nebo dát do tlačítek na start <span class="code-chip">přejdi do popředí</span> (a do Tužky <span class="code-chip">přejdi do pozadí</span>).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 8–9: Tloušťka pera a Guma -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 8–9</span>
+          <h3>Kroky 6–7 · Tloušťka pera (+, −, R) a Guma</h3>
+        </div>
+        <span class="teach-tag">Postavy: Plus, Minus, Reset, Guma + Tužka</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové řešení v postavách tlačítek a v postavě Tužka</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#3b82f6;"></span>Plus / Minus / Reset</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na mě</div>
+              <div class="sb-block sb-events">vyšli zprávu <span class="sb-dropdown">plus ▾</span></div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#eab308;"></span>Tužka · tloušťka</span>
+            <div class="sb-solutions-row" style="gap:10px;">
+              <div class="sb-stack">
+                <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">plus ▾</span></div>
+                <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>změň tloušťku pera o <span class="sb-slot">1</span></div>
+              </div>
+              <div class="sb-stack">
+                <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">minus ▾</span></div>
+                <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>změň tloušťku pera o <span class="sb-slot">-1</span></div>
+              </div>
+              <div class="sb-stack">
+                <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">reset ▾</span></div>
+                <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav tloušťku pera na <span class="sb-slot">1</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#ec4899;"></span>Guma → Tužka</span>
+            <div class="sb-solutions-row" style="gap:10px;">
+              <div class="sb-stack">
+                <div class="sb-hat sb-events">po kliknutí na mě</div>
+                <div class="sb-block sb-events">vyšli zprávu <span class="sb-dropdown">guma ▾</span></div>
+              </div>
+              <div class="sb-stack">
+                <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">guma ▾</span></div>
+                <div class="sb-block sb-looks">změň kostým na <span class="sb-dropdown">Guma ▾</span></div>
+                <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav barvu pera na <span class="sb-color" style="background:#ffffff;border-color:#cbd5e1;"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Jaký je rozdíl mezi bloky <span class="code-chip">změň tloušťku o</span> a <span class="code-chip">nastav tloušťku na</span>?“</li>
+            <li>„Proč guma funguje tak, že kreslí bílou barvou? Co by se stalo, kdyby pozadí nebylo bílé?“</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>U tlačítka <span class="code-chip">Minus</span> použijí <span class="code-chip">nastav tloušťku na -1</span> místo <span class="code-chip">změň tloušťku o -1</span>.</li>
+            <li>Otočí kostým Gumy, ale neposunou růžový konec zpět na střed kostýmu ⊕.</li>
+            <li>Po přepnutí z Gumy na barvu zůstane kostým otočený jako Guma, protože v barevných zprávách zapomněli <span class="code-chip">změň kostým na Tužka</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 10: Pro rychlíky -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 10</span>
+          <h3>Pro rychlíky · Ochrana kreslení přes lištu, proměnná tloušťky a duhové pero</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Rozšíření</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Ukázka řešení bonusu 1 (nekreslit přes spodní lištu) a bonusu 2 (hlídání minimální tloušťky)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-stack">
+            <div class="sb-cblock sb-control">
+              <div class="sb-cblock-head">když <span class="sb-hex sb-operators"><span class="sb-hex sb-sensing">myš stisknuta?</span> a <span class="sb-hex sb-operators"><span class="sb-pill sb-sensing">y myši</span> &gt; <span class="sb-slot">-120</span></span></span> tak</div>
+              <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>pero zapni</div>
+              </div></div>
+              <div class="sb-cblock-mid">jinak</div>
+              <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>pero vypni</div>
+              </div></div>
+              <div class="sb-cblock-foot"></div>
+            </div>
+          </div>
+
+          <div class="sb-stack">
+            <div class="sb-hat sb-events">po obdržení zprávy <span class="sb-dropdown">minus ▾</span></div>
+            <div class="sb-cblock sb-control">
+              <div class="sb-cblock-head">když <span class="sb-hex sb-operators"><span class="sb-pill sb-variables">tloušťka</span> &gt; <span class="sb-slot">1</span></span> tak</div>
+              <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                <div class="sb-block sb-variables">změň <span class="sb-dropdown">tloušťka ▾</span> o <span class="sb-slot">-1</span></div>
+                <div class="sb-block sb-pen"><span class="sb-pen-icon"><svg viewBox="0 0 20 20"><path d="M4,15 L13,6 L16,9 L7,18 L3,19 Z" fill="#ffffff"/><path d="M14,5 L16,3 L19,6 L17,8 Z" fill="#bbf7d0"/></svg></span>nastav tloušťku pera na <span class="sb-pill sb-variables">tloušťka</span></div>
+              </div></div>
+              <div class="sb-cblock-foot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col diff">
+          <h4>Diferenciace a galerie prací</h4>
+          <ul class="teach-list">
+            <li>Posledních 5–10 minut nechte žáky nakreslit předlohu (nebo vlastní obrázek) v režimu celé obrazovky — okamžitě se ukážou případné chyby v barvách či gumě.</li>
+            <li>Rychlíci mohou přidat ještě přepínání klávesami (<span class="code-chip">1–6</span> pro barvy, <span class="code-chip">C</span> pro smazání) nebo změnu tloušťky kolečkem myši / šipkami.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>
