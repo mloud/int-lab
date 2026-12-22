@@ -695,6 +695,7 @@ main {
   gap: 0.95rem;
 }
 
+.types-grid.has-2,
 .types-grid.has-4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -786,6 +787,7 @@ main {
 .subject-badge.cj { background: var(--subj-cj-bg); color: var(--subj-cj-text); }
 .subject-badge.fyz { background: var(--subj-fyz-bg); color: var(--subj-fyz-text); }
 .subject-badge.hra { background: var(--subj-hra-bg); color: var(--subj-hra-text); }
+.subject-badge.u1 { background: var(--subj-u1-bg); color: var(--subj-u1-text); }
 .subject-badge.custom {
   background: #ffffff;
   color: var(--accent-main);
@@ -1138,6 +1140,17 @@ main {
   font-weight: 700;
 }
 
+.prompt-section-tag {
+  display: inline-block;
+  background: var(--bg-tint);
+  color: var(--accent-dark);
+  border-left: 3px solid var(--accent-main);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 .slide-footer-cta {
   background: var(--accent-soft);
   border: 2px solid var(--accent-main);
@@ -1249,6 +1262,7 @@ main {
   margin-bottom: 1.35rem;
 }
 
+.export-grid.count-2,
 .export-grid.count-4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -1477,6 +1491,12 @@ main {
   white-space: nowrap;
 }
 
+.export-snippets-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
 .export-snippet-wrap {
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
@@ -1502,6 +1522,8 @@ main {
   color: var(--text-main);
   white-space: pre-wrap;
   word-break: break-word;
+  max-height: 280px;
+  overflow-y: auto;
 }
 
 .export-note-text {
@@ -1565,6 +1587,7 @@ main {
 @media (max-width: 1040px) {
   .tools-grid,
   .export-grid,
+  .export-grid.count-2,
   .export-grid.count-4,
   .export-grid.count-5 {
     grid-template-columns: 1fr;
@@ -1604,6 +1627,7 @@ main {
     border-radius: 24px;
   }
   .types-grid,
+  .types-grid.has-2,
   .types-grid.has-4,
   .types-grid.has-5 {
     grid-template-columns: 1fr;

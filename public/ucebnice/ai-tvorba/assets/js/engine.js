@@ -103,8 +103,13 @@
         .replace(/'/g, '&#39;');
     }
 
-    function formatMetapromptHtml(rawText) {
-      return escapeHtml(rawText).replace(/\[([^\]]+)\]/g, '<span class="placeholder-tag">[$1]</span>');
+    function formatPromptHtml(rawText, highlightPlaceholders) {
+      var html = escapeHtml(rawText);
+      if (highlightPlaceholders) {
+        html = html.replace(/\[([^\]]+)\]/g, '<span class="placeholder-tag">[$1]</span>');
+      }
+      html = html.replace(/^=== (.+?) ===$/gm, '<span class="prompt-section-tag">$1</span>');
+      return html;
     }
 
     function formatLeadBold(rawText) {
@@ -289,6 +294,7 @@
 
       var hasCustom = Boolean(method.customProject);
       var totalCards = (method.apps || []).length + (hasCustom ? 1 : 0);
+      el.slide2Types.classList.toggle('has-2', totalCards === 2);
       el.slide2Types.classList.toggle('has-4', totalCards === 4);
       el.slide2Types.classList.toggle('has-5', totalCards === 5);
       el.slide2TypesHeading.textContent = hasCustom
@@ -396,13 +402,13 @@
       if (isTemplate) {
         el.slide3Subtitle.textContent = state.currentAppBaseSubtitle;
         el.slide3PromptHint.textContent = 'Přepište zvýrazněná pole v [závorkách]';
-        el.slide3PromptCode.innerHTML = formatMetapromptHtml(state.currentTemplateRaw);
+        el.slide3PromptCode.innerHTML = formatPromptHtml(state.currentTemplateRaw, true);
       } else {
         var activeSample = state.currentSamples[state.activeSampleIdx] || { prompt: state.currentSampleRaw };
         state.currentSampleRaw = activeSample.prompt || '';
         el.slide3Subtitle.textContent = activeSample.subtitle || state.currentAppBaseSubtitle;
         el.slide3PromptHint.textContent = 'Ihned ke vložení do AI bez úprav';
-        el.slide3PromptCode.textContent = state.currentSampleRaw;
+        el.slide3PromptCode.innerHTML = formatPromptHtml(state.currentSampleRaw, false);
       }
       el.slide3PromptCode.scrollTop = 0;
     }
@@ -526,22 +532,41 @@
         })
         .join('');
 
-      var isCopyable = item.copyable !== false;
-      var copyBtnHtml = isCopyable
-        ? '<button type="button" class="copy-btn export-copy-btn" style="padding:0.34rem 0.78rem;font-size:0.78rem;"><span>Kopírovat</span></button>'
-        : '';
-      var snippetBodyHtml = (!isCopyable && !item.isUrl)
-        ? '<p class="export-note-text">' + escapeHtml(item.snippet) + '</p>'
-        : '<pre class="export-snippet-code">' + escapeHtml(item.snippet) + '</pre>';
+      var snippetEntries = [];
+      if (Array.isArray(item.snippets) && item.snippets.length) {
+        snippetEntries = item.snippets;
+      } else if (item.snippet) {
+        snippetEntries = [
+          {
+            title: item.snippetTitle || 'Poznámka',
+            code: item.snippet,
+            copyable: item.copyable !== false,
+            isUrl: Boolean(item.isUrl)
+          }
+        ];
+      }
 
-      var snippetBlockHtml = item.snippet
+      var snippetBlockHtml = snippetEntries.length
         ? (
-            '<div class="export-snippet-wrap">' +
-              '<div class="export-snippet-head">' +
-                '<span>' + escapeHtml(item.snippetTitle || 'Poznámka') + '</span>' +
-                copyBtnHtml +
-              '</div>' +
-              snippetBodyHtml +
+            '<div class="export-snippets-stack">' +
+              snippetEntries.map(function (entry, sIdx) {
+                var isCopyable = entry.copyable !== false;
+                var copyBtnHtml = isCopyable
+                  ? '<button type="button" class="copy-btn export-copy-btn" data-snippet-idx="' + sIdx + '" style="padding:0.34rem 0.78rem;font-size:0.78rem;"><span>Kopírovat</span></button>'
+                  : '';
+                var snippetBodyHtml = (!isCopyable && !entry.isUrl)
+                  ? '<p class="export-note-text">' + escapeHtml(entry.code || '') + '</p>'
+                  : '<pre class="export-snippet-code">' + escapeHtml(entry.code || '') + '</pre>';
+                return (
+                  '<div class="export-snippet-wrap">' +
+                    '<div class="export-snippet-head">' +
+                      '<span>' + escapeHtml(entry.title || 'Poznámka') + '</span>' +
+                      copyBtnHtml +
+                    '</div>' +
+                    snippetBodyHtml +
+                  '</div>'
+                );
+              }).join('') +
             '</div>'
           )
         : '';
@@ -559,12 +584,13 @@
 
       el.slide4Detail.classList.remove('is-hidden');
 
-      var copyBtn = el.slide4Detail.querySelector('.export-copy-btn');
-      if (copyBtn) {
+      el.slide4Detail.querySelectorAll('.export-copy-btn').forEach(function (copyBtn) {
         copyBtn.addEventListener('click', function () {
-          copyToClipboard(item.snippet || '', copyBtn, 'Text pro export zkopírován do schránky');
+          var sIdx = Number(copyBtn.getAttribute('data-snippet-idx'));
+          var entry = snippetEntries[sIdx];
+          copyToClipboard((entry && entry.code) || '', copyBtn, 'Text pro export zkopírován do schránky');
         });
-      }
+      });
 
       requestAnimationFrame(function () {
         el.slide4Detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

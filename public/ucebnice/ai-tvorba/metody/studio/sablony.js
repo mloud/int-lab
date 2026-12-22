@@ -1,104 +1,95 @@
 /* ==========================================================================
-   Metoda 2: Google AI Studio (Build) — šablony (Informatika, Čeština, Fyzika)
+   Metoda 2: Google AI Studio (Build v cloudu) — šablony podle úrovní složitosti
+   Všechny šablony i vzory sdílejí jednu základní technickou hlavičku (STUDIO_BASE_HEADER).
+   Pod ní je už jen srozumitelné lidské zadání bez technického žargonu.
    ========================================================================== */
 
-window.AiTvorbaRegistry.registerTemplates('studio', {
-  apps: [
-    {
-      id: 'studio-it',
-      subject: 'Informatika',
-      subjectClass: 'it',
-      typeTitle: 'Krokovatelný simulátor algoritmů',
-      shortExample: 'Řadicí algoritmy se pseudokódem a soubojem',
-      metaprompt:
-        'Vytvoř čistě klientskou interaktivní aplikaci (React + TypeScript).\n' +
-        'ZÁKAZ: Nepoužívej Gemini API ani žádné API klíče. Vše běží 100% lokálně v prohlížeči.\n\n' +
-        '1. ZADÁNÍ:\n' +
-        '- Oblast: [PŘEDMĚT, např. Informatika], úroveň: [ROČNÍK, např. 3. roč. SŠ]\n' +
-        '- Téma: [TÉMA, např. řadicí algoritmy / BFS & DFS / plánování CPU]\n\n' +
-        '2. ARCHITEKTURA:\n' +
-        '- 2 záložky: 1) „Krokovací laboratoř“, 2) „Porovnání & Statistika“.\n' +
-        '- Předpočítej kroky do pole stavů (snapshots) pro plynulé krokování VPŘED i VZAD + rychlost.\n' +
-        '- Souběžně zvýrazňuj řádek českého pseudokódu a počítej klíčové operace.\n\n' +
-        '3. DESIGN:\n' +
-        '- Světlý kontrastní vzhled pro projektor, bez alert(), kompletně v češtině.',
-      samplePrompt:
-        'Vytvoř aplikaci „Laboratoř řadicích algoritmů“ (React + TypeScript) pro 2.–3. ročník SŠ.\n' +
-        'DŮLEŽITÉ: 100% klientská aplikace — NEPOUŽÍVEJ Gemini API ani žádný API klíč.\n\n' +
-        '1. ZÁLOŽKA „KROKOVÁNÍ“:\n' +
-        '- Algoritmy: Bubble Sort, Selection Sort, Insertion Sort, Quick Sort.\n' +
-        '- Vstupy: Náhodný, Téměř seřazený, Obrácený, Vlastní (8–20 čísel).\n' +
-        '- Barevné sloupce (porovnání, výměna, pivot, seřazeno), ovládání Start/Pauza/Krok zpět/Krok vpřed/Reset/Rychlost.\n' +
-        '- Český pseudokód se zvýrazněním řádku, krátkým komentářem kroku a počítadlem porovnání i výměn.\n\n' +
-        '2. ZÁLOŽKA „SOUBOJ“:\n' +
-        '- Souběžný běh 2 algoritmů nad stejným polem + srovnávací tabulka operací.\n\n' +
-        '3. DESIGN:\n' +
-        '- Světlý kontrastní styl pro projektor, responzivní, bez alert(), vše česky.'
+(function () {
+  'use strict';
+
+  var STUDIO_BASE_HEADER =
+    '=== TECHNICKÝ ZÁKLAD (neměnit — zajišťuje moderní vzhled a čistý kód) ===\n' +
+    'Jsi seniorní frontend vývojář a UI/UX designér. Vytvoř moderní webovou aplikaci podle zadání níže.\n' +
+    '• Technologie a moderní vzhled: React + TypeScript + Tailwind CSS, vektorové ikony lucide-react a plynulé přechody framer-motion. Světlý kontrastní design s čistými kartami, jemnými stíny a výbornou čitelností na projektoru i mobilu.\n' +
+    '• Modulární rozdělení kódu: Rozděl projekt přehledně do složek — veškerý obsah, data a scénáře ulož odděleně do src/data/, obrazovky a prvky rozhraní do samostatných komponent v src/components/ a výpočty či herní logiku do src/utils/.\n' +
+    '• Pravidla provozu (0 Kč v cloudu): NEPOUŽÍVEJ Gemini API ani žádné API klíče. Ve vite.config.ts nastav base: "./" (připraveno pro GitHub Pages) a nevytvářej složku .github/workflows. Nepoužívej prohlížečová okna alert()/confirm(). Přidej čistý tisk výsledků (@media print). Celé rozhraní i texty piš bezchybnou češtinou.';
+
+  function withBase(taskBody) {
+    return STUDIO_BASE_HEADER + '\n\n' + taskBody;
+  }
+
+  window.AiTvorbaRegistry.registerTemplates('studio', {
+    customProject: {
+      id: 'custom',
+      subject: 'Vlastní projekt',
+      subjectClass: 'custom',
+      typeTitle: 'Základní šablona pro vlastní cloudovou aplikaci',
+      shortExample: 'Pevný technický základ nahoře + vlastní nápad lidsky pod čarou',
+      metaprompt: withBase(
+        '=== ZADÁNÍ APLIKACE (doplňte vlastní představu v závorkách) ===\n' +
+        '• Název a zaměření: [NÁZEV APLIKACE] pro [CÍLOVOU SKUPINU, např. žáky SŠ] na téma [KONKRÉTNÍ TÉMA].\n' +
+        '• Hlavní cíl: [CO MÁ APLIKACE DĚLAT, např. provést uživatele rozhodováním / ukázat vývoj událostí / procvičit látku].\n' +
+        '• Obrazovky v horní liště:\n' +
+        '  1) [OBRAZOVKA 1, např. Interaktivní pracovní plocha s bočním panelem]\n' +
+        '  2) [OBRAZOVKA 2, např. Srovnání nebo procvičovací mise s automatickou kontrolou]\n' +
+        '• Obsah a vizuální styl: Připrav [POČET, např. 5–12] konkrétních prvků či situací ve stylu [STYL, např. čisté kreativní studio / učebnice / laboratoř].'
+      ),
+      samplePrompt: withBase(
+        '=== ZADÁNÍ APLIKACE ===\n' +
+        'Vytvoř aplikaci „Průvodce výběrem počítačových komponent“ v moderním technickém stylu.\n\n' +
+        '• Režim 1 – Průvodce krok za krokem:\n' +
+        '  - 5 navazujících kroků: účel počítače, rozpočet, procesor a grafika, paměť a disk, kontrola zdroje a kompatibility.\n' +
+        '  - Velké přehledné karty s volbami; v postranním panelu se průběžně skládá vybraná sestava s cenou a upozorněním na nevyvážené díly.\n\n' +
+        '• Režim 2 – Porovnání sestav a tisk:\n' +
+        '  - Porovnání 3 hotových referenčních sestav (Kancelářská, Herní, Pracovní) vedle sebe + možnost vytisknout vlastní doporučenou konfiguraci.'
+      )
     },
-    {
-      id: 'studio-cj',
-      subject: 'Čeština',
-      subjectClass: 'cj',
-      typeTitle: 'Laboratoř rozboru textu',
-      shortExample: 'Maturitní rozbor (tropy, figury, vypravěč)',
-      metaprompt:
-        'Vytvoř aplikaci „Laboratoř rozboru textu“ (React + TypeScript) pro rozbor literárních ukázek.\n' +
-        'ZÁKAZ: Nepoužívej Gemini API ani API klíče. Ukázky i klíč ulož do lokálního datového souboru.\n\n' +
-        '1. ZADÁNÍ:\n' +
-        '- Úroveň: [ROČNÍK, např. 3.–4. roč. SŠ], okruh: [OKRUH, např. literatura 19.–20. st.]\n' +
-        '- Připrav [POČET, např. 4] přesné krátké ukázky z volných děl.\n\n' +
-        '2. ROZHRANÍ:\n' +
-        '- Výběr ukázky → pracovní plocha (vlevo text s barevnou paletou pro označování jazykových prostředků, vpravo rozbor: druh, žánr, vypravěč, kompozice).\n' +
-        '- Vyhodnocení s definicemi pojmů a čistý tisk výsledku (window.print()).\n\n' +
-        '3. DESIGN:\n' +
-        '- Světlý redakční styl s výbornou čitelností, bez alert(), spisovná čeština.',
-      samplePrompt:
-        'Vytvoř aplikaci „Maturitní literární laboratoř“ (React + TypeScript) pro 3.–4. ročník SŠ.\n' +
-        'DŮLEŽITÉ: 100% klientská aplikace bez Gemini API. Ukázky a anotace ulož do samostatného .ts datového souboru.\n\n' +
-        '1. 4 UKÁZKY Z VOLNÝCH DĚL (8–14 řádků):\n' +
-        '- 1) K. H. Mácha – Máj (epiteton, personifikace, přirovnání, rým).\n' +
-        '- 2) K. J. Erben – Polednice (zvukomalba, přímá řeč, elipsa).\n' +
-        '- 3) J. Neruda – Povídky malostranské (ironie, charakteristika, er-forma).\n' +
-        '- 4) K. Čapek – R.U.R. (drama, scénické poznámky, konflikt).\n\n' +
-        '2. FUNKCE:\n' +
-        '- Levý panel: Klikatelné úseky + paleta (Metafora, Personifikace, Zvukomalba, Přirovnání, Kontrast).\n' +
-        '- Pravý panel: Kvízové karty pro druh, žánr, vypravěče / lyrický subjekt a téma.\n' +
-        '- Kontrola zobrazí vzorové řešení, stručné definice tropů/figur a tlačítko Tisk shrnutí.\n\n' +
-        '3. DESIGN:\n' +
-        '- Světlý učebnicový styl, vysoký kontrast, bez alert(), vše česky.'
-    },
-    {
-      id: 'studio-fyz',
-      subject: 'Fyzika',
-      subjectClass: 'fyz',
-      typeTitle: 'Virtuální laboratoř s živými grafy',
-      shortExample: 'Harmonický oscilátor: y(t), v(t), a(t) a energie',
-      metaprompt:
-        'Vytvoř virtuální fyzikální laboratoř (React + TypeScript) s živými grafy.\n' +
-        'ZÁKAZ: 100% klientská aplikace bez Gemini API a bez API klíčů.\n\n' +
-        '1. ZADÁNÍ:\n' +
-        '- Úroveň: [ROČNÍK, např. 2.–3. roč. SŠ], systém: [SYSTÉM, např. pružinový oscilátor / RLC obvod]\n\n' +
-        '2. FYZIKA A VIZUALIZACE:\n' +
-        '- Fyzikální modul v jednotkách SI s numericky stabilním řešičem Runge-Kutta 4. řádu (RK4).\n' +
-        '- 2 sloupce: vlevo animace + posuvníky + Start/Pauza/Zpomalit/Reset; vpravo živé grafy [VELIČINY, např. y(t), v(t), a(t)] a graf energií.\n' +
-        '- Záložka „3 laboratorní mise“ s automatickou kontrolou.\n\n' +
-        '3. DESIGN:\n' +
-        '- Světlý vědecký dashboard pro projektor, SI osy, bez alert(), česky.',
-      samplePrompt:
-        'Vytvoř virtuální laboratoř „Harmonický oscilátor na pružině“ (React + TypeScript) pro 2.–3. ročník SŠ.\n' +
-        'DŮLEŽITÉ: 100% klientská aplikace bez Gemini API a API klíčů.\n\n' +
-        '1. FYZIKA (SI + RK4):\n' +
-        '- Samostatný modul řešící m·a = −k·y − b·v metodou Runge-Kutta 4. řádu (RK4).\n' +
-        '- Parametry: m (0,2–5 kg), k (5–100 N/m), y0 (−0,5 až 0,5 m), tlumení b (0–2 kg/s). Výpočet T, f, ω.\n\n' +
-        '2. VIZUALIZACE:\n' +
-        '- Vlevo: Pružina se závažím, metrová osa, přepínatelné vektory F a v, Start / Pauza / 0,25× / Reset.\n' +
-        '- Vpravo: Živý graf posledních 10 s s přepínači y(t), v(t), a(t) + sloupcový graf Ek, Ep, E_celk (při b=0 konstantní).\n\n' +
-        '3. 3 MISE:\n' +
-        '- 1) Nastav m a k pro T = 1,00 s (±0,03 s).\n' +
-        '- 2) Zastav v bodě max. rychlosti a nulového zrychlení.\n' +
-        '- 3) Nastav tlumení b tak, aby amplituda klesla pod polovinu do 3 kmitů.\n\n' +
-        '4. DESIGN:\n' +
-        '- Světlý vědecký vzhled, jasné SI jednotky, bez alert(), vše česky.'
-    }
-  ]
-});
+    apps: [
+      {
+        id: 'studio-u1',
+        subject: 'Úroveň 1 · Základ',
+        subjectClass: 'u1',
+        typeTitle: 'Interaktivní aplikace v prohlížeči',
+        shortExample: 'Bez databáze · Vzor: Vektorová laboratoř (kreslení ↔ SVG kód)',
+        metaprompt: withBase(
+          '=== ZADÁNÍ APLIKACE (doplňte vlastní představu v závorkách) ===\n' +
+          '• Typ a název: [TYP, např. interaktivní laboratoř / průvodce / časová osa] s názvem „[NÁZEV]“ pro [CÍLOVOU SKUPINU, např. 7.–9. třídu ZŠ a 1. roč. SŠ].\n' +
+          '• Obsah: Připrav [POČET, např. 5–12] konkrétních prvků, úloh nebo situací k tématu [TÉMA].\n' +
+          '• Hlavní obrazovky nebo panely:\n' +
+          '  1) [HLAVNÍ PRACOVNÍ PLOCHA, např. interaktivní plátno se zavíratelným panelem detailu či živého kódu]\n' +
+          '  2) [DRUHÝ POHLED, např. krátké výukové mise s automatickou kontrolou splnění]\n' +
+          '• Doplňky: Srozumitelné české popisky a nápovědy k pojmům, bezpečná zpětná vazba při chybě a možnost vytisknout přehled.\n' +
+          '• Barevný styl: [STYL, např. moderní kreativní studio / čistá učebnice].'
+        ),
+        samplePrompt: withBase(
+          '=== ZADÁNÍ APLIKACE ===\n' +
+          'Vytvoř přehlednou výukovou aplikaci „Vektorová laboratoř (SVG)“ pro žáky 7.–9. třídy ZŠ a 1. ročníku SŠ, která jednoduše ukáže, jak funguje vektorové kreslení a jeho textový zápis (SVG).\n\n' +
+          '• Jednoduché a vzdušné rozhraní (horní lišta + velké plátno + zavíratelný pravý panel):\n' +
+          '  1) Kompaktní horní lišta: nástroje Výběr a posun (včetně tahání tvarů myší po plátně), Čára, Obdélník, Kruh a Text. Vedle volba barvy výplně, barvy a tloušťky obrysu, posun vybraného tvaru o vrstvu výš/níž, smazání, lupa (100 % až 800 % pro ukázku dokonale ostrých hran), přepínač mřížky, Zpět, Stáhnout .svg a dvě výrazná tlačítka: „SVG kód“ (otevírá/zavírá pravý panel) a „Mise“.\n' +
+          '  2) Velké kreslicí plátno uprostřed: čistá pracovní plocha se zapínatelnou souřadnicovou mřížkou a očíslovanými osami x, y (živé souřadnice kurzoru). Při zavřeném panelu SVG kódu zabírá plátno celou šířku okna.\n' +
+          '  3) Zavíratelný pravý panel „SVG kód“: lze ho jedním kliknutím skrýt či otevřít. Obsahuje plně obousměrný editor SVG kódu s barevným zvýrazněním — každý tah na plátně okamžitě přepíše kód a označí řádek vybraného tvaru (a kliknutí na řádek vybere tvar na plátně). Jakákoliv ruční úprava čísel, barev nebo připsání nového prvku v kódu se hned projeví na plátně. Při překlepu aplikace nespadne — ponechá poslední platný obrázek a ukáže srozumitelnou českou hlášku, co opravit. Dole přidej krátký rozbalovací tahák atributů (cx, cy, r, x, y, width, height, fill, stroke, stroke-width).\n\n' +
+          '• Režim „Výukové mise“ (5 krátkých úloh s automatickou kontrolou):\n' +
+          '  - Jednoduchý startovací obrázek a 5 stupňovaných misí přímo v kompaktní liště nad plátnem (upravit poloměr r, přebarvit fill, změnit tloušťku obrysu, prohodit překrytí dvou prvků a ručně dopsat nový kruh nebo obdélník v SVG kódu) s okamžitým vyhodnocením.'
+        ),
+        iterateTips: [
+          {
+            label: '+ Doladit prvek v Annotation Mode',
+            prompt: 'Zapni v náhledu Annotation Mode, zakroužkuj konkrétní panel nebo tlačítko a připiš: Zvětši písmo, zjednoduš rozvržení pro projektor a zbytek aplikace ponech beze změny.'
+          },
+          {
+            label: '+ Přidat startovací vzory',
+            prompt: 'Přidej do lišty tlačítko „Načíst vzor“ se 3 jednoduchými ukázkami (Domeček, Smajlík, Robot), na kterých si žáci mohou okamžitě zkoušet úpravy.'
+          },
+          {
+            label: '+ Vylepšit tiskový přehled (A4)',
+            prompt: 'Uprav tiskový vzhled tak, aby se po kliknutí na Tisk vytiskl čistý přehled na A4 bez horní navigace.'
+          },
+          {
+            label: '+ Přepínač světlý / tmavý motiv',
+            prompt: 'Přidej do pravého rohu horní lišty přepínač světlého a tmavého vzhledu se zachováním vysokého kontrastu.'
+          }
+        ]
+      }
+    ]
+  });
+})();
