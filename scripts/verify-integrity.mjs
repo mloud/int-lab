@@ -1,9 +1,9 @@
 /**
  * Rychlá produkční kontrola integrity portálu IntLab (spouští se v CI před deployem):
- *  1. Ověří, že každá aktivní routa v kurikulu má existující app/.../page.tsx (žádné mrtvé 404 odkazy).
- *  2. Ověří, že statické HTML učebnice v public/ucebnice/ nepoužívají kořenové href="/" / src="/"
- *     (které by na GitHub Pages pod /int-lab/ nefungovaly).
+ *  1. Ověří, že každá aktivní routa v kurikulu všech škol má existující app/.../page.tsx (žádné 404).
+ *  2. Ověří, že statické HTML učebnice v public/ucebnice/ nepoužívají kořenové href="/" / src="/".
  *  3. Ověří, že všechny učitelské soubory v public/ucebnice/ obsahují teacher-lock.js (PIN zámek).
+ *  4. Ověří platnost app/manifest.json, existenci jeho ikon v public/ a absenci triviálních PINů ('1234').
  */
 
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
 
-// Dočasný TS loader pro načtení defaultSchool.ts bez externího bundleru
+// Dočasný TS loader pro načtení školních registrů bez externího bundleru
 require.extensions['.ts'] = function (m, filename) {
   const src = fs.readFileSync(filename, 'utf8');
   const out = ts.transpileModule(src, {
@@ -32,37 +32,44 @@ function fail(msg) {
   errors++;
 }
 
-// 1. Kontrola všech aktivních rout v defaultSchool.ts
+// 1. Kontrola všech aktivních rout ve všech školách (defaultSchool.ts + zsSchool.ts)
 console.log('1) Kontrola aktivních rout v kurikulu...');
 const { DEFAULT_SCHOOL } = require(path.resolve('registry/curriculum/schools/defaultSchool.ts'));
+const { ZS_SCHOOL } = require(path.resolve('registry/curriculum/schools/zsSchool.ts'));
+const schools = [DEFAULT_SCHOOL, ZS_SCHOOL];
+const seenRoutes = new Set();
 let checkedRoutes = 0;
 
 function checkRoute(route, label) {
   const clean = route.split('?')[0].replace(/^\//, '');
   const pageFile = path.join('app', clean, 'page.tsx');
   checkedRoutes++;
+  if (seenRoutes.has(clean)) return;
+  seenRoutes.add(clean);
   if (!fs.existsSync(pageFile)) {
     fail(`Chybí page.tsx pro routu ${route} (${label})`);
   }
 }
 
-for (const div of DEFAULT_SCHOOL.divisions) {
-  checkRoute(div.route, `divize ${div.id}`);
-  for (const grade of div.grades) {
-    for (const subj of grade.subjects) {
-      checkRoute(subj.route, `předmět ${subj.id}`);
-      for (const ch of subj.chapters) {
-        if (ch.hidden || ch.unavailable) continue;
-        checkRoute(ch.route, `kapitola ${subj.id}/${ch.id}`);
-        for (const sub of ch.subchapters || []) {
-          if (sub.hidden || sub.unavailable) continue;
-          checkRoute(sub.route, `podkapitola ${ch.id}/${sub.id}`);
+for (const school of schools) {
+  for (const div of school.divisions) {
+    checkRoute(div.route, `${school.id} / divize ${div.id}`);
+    for (const grade of div.grades) {
+      for (const subj of grade.subjects) {
+        checkRoute(subj.route, `${school.id} / předmět ${subj.id}`);
+        for (const ch of subj.chapters) {
+          if (ch.hidden || ch.unavailable) continue;
+          checkRoute(ch.route, `${school.id} / kapitola ${subj.id}/${ch.id}`);
+          for (const sub of ch.subchapters || []) {
+            if (sub.hidden || sub.unavailable) continue;
+            checkRoute(sub.route, `${school.id} / podkapitola ${ch.id}/${sub.id}`);
+          }
         }
       }
     }
   }
 }
-console.log(`   Zkontrolováno ${checkedRoutes} aktivních rout.`);
+console.log(`   Zkontrolováno ${checkedRoutes} aktivních rout (${seenRoutes.size} unikátních ve ${schools.length} školách).`);
 
 // 2 & 3. Kontrola statických učebnic v public/ucebnice/
 console.log('2) Kontrola statických učebnic (basePath a PIN zámek)...');
@@ -92,6 +99,40 @@ for (const f of textbookFiles) {
   }
 }
 console.log(`   Zkontrolováno ${textbookFiles.length} souborů učebnic (${teacherFilesChecked} učitelských s PIN zámkem).`);
+
+// 4. Kontrola manifest.json, ikon a zabezpečení učitelských PINů
+console.log('3) Kontrola manifest.json, ikon a učitelských PINů...');
+const manifestPath = path.resolve('app/manifest.json');
+if (!fs.existsSync(manifestPath)) {
+  fail('Chybí app/manifest.json');
+} else {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    for (const icon of manifest.icons || []) {
+      const iconRel = String(icon.src || '').replace(/^\//, '');
+      if (!iconRel || !fs.existsSync(path.resolve('public', iconRel))) {
+        fail(`Ikona "${icon.src}" z app/manifest.json neexistuje v public/`);
+      }
+    }
+  } catch (err) {
+    fail(`Neplatný JSON v app/manifest.json: ${err.message}`);
+  }
+}
+
+const pinGuardFiles = [
+  'components/ui/TaskKit.tsx',
+  'components/specializovana/programovani/scratch/ScratchShared.tsx',
+  'components/specializovana/programovani/microbit/MicrobitShared.tsx',
+  'components/informatika/grafy/procvicovani/ChartsPracticeChapter.tsx',
+  'components/informatika/informacni-systemy/test/isTestData.ts',
+];
+for (const rel of pinGuardFiles) {
+  const content = fs.readFileSync(path.resolve(rel), 'utf8');
+  if (/['"]1234['"]/.test(content) || /teacherPin:\s*['"][^'"]+['"]/.test(content)) {
+    fail(`Nalezen nebezpečný plaintext PIN v ${rel} – použij verifyPinHash() / DEFAULT_TEACHER_PIN_HASH!`);
+  }
+}
+console.log(`   Manifest a ${pinGuardFiles.length} modulů učitelských PINů v pořádku.`);
 
 if (errors > 0) {
   console.error(`\nKontrola integrity selhala (${errors} chyb).`);

@@ -7,9 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "verify": "node scripts/verify-integrity.mjs"
+    "verify": "node scripts/verify-integrity.mjs",
+    "check": "npm run typecheck && npm run verify"
   },
   "dependencies": {
     "fuse.js": "^7.5.0",

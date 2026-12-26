@@ -12,18 +12,7 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { OPENING_TEMPLATE, PRESENTATION_TOPICS } from './guiPresentationsData';
-
-// SHA-256 hash hesla OS2026 (shodný s ostatními učitelskými moduly v OSS 1)
-const TEACHER_PIN_HASH =
-  '1315e5df74ae234ea7d73028d852847e6ef87634f0189016e86e1f23deb5034f';
-
-async function sha256Hex(text: string): Promise<string> {
-  const data = new TextEncoder().encode(text.trim());
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
+import { verifyPinHash } from '@/lib/crypto';
 
 export default function GuiPresentationsTab() {
   const [teacherUnlocked, setTeacherUnlocked] = useState(false);
@@ -31,20 +20,15 @@ export default function GuiPresentationsTab() {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
 
-  const handleUnlock = async (e: React.FormEvent) => {
+  const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
     setPinError('');
-    try {
-      const hash = await sha256Hex(pinInput.toUpperCase());
-      if (hash === TEACHER_PIN_HASH) {
-        setTeacherUnlocked(true);
-        setShowPinForm(false);
-        setPinInput('');
-      } else {
-        setPinError('Nesprávný učitelský PIN.');
-      }
-    } catch {
-      setPinError('Ověření PINu se nezdařilo.');
+    if (verifyPinHash(pinInput)) {
+      setTeacherUnlocked(true);
+      setShowPinForm(false);
+      setPinInput('');
+    } else {
+      setPinError('Nesprávný učitelský PIN.');
     }
   };
 

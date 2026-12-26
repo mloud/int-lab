@@ -7,6 +7,7 @@ import GlobalScrollToTop from '@/components/ui/GlobalScrollToTop';
 import GlobalCodeCopy from '@/components/ui/GlobalCodeCopy';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://mloud.github.io/int-lab/'),
   title: {
     default: 'IntLab | Výukový portál informatiky',
     template: '%s | IntLab',
@@ -31,6 +32,21 @@ export const metadata: Metadata = {
     title: 'IntLab | Výukový portál informatiky',
     description:
       'Interaktivní simulátory, praktické laboratoře, webové učebnice a výukové nástroje pro výuku informatiky.',
+    images: [
+      {
+        url: 'intlab-icon-512.png',
+        width: 512,
+        height: 512,
+        alt: 'IntLab – Výukový portál informatiky',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'IntLab | Výukový portál informatiky',
+    description:
+      'Interaktivní simulátory, praktické laboratoře, webové učebnice a výukové nástroje pro výuku informatiky.',
+    images: ['intlab-icon-512.png'],
   },
 };
 

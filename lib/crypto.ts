@@ -88,3 +88,20 @@ export function sha256(ascii: string): string {
   }
   return result;
 }
+
+/** SHA-256 hash výchozího učitelského PINu (shodný napříč IntLabem i statickými učebnicemi). */
+export const DEFAULT_TEACHER_PIN_HASH =
+  '1315e5df74ae234ea7d73028d852847e6ef87634f0189016e86e1f23deb5034f';
+
+/**
+ * Synchronní ověření učitelského PINu přes SHA-256 (bez Web Crypto API — funguje i na lokálním HTTP).
+ * Porovnává oříznutý text převedený na velká písmena.
+ */
+export function verifyPinHash(
+  input: string,
+  expectedHash: string = DEFAULT_TEACHER_PIN_HASH
+): boolean {
+  const normalized = input.trim().toUpperCase();
+  if (!normalized || !expectedHash) return false;
+  return sha256(normalized).toLowerCase() === expectedHash.toLowerCase();
+}

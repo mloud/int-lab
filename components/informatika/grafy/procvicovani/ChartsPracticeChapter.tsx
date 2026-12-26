@@ -15,6 +15,7 @@ import { PRACTICE_TASKS } from './practiceData';
 import { PracticeCategory } from './practiceTypes';
 import { PracticeTaskSheetCard } from './PracticeTaskSheetCard';
 import { exportChartsPracticeToWord } from './ChartsPracticeWordExport';
+import { verifyPinHash } from '@/lib/crypto';
 
 interface ChartsPracticeChapterProps {
   onBack?: () => void;
@@ -60,8 +61,7 @@ export const ChartsPracticeChapter: React.FC<ChartsPracticeChapterProps> = ({
 
   const handlePinSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = pinInput.trim();
-    if (cleaned === '1234' || cleaned === 'OS2026') {
+    if (verifyPinHash(pinInput)) {
       setIsTeacherUnlocked(true);
       setShowTeacherSolution(true);
       setPinOpen(false);

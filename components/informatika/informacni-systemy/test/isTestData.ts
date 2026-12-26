@@ -1,3 +1,5 @@
+import { DEFAULT_TEACHER_PIN_HASH } from '@/lib/crypto';
+
 export type CopiesPerPage = 1 | 2 | 3 | 4;
 
 export interface IsTestQuestion {
@@ -16,8 +18,8 @@ export const IS_TEST_META = {
   title: 'Krátký test: Informační systémy',
   subtitle: 'Informatika 7 / Sekunda • 15 minut',
   totalPoints: 16,
-  /** Heslo učitele (case-insensitive, porovnává se UPPERCASE přes SHA-256) */
-  teacherPin: 'OS2026',
+  /** SHA-256 hash učitelského PINu (bez hesla v otevřeném textu) */
+  teacherPinHash: DEFAULT_TEACHER_PIN_HASH,
 };
 
 export const IS_TEST_QUESTIONS: IsTestQuestion[] = [

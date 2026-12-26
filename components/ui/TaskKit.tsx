@@ -3,73 +3,89 @@ import React, { useState } from 'react';
 import { CheckCircle, GraduationCap, Lock, Unlock, Save } from 'lucide-react';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { Tone, toneClasses } from '@/components/specializovana/operacni-systemy/souborove-systemy/FsShared';
+import { DEFAULT_TEACHER_PIN_HASH, verifyPinHash } from '@/lib/crypto';
 
 /* ------------------------------------------------------------------
  * TaskKit – jediná stavebnice pro úkoly (Scratch, Python, OS, Robotika).
  * Nahrazuje lokální kopie TaskCard / TeacherNote / PIN / CodeSnippet.
  * ------------------------------------------------------------------ */
 
-export const DEFAULT_TEACHER_PINS = ['1234', 'OS2026'];
+export const DEFAULT_TEACHER_PIN_HASHES = [DEFAULT_TEACHER_PIN_HASH];
 
 /* ------------------------ Učitelský režim ------------------------ */
 
-/** Hook držící stav učitelského režimu a PIN formuláře. */
-export const useTeacherMode = (pins: string[] = DEFAULT_TEACHER_PINS) => {
+/** Hook držící stav učitelského režimu a SHA-256 PIN formuláře. */
+export const useTeacherMode = (pinHashes: string[] = DEFAULT_TEACHER_PIN_HASHES) => {
   const [teacherMode, setTeacherMode] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
   const [pin, setPin] = useState('');
+  const [pinError, setPinError] = useState(false);
 
   const submitPin = () => {
-    if (pins.includes(pin)) {
+    const valid = pinHashes.some((h) => verifyPinHash(pin, h));
+    if (valid) {
       setTeacherMode(true);
       setPinOpen(false);
+      setPinError(false);
     } else {
-      alert('Nesprávný PIN');
-      setPinOpen(false);
+      setPinError(true);
     }
     setPin('');
   };
 
   const toggle = () => {
-    if (teacherMode) setTeacherMode(false);
-    else { setPinOpen(true); setPin(''); }
+    if (teacherMode) {
+      setTeacherMode(false);
+    } else {
+      setPinOpen(true);
+      setPin('');
+      setPinError(false);
+    }
   };
 
-  return { teacherMode, pinOpen, pin, setPin, submitPin, toggle, setPinOpen };
+  return { teacherMode, pinOpen, pin, setPin, pinError, setPinError, submitPin, toggle, setPinOpen };
 };
 
 export type TeacherModeState = ReturnType<typeof useTeacherMode>;
 
-/** Univerzální přepínač učitelského režimu s PINem. */
+/** Univerzální přepínač učitelského režimu s PINem (SHA-256). */
 export const TeacherPinBar: React.FC<{ tone?: Tone; state: TeacherModeState }> = ({ tone = 'amber', state }) => {
-  const { teacherMode, pinOpen, pin, setPin, submitPin, toggle } = state;
+  const { teacherMode, pinOpen, pin, setPin, pinError, setPinError, submitPin, toggle, setPinOpen } = state;
   const t = toneClasses[tone];
 
   return (
-    <div className="flex justify-end mb-6">
+    <div className="flex flex-col items-end gap-1.5 mb-6">
       {pinOpen ? (
-        <div className={`flex items-center gap-2 bg-white p-2 rounded-xl shadow-lg border-2 ${t.border}`}>
+        <div className={`flex items-center gap-2 bg-white p-2 rounded-xl shadow-lg border-2 ${pinError ? 'border-rose-400' : t.border}`}>
           <input
             type="password"
             placeholder="Zadej PIN"
-            className="px-3 py-1 bg-slate-100 rounded-lg outline-none w-24 text-center font-mono text-sm"
+            className="px-3 py-1 bg-slate-100 rounded-lg outline-none w-28 text-center font-mono text-sm"
             value={pin}
-            onChange={e => setPin(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && submitPin()}
+            onChange={e => { setPin(e.target.value); setPinError(false); }}
+            onKeyDown={e => {
+              if (e.key === 'Enter') submitPin();
+              if (e.key === 'Escape') { setPinOpen(false); setPin(''); setPinError(false); }
+            }}
             autoFocus
           />
-          <button onClick={submitPin} className={`${t.solid} text-white px-3 py-1 rounded-lg font-bold text-xs uppercase`}>OK</button>
+          <button type="button" onClick={submitPin} className={`${t.solid} text-white px-3 py-1 rounded-lg font-bold text-xs uppercase cursor-pointer`}>OK</button>
+          <button type="button" onClick={() => { setPinOpen(false); setPin(''); setPinError(false); }} className="text-slate-400 hover:text-slate-600 px-1.5 py-1 text-xs font-bold cursor-pointer" title="Zavřít">✕</button>
         </div>
       ) : (
         <button
+          type="button"
           onClick={toggle}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm border-2 uppercase tracking-wider ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm border-2 uppercase tracking-wider cursor-pointer ${
             teacherMode ? `${t.bg} ${t.strong} ${t.border}` : 'bg-white text-slate-400 border-slate-100 hover:border-slate-200 hover:text-slate-600'
           }`}
         >
           {teacherMode ? <Unlock className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
           Učitelský režim {teacherMode ? 'ZAPNUT' : 'VYPNUT'}
         </button>
+      )}
+      {pinOpen && pinError && (
+        <span className="text-xs font-bold text-rose-600 pr-1">Nesprávný učitelský PIN.</span>
       )}
     </div>
   );

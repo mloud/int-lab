@@ -30,7 +30,7 @@ export const InformationSystemsTestTab: React.FC = () => {
   const [showHeaderMeta, setShowHeaderMeta] = useState<boolean>(true);
   const [showSolutions, setShowSolutions] = useState<boolean>(false);
 
-  const expectedTeacherHash = sha256(IS_TEST_META.teacherPin.toUpperCase()).toLowerCase();
+  const expectedTeacherHash = IS_TEST_META.teacherPinHash.toLowerCase();
   const isUnlocked = Boolean(authToken && authToken === expectedTeacherHash);
 
   const effectiveCopies: CopiesPerPage = showSolutions ? 1 : copiesPerPage;
