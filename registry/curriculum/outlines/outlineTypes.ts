@@ -44,6 +44,8 @@ export interface OutlineGroup {
   thematicBlock: string;
   icon: string;
   gradient: string;
+  /** U jednopoložkové přímé lekce (bez podkapitol) určuje nadřazený předmět a trasování přímo na chapterPath. */
+  directParent?: { title: string; path: string };
   items: OutlineItem[];
 }
 

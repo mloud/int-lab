@@ -34,21 +34,28 @@ function fail(msg) {
 }
 
 // 1. Kontrola všech aktivních rout ve všech školách (defaultSchool.ts + zsSchool.ts)
-console.log('1) Kontrola aktivních rout v kurikulu...');
+console.log('1) Kontrola aktivních rout v kurikulu (statické + dynamické [...slug])...');
 const { DEFAULT_SCHOOL } = require(path.resolve('registry/curriculum/schools/defaultSchool.ts'));
 const { ZS_SCHOOL } = require(path.resolve('registry/curriculum/schools/zsSchool.ts'));
+const { getDynamicSpecializovanaRouteMap } = require(path.resolve('registry/curriculum/dynamicSpecializovanaRoutes.ts'));
+const dynamicRoutes = getDynamicSpecializovanaRouteMap();
 const schools = [DEFAULT_SCHOOL, ZS_SCHOOL];
 const seenRoutes = new Set();
 let checkedRoutes = 0;
 
 function checkRoute(route, label) {
   const clean = route.split('?')[0].replace(/^\//, '');
+  const routePath = `/${clean}`;
   const pageFile = path.join('app', clean, 'page.tsx');
   checkedRoutes++;
   if (seenRoutes.has(clean)) return;
   seenRoutes.add(clean);
-  if (!fs.existsSync(pageFile)) {
-    fail(`Chybí page.tsx pro routu ${route} (${label})`);
+  const hasStatic = fs.existsSync(pageFile);
+  const hasDynamic = dynamicRoutes.has(routePath);
+  if (!hasStatic && !hasDynamic) {
+    fail(`Chybí page.tsx i dynamická routa pro ${route} (${label})`);
+  } else if (hasStatic && hasDynamic) {
+    fail(`Kolize routy ${route}: existuje jak statický ${pageFile}, tak dynamický záznam v dynamicSpecializovanaRoutes.ts`);
   }
 }
 
@@ -70,7 +77,18 @@ for (const school of schools) {
     }
   }
 }
-console.log(`   Zkontrolováno ${checkedRoutes} aktivních rout (${seenRoutes.size} unikátních ve ${schools.length} školách).`);
+
+for (const routePath of dynamicRoutes.keys()) {
+  const clean = routePath.replace(/^\//, '');
+  const pageFile = path.join('app', clean, 'page.tsx');
+  if (fs.existsSync(pageFile)) {
+    fail(`Kolize dynamické routy ${routePath} se statickým souborem ${pageFile}`);
+  }
+  if (!seenRoutes.has(clean)) {
+    fail(`Osiřelá dynamická routa ${routePath} v dynamicSpecializovanaRoutes.ts (není v aktivním kurikulu)`);
+  }
+}
+console.log(`   Zkontrolováno ${checkedRoutes} aktivních rout (${seenRoutes.size} unikátních ve ${schools.length} školách, z toho ${dynamicRoutes.size} dynamických [...slug]).`);
 
 // 2 & 3. Kontrola statických učebnic v public/ucebnice/
 console.log('2) Kontrola statických učebnic (basePath a PIN zámek)...');

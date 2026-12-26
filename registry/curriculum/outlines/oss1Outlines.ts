@@ -352,6 +352,7 @@ export const OSS1_DEVICES: OutlineGroup = {
   thematicBlock: 'Hardware, periférie a ovladače',
   icon: 'Cpu',
   gradient: 'from-purple-600 to-indigo-600',
+  directParent: { title: SUBJECT, path: '/specializovana/operacni-systemy-1' },
   items: [
     {
       slug: 'ovladace',
@@ -391,6 +392,7 @@ export const OSS1_SCHEDULER: OutlineGroup = {
   thematicBlock: 'Automatizace a provoz systému',
   icon: 'Clock',
   gradient: 'from-purple-600 to-indigo-600',
+  directParent: { title: SUBJECT, path: '/specializovana/operacni-systemy-1' },
   items: [
     {
       slug: 'ulohy',
