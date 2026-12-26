@@ -25,6 +25,7 @@ import {
   exportWorksheetToWord,
 } from '@/lib/wordExport';
 import { renderInline } from '@/components/ui/ChapterKit';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 export type { WorksheetSchema, WorksheetState, WorksheetTask, WorksheetQuestion, WorksheetStep };
 
@@ -341,6 +342,7 @@ export const DeclarativeWorksheet: React.FC<{ schema: WorksheetSchema }> = ({ sc
   const [state, setState] = useLocalStorage<WorksheetState>(schema.storageKey, EMPTY_WORKSHEET_STATE);
   const [viewMode, setViewMode] = useState<'stepper' | 'all'>(DEFAULT_WORKSHEET_VIEW_MODE);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
   const topBarRef = useRef<HTMLDivElement>(null);
 
   const setAnswer = (key: string, value: string) =>
@@ -349,10 +351,7 @@ export const DeclarativeWorksheet: React.FC<{ schema: WorksheetSchema }> = ({ sc
     setState(prev => ({ ...prev, checked: { ...prev.checked, [key]: !prev.checked[key] } }));
 
   const handleClearAll = () => {
-    if (confirm('Opravdu chcete smazat všechny vyplněné odpovědi v tomto pracovním listu?')) {
-      setState(EMPTY_WORKSHEET_STATE);
-      setActiveIndex(0);
-    }
+    setClearConfirmOpen(true);
   };
 
   const goToTask = (idx: number) => {
@@ -518,6 +517,20 @@ export const DeclarativeWorksheet: React.FC<{ schema: WorksheetSchema }> = ({ sc
           ))
         )}
       </div>
+
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Vymazat pracovní list?"
+        message="Opravdu chcete smazat všechny vyplněné odpovědi v tomto pracovním listu?"
+        confirmLabel="Vymazat list"
+        tone="danger"
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          setState(EMPTY_WORKSHEET_STATE);
+          setActiveIndex(0);
+        }}
+      />
     </WorksheetLayout>
   );
 };

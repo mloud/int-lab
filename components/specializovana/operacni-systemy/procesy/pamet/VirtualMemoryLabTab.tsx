@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { VirtualMemoryWorksheetAnswers } from './VirtualMemoryTypes';
 import { exportVirtualMemoryWord } from './VirtualMemoryWordExport';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 const STORAGE_KEY = 'intlab_worksheet_virtual_memory_v2';
 
@@ -18,6 +19,7 @@ export default function VirtualMemoryLabTab() {
   const [studentName, setStudentName] = useState('');
   const [answers, setAnswers] = useState<VirtualMemoryWorksheetAnswers>({});
   const [saveStatus, setSaveStatus] = useState<string>('');
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -48,11 +50,7 @@ export default function VirtualMemoryLabTab() {
   };
 
   const handleClearAll = () => {
-    if (confirm('Opravdu chcete smazat všechny zadané odpovědi v tomto protokolu?')) {
-      setStudentName('');
-      setAnswers({});
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    setClearConfirmOpen(true);
   };
 
   return (
@@ -460,6 +458,21 @@ export default function VirtualMemoryLabTab() {
           </span>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Vymazat protokol?"
+        message="Opravdu chcete smazat všechny zadané odpovědi v tomto protokolu?"
+        confirmLabel="Vymazat"
+        tone="danger"
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          setStudentName('');
+          setAnswers({});
+          localStorage.removeItem(STORAGE_KEY);
+        }}
+      />
     </div>
   );
 }

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { ProcessThreadsWorksheetAnswers } from './ProcessThreadsTypes';
 import { exportProcessThreadsWord } from './ProcessThreadsWordExport';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 const STORAGE_KEY = 'intlab_worksheet_process_threads_v1';
 
@@ -33,6 +34,7 @@ export function ProcessThreadsLabTab() {
   const [answers, setAnswers] = useState<ProcessThreadsWorksheetAnswers>({});
   const [saveStatus, setSaveStatus] = useState<string>('');
   const [copiedPrompt, setCopiedPrompt] = useState<boolean>(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState<boolean>(false);
 
   useEffect(() => {
     try {
@@ -63,11 +65,7 @@ export function ProcessThreadsLabTab() {
   };
 
   const handleClearAll = () => {
-    if (confirm('Opravdu chcete smazat všechny zadané odpovědi v tomto praktickém listu?')) {
-      setStudentName('');
-      setAnswers({});
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    setClearConfirmOpen(true);
   };
 
   const handleCopyPrompt = async () => {
@@ -473,6 +471,21 @@ export function ProcessThreadsLabTab() {
           </span>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Vymazat praktický list?"
+        message="Opravdu chcete smazat všechny zadané odpovědi v tomto praktickém listu?"
+        confirmLabel="Vymazat"
+        tone="danger"
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          setStudentName('');
+          setAnswers({});
+          localStorage.removeItem(STORAGE_KEY);
+        }}
+      />
     </div>
   );
 }

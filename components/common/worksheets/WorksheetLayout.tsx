@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Download, Trash2, CheckCircle2 } from 'lucide-react';
+import { ConfirmDialogHost, ConfirmDialogRequest } from '@/components/ui/ConfirmDialog';
 
 interface WorksheetLayoutProps {
   title: string;
@@ -20,11 +21,18 @@ export const WorksheetLayout: React.FC<WorksheetLayoutProps> = ({
   saveStatus,
   children 
 }) => {
+  const [dialog, setDialog] = useState<ConfirmDialogRequest | null>(null);
   const isNameEmpty = !studentName.trim();
 
   const handleDownloadClick = () => {
     if (isNameEmpty) {
-      alert('Nejprve prosím vyplňte své jméno a příjmení v horní liště listu.');
+      setDialog({
+        title: 'Chybí jméno studenta',
+        message: 'Nejprve prosím vyplňte své jméno a příjmení v horní liště listu.',
+        confirmLabel: 'Rozumím',
+        tone: 'warning',
+        mode: 'alert',
+      });
       return;
     }
     onDownload();
@@ -96,6 +104,8 @@ export const WorksheetLayout: React.FC<WorksheetLayoutProps> = ({
           <span>{isNameEmpty ? 'Nejprve vyplňte jméno v záhlaví' : 'Exportovat do Wordu (.doc)'}</span>
         </button>
       </div>
+
+      <ConfirmDialogHost request={dialog} onClose={() => setDialog(null)} />
     </div>
   );
 };

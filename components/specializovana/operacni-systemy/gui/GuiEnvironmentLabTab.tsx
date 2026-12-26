@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Download, Trash2, CheckCircle2, Monitor, Sliders } from 'lucide-react';
 import { Gui1LabAnswers } from './guiEnvironmentData';
 import { exportGui1LabWord } from './GuiEnvironmentWordExport';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 const STORAGE_KEY = 'intlab_worksheet_oss1_gui1_v1';
 
@@ -11,6 +12,7 @@ export default function GuiEnvironmentLabTab() {
   const [studentName, setStudentName] = useState('');
   const [answers, setAnswers] = useState<Gui1LabAnswers>({});
   const [saveStatus, setSaveStatus] = useState('');
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -41,11 +43,7 @@ export default function GuiEnvironmentLabTab() {
   };
 
   const handleClear = () => {
-    if (confirm('Opravdu chceš smazat všechny zadané odpovědi v tomto pracovním listu?')) {
-      setStudentName('');
-      setAnswers({});
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    setClearConfirmOpen(true);
   };
 
   return (
@@ -264,6 +262,21 @@ export default function GuiEnvironmentLabTab() {
           </div>
         </div>
       </section>
+
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Vymazat pracovní list?"
+        message="Opravdu chceš smazat všechny zadané odpovědi v tomto pracovním listu?"
+        confirmLabel="Vymazat"
+        tone="danger"
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          setStudentName('');
+          setAnswers({});
+          localStorage.removeItem(STORAGE_KEY);
+        }}
+      />
     </div>
   );
 }

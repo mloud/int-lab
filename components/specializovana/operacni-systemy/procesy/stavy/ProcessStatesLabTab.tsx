@@ -5,6 +5,7 @@ import { Download, Trash2, CheckCircle2, ClipboardList, Info } from 'lucide-reac
 import { ProcessStatesWorksheetAnswers, ProcessStatesCheckedItems } from './ProcessStatesTypes';
 import { exportProcessStatesWord } from './worksheet/ProcessStatesWordExport';
 import { ProcessStatesTasks } from './worksheet/ProcessStatesTasks';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 const STORAGE_KEY = 'intlab_worksheet_process_states';
 
@@ -13,6 +14,7 @@ export default function ProcessStatesLabTab() {
   const [answers, setAnswers] = useState<ProcessStatesWorksheetAnswers>({});
   const [checkedItems, setCheckedItems] = useState<ProcessStatesCheckedItems>({});
   const [saveStatus, setSaveStatus] = useState<string>('');
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
   // Načtení z localStorage
   useEffect(() => {
@@ -51,12 +53,7 @@ export default function ProcessStatesLabTab() {
   };
 
   const handleClearAll = () => {
-    if (confirm('Opravdu chcete smazat všechny zadané odpovědi v tomto laboratorním protokolu?')) {
-      setStudentName('');
-      setAnswers({});
-      setCheckedItems({});
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    setClearConfirmOpen(true);
   };
 
   const handleExportWord = () => exportProcessStatesWord(studentName, answers, checkedItems);
@@ -127,6 +124,21 @@ export default function ProcessStatesLabTab() {
         handleCheckChange={handleCheckChange}
       />
 
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Vymazat laboratorní protokol?"
+        message="Opravdu chcete smazat všechny zadané odpovědi v tomto laboratorním protokolu?"
+        confirmLabel="Vymazat"
+        tone="danger"
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          setStudentName('');
+          setAnswers({});
+          setCheckedItems({});
+          localStorage.removeItem(STORAGE_KEY);
+        }}
+      />
     </div>
   );
 }

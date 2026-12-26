@@ -7,6 +7,7 @@ import { exportProcessIntroWord } from './worksheet/ProcessIntroWordExport';
 import { ProcessIntroTasks1to4 } from './worksheet/ProcessIntroTasks1to4';
 import { ProcessIntroTasks5to6 } from './worksheet/ProcessIntroTasks5to6';
 import { ProcessIntroTasks7to9 } from './worksheet/ProcessIntroTasks7to9';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 const STORAGE_KEY = 'intlab_worksheet_process_intro';
 
@@ -15,6 +16,7 @@ export default function ProcessIntroWorksheetTab() {
   const [answers, setAnswers] = useState<ProcessIntroWorksheetAnswers>({});
   const [checkedItems, setCheckedItems] = useState<ProcessIntroCheckedItems>({});
   const [saveStatus, setSaveStatus] = useState<string>('');
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
   // Načtení z localStorage
   useEffect(() => {
@@ -53,12 +55,7 @@ export default function ProcessIntroWorksheetTab() {
   };
 
   const handleClearAll = () => {
-    if (confirm('Opravdu chcete smazat všechny vyplněné odpovědi v tomto pracovním listu?')) {
-      setStudentName('');
-      setAnswers({});
-      setCheckedItems({});
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    setClearConfirmOpen(true);
   };
 
 
@@ -139,6 +136,22 @@ export default function ProcessIntroWorksheetTab() {
         checkedItems={checkedItems}
         handleAnswerChange={handleAnswerChange}
         handleCheckChange={handleCheckChange}
+      />
+
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Vymazat pracovní list?"
+        message="Opravdu chcete smazat všechny vyplněné odpovědi v tomto pracovním listu?"
+        confirmLabel="Vymazat list"
+        tone="danger"
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          setStudentName('');
+          setAnswers({});
+          setCheckedItems({});
+          localStorage.removeItem(STORAGE_KEY);
+        }}
       />
     </div>
   );

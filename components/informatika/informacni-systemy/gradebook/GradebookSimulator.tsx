@@ -10,6 +10,7 @@ import { AdminView } from './AdminView';
 import { UserManagementPanel } from './UserManagementPanel';
 import { GRADEBOOK_TASKS } from './GradebookTasksData';
 import { GradebookTasksPanel } from './GradebookTasksPanel';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 interface ActiveSession {
   role: Role;
@@ -33,6 +34,7 @@ export const GradebookSimulator: React.FC = () => {
   const [isTaskMode, setIsTaskMode] = useState<boolean>(true);
   const [activeTaskId, setActiveTaskId] = useState<number>(1);
   const [completedTaskIds, setCompletedTaskIds] = useState<number[]>([]);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState<boolean>(false);
 
   const handleCompleteTask = (taskId: number) => {
     if (!completedTaskIds.includes(taskId)) {
@@ -58,22 +60,24 @@ export const GradebookSimulator: React.FC = () => {
     }
   };
 
-  const handleResetData = () => {
-    if (window.confirm('Opravdu si přejete obnovit data žákovské knížky do výchozího stavu?')) {
-      setStudents(initialStudents);
-      setParents(initialParents);
-      if (session) {
-        if (session.role === Role.STUDENT) {
-          const freshStudent =
-            initialStudents.find(s => s.id === session.user.id) || initialStudents[0];
-          setSession({ role: Role.STUDENT, user: freshStudent });
-        } else if (session.role === Role.PARENT) {
-          const freshParent =
-            initialParents.find(p => p.id === session.user.id) || initialParents[0];
-          setSession({ role: Role.PARENT, user: freshParent });
-        }
+  const performResetData = () => {
+    setStudents(initialStudents);
+    setParents(initialParents);
+    if (session) {
+      if (session.role === Role.STUDENT) {
+        const freshStudent =
+          initialStudents.find(s => s.id === session.user.id) || initialStudents[0];
+        setSession({ role: Role.STUDENT, user: freshStudent });
+      } else if (session.role === Role.PARENT) {
+        const freshParent =
+          initialParents.find(p => p.id === session.user.id) || initialParents[0];
+        setSession({ role: Role.PARENT, user: freshParent });
       }
     }
+  };
+
+  const handleResetData = () => {
+    setResetConfirmOpen(true);
   };
 
   const getUserDisplayName = () => {
@@ -236,6 +240,19 @@ export const GradebookSimulator: React.FC = () => {
           </main>
         </div>
       )}
+
+      <ConfirmDialog
+        open={resetConfirmOpen}
+        title="Obnovit výchozí data?"
+        message="Opravdu si přejete obnovit data žákovské knížky do výchozího stavu?"
+        confirmLabel="Obnovit data"
+        tone="warning"
+        onCancel={() => setResetConfirmOpen(false)}
+        onConfirm={() => {
+          setResetConfirmOpen(false);
+          performResetData();
+        }}
+      />
     </div>
   );
 };

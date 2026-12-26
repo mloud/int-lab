@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, SlidersHorizontal, Download, Image as ImageIcon, Upload, Settings } from 'lucide-react';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 interface JpegSimGameProps {
   onBack: () => void;
@@ -18,6 +19,7 @@ const JpegSimGame: React.FC<JpegSimGameProps> = ({ onBack }) => {
   const [imageSrc, setImageSrc] = useState<string>(''); // Vlastně nepoužíváme k zobrazení, jen jako ref
   const [rawSize, setRawSize] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(true);
+  const [loadErrorMsg, setLoadErrorMsg] = useState<string>('');
   
   // Panel A
   const [formatA, setFormatA] = useState<CompFormat>('image/jpeg');
@@ -146,7 +148,7 @@ const JpegSimGame: React.FC<JpegSimGameProps> = ({ onBack }) => {
         }
       };
       img.onerror = () => {
-        alert("Obrázek se nepodařilo načíst (zkuste nahrát jiný formát nebo klasický JPEG/PNG).");
+        setLoadErrorMsg('Obrázek se nepodařilo načíst (zkuste nahrát jiný formát nebo klasický JPEG/PNG).');
         setLoading(false);
       };
       img.src = event.target?.result as string;
@@ -557,6 +559,17 @@ const JpegSimGame: React.FC<JpegSimGameProps> = ({ onBack }) => {
           {renderPanel("Obrázek B", formatB, setFormatB, qualityB, setQualityB, resultSrcB, sizeB)}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={Boolean(loadErrorMsg)}
+        title="Nepodařilo se načíst obrázek"
+        message={loadErrorMsg}
+        confirmLabel="Rozumím"
+        tone="warning"
+        mode="alert"
+        onCancel={() => setLoadErrorMsg('')}
+        onConfirm={() => setLoadErrorMsg('')}
+      />
     </div>
   );
 };

@@ -23,6 +23,7 @@ import { FLOWCHART_CONFIG } from './flowchartConfig';
 import { FLOWCHART_TEMPLATES } from './flowchartTemplates';
 import type { ExportScope } from './flowchartExport';
 import type { FlowProject, FlowSheet } from './flowchartTypes';
+import { ConfirmDialogHost, ConfirmDialogRequest } from '@/components/ui/ConfirmDialog';
 
 interface FlowchartToolbarProps {
   project: FlowProject;
@@ -72,6 +73,7 @@ export const FlowchartToolbar: React.FC<FlowchartToolbarProps> = ({
   const [newSubName, setNewSubName] = useState('');
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState('');
+  const [dialog, setDialog] = useState<ConfirmDialogRequest | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const hasSubroutines = project.sheets.length > 1;
@@ -303,9 +305,13 @@ export const FlowchartToolbar: React.FC<FlowchartToolbarProps> = ({
             type="button"
             onClick={() => {
               if (activeSheet.nodes.length === 0) return;
-              if (window.confirm(`Opravdu vymazat všechny bloky na listu „${activeSheet.name}“? (Lze vrátit přes Ctrl+Z.)`)) {
-                onClearSheet();
-              }
+              setDialog({
+                title: 'Vymazat bloky na listu?',
+                message: `Opravdu vymazat všechny bloky na listu „${activeSheet.name}“? (Lze vrátit přes Ctrl+Z.)`,
+                confirmLabel: 'Vymazat list',
+                tone: 'danger',
+                onConfirm: onClearSheet,
+              });
             }}
             title="Vymazat aktuální list"
             className="p-1.5 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
@@ -393,9 +399,13 @@ export const FlowchartToolbar: React.FC<FlowchartToolbarProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      if (window.confirm(`Odstranit podprogram „${sheet.name}“?`)) {
-                        onDeleteSubroutine(sheet.id);
-                      }
+                      setDialog({
+                        title: 'Odstranit podprogram?',
+                        message: `Opravdu chcete odstranit podprogram „${sheet.name}“?`,
+                        confirmLabel: 'Odstranit',
+                        tone: 'danger',
+                        onConfirm: () => onDeleteSubroutine(sheet.id),
+                      });
                     }}
                     title="Smazat podprogram"
                     className={`p-0.5 rounded transition-colors cursor-pointer ${
@@ -459,6 +469,8 @@ export const FlowchartToolbar: React.FC<FlowchartToolbarProps> = ({
           </button>
         )}
       </div>
+
+      <ConfirmDialogHost request={dialog} onClose={() => setDialog(null)} />
     </div>
   );
 };

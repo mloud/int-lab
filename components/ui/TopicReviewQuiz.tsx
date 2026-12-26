@@ -15,6 +15,7 @@ import {
   Eye
 } from 'lucide-react';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 export type ReviewQuestionType = 'single' | 'multiple' | 'fill' | 'calc';
 
@@ -83,6 +84,7 @@ export default function TopicReviewQuiz({
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showResults, setShowResults] = useState(false);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
   const total = questions.length;
   const currentQ = questions[currentIndex] || questions[0];
@@ -486,11 +488,7 @@ export default function TopicReviewQuiz({
               </button>
             )}
             <button
-              onClick={() => {
-                if (window.confirm('Opravdu chcete vyresetovat všechny odpovědi a začít znovu?')) {
-                  handleRepeatAll();
-                }
-              }}
+              onClick={() => setResetConfirmOpen(true)}
               title="Vyresetovat odpovědi a náhodně promíchat možnosti"
               className="px-4 py-2 rounded-xl text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-colors text-xs font-bold flex items-center gap-2 cursor-pointer shadow-2xs"
             >
@@ -782,6 +780,18 @@ export default function TopicReviewQuiz({
         </div>
       )}
 
+      <ConfirmDialog
+        open={resetConfirmOpen}
+        title="Resetovat kvíz?"
+        message="Opravdu chcete vyresetovat všechny odpovědi a začít znovu s novým pořadím možností?"
+        confirmLabel="Resetovat vše"
+        tone="danger"
+        onCancel={() => setResetConfirmOpen(false)}
+        onConfirm={() => {
+          setResetConfirmOpen(false);
+          handleRepeatAll();
+        }}
+      />
     </div>
   );
 }

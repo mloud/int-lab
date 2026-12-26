@@ -5,6 +5,7 @@ import { Download, Trash2, CheckCircle2, Info, ClipboardList } from 'lucide-reac
 import { ProcessSwitchingWorksheetAnswers, ProcessSwitchingCheckedItems } from './ProcessSwitchingTypes';
 import { exportProcessSwitchingWord } from './worksheet/ProcessSwitchingWordExport';
 import { ProcessSwitchingTasks } from './worksheet/ProcessSwitchingTasks';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 const STORAGE_KEY = 'intlab_worksheet_process_switching';
 
@@ -13,6 +14,7 @@ export default function ProcessSwitchingLabTab() {
   const [answers, setAnswers] = useState<ProcessSwitchingWorksheetAnswers>({});
   const [checkedItems, setCheckedItems] = useState<ProcessSwitchingCheckedItems>({});
   const [saveStatus, setSaveStatus] = useState<string>('');
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
 
   // Načtení stavu z localStorage
   useEffect(() => {
@@ -51,12 +53,7 @@ export default function ProcessSwitchingLabTab() {
   };
 
   const handleClearAll = () => {
-    if (confirm('Opravdu chcete smazat všechny zadané odpovědi v tomto laboratorním protokolu?')) {
-      setStudentName('');
-      setAnswers({});
-      setCheckedItems({});
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    setClearConfirmOpen(true);
   };
 
   const handleExportWord = () => exportProcessSwitchingWord(studentName, answers, checkedItems);
@@ -123,6 +120,22 @@ export default function ProcessSwitchingLabTab() {
         checkedItems={checkedItems}
         handleAnswerChange={handleAnswerChange}
         handleCheckChange={handleCheckChange}
+      />
+
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Vymazat laboratorní protokol?"
+        message="Opravdu chcete smazat všechny zadané odpovědi v tomto laboratorním protokolu?"
+        confirmLabel="Vymazat list"
+        tone="danger"
+        onCancel={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          setStudentName('');
+          setAnswers({});
+          setCheckedItems({});
+          localStorage.removeItem(STORAGE_KEY);
+        }}
       />
     </div>
   );
