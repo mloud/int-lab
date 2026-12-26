@@ -1,84 +1,58 @@
 /* ==========================================================================
-   Metoda 2: Google AI Studio (Build) — export na GitHub (organizace) a síťový disk
-   Předpokládá hotový GitHub účet + školní GitHub organizaci (0 Kč, bez karty).
+   Metoda 2: Google AI Studio (Build) — export na GitHub Pages a Firebase (0 Kč)
+   Předpokládá bezplatný GitHub účet + přijatou pozvánku do školní organizace (0 Kč).
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  var GITHUB_PAGES_WORKFLOW = [
-    'name: Publikovat na GitHub Pages',
-    '',
-    'on:',
-    '  push:',
-    '    branches: [main, master]',
-    '  workflow_dispatch:',
-    '',
-    'permissions:',
-    '  contents: read',
-    '  pages: write',
-    '  id-token: write',
-    '',
-    'concurrency:',
-    '  group: pages',
-    '  cancel-in-progress: true',
-    '',
-    'jobs:',
-    '  build:',
-    '    runs-on: ubuntu-latest',
-    '    steps:',
-    '      - uses: actions/checkout@v4',
-    '      - uses: actions/setup-node@v4',
-    '        with:',
-    '          node-version: 22',
-    '      - run: npm install --legacy-peer-deps',
-    '      - run: npm run build',
-    '      - uses: actions/configure-pages@v5',
-    '      - uses: actions/upload-pages-artifact@v3',
-    '        with:',
-    '          path: ./dist',
-    '  deploy:',
-    '    environment:',
-    '      name: github-pages',
-    '      url: ${{ steps.deployment.outputs.page_url }}',
-    '    runs-on: ubuntu-latest',
-    '    needs: build',
-    '    steps:',
-    '      - id: deployment',
-    '        uses: actions/deploy-pages@v4'
+  var FINAL_PAGES_PROMPT = [
+    'Připrav projekt pro bezchybné nasazení na GitHub Pages (v podsložce repozitáře):',
+    '1. Ve vite.config.ts nastav base: "./".',
+    '2. Zkontroluj index.html a celý projekt: odstraň neexistující odkazy (např. /index.css) a žádné cesty k souborům nesmí začínat kořenovým lomítkem "/".',
+    '3. Do <head> v index.html přidej jednoduchou inline SVG ikonu (<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,..." />), aby prohlížeč nehledal /favicon.ico a nevypisoval 404.',
+    '4. Ověř, že projekt nepoužívá Gemini API ani žádné API klíče.',
+    '5. Vytvoř soubor .github/workflows/deploy.yml pro automatický build Vite na GitHub Pages (větve main i master, workflow_dispatch, permissions contents: read, pages: write, id-token: write, node-version: 22, npm install --legacy-peer-deps, npm run build, actions/configure-pages@v5, actions/upload-pages-artifact@v3 s path: "./dist" a actions/deploy-pages@v4).'
   ].join('\n');
 
-  var OFFLINE_HTML_WORKFLOW = [
-    'name: Sestavit offline HTML pro síťový disk',
-    '',
-    'on:',
-    '  push:',
-    '    branches: [main, master]',
-    '  workflow_dispatch:',
-    '',
-    'jobs:',
-    '  offline-html:',
-    '    runs-on: ubuntu-latest',
-    '    steps:',
-    '      - uses: actions/checkout@v4',
-    '      - uses: actions/setup-node@v4',
-    '        with:',
-    '          node-version: 22',
-    '      - run: npm install --legacy-peer-deps',
-    '      - run: npm run build:offline',
-    '      - uses: actions/upload-artifact@v4',
-    '        with:',
-    '          name: aplikace-offline',
-    '          path: dist-offline/index.html'
+  var FIREBASE_RULES_JSON = [
+    '{',
+    '  "rules": {',
+    '    ".read": false,',
+    '    ".write": false,',
+    '    "apps": {',
+    '      "boss-fight": {',
+    '        "rooms": {',
+    '          "$roomId": {',
+    '            ".read": true,',
+    '            ".write": "$roomId.matches(/^[0-9]{4}$/)",',
+    '            "players": {',
+    '              "$playerId": {',
+    '                ".validate": "newData.hasChildren([\'name\']) && newData.child(\'name\').isString() && newData.child(\'name\').val().length <= 24"',
+    '              }',
+    '            }',
+    '          }',
+    '        },',
+    '        "quizzes": {',
+    '          ".read": true,',
+    '          "$quizId": {',
+    '            ".write": true,',
+    '            ".validate": "newData.hasChildren([\'title\', \'questions\']) && newData.child(\'title\').isString() && newData.child(\'title\').val().length <= 80"',
+    '          }',
+    '        }',
+    '      }',
+    '    }',
+    '  }',
+    '}'
   ].join('\n');
 
   window.AiTvorbaRegistry.registerExport('studio', {
     title: 'Export a nasazení z Google AI Studia (0 Kč, bez karty)',
-    subtitle: 'Počítá s hotovým GitHub účtem a školní organizací — jak živý web, tak 1 offline soubor na síťový disk bez instalace Node.js.',
+    subtitle: 'Stačí bezplatný GitHub účet a pozvánka od správce do školní organizace — vše ostatní připraví 1 závěrečný prompt.',
     alertType: 'tip',
-    alertTitle: 'Bez Google Cloud Billingu a bez instalace ve škole',
+    alertTitle: 'Bez Google Cloud Billingu a bez ručního psaní YAML souborů',
     alertText:
-      'Tlačítko Publish (Cloud Run) na školních EDU účtech vyžaduje platební kartu — nepoužívejte ho. Přes školní GitHub organizaci získáte zdarma živý odkaz (GitHub Pages) i 1 klikací offline .html soubor na síťový disk.',
+      'Tlačítko Publish (Cloud Run) na školních EDU účtech vyžaduje platební kartu — nepoužívejte ho. Po dokončení aplikace stačí v AI Studiu odeslat 1 závěrečný prompt a projekt uložit rovnou do vaší školní GitHub organizace.',
     methods: [
       {
         recommended: true,
@@ -86,54 +60,38 @@
         title: '1. GitHub (školní organizace) → GitHub Pages',
         meta: 'Veřejný odkaz zdarma pro žáky všech věků — snadno ho vložíte do Google Učebny i na školní Google Web.',
         steps: [
-          'V AI Studiu odešlete přípravný prompt č. 1 níže (zkontroluje base: "./" a 0 API klíčů; složku .github/workflows v AI Studiu nevytvářejte).',
-          'V horní liště AI Studia klikněte na [[Save to GitHub]] a založte nový veřejný ([[Public]]) repozitář. Pokud AI Studio uloží repozitář pod váš osobní účet, na GitHubu ho za 10 sekund převeďte do školní organizace přes [[Settings]] → [[Danger Zone]] → [[Transfer]].',
-          'V repozitáři nejprve otevřete [[Settings]] → [[Pages]] a u položky Build and deployment → Source přepněte volbu na [[GitHub Actions]] (repozitář musí být [[Public]]).',
-          'Teprve potom přidejte soubor .github/workflows/deploy.yml přes [[Add file]] → [[Create new file]], vložte kód č. 2 níže a klikněte na [[Commit changes]]. Build se ihned spustí a do minuty aplikace běží na https://organizace.github.io/nazev-repo/.'
+          'Mějte založený bezplatný GitHub účet a přijatou pozvánku od správce do vaší [[školní organizace]].',
+          'Po dokončení aplikace odešlete v Google AI Studiu závěrečný prompt níže.',
+          'V horní liště AI Studia klikněte na [[Save to GitHub]], přihlaste se ke svému účtu a založte nový veřejný ([[Public]]) repozitář rovnou ve vaší [[školní organizaci]].'
         ],
         snippets: [
           {
-            title: '1) Přípravný prompt v Google AI Studiu (před Save to GitHub):',
-            code: 'Nastav base: "./" ve vite.config.ts a ověř, že projekt nepoužívá Gemini API ani žádné API klíče. Nevytvářej složku .github/workflows.',
+            title: '1) Závěrečný prompt v Google AI Studiu (odešlete před Save to GitHub):',
+            code: FINAL_PAGES_PROMPT,
             copyable: true
-          },
-          {
-            title: '2) Soubor .github/workflows/deploy.yml (vložte přímo na GitHubu):',
-            code: GITHUB_PAGES_WORKFLOW,
-            copyable: true
-          },
-          {
-            title: 'Sdílení žákům (i pod 18 let):',
-            code: 'Hotovou HTTPS adresu z GitHub Pages vložte jako odkaz do Google Učebny nebo na Google Web (Stránky → + → Vložit celou stránku → Podle adresy URL). Aplikaci bez Gemini API otevřou žáci ZŠ i SŠ bez přihlášení.',
-            copyable: false
           }
         ]
       },
       {
         recommended: false,
-        badge: 'Offline · Síťový disk',
-        title: '2. Offline .html na síťový disk (přes GitHub)',
-        meta: 'GitHub v cloudu zabalí projekt do 1 samostatného .html souboru — na školním síťovém disku funguje dvojklikem bez internetu a bez Node.js.',
+        badge: 'Pro Úroveň 4 · 0 Kč · DB',
+        title: '2. Školní databáze Firebase (Spark)',
+        meta: 'Jednorázové nastavení pro živé třídní hry (až 100 žáků současně, bez karty) — 1 databáze poslouží všem učitelům a aplikacím školy.',
         steps: [
-          'V AI Studiu odešlete přípravný prompt č. 1 níže (přidá vite-plugin-singlefile a lokální Tailwind bez CDN) a klikněte na [[Save to GitHub]] do repozitáře vaší školní organizace.',
-          'Přímo na webu GitHubu vytvořte přes [[Add file]] → [[Create new file]] soubor .github/workflows/offline.yml, vložte kód č. 2 níže a uložte ([[Commit changes]]).',
-          'Počkejte přibližně 1 minutu, otevřete záložku [[Actions]] → poslední zelený běh → dole v sekci [[Artifacts]] klikněte na [[aplikace-offline]] a stáhněte ZIP.',
-          'ZIP rozbalte, soubor index.html přejmenujte (např. vektorova-laborator.html) a uložte na školní [[síťový disk]] — žáci jej spustí dvojklikem bez internetu.'
+          'Na console.firebase.google.com založte 1 projekt na bezplatném tarifu [[Spark]] (bez karty; na školních EDU účtech bývá blokováno, použijte běžný osobní Gmail).',
+          'V levém menu otevřete [[Build]] → [[Realtime Database]] → [[Create Database]] a zvolte evropský server [[europe-west1]].',
+          'V záložce [[Rules]] vložte bezpečnostní pravidla níže a klikněte na [[Publish]] (chrání zbytek databáze a hlídá velikost dat).',
+          'V [[Project Settings ⚙]] → [[Your apps]] → [[Web (</>)]] zkopírujte 7řádkový firebaseConfig a vložte jej do části 2 promptu (pak publikujte přes kartu 1 na GitHub Pages).'
         ],
         snippets: [
           {
-            title: '1) Přípravný prompt v Google AI Studiu (pro 1 offline .html soubor):',
-            code: 'Přidej vite-plugin-singlefile a do package.json přidej skript "build:offline", který sestaví jeden samostatný soběstačný soubor dist-offline/index.html funkční po otevření z disku (file://) bez internetu. Pokud projekt používá Tailwind přes CDN v index.html, nahraď jej lokálním balíčkem Tailwind CSS v package.json. Nevytvářej složku .github/workflows.',
+            title: 'Bezpečnostní pravidla pro Firebase Realtime Database (záložka Rules):',
+            code: FIREBASE_RULES_JSON,
             copyable: true
           },
           {
-            title: '2) Soubor .github/workflows/offline.yml (vložte přímo na GitHubu):',
-            code: OFFLINE_HTML_WORKFLOW,
-            copyable: true
-          },
-          {
-            title: 'Pozor na přímé tlačítko Download app (.zip) v AI Studiu:',
-            code: 'ZIP stažený přímo z Google AI Studia obsahuje nepřeložené zdrojové kódy (React + TypeScript) — po rozbalení na síťový disk dvojklikem na index.html NEFUNGUJE (zobrazí bílou stránku). Používejte ho jen jako zálohu zdrojového kódu nebo pro spuštění na PC s nainstalovaným Node.js (npm install && npm run dev).',
+            title: 'Jedna databáze pro celou školu (0 Kč):',
+            code: 'Ostatní učitelé si Firebase nemusí zakládat — stačí stejný firebaseConfig v nasazené aplikaci. Každá třída dostane vlastní 4místný kód místnosti a další budoucí třídní aplikace přidáte jednoduše jako další větev pod „apps“.',
             copyable: false
           }
         ]

@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Metoda 3: Google Antigravity — metadata, silné stránky, limity a výstupy
+   Metoda 3: Google Antigravity (Lokální agent na PC) — metadata, silné stránky a limity
    ========================================================================== */
 
 window.AiTvorbaRegistry.registerMeta('antigravity', {
-  name: 'Google Antigravity (IDE + GitHub)',
+  name: 'Google Antigravity (Lokální agent na PC)',
   shortName: 'Antigravity',
   cardTitle: 'Google Antigravity',
   icon: 'antigravity',
-  badge: 'Projekty & GitHub',
-  cardDesc: 'Lokální vývojové prostředí s agentem pro portály, SQL/fyzikální enginy a autotest.',
+  badge: 'Lokální agent · PC',
+  cardDesc: 'Autonomní vývojový agent přímo u vás na počítači — pro rozsáhlé portály, převod PDF na offline učebnice i programy mimo prohlížeč.',
   cardHighlights: [
-    'Oddělená data (JSON) pro tým',
-    'Agent sám otestuje aplikaci v prohlížeči',
-    'Web i offline HTML na 1 pokyn'
+    'Celé portály, stovky souborů a pravidla AGENTS.md',
+    'Čte lokální PDF/Word, spouští testy i prohlížeč',
+    'Neomezené jazyky: Next.js, offline HTML, Python, C#'
   ],
   ctaLabel: 'Vybrat Antigravity',
-  subtitle: 'Lokální vývojové prostředí s agentem pro modulární projekty, SQL/fyzikální enginy a automatické testování.',
+  subtitle: 'Autonomní AI agent přímo nad složkou na vašem počítači — zvládá rozsáhlé školní portály, lokální podklady (PDF/Word), nativní programy i automatické testování v prohlížeči.',
   theme: {
     main: '#0d9488',
     dark: '#0f766e',
@@ -24,27 +24,29 @@ window.AiTvorbaRegistry.registerMeta('antigravity', {
     glow: 'rgba(13, 148, 136, 0.14)'
   },
   pros: [
-    'Oddělená data (JSON): úlohy a texty snadno upravíte i bez zásahu do kódu.',
-    'Autotest v prohlížeči: agent aplikaci sám spustí, prokliká a opraví chyby.',
-    'Pokročilé enginy: zvládá SQL (sql.js), fyziku (Matter.js) i export na web a offline.'
+    'Celé portály a dlouhodobá paměť: díky pravidlům AGENTS.md udrží jednotný design, navigaci a desítky až stovky stránek v jednom projektu (přesně tak vznikl portál IntLab).',
+    'Práce s lokálními soubory na disku: načte vaše PDF/Word přípravy a vyrobí z nich 100 % offline učebnici s metodikou pod PINem, nebo zpracuje celou složku úkolů.',
+    'Libovolné technologie i mimo web: vedle webů (Next.js, čisté offline HTML) napíše a spustí nativní nástroje v Pythonu, C#, PowerShellu či kód pro Arduino/ESP32.',
+    'Autonomní build, Git a testy: agent sám spustí npm run build, otestuje výsledek v reálném prohlížeči, najde chyby v konzoli a připraví nasazení na GitHub Pages.'
   ],
   cons: [
-    'Nutná instalace IDE: vyžaduje základní orientaci v projektech a GitHubu.',
-    'Školní počítače: na zamčených stanicích musí prostředí nainstalovat IT správce.',
-    'Pro malé kvízy zbytečné: na rychlou jednoúčelovou aktivitu zvolte raději Canvas.'
+    'Vyžaduje instalaci na PC: na rozdíl od Canvasu a AI Studia musíte nainstalovat Antigravity App (nebo rozšíření do IDE) a na zamčených školních PC požádat správce.',
+    'Účty a kvóty: osobní Google účet má bezplatnou týdenní kvótu (vyšší modely v placených plánech); školní Google Workspace účty musí nejprve povolit správce domény.',
+    'Na 1 aplikaci zbytečně složité: pokud potřebujete jen jednu interaktivní hru, 3D vizualizaci nebo sandbox, v prohlížeči ji rychleji vytvoříte v AI Studiu nebo Canvasu.',
+    'Pro tvůrce systémů a SŠ projekty: nejlépe se hodí pro autory celých učebnic a portálů, učitele informatiky nebo studenty SŠ u maturitních a ročníkových prací.'
   ],
   iterateTips: [
     {
-      label: '+ Otestovat v prohlížeči',
-      prompt: 'Spusť aplikaci v prohlížeči, otestuj všechny úlohy a oprav případné chyby v konzoli.'
+      label: '+ Zkontrolovat build a chyby v prohlížeči',
+      prompt: 'Spusť lokální build i dev server, otevři výsledek v prohlížeči, ověř konzoli bez chyb a případné problémy rovnou oprav.'
     },
     {
-      label: '+ Oddělit úlohy do JSON',
-      prompt: 'Přesuň data úloh do samostatného souboru data/ulohy.json, ať je lze upravovat bez zásahu do kódu.'
+      label: '+ Zapsat pravidla do AGENTS.md',
+      prompt: 'Vytvoř nebo aktualizuj soubor AGENTS.md v kořeni projektu s pravidly našeho designu, rozdělením modulů a postupem kontroly před commitem.'
     },
     {
-      label: '+ Ověřit build & offline',
-      prompt: 'Ověř, že npm run build projde bez chyb a projekt funguje jak na GitHub Pages, tak offline.'
+      label: '+ Zkontrolovat čistý Git stav',
+      prompt: 'Zkontroluj git status, spusť typovou kontrolu i ověření integrity projektu a připrav přehledný popis změn pro commit.'
     }
   ]
 });

@@ -57,6 +57,12 @@
   --subj-hra-text: #be123c;
   --subj-u1-bg: #e0f2fe;
   --subj-u1-text: #0369a1;
+  --subj-u2-bg: #f3e8ff;
+  --subj-u2-text: #7e22ce;
+  --subj-u3-bg: #dcfce7;
+  --subj-u3-text: #15803d;
+  --subj-u4-bg: #fef3c7;
+  --subj-u4-text: #b45309;
 
   /* Zaoblení a moderní IntLab stíny */
   --radius-sm: 12px;

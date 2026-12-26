@@ -24,6 +24,10 @@
       currentSampleRaw: '',
       currentSamples: [],
       activeSampleIdx: 0,
+      currentTemplates: [],
+      activeTemplateIdx: 0,
+      sampleSwitcherLabel: 'Vzorová ukázka:',
+      templateSwitcherLabel: 'Krok šablony:',
       currentAppBaseSubtitle: '',
       activePromptTab: 'sample',
       isAutoScrolling: false,
@@ -60,6 +64,9 @@
       slide3SubjectWrap: document.getElementById('slide3-subject-wrap'),
       slide3Title: document.getElementById('slide3-title'),
       slide3Subtitle: document.getElementById('slide3-subtitle'),
+      slide3DemoBtn: document.getElementById('slide3-demo-btn'),
+      slide3DemoLabel: document.getElementById('slide3-demo-label'),
+      slide3PrepBar: document.getElementById('slide3-prep-bar'),
       tabSampleBtn: document.getElementById('tabSampleBtn'),
       tabTemplateBtn: document.getElementById('tabTemplateBtn'),
       promptTabPanel: document.getElementById('promptTabPanel'),
@@ -294,6 +301,7 @@
 
       var hasCustom = Boolean(method.customProject);
       var totalCards = (method.apps || []).length + (hasCustom ? 1 : 0);
+      el.slide2Types.classList.toggle('has-1', totalCards === 1);
       el.slide2Types.classList.toggle('has-2', totalCards === 2);
       el.slide2Types.classList.toggle('has-4', totalCards === 4);
       el.slide2Types.classList.toggle('has-5', totalCards === 5);
@@ -302,13 +310,19 @@
         : 'Šablony podle tématu';
 
       var typesHtml = (method.apps || []).map(function (app) {
+        var demoPill = app.demoUrl
+          ? '<span class="demo-chip-badge">Živá ukázka ↗</span>'
+          : '';
         return (
           '<button type="button" class="type-card" data-app-id="' + escapeHtml(app.id) + '">' +
             '<div>' +
-              '<span class="subject-badge ' + escapeHtml(app.subjectClass) + '">' +
-                icons.getSubjectIcon(app.subjectClass) +
-                '<span>' + escapeHtml(app.subject) + '</span>' +
-              '</span>' +
+              '<div class="type-card-badges">' +
+                '<span class="subject-badge ' + escapeHtml(app.subjectClass) + '">' +
+                  icons.getSubjectIcon(app.subjectClass) +
+                  '<span>' + escapeHtml(app.subject) + '</span>' +
+                '</span>' +
+                demoPill +
+              '</div>' +
               '<h4>' + escapeHtml(app.typeTitle) + '</h4>' +
               '<div class="type-card-example">' + escapeHtml(app.shortExample) + '</div>' +
             '</div>' +
@@ -356,14 +370,57 @@
       });
     }
 
+    function renderPrepSteps(app) {
+      if (!el.slide3PrepBar) return;
+      if (!app || !Array.isArray(app.prepSteps) || !app.prepSteps.length) {
+        el.slide3PrepBar.classList.add('is-hidden');
+        el.slide3PrepBar.innerHTML = '';
+        return;
+      }
+      var title = app.prepTitle || 'Příprava před 1. promptem:';
+      var arrowHtml =
+        '<div class="prep-step-arrow" aria-hidden="true">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+            '<line x1="5" y1="12" x2="19" y2="12"></line>' +
+            '<polyline points="12 5 19 12 12 19"></polyline>' +
+          '</svg>' +
+        '</div>';
+
+      var flowHtml = app.prepSteps.map(function (entry, idx) {
+        var stepTitle = typeof entry === 'string' ? ('Krok ' + (idx + 1)) : (entry.title || ('Krok ' + (idx + 1)));
+        var stepText = typeof entry === 'string' ? entry : (entry.text || '');
+        var cardHtml =
+          '<div class="prep-step-card" role="listitem">' +
+            '<div class="prep-step-head">' +
+              '<span class="prep-step-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+              '<span class="prep-step-title">' + escapeHtml(stepTitle) + '</span>' +
+            '</div>' +
+            '<div class="prep-step-body">' + formatStepHtml(stepText) + '</div>' +
+          '</div>';
+        return idx < app.prepSteps.length - 1 ? (cardHtml + arrowHtml) : cardHtml;
+      }).join('');
+
+      el.slide3PrepBar.innerHTML =
+        '<div class="prep-steps-title">' + escapeHtml(title) + '</div>' +
+        '<div class="prep-steps-flow" role="list">' + flowHtml + '</div>';
+      el.slide3PrepBar.classList.remove('is-hidden');
+    }
+
     function renderSamplePills() {
       if (!el.slide3SamplePills) return;
-      if (state.currentSamples.length <= 1) {
+      var isTemplate = state.activePromptTab === 'template';
+      var items = isTemplate ? state.currentTemplates : state.currentSamples;
+      var activeIdx = isTemplate ? state.activeTemplateIdx : state.activeSampleIdx;
+
+      if (items.length <= 1) {
         el.slide3SamplePills.innerHTML = '';
         return;
       }
-      el.slide3SamplePills.innerHTML = state.currentSamples.map(function (item, idx) {
-        var isActive = idx === state.activeSampleIdx;
+      if (el.slide3SampleLabel) {
+        el.slide3SampleLabel.textContent = isTemplate ? state.templateSwitcherLabel : state.sampleSwitcherLabel;
+      }
+      el.slide3SamplePills.innerHTML = items.map(function (item, idx) {
+        var isActive = idx === activeIdx;
         return (
           '<button type="button" class="prompt-sample-pill' + (isActive ? ' active' : '') + '" data-sample-idx="' + idx + '" aria-pressed="' + String(isActive) + '">' +
             '<span>' + escapeHtml(item.label) + '</span>' +
@@ -374,8 +431,14 @@
       el.slide3SamplePills.querySelectorAll('.prompt-sample-pill').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var idx = Number(btn.getAttribute('data-sample-idx'));
-          if (idx >= 0 && idx < state.currentSamples.length) {
-            state.activeSampleIdx = idx;
+          if (idx >= 0 && idx < items.length) {
+            if (isTemplate) {
+              state.activeTemplateIdx = idx;
+              if (state.currentSamples.length === items.length) state.activeSampleIdx = idx;
+            } else {
+              state.activeSampleIdx = idx;
+              if (state.currentTemplates.length === items.length) state.activeTemplateIdx = idx;
+            }
             renderSamplePills();
             renderActivePrompt();
           }
@@ -385,8 +448,8 @@
 
     function renderActivePrompt() {
       var isTemplate = state.activePromptTab === 'template';
-      var hasMultiSamples = state.currentSamples.length > 1;
-      var showSampleBar = !isTemplate && hasMultiSamples;
+      var items = isTemplate ? state.currentTemplates : state.currentSamples;
+      var showSampleBar = items.length > 1;
 
       el.tabSampleBtn.classList.toggle('active', !isTemplate);
       el.tabSampleBtn.setAttribute('aria-selected', String(!isTemplate));
@@ -399,15 +462,20 @@
         el.slide3SampleBar.classList.toggle('is-hidden', !showSampleBar);
       }
 
+      renderSamplePills();
+
       if (isTemplate) {
-        el.slide3Subtitle.textContent = state.currentAppBaseSubtitle;
-        el.slide3PromptHint.textContent = 'Přepište zvýrazněná pole v [závorkách]';
-        el.slide3PromptCode.innerHTML = formatPromptHtml(state.currentTemplateRaw, true);
+        var activeTemplate = state.currentTemplates[state.activeTemplateIdx] || { prompt: state.currentTemplateRaw };
+        state.currentTemplateRaw = activeTemplate.prompt || '';
+        var highlightPh = activeTemplate.highlightPlaceholders !== false;
+        el.slide3Subtitle.textContent = activeTemplate.subtitle || state.currentAppBaseSubtitle;
+        el.slide3PromptHint.textContent = activeTemplate.hint || (highlightPh ? 'Přepište zvýrazněná pole v [závorkách]' : 'Ihned ke vložení do AI bez úprav');
+        el.slide3PromptCode.innerHTML = formatPromptHtml(state.currentTemplateRaw, highlightPh);
       } else {
         var activeSample = state.currentSamples[state.activeSampleIdx] || { prompt: state.currentSampleRaw };
         state.currentSampleRaw = activeSample.prompt || '';
         el.slide3Subtitle.textContent = activeSample.subtitle || state.currentAppBaseSubtitle;
-        el.slide3PromptHint.textContent = 'Ihned ke vložení do AI bez úprav';
+        el.slide3PromptHint.textContent = activeSample.hint || 'Ihned ke vložení do AI bez úprav';
         el.slide3PromptCode.innerHTML = formatPromptHtml(state.currentSampleRaw, false);
       }
       el.slide3PromptCode.scrollTop = 0;
@@ -470,7 +538,35 @@
       state.currentAppBaseSubtitle = app.shortExample || '';
       el.slide3Subtitle.textContent = state.currentAppBaseSubtitle;
 
-      state.currentTemplateRaw = app.metaprompt;
+      if (el.slide3DemoBtn) {
+        if (app.demoUrl) {
+          el.slide3DemoBtn.href = app.demoUrl;
+          if (el.slide3DemoLabel) {
+            el.slide3DemoLabel.textContent = app.demoLabel || 'Spustit živou ukázku';
+          }
+          el.slide3DemoBtn.classList.remove('is-hidden');
+        } else {
+          el.slide3DemoBtn.removeAttribute('href');
+          el.slide3DemoBtn.classList.add('is-hidden');
+        }
+      }
+
+      renderPrepSteps(app);
+
+      if (Array.isArray(app.templatePrompts) && app.templatePrompts.length > 0) {
+        state.currentTemplates = app.templatePrompts;
+      } else {
+        state.currentTemplates = [
+          {
+            label: 'Šablona promptu',
+            subtitle: app.shortExample || '',
+            prompt: app.metaprompt || ''
+          }
+        ];
+      }
+      state.activeTemplateIdx = 0;
+      state.currentTemplateRaw = state.currentTemplates[0].prompt;
+
       if (Array.isArray(app.samplePrompts) && app.samplePrompts.length > 0) {
         state.currentSamples = app.samplePrompts;
       } else {
@@ -486,15 +582,21 @@
       state.currentSampleRaw = state.currentSamples[0].prompt;
       state.activePromptTab = appId === 'custom' ? 'template' : 'sample';
 
-      el.tabSampleBtn.textContent = state.currentSamples.length > 1
-        ? ('Vzorové prompty (' + state.currentSamples.length + ')')
-        : 'Vzorový prompt';
+      state.sampleSwitcherLabel = app.sampleSwitcherLabel || 'Vzorová ukázka:';
+      state.templateSwitcherLabel = app.templateSwitcherLabel || app.sampleSwitcherLabel || 'Krok šablony:';
 
-      if (el.slide3SampleLabel) {
-        el.slide3SampleLabel.textContent = app.sampleSwitcherLabel || 'Vzorová ukázka:';
-      }
+      el.tabSampleBtn.textContent = app.sampleTabLabel || (
+        state.currentSamples.length > 1
+          ? ('Vzorové prompty (' + state.currentSamples.length + ')')
+          : 'Vzorový prompt'
+      );
 
-      renderSamplePills();
+      el.tabTemplateBtn.textContent = app.templateTabLabel || (
+        state.currentTemplates.length > 1
+          ? ('Šablona pro vlastní téma (' + state.currentTemplates.length + ')')
+          : 'Šablona pro vlastní téma'
+      );
+
       renderActivePrompt();
       renderIterateTips(app.iterateTips || method.meta.iterateTips);
       renderExportSlide(method);
@@ -682,12 +784,14 @@
 
     el.copyActivePromptBtn.addEventListener('click', function () {
       var isTemplate = state.activePromptTab === 'template';
+      var activeTpl = isTemplate ? state.currentTemplates[state.activeTemplateIdx] : null;
+      var hasPlaceholders = isTemplate && (!activeTpl || activeTpl.highlightPlaceholders !== false);
       copyToClipboard(
         isTemplate ? state.currentTemplateRaw : state.currentSampleRaw,
         el.copyActivePromptBtn,
-        isTemplate
+        hasPlaceholders
           ? 'Šablona promptu zkopírována — doplňte pole v [závorkách]'
-          : 'Vzorový prompt zkopírován — můžete ho rovnou vložit do AI'
+          : 'Prompt zkopírován — můžete ho rovnou vložit do AI'
       );
     });
 

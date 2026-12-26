@@ -1,54 +1,40 @@
 /* ==========================================================================
-   Metoda 3: Google Antigravity — export a nasazení
+   Metoda 3: Google Antigravity — export a nasazení přes GitHub Pages
    ========================================================================== */
 
 window.AiTvorbaRegistry.registerExport('antigravity', {
   title: 'Export a nasazení z Google Antigravity',
-  subtitle: 'Nasazení neřešíte ručně — stačí agentovi zadat jeden finální pokyn v češtině.',
+  subtitle: 'Nasazení neřešíte ručně — stačí agentovi zadat jeden pokyn v češtině a o build i GitHub se postará sám.',
   alertType: 'tip',
-  alertTitle: 'Jeden projekt → dva cíle (web i offline disk)',
+  alertTitle: 'Nasazení i nové kapitoly jedním pokynem v chatu',
   alertText:
-    'Ze stejného projektu vygenerujete jak veřejný web na GitHub Pages, tak 1 soběstačný offline HTML soubor do učebny nebo pro prezentaci bez internetu.',
+    'Antigravity má přímý přístup k terminálu a Gitu — před každým nahráním sám ověří bezchybný build a novou kapitolu během minuty publikuje na veřejný web GitHub Pages.',
   methods: [
     {
       recommended: true,
-      badge: 'Doporučeno',
+      badge: 'Doporučeno · 0 Kč · Web',
       title: '1. Automaticky na GitHub Pages',
-      meta: 'Každá oprava se na veřejném odkazu projeví do minuty.',
+      meta: 'Veřejný odkaz zdarma pro celou školu — každá nová kapitola i oprava se projeví do minuty.',
       steps: [
-        'Vytvořte prázdný repozitář na GitHub.com.',
-        'Zadejte agentovi v Antigravity pokyn níže.',
-        'Na GitHubu otevřete [[Settings]] → [[Pages]] → Source: [[GitHub Actions]].'
+        'Založte nový veřejný ([[Public]]) repozitář na GitHub.com (osobní nebo ve vaší [[školní organizaci]]).',
+        'Zadejte agentovi v Antigravity pokyn níže — ověří build, propojí repozitář a nahraje projekt.',
+        'V repozitáři jednorázově ověřte [[Settings]] → [[Pages]] → Source: [[GitHub Actions]] — další změny už se nasazují automaticky.'
       ],
-      snippetTitle: 'Pokyn pro agenta:',
-      snippet: 'Nastav base: "./" ve vite.config.ts, vytvoř .github/workflows/deploy.yml pro build Vite na GitHub Pages, zkontroluj .gitignore a ověř npm run build.'
+      snippetTitle: 'Pokyn pro agenta (první nasazení):',
+      snippet: 'Ověř npm run build bez chyb, zkontroluj .gitignore a .github/workflows/deploy.yml (node-version: 22, npm install --legacy-peer-deps), propoj projekt s repozitářem [URL REPOZITÁŘE NA GITHUBU] a proveď první commit a push na větev main.'
     },
     {
       recommended: false,
-      badge: 'Offline provoz',
-      title: '2. Zabalení do 1 offline .html souboru',
-      meta: 'Pro práci bez internetu, na flashku nebo sdílený disk.',
+      badge: 'Další kapitoly · Tým',
+      title: '2. Průběžné aktualizace a týmová práce',
+      meta: 'Přidané kapitoly i drobné opravy publikujete na web během pár sekund jedním pokynem v Antigravity.',
       steps: [
-        'Zadejte agentovi pokyn pro vite-plugin-singlefile.',
-        'Agent upraví konfiguraci a spustí build.',
-        'Soubor dist/index.html přejmenujte a otevřete dvojklikem.'
+        'Po přidání nové kapitoly (Prompt 3) zkontrolujte změny lokálně v prohlížeči.',
+        'Zadejte agentovi pokyn pro bezpečný commit a push (viz níže) — GitHub Actions web do minuty přestaví.',
+        'Kolegové v organizaci mohou repozitář naklonovat do vlastního Antigravity nebo upravovat podklady v [[src/chapters/]] přímo na GitHubu.'
       ],
-      snippetTitle: 'Pokyn pro agenta:',
-      snippet: 'Přidej vite-plugin-singlefile a skript "build:offline" v package.json pro 1 soběstačný dist/index.html funkční přes file://. Spusť build a ověř.'
-    },
-    {
-      recommended: false,
-      badge: 'Týmová práce',
-      title: '3. Úpravy v týmu přes GitHub',
-      meta: 'Spolupracovníci mohou měnit data i bez instalace IDE.',
-      steps: [
-        'Úlohy a texty leží odděleně v JSON souboru.',
-        'Na GitHubu stačí kliknout na ikonu tužky (Edit) a upravit obsah.',
-        'GitHub Actions po uložení web automaticky přestaví.'
-      ],
-      snippetTitle: 'Alternativa bez Gitu:',
-      snippet: 'Obsah složky dist/ můžete nahrát přímo na libovolný webový nebo školní intranetový server.',
-      copyable: false
+      snippetTitle: 'Pokyn pro agenta (publikování nové kapitoly):',
+      snippet: 'Zkontroluj git status, ověř npm run build bez chyb, vytvoř přehledný commit pro novou kapitolu a pushni změny na GitHub.'
     }
   ]
 });
