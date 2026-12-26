@@ -1,4 +1,8 @@
 import { ProcessIntroWorksheetAnswers, ProcessIntroCheckedItems } from '../ProcessIntroTypes';
+import { downloadWordDoc, escapeHtml } from '@/lib/wordExport';
+
+const esc = (v?: string, fallback = '') => escapeHtml(v || fallback);
+const escBr = (v?: string) => escapeHtml(v || '').replace(/\r?\n/g, '<br/>');
 
 export const exportProcessIntroWord = (
   studentName: string,
@@ -30,7 +34,7 @@ export const exportProcessIntroWord = (
       <body>
         <h1>Pracovní list: Správa procesů a systémových informací (Task Manager & CLI)</h1>
         <div class="meta">
-          <p><strong>Jméno a příjmení studenta:</strong> ${studentName || '........................................'}<br/>
+          <p><strong>Jméno a příjmení studenta:</strong> ${esc(studentName) || '........................................'}<br/>
           <strong>Datum vypracování:</strong> ${date}<br/>
           <strong>Předmět:</strong> Operační systémy 1 — Správa procesů</p>
         </div>
@@ -48,15 +52,15 @@ export const exportProcessIntroWord = (
             </tr>
             <tr>
               <td>Celkové využití procesoru CPU (%)</td>
-              <td>${answers['t1_total_cpu'] || ''}</td>
+              <td>${esc(answers['t1_total_cpu'])}</td>
             </tr>
             <tr>
               <td>Celkové využití paměti RAM (%)</td>
-              <td>${answers['t1_total_ram'] || ''}</td>
+              <td>${esc(answers['t1_total_ram'])}</td>
             </tr>
             <tr>
               <td>Jméno aplikace používající nejvíce CPU</td>
-              <td>${answers['t1_top_cpu_app'] || ''}</td>
+              <td>${esc(answers['t1_top_cpu_app'])}</td>
             </tr>
           </table>
         </div>
@@ -76,20 +80,20 @@ export const exportProcessIntroWord = (
             </tr>
             <tr>
               <td>Před spuštěním videa (prázdná karta)</td>
-              <td>${answers['t2_before_count'] || ''}</td>
-              <td>${answers['t2_before_mem'] || ''}</td>
-              <td>${answers['t2_before_cpu'] || ''}</td>
+              <td>${esc(answers['t2_before_count'])}</td>
+              <td>${esc(answers['t2_before_mem'])}</td>
+              <td>${esc(answers['t2_before_cpu'])}</td>
             </tr>
             <tr>
               <td>Při přehrávání videa</td>
-              <td>${answers['t2_video_count'] || ''}</td>
-              <td>${answers['t2_video_mem'] || ''}</td>
-              <td>${answers['t2_video_cpu'] || ''}</td>
+              <td>${esc(answers['t2_video_count'])}</td>
+              <td>${esc(answers['t2_video_mem'])}</td>
+              <td>${esc(answers['t2_video_cpu'])}</td>
             </tr>
           </table>
 
           <div class="question">2.1 Porovnejte obě měření. Co se po spuštění videa změnilo a čím si to vysvětlujete?</div>
-          <div class="answer">${(answers['t2_compare'] || '').replace(/\n/g, '<br/>')}</div>
+          <div class="answer">${escBr(answers['t2_compare'])}</div>
         </div>
 
         <!-- ÚKOL 3 -->
@@ -107,17 +111,17 @@ export const exportProcessIntroWord = (
             <tr>
               <td>Malování</td>
               <td><code>mspaint.exe</code></td>
-              <td>${answers['t3_mspaint_pid_gui'] || answers['t3_notepad_pid_gui'] || ''}</td>
+              <td>${esc(answers['t3_mspaint_pid_gui'] || answers['t3_notepad_pid_gui'])}</td>
             </tr>
             <tr>
               <td>Kalkulačka</td>
               <td><code>calc.exe</code> / <code>CalculatorApp.exe</code></td>
-              <td>${answers['t3_calc_pid_gui'] || ''}</td>
+              <td>${esc(answers['t3_calc_pid_gui'])}</td>
             </tr>
           </table>
 
           <div class="question">3.1 Co se stane, když Malování zavřete a spustíte znovu? Získá stejné PID, nebo jiné? Proč operační systém přiděluje PID dynamicky?</div>
-          <div class="answer">${(answers['t3_pid_dynamic'] || answers['t1_pid_dynamic'] || '').replace(/\n/g, '<br/>')}</div>
+          <div class="answer">${escBr(answers['t3_pid_dynamic'] || answers['t1_pid_dynamic'])}</div>
         </div>
 
         <!-- ÚKOL 4 -->
@@ -136,15 +140,15 @@ export const exportProcessIntroWord = (
             </tr>
             <tr>
               <td>mspaint.exe</td>
-              <td>${answers['t4_mspaint_pid_cli'] || answers['t3_notepad_pid_cli'] || ''}</td>
-              <td>${answers['t3_mspaint_pid_gui'] || answers['t3_notepad_pid_gui'] || ''}</td>
-              <td>${answers['t4_mspaint_match'] || answers['t3_notepad_match'] || ''}</td>
+              <td>${esc(answers['t4_mspaint_pid_cli'] || answers['t3_notepad_pid_cli'])}</td>
+              <td>${esc(answers['t3_mspaint_pid_gui'] || answers['t3_notepad_pid_gui'])}</td>
+              <td>${esc(answers['t4_mspaint_match'] || answers['t3_notepad_match'])}</td>
             </tr>
             <tr>
               <td>CalculatorApp.exe / calc.exe</td>
-              <td>${answers['t4_calc_pid_cli'] || answers['t3_calc_pid_cli'] || ''}</td>
-              <td>${answers['t3_calc_pid_gui'] || ''}</td>
-              <td>${answers['t4_calc_match'] || answers['t3_calc_match'] || ''}</td>
+              <td>${esc(answers['t4_calc_pid_cli'] || answers['t3_calc_pid_cli'])}</td>
+              <td>${esc(answers['t3_calc_pid_gui'])}</td>
+              <td>${esc(answers['t4_calc_match'] || answers['t3_calc_match'])}</td>
             </tr>
           </table>
         </div>
@@ -157,7 +161,7 @@ export const exportProcessIntroWord = (
           <div class="step">[ ${checkedItems['task_5_filter_name_c'] ? 'X' : ' '} ] 3. Vyzkoušejte zástupný znak * pro vyhledání procesů na písmeno 'm': <code>tasklist /FI "IMAGENAME eq m*"</code>.</div>
 
           <div class="question">5.1 Kolik procesů celkem začínajících na písmeno „m“ se vám po zadání příkazu tasklist /FI "IMAGENAME eq m*" ve výpisu zobrazilo? (Zapište počet nalezených procesů / řádků):</div>
-          <div class="answer">${answers['t5_filter_wildcard_count'] || answers['t5_filter_wildcard_result'] || ''}</div>
+          <div class="answer">${esc(answers['t5_filter_wildcard_count'] || answers['t5_filter_wildcard_result'])}</div>
         </div>
 
         <!-- ÚKOL 6 -->
@@ -167,7 +171,7 @@ export const exportProcessIntroWord = (
           <div class="step">[ ${checkedItems['task_6_filter_mem_b'] || checkedItems['task_4_filter_b'] ? 'X' : ' '} ] 2. Přepočítejte 300 MB na kB (300000) a spusťte filtrační příkaz v CMD.</div>
           <div class="step">[ ${checkedItems['task_6_filter_mem_c'] || checkedItems['task_4_filter_c'] ? 'X' : ' '} ] 3. Zapište použitý příkaz a zaznamenejte 3 nalezené procesy s nejvyšší spotřebou RAM do tabulky.</div>
 
-          <p><strong>Použitý příkaz v CMD:</strong> <code>${answers['t6_filter_cmd'] || answers['t4_filter_cmd'] || ''}</code></p>
+          <p><strong>Použitý příkaz v CMD:</strong> <code>${esc(answers['t6_filter_cmd'] || answers['t4_filter_cmd'])}</code></p>
 
           <table border="1">
             <tr>
@@ -178,26 +182,26 @@ export const exportProcessIntroWord = (
             </tr>
             <tr>
               <td>1. proces</td>
-              <td>${answers['t6_p1_name'] || answers['t4_p1_name'] || ''}</td>
-              <td>${answers['t6_p1_pid'] || answers['t4_p1_pid'] || ''}</td>
-              <td>${answers['t6_p1_mem'] || answers['t4_p1_mem'] || ''}</td>
+              <td>${esc(answers['t6_p1_name'] || answers['t4_p1_name'])}</td>
+              <td>${esc(answers['t6_p1_pid'] || answers['t4_p1_pid'])}</td>
+              <td>${esc(answers['t6_p1_mem'] || answers['t4_p1_mem'])}</td>
             </tr>
             <tr>
               <td>2. proces</td>
-              <td>${answers['t6_p2_name'] || answers['t4_p2_name'] || ''}</td>
-              <td>${answers['t6_p2_pid'] || answers['t4_p2_pid'] || ''}</td>
-              <td>${answers['t6_p2_mem'] || answers['t4_p2_mem'] || ''}</td>
+              <td>${esc(answers['t6_p2_name'] || answers['t4_p2_name'])}</td>
+              <td>${esc(answers['t6_p2_pid'] || answers['t4_p2_pid'])}</td>
+              <td>${esc(answers['t6_p2_mem'] || answers['t4_p2_mem'])}</td>
             </tr>
             <tr>
               <td>3. proces</td>
-              <td>${answers['t6_p3_name'] || answers['t4_p3_name'] || ''}</td>
-              <td>${answers['t6_p3_pid'] || answers['t4_p3_pid'] || ''}</td>
-              <td>${answers['t6_p3_mem'] || answers['t4_p3_mem'] || ''}</td>
+              <td>${esc(answers['t6_p3_name'] || answers['t4_p3_name'])}</td>
+              <td>${esc(answers['t6_p3_pid'] || answers['t4_p3_pid'])}</td>
+              <td>${esc(answers['t6_p3_mem'] || answers['t4_p3_mem'])}</td>
             </tr>
           </table>
 
           <div class="question">6.1 Jak by vypadal příkaz, kdybyste naopak chtěli vyhledat procesy s pamětí MENŠÍ než 10 MB, tj. 10000 kB?</div>
-          <div class="answer">${(answers['t6_filter_lt_example'] || answers['t4_filter_lt_example'] || '').replace(/\n/g, '<br/>')}</div>
+          <div class="answer">${escBr(answers['t6_filter_lt_example'] || answers['t4_filter_lt_example'])}</div>
         </div>
 
         <!-- ÚKOL 7* -->
@@ -216,21 +220,21 @@ export const exportProcessIntroWord = (
             </tr>
             <tr>
               <td>1. okno Malování (mspaint.exe)</td>
-              <td>${answers['t7_instance1_pid'] || answers['t5_instance1_pid'] || ''}</td>
-              <td rowspan="2">${answers['t7_process_count'] || answers['t5_process_count'] || ''}</td>
-              <td rowspan="2">${answers['t7_pid_same_or_diff'] || answers['t5_pid_same_or_diff'] || ''}</td>
+              <td>${esc(answers['t7_instance1_pid'] || answers['t5_instance1_pid'])}</td>
+              <td rowspan="2">${esc(answers['t7_process_count'] || answers['t5_process_count'])}</td>
+              <td rowspan="2">${esc(answers['t7_pid_same_or_diff'] || answers['t5_pid_same_or_diff'])}</td>
             </tr>
             <tr>
               <td>2. okno Malování (mspaint.exe)</td>
-              <td>${answers['t7_instance2_pid'] || answers['t5_instance2_pid'] || ''}</td>
+              <td>${esc(answers['t7_instance2_pid'] || answers['t5_instance2_pid'])}</td>
             </tr>
           </table>
 
           <div class="question">7.1 Proč má každé otevřené okno téhož programu své vlastní unikátní PID a nemůže ho sdílet? Co by se stalo, kdyby dvě okna měla stejné číslo procesu?</div>
-          <div class="answer">${(answers['t7_why_unique_pid'] || answers['t5_why_unique_pid'] || '').replace(/\n/g, '<br/>')}</div>
+          <div class="answer">${escBr(answers['t7_why_unique_pid'] || answers['t5_why_unique_pid'])}</div>
 
           <div class="question">7.2 Představte si, že v 1. okně Malování kreslíte výkres a 2. okno náhle zamrzne a spadne. Jaká je výhoda toho, že jde o dva nezávislé procesy s oddělenou pamětí?</div>
-          <div class="answer">${(answers['t7_isolation_benefit'] || answers['t5_isolation_benefit'] || '').replace(/\n/g, '<br/>')}</div>
+          <div class="answer">${escBr(answers['t7_isolation_benefit'] || answers['t5_isolation_benefit'])}</div>
         </div>
 
         <!-- ÚKOL 8* -->
@@ -247,18 +251,18 @@ export const exportProcessIntroWord = (
             </tr>
             <tr>
               <td>Velikost souboru na disku (SSD)</td>
-              <td>${answers['t8_disk_size'] || answers['t9_disk_size'] || answers['t7_disk_size'] || answers['t4_disk_size'] || ''}</td>
+              <td>${esc(answers['t8_disk_size'] || answers['t9_disk_size'] || answers['t7_disk_size'] || answers['t4_disk_size'])}</td>
               <td>kB na disku C:\Windows\System32</td>
             </tr>
             <tr>
               <td>Využití RAM po spuštění (čistý stav)</td>
-              <td>${answers['t8_ram_initial'] || answers['t9_ram_initial'] || answers['t7_ram_initial'] || ''}</td>
+              <td>${esc(answers['t8_ram_initial'] || answers['t9_ram_initial'] || answers['t7_ram_initial'])}</td>
               <td>kB v paměti RAM</td>
             </tr>
           </table>
 
           <div class="question">8.1 Proč čistě spuštěný proces v RAM zabírá podstatně více místa než samotný soubor .exe na disku?</div>
-          <div class="answer">${(answers['t8_ram_growth_reason'] || answers['t9_ram_growth_reason'] || answers['t7_ram_growth_reason'] || '').replace(/\n/g, '<br/>')}</div>
+          <div class="answer">${escBr(answers['t8_ram_growth_reason'] || answers['t9_ram_growth_reason'] || answers['t7_ram_growth_reason'])}</div>
         </div>
 
         <!-- ÚKOL 9* -->
@@ -277,15 +281,15 @@ export const exportProcessIntroWord = (
             </tr>
             <tr>
               <td>1. Spuštěný z plochy / Startu</td>
-              <td>${answers['t9_inst1_pid'] || answers['t8_inst1_pid'] || answers['t6_inst1_pid'] || ''}</td>
-              <td>${answers['t9_inst1_parent'] || answers['t8_inst1_parent'] || answers['t6_inst1_parent'] || ''}</td>
-              <td>${answers['t9_inst1_ppid'] || answers['t8_inst1_ppid'] || answers['t6_inst1_ppid'] || ''}</td>
+              <td>${esc(answers['t9_inst1_pid'] || answers['t8_inst1_pid'] || answers['t6_inst1_pid'])}</td>
+              <td>${esc(answers['t9_inst1_parent'] || answers['t8_inst1_parent'] || answers['t6_inst1_parent'])}</td>
+              <td>${esc(answers['t9_inst1_ppid'] || answers['t8_inst1_ppid'] || answers['t6_inst1_ppid'])}</td>
             </tr>
             <tr>
               <td>2. Spuštěný z CMD (start notepad.exe)</td>
-              <td>${answers['t9_inst2_pid'] || answers['t8_inst2_pid'] || answers['t6_inst2_pid'] || ''}</td>
-              <td>${answers['t9_inst2_parent'] || answers['t8_inst2_parent'] || answers['t6_inst2_parent'] || ''}</td>
-              <td>${answers['t9_inst2_ppid'] || answers['t8_inst2_ppid'] || answers['t6_inst2_ppid'] || ''}</td>
+              <td>${esc(answers['t9_inst2_pid'] || answers['t8_inst2_pid'] || answers['t6_inst2_pid'])}</td>
+              <td>${esc(answers['t9_inst2_parent'] || answers['t8_inst2_parent'] || answers['t6_inst2_parent'])}</td>
+              <td>${esc(answers['t9_inst2_ppid'] || answers['t8_inst2_ppid'] || answers['t6_inst2_ppid'])}</td>
             </tr>
           </table>
 
@@ -303,13 +307,5 @@ export const exportProcessIntroWord = (
       </html>
     `;
 
-    const blob = new Blob([htmlContent], { type: 'application/msword;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `Pracovni_list_Sprava_procesu_${studentName ? studentName.replace(/\s+/g, '_') : 'Student'}.doc`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    downloadWordDoc(htmlContent, 'Pracovni_list_Sprava_procesu', studentName);
   };

@@ -4,6 +4,7 @@
  *  2. Ověří, že statické HTML učebnice v public/ucebnice/ nepoužívají kořenové href="/" / src="/".
  *  3. Ověří, že všechny učitelské soubory v public/ucebnice/ obsahují teacher-lock.js (PIN zámek).
  *  4. Ověří platnost app/manifest.json, existenci jeho ikon v public/ a absenci triviálních PINů ('1234').
+ *  5. Ověří, že React komponenty (.tsx) nepoužívají pevné kořenové src="/..." (rozbíjí GitHub Pages basePath).
  */
 
 import fs from 'node:fs';
@@ -133,6 +134,22 @@ for (const rel of pinGuardFiles) {
   }
 }
 console.log(`   Manifest a ${pinGuardFiles.length} modulů učitelských PINů v pořádku.`);
+
+// 5. Kontrola kořenových src="/..." v React souborech (ochrana GitHub Pages basePath)
+console.log('4) Kontrola kořenových cest src="/..." v React komponentách...');
+const reactFiles = [...walk('app'), ...walk('components')].filter((f) => f.endsWith('.tsx'));
+const rootSrcRegex = /\bsrc=["']\/(?!\/|int-lab\/)/;
+for (const f of reactFiles) {
+  const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('//') || trimmed.startsWith('*')) return;
+    if (rootSrcRegex.test(line)) {
+      fail(`Kořenová cesta src="/..." v ${f}:${idx + 1} – použij resolveStaticAssetHref() kvůli basePath!`);
+    }
+  });
+}
+console.log(`   Zkontrolováno ${reactFiles.length} React (.tsx) souborů bez rozbitých kořenových src="/...".`);
 
 if (errors > 0) {
   console.error(`\nKontrola integrity selhala (${errors} chyb).`);

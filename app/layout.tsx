@@ -5,6 +5,7 @@ import { CurriculumProvider } from '@/components/providers/CurriculumContext';
 import GlobalTextZoom from '@/components/ui/GlobalTextZoom';
 import GlobalScrollToTop from '@/components/ui/GlobalScrollToTop';
 import GlobalCodeCopy from '@/components/ui/GlobalCodeCopy';
+import GlobalPageTitle from '@/components/ui/GlobalPageTitle';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mloud.github.io/int-lab/'),
@@ -73,6 +74,7 @@ export default function RootLayout({
       </head>
       <body>
         <CurriculumProvider>
+          <GlobalPageTitle />
           {children}
           <GlobalTextZoom />
           <GlobalScrollToTop />

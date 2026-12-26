@@ -1,11 +1,16 @@
 import { ProcessThreadsWorksheetAnswers } from './ProcessThreadsTypes';
+import { downloadWordDoc, escapeHtml } from '@/lib/wordExport';
+
+const esc = (v?: string, fallback = 'Nevyplněno') => escapeHtml(v || fallback);
+const escBr = (v?: string, fallback = 'Nevyplněno') =>
+  escapeHtml(v || fallback).replace(/\r?\n/g, '<br/>');
 
 export const exportProcessThreadsWord = (
   studentName: string,
   answers: ProcessThreadsWorksheetAnswers
 ) => {
   const date = new Date().toLocaleDateString('cs-CZ');
-  const detectedCores = answers['t1_logical_cores']?.trim() || 'N (z Úlohy 1)';
+  const detectedCores = esc(answers['t1_logical_cores']?.trim(), 'N (z Úlohy 1)');
   const parsedCores = answers['t1_logical_cores'] ? parseInt(answers['t1_logical_cores'].trim(), 10) : NaN;
   const chartUpperBoundLabel =
     !isNaN(parsedCores) && parsedCores > 0
@@ -35,7 +40,7 @@ export const exportProcessThreadsWord = (
     <body>
       <h1>Praktický list: Vlákna (Threads) a výpočetní zátěž CPU</h1>
       <div class="meta">
-        <strong>Jméno a příjmení studenta:</strong> ${studentName || '........................................'}<br/>
+        <strong>Jméno a příjmení studenta:</strong> ${esc(studentName, '........................................')}<br/>
         <strong>Datum:</strong> ${date} | <strong>Předmět:</strong> Operační systémy 1 — Procesy a vlákna<br/>
         <strong>Testovací výpočet:</strong> Suma sin(x) * cos(x) v rozsahu 1 .. 500 000 000 (průměr ze 3 měření)
       </div>
@@ -44,7 +49,7 @@ export const exportProcessThreadsWord = (
       <h2>1. Úloha: Zjištění počtu logických jader procesoru</h2>
       <div class="task">
         <div class="field-label">Počet logických jader (logických procesorů) vašeho CPU:</div>
-        <div class="field-value">${answers['t1_logical_cores'] || 'Nevyplněno'}</div>
+        <div class="field-value">${esc(answers['t1_logical_cores'])}</div>
       </div>
 
       <!-- ÚLOHA 2 -->
@@ -59,21 +64,21 @@ export const exportProcessThreadsWord = (
           </tr>
           <tr>
             <td><strong>1 vlákno</strong></td>
-            <td>${answers['t1_loaded_graphs'] || 'Nevyplněno'}</td>
-            <td>${answers['t1_total_cpu'] || 'Nevyplněno'}</td>
-            <td>${answers['t1_time'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t1_loaded_graphs'])}</td>
+            <td>${esc(answers['t1_total_cpu'])}</td>
+            <td>${esc(answers['t1_time'])}</td>
           </tr>
           <tr>
             <td><strong>6 vláken</strong></td>
-            <td>${answers['t2_loaded_graphs'] || 'Nevyplněno'}</td>
-            <td>${answers['t2_total_cpu'] || 'Nevyplněno'}</td>
-            <td>${answers['t2_time'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t2_loaded_graphs'])}</td>
+            <td>${esc(answers['t2_total_cpu'])}</td>
+            <td>${esc(answers['t2_time'])}</td>
           </tr>
           <tr>
             <td><strong>${detectedCores} vláken</strong></td>
-            <td>${answers['t3_loaded_graphs'] || 'Nevyplněno'}</td>
-            <td>${answers['t3_total_cpu'] || 'Nevyplněno'}</td>
-            <td>${answers['t3_time'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t3_loaded_graphs'])}</td>
+            <td>${esc(answers['t3_total_cpu'])}</td>
+            <td>${esc(answers['t3_time'])}</td>
           </tr>
         </table>
       </div>
@@ -85,14 +90,14 @@ export const exportProcessThreadsWord = (
           [ Zde vložte zkopírovaný graf z tabulkového editoru (Ctrl + V) ]
         </div>
         <div class="field-label">Vlastní zhodnocení grafu (vývoj času od 1 vlákna až po počet logických jader + 5):</div>
-        <div class="field-value">${answers['t5_chart_conclusion'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t5_chart_conclusion'])}</div>
       </div>
 
       <!-- ÚLOHA 4 -->
       <h2>4. Úloha: Analýza výsledků a parametrů CPU pomocí AI</h2>
       <div class="task" style="border-left-color: #7c3aed;">
         <div class="field-label">Shrnutí z rozboru AI (porovnání naměřených dat s parametry CPU ze Správce úloh):</div>
-        <div class="field-value">${answers['t6_ai_summary'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t6_ai_summary'])}</div>
       </div>
 
       <div class="note">
@@ -102,24 +107,5 @@ export const exportProcessThreadsWord = (
     </html>
   `;
 
-  const blob = new Blob(['\ufeff', htmlContent], {
-    type: 'application/msword',
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  const safeName = studentName
-    ? studentName
-        .trim()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]/g, '_')
-    : 'student';
-
-  link.href = url;
-  link.download = `prakticky_list_vlakna_${safeName}.doc`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  downloadWordDoc(htmlContent, 'prakticky_list_vlakna', studentName);
 };

@@ -65,12 +65,11 @@ Vždy dodržuj následující pravidla pro design a rozložení prvků v aplikac
    - **Grid karet:** `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full` (nebo 2 sloupce dle počtu karet).
 
 10. **Postup při Přidání Nového Předmětu (Subject Workflow):**
-    - **Krok 1 (Kurikulum):** Do definice školy v `registry/curriculum/schools/` (např. `defaultSchool.ts`, `zsSchool.ts`) přidej předmět s ročníkem, ikonou, gradientem a kapitolami do správné divize.
+    - **Krok 1 (Kurikulum – jediný zdroj pravdy):** Do definice školy v `registry/curriculum/schools/` (např. `divisions/*.ts`, `zsSchool.ts`) přidej předmět s ročníkem, ikonou, gradientem a kapitolami do správné divize. Tím se automaticky aktualizuje navigace, `Ctrl+K` vyhledávání i `<title>` stránky.
     - **Krok 2 (Routa):** Vytvoř novou stránku v `app/` (např. `app/[divize]/[predmet]/page.tsx`) obalenou v `CategoryLayout`, která renderuje `DynamicSubjectHub`.
-    - **Krok 3 (Registry lekcí):** Zaregistruj nový předmět do `registry/lessons.ts` s odpovídající `educationalPath` (`schoolType`, `grade`, `gradeLabel`, `subject`).
 
 11. **Postup při Přidání Nové Kapitoly (Chapter Workflow):**
-    - **Krok 1 (Kurikulum & Karta):** V kurikulu školy nastav kapitolu předmětu:
+    - **Krok 1 (Kurikulum & Karta – jediný zdroj pravdy):** V kurikulu školy (`registry/curriculum/schools/`) nastav kapitolu předmětu:
       - Pokud má podkapitoly: nastav `hasSubchapters: true` (a `accentCorner={true}`).
       - Pokud je to přímá lekce: nastav `hasSubchapters: false` (a `accentCorner={false}`).
       - Pokud jde o test/písemku: nastav `isTest: true`.
@@ -78,7 +77,7 @@ Vždy dodržuj následující pravidla pro design a rozložení prvků v aplikac
     - **Krok 3 (Obsah):**
       - Má-li podkapitoly: použij `DynamicSubchapterHub` s definovanými podkapitolami.
       - Jde-li o přímou lekci: použij šablonu obsahu (`FsChapterShell`, `WorksheetLayout` nebo vlastní interaktivní komponentu).
-    - **Krok 4 (Registry):** Zapiš lekci do `registry/lessons.ts`.
+    - **Krok 4 (Ověření):** Spusť `npm run check` (`typecheck` + kontrola integrity rout, basePath a PINů).
 
 12. **Správa Historie a Plánu Učiva (OSS 1, OSS 2, OSS 3, PRG 1, PRG 2 Tracking):**
     - Každý odborný předmět má svůj **vlastní dedikovaný plán** ve složce `doc/plans/` (`PLAN_OSS1.md`, `PLAN_OSS2.md`, `PLAN_OSS3.md`, `PLAN_PRG1.md`, `PLAN_PRG2.md`, `PLAN_ROB.md`, `PLAN_REFACTORING.md`).

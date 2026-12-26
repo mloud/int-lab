@@ -1,10 +1,9 @@
 import type { ChapterConfig, SubchapterConfig } from '../types';
-import type { LessonUnit } from '../../types';
 
 /**
  * Jedna podkapitola v „přehledovém“ stavu – zatím jen stručná teorie o tom, co se v ní bude učit.
- * Zdroj pravdy pro: kartu podkapitoly v kurikulu, přehledovou stránku (ChapterOutlinePage)
- * i záznam v registru lekcí. Jakmile podkapitola dostane plný obsah, stačí přepsat její page.tsx.
+ * Zdroj pravdy pro: kartu podkapitoly v kurikulu i přehledovou stránku (ChapterOutlinePage).
+ * Jakmile podkapitola dostane plný obsah, stačí přepsat její page.tsx.
  */
 export interface OutlineItem {
   /** Poslední část routy (např. 'terminal') */
@@ -83,39 +82,4 @@ export function outlineToChapter(group: OutlineGroup): ChapterConfig {
     subchapters,
     inPreparation: subchapters.length > 0 && subchapters.every((s) => s.inPreparation),
   };
-}
-
-/** Záznamy do centrálního registru lekcí (vyhledávání, statistiky). */
-export function outlineToLessons(groups: OutlineGroup[]): LessonUnit[] {
-  return groups.flatMap((group) =>
-    group.items.map((item): LessonUnit => ({
-      id: `${group.chapterId}-${item.slug}`,
-      title: item.title,
-      shortCode: `#${item.tag.toLowerCase()}`,
-      description: item.subtitle,
-      domain: 'informatika-specializovana',
-      category: 'operacni-systemy',
-      contentType: 'interactive-chapter',
-      defaultPath: outlinePath(group, item),
-      iconName: item.icon ?? group.icon,
-      keywords: [item.title.toLowerCase(), group.chapterTitle.toLowerCase(), ...item.topics.slice(0, 2).map((t) => t.toLowerCase())],
-      difficulty: 'medium',
-      targetAudience: ['ss-odborna'],
-      recommendedGrades: [group.grade],
-      estimatedMinutes: 45,
-      educationalPath: {
-        schoolType: 'ss',
-        schoolName: 'Střední škola',
-        trackName: 'Informační technologie',
-        grade: group.grade,
-        gradeLabel: group.gradeLabel,
-        subject: group.subjectTitle,
-        thematicBlock: group.thematicBlock,
-        chapter: group.chapterTitle,
-        subchapter: `${item.tag}. ${item.title}`,
-        lesson: item.title,
-      },
-      tabs: { hasTheory: true, hasSimulation: false, hasWorksheet: false },
-    }))
-  );
 }

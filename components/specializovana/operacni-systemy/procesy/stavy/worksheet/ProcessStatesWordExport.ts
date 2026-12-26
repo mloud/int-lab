@@ -1,4 +1,9 @@
 import { ProcessStatesWorksheetAnswers, ProcessStatesCheckedItems } from '../ProcessStatesTypes';
+import { downloadWordDoc, escapeHtml } from '@/lib/wordExport';
+
+const esc = (v?: string, fallback = 'Nevyplněno') => escapeHtml(v || fallback);
+const escBr = (v?: string, fallback = 'Nevyplněno') =>
+  escapeHtml(v || fallback).replace(/\r?\n/g, '<br/>');
 
 export const exportProcessStatesWord = (
   studentName: string,
@@ -29,7 +34,7 @@ export const exportProcessStatesWord = (
     <body>
       <h1>Laboratorní protokol: Životní cyklus a stavy procesů</h1>
       <div class="meta">
-        <strong>Jméno a příjmení studenta:</strong> ${studentName || '........................................'}<br/>
+        <strong>Jméno a příjmení studenta:</strong> ${esc(studentName, '........................................')}<br/>
         <strong>Datum:</strong> ${date} | <strong>Předmět:</strong> Operační systémy 1 — Životní cyklus procesů
       </div>
 
@@ -37,10 +42,10 @@ export const exportProcessStatesWord = (
       <h2>1. Úloha: Regulérní ukončení procesu (Korektní EXIT)</h2>
       <div class="task">
         <div class="field-label">Co se stalo po pokusu o zavření okna Notepadu křížkem?</div>
-        <div class="field-value">${answers['t1_behavior'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t1_behavior'])}</div>
 
         <div class="field-label">Didaktické zhodnocení: Dostal proces možnost zareagovat a do jakého stavu přešel?</div>
-        <div class="field-value">${answers['t1_explanation'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t1_explanation'])}</div>
       </div>
 
       <!-- ÚKOL 2 -->
@@ -53,15 +58,15 @@ export const exportProcessStatesWord = (
           </tr>
           <tr>
             <td>Zvolená metoda ukončení</td>
-            <td>${answers['t2_method'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t2_method'])}</td>
           </tr>
           <tr>
             <td>Co se stalo s neuloženým textem?</td>
-            <td>${answers['t2_data_loss'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t2_data_loss'])}</td>
           </tr>
         </table>
         <div class="field-label">Kdy je nutné proces ukončit násilně a jaké je hlavní riziko?</div>
-        <div class="field-value">${answers['t2_risk'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t2_risk'])}</div>
       </div>
 
       <!-- ÚKOL 3 -->
@@ -74,19 +79,19 @@ export const exportProcessStatesWord = (
           </tr>
           <tr>
             <td>Chování okna po volbě <strong>Suspend</strong></td>
-            <td>${answers['t3_suspend_behavior'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t3_suspend_behavior'])}</td>
           </tr>
           <tr>
             <td>Vytížení CPU ve sloupci Process Exploreru při zmrazení</td>
-            <td>${answers['t3_suspend_cpu'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t3_suspend_cpu'])}</td>
           </tr>
           <tr>
             <td>Chování okna po volbě <strong>Resume</strong></td>
-            <td>${answers['t3_resume_behavior'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t3_resume_behavior'])}</td>
           </tr>
         </table>
         <div class="field-label">Didaktické vysvětlení stavu: Proč plánovač OS zmrazenému procesu nepřidělí CPU?</div>
-        <div class="field-value">${answers['t3_explanation'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t3_explanation'])}</div>
       </div>
 
       <!-- ÚKOL 4 -->
@@ -99,15 +104,15 @@ export const exportProcessStatesWord = (
           </tr>
           <tr>
             <td>Notepad v klidu (žádné psaní)</td>
-            <td>${answers['t4_idle_cpu'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t4_idle_cpu'])}</td>
           </tr>
           <tr>
             <td>Notepad při nepřetržitém držení klávesy</td>
-            <td>${answers['t4_typing_cpu'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t4_typing_cpu'])}</td>
           </tr>
         </table>
         <div class="field-label">Závěr: Ve kterém stavu tráví textový editor 99 % svého života a proč?</div>
-        <div class="field-value">${answers['t4_conclusion'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t4_conclusion'])}</div>
       </div>
 
       <!-- ÚKOL 5 -->
@@ -120,43 +125,32 @@ export const exportProcessStatesWord = (
           </tr>
           <tr>
             <td>Počet logických procesorů (vláken) počítače</td>
-            <td>${answers['t5_cpu_threads'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t5_cpu_threads'])}</td>
           </tr>
           <tr>
             <td>Teoretické maximum 1 plně vytíženého jádra (100 % / počet vláken)</td>
-            <td>${answers['t5_core_cap'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t5_core_cap'])}</td>
           </tr>
           <tr>
             <td>Zvolené společné jádro pro afinitu</td>
-            <td>${answers['t5_affinity_core'] || 'CPU 0'}</td>
+            <td>${esc(answers['t5_affinity_core'], 'CPU 0')}</td>
           </tr>
           <tr>
             <td>Rozdělení CPU při stejné prioritě (Proces A / Proces B)</td>
-            <td>${answers['t5_balanced_split'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t5_balanced_split'])}</td>
           </tr>
           <tr>
             <td>Rozdělení CPU při změně priority (Proces A: Vysoká / Proces B: Nízká)</td>
-            <td>${answers['t5_priority_split'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t5_priority_split'])}</td>
           </tr>
         </table>
         <div class="field-label">Závěrečné zhodnocení: Jak plánovač Windows vyřešil soutěž o jedno jádro?</div>
-        <div class="field-value">${answers['t5_conclusion'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t5_conclusion'])}</div>
       </div>
 
     </body>
     </html>
   `;
 
-  const blob = new Blob(['\ufeff', htmlContent], {
-    type: 'application/msword;charset=utf-8',
-  });
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `Protokol_Stavy_Procesu_${studentName.replace(/\s+/g, '_') || 'student'}.doc`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadWordDoc(htmlContent, 'Protokol_Stavy_Procesu', studentName);
 };

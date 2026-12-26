@@ -1,4 +1,7 @@
 import { ProcessSwitchingWorksheetAnswers, ProcessSwitchingCheckedItems } from '../ProcessSwitchingTypes';
+import { downloadWordDoc, escapeHtml } from '@/lib/wordExport';
+
+const esc = (v?: string, fallback = '') => escapeHtml(v || fallback);
 
 export const exportProcessSwitchingWord = (
   studentName: string,
@@ -28,7 +31,7 @@ export const exportProcessSwitchingWord = (
     <body>
       <h1>Praktický list: Parametry CPU a měření přepnutí kontextu</h1>
       <div class="meta">
-        <strong>Jméno a příjmení studenta:</strong> ${studentName || '........................................'}<br/>
+        <strong>Jméno a příjmení studenta:</strong> ${esc(studentName, '........................................')}<br/>
         <strong>Datum:</strong> ${date} | <strong>Předmět:</strong> Operační systémy 1 — Multitasking
       </div>
 
@@ -42,19 +45,19 @@ export const exportProcessSwitchingWord = (
           </tr>
           <tr>
             <td>Typ a model CPU</td>
-            <td>${answers['t1_cpu_model'] || ''}</td>
+            <td>${esc(answers['t1_cpu_model'])}</td>
           </tr>
           <tr>
             <td>Počet logických procesorů CPU (hardwarových vláken)</td>
-            <td>${answers['t1_cpu_threads'] || ''}</td>
+            <td>${esc(answers['t1_cpu_threads'])}</td>
           </tr>
           <tr>
             <td>Celkový počet běžících vláken v systému (Threads)</td>
-            <td>${answers['t1_system_threads'] || ''}</td>
+            <td>${esc(answers['t1_system_threads'])}</td>
           </tr>
           <tr style="background-color: #eff6ff; font-weight: bold;">
             <td>Výpočet: Průměrný počet vláken na 1 logické jádro CPU</td>
-            <td>${answers['t1_threads_per_core'] || ''}</td>
+            <td>${esc(answers['t1_threads_per_core'])}</td>
           </tr>
         </table>
       </div>
@@ -74,17 +77,17 @@ export const exportProcessSwitchingWord = (
           <tr>
             <td>1. Klid (Idle) – Průměr</td>
             <td>PC 10 s bez dotyku myši</td>
-            <td>${answers['t2_idle_avg'] || ''}</td>
+            <td>${esc(answers['t2_idle_avg'])}</td>
           </tr>
           <tr>
             <td>2. Klid (Idle) – Nejméně</td>
             <td>Stále v klidu</td>
-            <td>${answers['t2_idle_min'] || ''}</td>
+            <td>${esc(answers['t2_idle_min'])}</td>
           </tr>
           <tr style="background-color: #fffbeb; font-weight: bold;">
             <td>3. Pohyb myší – Nejvíce (špička)</td>
             <td>Rychlé kroužení myší po ploše</td>
-            <td>${answers['t2_mouse_max'] || ''}</td>
+            <td>${esc(answers['t2_mouse_max'])}</td>
           </tr>
         </table>
 
@@ -97,13 +100,5 @@ export const exportProcessSwitchingWord = (
     </html>
   `;
 
-  const blob = new Blob([htmlContent], { type: 'application/msword;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `Prakticky_list_CPU_Prepnuti_Kontextu_${studentName ? studentName.replace(/\s+/g, '_') : 'Student'}.doc`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  downloadWordDoc(htmlContent, 'Prakticky_list_CPU_Prepnuti_Kontextu', studentName);
 };

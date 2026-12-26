@@ -1,4 +1,9 @@
 import { VirtualMemoryWorksheetAnswers } from './VirtualMemoryTypes';
+import { downloadWordDoc, escapeHtml } from '@/lib/wordExport';
+
+const esc = (v?: string, fallback = 'Nevyplněno') => escapeHtml(v || fallback);
+const escBr = (v?: string, fallback = 'Nevyplněno') =>
+  escapeHtml(v || fallback).replace(/\r?\n/g, '<br/>');
 
 export const exportVirtualMemoryWord = (
   studentName: string,
@@ -27,7 +32,7 @@ export const exportVirtualMemoryWord = (
     <body>
       <h1>Laboratorní protokol: Virtuální paměť a alokace RAM ve Windows</h1>
       <div class="meta">
-        <strong>Jméno a příjmení studenta:</strong> ${studentName || '........................................'}<br/>
+        <strong>Jméno a příjmení studenta:</strong> ${esc(studentName, '........................................')}<br/>
         <strong>Datum:</strong> ${date} | <strong>Předmět:</strong> Operační systémy 1 — Virtuální paměť a stránkování
       </div>
 
@@ -41,9 +46,9 @@ export const exportVirtualMemoryWord = (
             <th style="width: 34%;">Celková virtuální paměť (Potvrzeno – 2. hodnota)</th>
           </tr>
           <tr>
-            <td>${answers['t1_physical_ram'] || 'Nevyplněno'}</td>
-            <td>${answers['t1_free_ram'] || 'Nevyplněno'}</td>
-            <td>${answers['t1_virtual_memory'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t1_physical_ram'])}</td>
+            <td>${esc(answers['t1_free_ram'])}</td>
+            <td>${esc(answers['t1_virtual_memory'])}</td>
           </tr>
         </table>
       </div>
@@ -60,20 +65,20 @@ export const exportVirtualMemoryWord = (
           </tr>
           <tr>
             <td><strong>Před alokací</strong></td>
-            <td>${answers['t2_before_proc'] || 'Nevyplněno'}</td>
-            <td>${answers['t2_before_pagefile'] || 'Nevyplněno'}</td>
-            <td>${answers['t2_before_ram'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t2_before_proc'])}</td>
+            <td>${esc(answers['t2_before_pagefile'])}</td>
+            <td>${esc(answers['t2_before_ram'])}</td>
           </tr>
           <tr>
             <td><strong>Po alokaci (3 072 MB)</strong></td>
-            <td>${answers['t2_after_proc'] || 'Nevyplněno'}</td>
-            <td>${answers['t2_after_pagefile'] || 'Nevyplněno'}</td>
-            <td>${answers['t2_after_ram'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t2_after_proc'])}</td>
+            <td>${esc(answers['t2_after_pagefile'])}</td>
+            <td>${esc(answers['t2_after_ram'])}</td>
           </tr>
           <tr>
             <td><strong>Po uvolnění (Enter)</strong></td>
             <td colspan="2"><em>Proces skončil (0 MB v RAM i v pagefile.sys)</em></td>
-            <td>${answers['t2_free_ram'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t2_free_ram'])}</td>
           </tr>
         </table>
       </div>
@@ -88,39 +93,28 @@ export const exportVirtualMemoryWord = (
             <th style="width: 36%;">a3) Co udělala celková virtuální paměť PC?</th>
           </tr>
           <tr>
-            <td>${answers['t3_target_mb'] || 'Nevyplněno'}</td>
-            <td>${answers['t3_proc_split'] || 'Nevyplněno'}</td>
-            <td>${answers['t3_virt_mem'] || 'Nevyplněno'}</td>
+            <td>${esc(answers['t3_target_mb'])}</td>
+            <td>${esc(answers['t3_proc_split'])}</td>
+            <td>${esc(answers['t3_virt_mem'])}</td>
           </tr>
         </table>
 
         <div class="field-label">b) Spadl program, nebo ho Windows zachránil? Jak?</div>
-        <div class="field-value">${answers['t3_how_os_saved'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t3_how_os_saved'])}</div>
       </div>
 
       <!-- ÚLOHA 4 -->
       <h2>4. Úloha: Extrémní test – alokace celé fyzické RAM počítače</h2>
       <div class="task" style="border-left-color: #e11d48;">
         <div class="field-label">a) Podařilo se alokovat celou RAM, nebo došlo k chybě? Kolik MB se stihlo alokovat?</div>
-        <div class="field-value">${answers['t4_allocated_result'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t4_allocated_result'])}</div>
 
         <div class="field-label">b) Jak reagoval program a systém (OutOfMemoryException, zpomalení, disk)?</div>
-        <div class="field-value">${answers['t4_system_reaction'] || 'Nevyplněno'}</div>
+        <div class="field-value">${escBr(answers['t4_system_reaction'])}</div>
       </div>
     </body>
     </html>
   `;
 
-  const blob = new Blob(['\ufeff', htmlContent], {
-    type: 'application/msword;charset=utf-8',
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  const sanitizedStudent = studentName.trim().replace(/\s+/g, '_') || 'student';
-  link.download = `Protokol_Virtualni_Pamet_${sanitizedStudent}.doc`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  downloadWordDoc(htmlContent, 'Protokol_Virtualni_Pamet', studentName);
 };
