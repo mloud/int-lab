@@ -7,7 +7,24 @@ window.AiTvorbaRegistry.registerMeta('canvas', {
   shortName: 'Canvas',
   cardTitle: 'Gemini Canvas',
   icon: 'canvas',
-  badge: 'Nejrychlejší',
+  badge: 'Nejrychlejší · 1 soubor',
+  toolUrl: 'https://gemini.google.com/',
+  toolLabel: 'Otevřít Gemini',
+  prepTitle: 'Krok 0 · Kde a jak prompt v Gemini Canvas použít',
+  prepSteps: [
+    {
+      title: 'Otevřete Gemini',
+      text: 'Přejděte na [[gemini.google.com]] (běžný nebo školní účet Google).'
+    },
+    {
+      title: 'Zapněte Canvas',
+      text: 'Pod polem chatu klikněte na [[Nástroje]] a zapněte režim [[Canvas]].'
+    },
+    {
+      title: 'Vložte prompt',
+      text: 'Zkopírujte prompt níže, odešlete a vpravo se ihned spustí živý náhled.'
+    }
+  ],
   cardDesc: 'Rychlé kvízy, trenažéry, simulace i 2D minihry přímo vedle chatu.',
   cardHighlights: [
     'Hotovo za 5–10 min bez instalace',
@@ -30,8 +47,8 @@ window.AiTvorbaRegistry.registerMeta('canvas', {
   ],
   cons: [
     'Jen menší aplikace: u delšího kódu mohou další úpravy rozbít starší části.',
-    '1 obrazovka bez databáze: nehodí se pro rozsáhlé portály a uživatelské účty.',
-    'Sdílení ve škole: na 1 klik exportujete do Učebny, Webů Google nebo souboru.'
+    '1 obrazovka bez databáze: nehodí se pro rozsáhlé portály ani uživatelské účty.',
+    'Bez živé třídy na mobilech: neumí propojit mobily žáků s tabulí (pro to zvolte AI Studio).'
   ],
   iterateTips: [
     {

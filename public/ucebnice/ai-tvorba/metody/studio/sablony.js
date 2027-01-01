@@ -81,31 +81,6 @@
   }
 
   window.AiTvorbaRegistry.registerTemplates('studio', {
-    customProject: {
-      id: 'custom',
-      subject: 'Vlastní projekt',
-      subjectClass: 'custom',
-      typeTitle: 'Základní šablona pro vlastní cloudovou aplikaci',
-      shortExample: 'Pevný technický základ nahoře + vlastní nápad lidsky pod čarou',
-      metaprompt: withBase(
-        '=== ZADÁNÍ APLIKACE (doplňte vlastní představu v závorkách) ===\n' +
-        '• Název a zaměření: [NÁZEV APLIKACE] pro [CÍLOVOU SKUPINU, např. žáky SŠ] na téma [KONKRÉTNÍ TÉMA].\n' +
-        '• Hlavní cíl: [CO MÁ APLIKACE DĚLAT, např. provést uživatele rozhodováním / ukázat vývoj událostí / procvičit látku].\n' +
-        '• Obrazovky v horní liště:\n' +
-        '  1) [OBRAZOVKA 1, např. Interaktivní pracovní plocha s bočním panelem]\n' +
-        '  2) [OBRAZOVKA 2, např. Srovnání nebo procvičovací mise s automatickou kontrolou]\n' +
-        '• Obsah a vizuální styl: Připrav [POČET, např. 5–12] konkrétních prvků či situací ve stylu [STYL, např. čisté kreativní studio / učebnice / laboratoř].'
-      ),
-      samplePrompt: withBase(
-        '=== ZADÁNÍ APLIKACE ===\n' +
-        'Vytvoř aplikaci „Průvodce výběrem počítačových komponent“ v moderním technickém stylu.\n\n' +
-        '• Režim 1 – Průvodce krok za krokem:\n' +
-        '  - 5 navazujících kroků: účel počítače, rozpočet, procesor a grafika, paměť a disk, kontrola zdroje a kompatibility.\n' +
-        '  - Velké přehledné karty s volbami; v postranním panelu se průběžně skládá vybraná sestava s cenou a upozorněním na nevyvážené díly.\n\n' +
-        '• Režim 2 – Porovnání sestav a tisk:\n' +
-        '  - Porovnání 3 hotových referenčních sestav (Kancelářská, Herní, Pracovní) vedle sebe + možnost vytisknout vlastní doporučenou konfiguraci.'
-      )
-    },
     apps: [
       {
         id: 'studio-u1',
@@ -228,7 +203,7 @@
         subject: 'Úroveň 3 · Učebnice kódu',
         subjectClass: 'u3',
         typeTitle: 'Interaktivní učebnice + Sandbox',
-        shortExample: 'Skutečný Python v prohlížeči (WASM) · Od základů po kontejnery a OOP',
+        shortExample: 'Skutečný Python přímo v prohlížeči · Od základů po kontejnery a OOP',
         demoUrl: 'https://gvimperk.github.io/Python-akademie/',
         demoLabel: 'Vyzkoušet Python Akademii',
         metaprompt: withBaseSandbox(

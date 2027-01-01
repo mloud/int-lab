@@ -7,12 +7,12 @@ window.AiTvorbaRegistry.registerMeta('antigravity', {
   shortName: 'Antigravity',
   cardTitle: 'Google Antigravity',
   icon: 'antigravity',
-  badge: 'Lokální agent · PC',
-  cardDesc: 'Autonomní vývojový agent přímo u vás na počítači — pro rozsáhlé portály, převod PDF na offline učebnice i programy mimo prohlížeč.',
+  badge: 'Portály · Hry · .exe',
+  cardDesc: 'Autonomní vývojový agent přímo u vás na PC — pro celé učebnice, moderní 2.5D hry i desktopové programy (.exe) mimo prohlížeč.',
   cardHighlights: [
-    'Celé portály, stovky souborů a pravidla AGENTS.md',
+    'Celé učebnice s dlouhodobou pamětí (AGENTS.md)',
     'Čte lokální PDF/Word, spouští testy i prohlížeč',
-    'Neomezené jazyky: Next.js, offline HTML, Python, C#'
+    'Weby, 2.5D hry i nativní programy v Pythonu (.exe)'
   ],
   ctaLabel: 'Vybrat Antigravity',
   subtitle: 'Autonomní AI agent přímo nad složkou na vašem počítači — zvládá rozsáhlé školní portály, lokální podklady (PDF/Word), nativní programy i automatické testování v prohlížeči.',
@@ -24,10 +24,10 @@ window.AiTvorbaRegistry.registerMeta('antigravity', {
     glow: 'rgba(13, 148, 136, 0.14)'
   },
   pros: [
-    'Celé portály a dlouhodobá paměť: díky pravidlům AGENTS.md udrží jednotný design, navigaci a desítky až stovky stránek v jednom projektu (přesně tak vznikl portál IntLab).',
-    'Práce s lokálními soubory na disku: načte vaše PDF/Word přípravy a vyrobí z nich 100 % offline učebnici s metodikou pod PINem, nebo zpracuje celou složku úkolů.',
-    'Libovolné technologie i mimo web: vedle webů (Next.js, čisté offline HTML) napíše a spustí nativní nástroje v Pythonu, C#, PowerShellu či kód pro Arduino/ESP32.',
-    'Autonomní build, Git a testy: agent sám spustí npm run build, otestuje výsledek v reálném prohlížeči, najde chyby v konzoli a připraví nasazení na GitHub Pages.'
+    'Dlouhodobé a rozsáhlé projekty bez rozpadu: díky paměti projektu (AGENTS.md) udrží jednotný vzhled, přehlednou navigaci i desítky až stovky stránek — projekt můžete rozšiřovat postupně po celý školní rok.',
+    'Přímá práce s vlastními soubory na disku: načte vaše stávající PDF, Wordy, prezentace, obrázky či celou složku příprav a převede je rovnou do interaktivní podoby bez ručního kopírování.',
+    'Žádné limity prohlížeče a libovolné technologie: vedle moderních webových učebnic a her napíše a spustí i nativní programy v Pythonu, C#, PowerShellu či kód pro Arduino/ESP32.',
+    'Autonomní testování, opravy a publikování: agent sám nainstaluje balíčky, spustí build, prokliká aplikaci v reálném prohlížeči, opraví případné chyby v konzoli a jedním pokynem ji nasadí na GitHub Pages.'
   ],
   cons: [
     'Vyžaduje instalaci na PC: na rozdíl od Canvasu a AI Studia musíte nainstalovat Antigravity App (nebo rozšíření do IDE) a na zamčených školních PC požádat správce.',

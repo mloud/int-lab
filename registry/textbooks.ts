@@ -59,12 +59,12 @@ export const STANDALONE_TEXTBOOKS: StandaloneTextbook[] = [
   },
   {
     id: 'ai-tvorba',
-    badge: '3 metody · Google AI',
+    badge: 'Příprava + Dialog AI + 3 metody',
     title: 'Tvorba aplikací s AI',
-    subtitle: 'Rozhodovací průvodce tvorbou interaktivních webových aplikací',
+    subtitle: 'Od 4 kroků přípravy projektu po funkční webovou nebo .exe aplikaci',
     description:
-      'Výběr AI nástroje podle složitosti projektu, šablony promptů, hotové vzory a nasazení na web či offline.',
-    highlights: ['Gemini Canvas', 'AI Studio', 'Antigravity', 'Prompty & Export'],
+      '4kroková příprava projektu s řetězcem statických promptů, adaptivní Dialog s AI pro výběr nástroje, 12 hotových ukázek a návody na export.',
+    highlights: ['Příprava (4 kroky)', 'Dialog s AI', 'Canvas & AI Studio', 'Antigravity (.exe)'],
     href: '/ucebnice/ai-tvorba/index.html',
     isStaticHtml: true,
     icon: Layers,

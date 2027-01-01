@@ -30,16 +30,37 @@
       templateSwitcherLabel: 'Krok šablony:',
       currentAppBaseSubtitle: '',
       activePromptTab: 'sample',
+      isPromptExpanded: false,
+      isDialogExpanded: false,
+      cameFromDialog: false,
+      dialogReturnOrigin: 'dialog',
+      inDialogView: false,
       isAutoScrolling: false,
       autoScrollTimer: null
     };
 
     var el = {
       slide1: document.getElementById('slide-1'),
+      slideDialog: document.getElementById('slide-dialog'),
       slide2: document.getElementById('slide-2'),
       slide3: document.getElementById('slide-3'),
       slide4: document.getElementById('slide-4'),
       toolsGrid: document.getElementById('toolsGrid'),
+      openAiDialogBtn: document.getElementById('openAiDialogBtn'),
+      backToSlide1FromDialog: document.getElementById('backToSlide1FromDialog'),
+      dialogPill: document.getElementById('dialogPill'),
+      dialogSlideTitle: document.getElementById('dialogSlideTitle'),
+      dialogSlideGoal: document.getElementById('dialogSlideGoal'),
+      dialogFlowSteps: document.getElementById('dialogFlowSteps'),
+      dialogPromptCard: document.getElementById('dialogPromptCard'),
+      dialogPromptTitle: document.getElementById('dialogPromptTitle'),
+      dialogPromptHint: document.getElementById('dialogPromptHint'),
+      dialogExpandBtn: document.getElementById('dialogExpandBtn'),
+      dialogCopyBtn: document.getElementById('dialogCopyBtn'),
+      dialogPromptCode: document.getElementById('dialogPromptCode'),
+      dialogNextTitle: document.getElementById('dialogNextTitle'),
+      dialogNextSubtitle: document.getElementById('dialogNextSubtitle'),
+      dialogToolShortcuts: document.getElementById('dialogToolShortcuts'),
 
       navSteps: [
         document.getElementById('navStep1'),
@@ -54,16 +75,23 @@
       slide2Pill: document.getElementById('slide2-pill'),
       slide2Title: document.getElementById('slide2-title'),
       slide2Subtitle: document.getElementById('slide2-subtitle'),
+      slide2ToolBtn: document.getElementById('slide2-tool-btn'),
+      slide2ToolLabel: document.getElementById('slide2-tool-label'),
       slide2Pros: document.getElementById('slide2-pros'),
       slide2Cons: document.getElementById('slide2-cons'),
       slide2TypesHeading: document.getElementById('slide2-types-heading'),
       slide2Types: document.getElementById('slide2-types'),
+      toggleProsConsBtn: document.getElementById('toggleProsConsBtn'),
+      prosConsWrap: document.getElementById('prosConsWrap'),
+      prosConsStateLabel: document.getElementById('prosConsStateLabel'),
 
       // Patro 3
       slide3Pill: document.getElementById('slide3-pill'),
       slide3SubjectWrap: document.getElementById('slide3-subject-wrap'),
       slide3Title: document.getElementById('slide3-title'),
       slide3Subtitle: document.getElementById('slide3-subtitle'),
+      slide3ToolBtn: document.getElementById('slide3-tool-btn'),
+      slide3ToolLabel: document.getElementById('slide3-tool-label'),
       slide3DemoBtn: document.getElementById('slide3-demo-btn'),
       slide3DemoLabel: document.getElementById('slide3-demo-label'),
       slide3PrepBar: document.getElementById('slide3-prep-bar'),
@@ -73,16 +101,28 @@
       slide3SampleBar: document.getElementById('slide3-sample-bar'),
       slide3SampleLabel: document.getElementById('slide3-sample-label'),
       slide3SamplePills: document.getElementById('slide3-sample-pills'),
+      nextSampleStepBtn: document.getElementById('nextSampleStepBtn'),
+      slide3StepNote: document.getElementById('slide3-step-note'),
+      slide3TemplateBanner: document.getElementById('slide3-template-banner'),
       slide3PromptHint: document.getElementById('slide3-prompt-hint'),
+      toggleExpandPromptBtn: document.getElementById('toggleExpandPromptBtn'),
       slide3PromptCode: document.getElementById('slide3-prompt-code'),
       copyActivePromptBtn: document.getElementById('copyActivePromptBtn'),
       slide3IterateBar: document.getElementById('slide3-iterate-bar'),
       slide3IterateChips: document.getElementById('slide3-iterate-chips'),
 
+      // Slovníček
+      glossaryOpenBtn: document.getElementById('glossaryOpenBtn'),
+      glossaryModal: document.getElementById('glossaryModal'),
+      glossaryCloseBtn: document.getElementById('glossaryCloseBtn'),
+
       // Patro 4
       slide4Pill: document.getElementById('slide4-pill'),
       slide4Title: document.getElementById('slide4-title'),
       slide4Subtitle: document.getElementById('slide4-subtitle'),
+      slide4ToolBtn: document.getElementById('slide4-tool-btn'),
+      slide4ToolLabel: document.getElementById('slide4-tool-label'),
+      slide4PrepBar: document.getElementById('slide4-prep-bar'),
       slide4Alert: document.getElementById('slide4-alert'),
       slide4Methods: document.getElementById('slide4-methods'),
       slide4Detail: document.getElementById('slide4-detail'),
@@ -205,25 +245,228 @@
         if (!btn) return;
         var stepNum = idx + 1;
         var isUnlocked = stepNum <= state.unlockedStep;
+        if (state.cameFromDialog && stepNum === 3) isUnlocked = false;
+        var isCompleted = isUnlocked && stepNum < activeStep;
         btn.disabled = !isUnlocked;
         btn.classList.toggle('unlocked', isUnlocked);
+        btn.classList.toggle('completed', isCompleted);
         btn.classList.toggle('active', stepNum === activeStep);
+        var numEl = btn.querySelector('.step-num');
+        if (numEl) {
+          numEl.textContent = isCompleted ? '✓' : String(stepNum);
+        }
       });
     }
 
-    function scrollToSlide(stepNum) {
+    function shortNavLabel(subject) {
+      if (!subject) return 'Šablona';
+      var part = String(subject).split('·')[0].trim();
+      return part.length > 16 ? part.slice(0, 15) + '…' : part;
+    }
+
+    function applyToolLink(btnEl, labelEl, meta) {
+      if (!btnEl) return;
+      if (meta && meta.toolUrl) {
+        btnEl.href = meta.toolUrl;
+        if (labelEl) labelEl.textContent = meta.toolLabel || 'Otevřít nástroj';
+        btnEl.classList.remove('is-hidden');
+      } else {
+        btnEl.removeAttribute('href');
+        btnEl.classList.add('is-hidden');
+      }
+    }
+
+    function setPromptExpanded(expanded) {
+      state.isPromptExpanded = Boolean(expanded);
+      if (el.promptTabPanel) {
+        el.promptTabPanel.classList.toggle('is-expanded', state.isPromptExpanded);
+      }
+      if (el.toggleExpandPromptBtn) {
+        el.toggleExpandPromptBtn.setAttribute('aria-expanded', String(state.isPromptExpanded));
+        var span = el.toggleExpandPromptBtn.querySelector('span');
+        if (span) span.textContent = state.isPromptExpanded ? 'Sbalit text' : 'Rozbalit celý';
+      }
+    }
+
+    function showSlide(stepNum) {
       var map = { 1: el.slide1, 2: el.slide2, 3: el.slide3, 4: el.slide4 };
       var target = map[stepNum];
-      if (!target || target.classList.contains('is-hidden')) return;
+      if (!target) return;
 
-      state.isAutoScrolling = true;
-      if (state.autoScrollTimer) clearTimeout(state.autoScrollTimer);
-      state.autoScrollTimer = setTimeout(function () {
-        state.isAutoScrolling = false;
-      }, 700);
+      state.inDialogView = false;
+      if (el.slideDialog) el.slideDialog.classList.add('is-hidden');
+      [el.slide1, el.slide2, el.slide3, el.slide4].forEach(function (sec, idx) {
+        if (!sec) return;
+        sec.classList.toggle('is-hidden', idx + 1 !== stepNum);
+      });
 
       updateStepper(stepNum);
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPrepStepsInto(containerEl, steps, title) {
+      if (!containerEl) return;
+      if (!steps || !steps.length) {
+        containerEl.classList.add('is-hidden');
+        containerEl.innerHTML = '';
+        return;
+      }
+      var arrowHtml =
+        '<div class="prep-step-arrow" aria-hidden="true">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+            '<line x1="5" y1="12" x2="19" y2="12"></line>' +
+            '<polyline points="12 5 19 12 12 19"></polyline>' +
+          '</svg>' +
+        '</div>';
+
+      var flowHtml = steps.map(function (entry, idx) {
+        var stepTitle = typeof entry === 'string' ? ('Krok ' + (idx + 1)) : (entry.title || ('Krok ' + (idx + 1)));
+        var stepText = typeof entry === 'string' ? entry : (entry.text || '');
+        var cardHtml =
+          '<div class="prep-step-card" role="listitem">' +
+            '<div class="prep-step-head">' +
+              '<span class="prep-step-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+              '<span class="prep-step-title">' + escapeHtml(stepTitle) + '</span>' +
+            '</div>' +
+            '<div class="prep-step-body">' + formatStepHtml(stepText) + '</div>' +
+          '</div>';
+        return idx < steps.length - 1 ? (cardHtml + arrowHtml) : cardHtml;
+      }).join('');
+
+      containerEl.innerHTML =
+        '<div class="prep-steps-title">' + escapeHtml(title || 'Krok 0 · Příprava před vložením promptu') + '</div>' +
+        '<div class="prep-steps-flow" role="list">' + flowHtml + '</div>';
+      containerEl.classList.remove('is-hidden');
+    }
+
+    function openDialog() {
+      var d = window.AiTvorbaDialogData;
+      if (!d || !el.slideDialog) return;
+
+      state.inDialogView = true;
+      state.cameFromDialog = false;
+      state.unlockedStep = 1;
+      state.isDialogExpanded = false;
+
+      if (el.navStep1Label) el.navStep1Label.textContent = 'Dialog s AI';
+      if (el.navStep2Label) el.navStep2Label.textContent = 'Šablona';
+      if (el.dialogPill) el.dialogPill.textContent = d.pill;
+      if (el.dialogSlideTitle) el.dialogSlideTitle.textContent = d.title;
+      if (el.dialogSlideGoal) el.dialogSlideGoal.textContent = d.goal;
+      if (el.dialogPromptTitle) el.dialogPromptTitle.textContent = d.promptTitle;
+      if (el.dialogPromptHint) el.dialogPromptHint.textContent = d.promptHint;
+      if (el.dialogPromptCode) el.dialogPromptCode.innerHTML = formatPromptHtml(d.promptTemplate, true);
+      if (el.dialogPromptCard) el.dialogPromptCard.classList.remove('is-expanded');
+      if (el.dialogExpandBtn) {
+        el.dialogExpandBtn.setAttribute('aria-expanded', 'false');
+        var esp = el.dialogExpandBtn.querySelector('span');
+        if (esp) esp.textContent = 'Rozbalit celý';
+      }
+
+      if (el.dialogFlowSteps) {
+        var arrowSvg =
+          '<div class="prep-step-arrow" aria-hidden="true">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+              '<line x1="5" y1="12" x2="19" y2="12"></line>' +
+              '<polyline points="12 5 19 12 12 19"></polyline>' +
+            '</svg>' +
+          '</div>';
+        el.dialogFlowSteps.innerHTML = (d.flowSteps || []).map(function (st, idx) {
+          var card =
+            '<div class="prep-step-card" role="listitem">' +
+              '<div class="prep-step-head">' +
+                '<span class="prep-step-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+                '<span class="prep-step-title">' + escapeHtml(st.title) + '</span>' +
+              '</div>' +
+              '<div class="prep-step-body">' + escapeHtml(st.text) + '</div>' +
+            '</div>';
+          return idx < d.flowSteps.length - 1 ? (card + arrowSvg) : card;
+        }).join('');
+      }
+
+      if (el.dialogNextTitle) el.dialogNextTitle.textContent = d.nextTitle;
+      if (el.dialogNextSubtitle) el.dialogNextSubtitle.textContent = d.nextSubtitle;
+
+      if (el.dialogToolShortcuts) {
+        el.dialogToolShortcuts.innerHTML = (d.toolShortcuts || []).map(function (item) {
+          var m = registry.getMethod(item.methodId);
+          var th = (m && m.meta && m.meta.theme) ? m.meta.theme : { main: '#2563eb', dark: '#1d4ed8', soft: '#eff6ff', border: '#bfdbfe' };
+          var styleVars =
+            '--card-main:' + th.main + ';' +
+            '--card-dark:' + th.dark + ';' +
+            '--card-soft:' + th.soft + ';' +
+            '--card-border:' + th.border + ';';
+          return (
+            '<button type="button" class="dialog-shortcut-card" data-dialog-tool="' + escapeHtml(item.methodId) + '" style="' + styleVars + '">' +
+              '<div>' +
+                '<span class="dialog-shortcut-tag">' + escapeHtml(item.tag) + '</span>' +
+                '<h4>' + escapeHtml(item.name) + '</h4>' +
+                '<p>' + escapeHtml(item.desc) + '</p>' +
+              '</div>' +
+              '<div class="dialog-shortcut-cta">' +
+                '<span>Postup a export</span>' +
+                '<span aria-hidden="true">→</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        el.dialogToolShortcuts.querySelectorAll('[data-dialog-tool]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openToolExportFromDialog(btn.getAttribute('data-dialog-tool'));
+          });
+        });
+      }
+
+      [el.slide1, el.slide2, el.slide3, el.slide4].forEach(function (sec) {
+        if (sec) sec.classList.add('is-hidden');
+      });
+      el.slideDialog.classList.remove('is-hidden');
+      updateStepper(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openToolExportFromDialog(methodId, returnOrigin) {
+      var method = registry.getMethod(methodId);
+      if (!method || !method.meta) return;
+
+      state.cameFromDialog = true;
+      state.dialogReturnOrigin = returnOrigin || 'dialog';
+      state.inDialogView = false;
+      state.selectedMethodId = methodId;
+      state.selectedAppId = null;
+      state.unlockedStep = 4;
+
+      applyMethodTheme(method.meta.theme);
+      if (el.navStep1Label) el.navStep1Label.textContent = method.meta.shortName || method.meta.name;
+      if (el.navStep2Label) el.navStep2Label.textContent = 'Vlastní projekt';
+
+      renderExportSlide(method, null);
+      applyToolLink(el.slide4ToolBtn, el.slide4ToolLabel, method.meta);
+      renderPrepStepsInto(
+        el.slide4PrepBar,
+        method.meta.prepSteps,
+        'Krok 0 · Kam vložit svůj konečný prompt z Dialogu s AI (' + method.meta.name + ')'
+      );
+
+      var backSpan = el.backToSlide3 ? el.backToSlide3.querySelector('span:last-child') : null;
+      if (backSpan) {
+        backSpan.textContent = state.dialogReturnOrigin === 'prep4'
+          ? 'Zpět na Krok 4: Konečný prompt'
+          : 'Zpět na Dialog s AI';
+      }
+
+      showSlide(4);
+    }
+
+    function setProsConsOpen(open) {
+      if (!el.prosConsWrap || !el.toggleProsConsBtn) return;
+      var show = Boolean(open);
+      el.prosConsWrap.classList.toggle('is-hidden', !show);
+      el.toggleProsConsBtn.setAttribute('aria-expanded', String(show));
+      if (el.prosConsStateLabel) {
+        el.prosConsStateLabel.textContent = show ? 'Skrýt přehled ▴' : 'Zobrazit přehled ▾';
+      }
     }
 
     /* ---------- Vykreslení karet metod v 1. patře z registru ---------- */
@@ -255,7 +498,7 @@
             '</div>' +
             '<div class="tool-cta">' +
               '<span>' + escapeHtml(meta.ctaLabel || ('Vybrat ' + meta.name)) + '</span>' +
-              '<span aria-hidden="true">↓</span>' +
+              '<span aria-hidden="true">→</span>' +
             '</div>' +
           '</button>'
         );
@@ -274,22 +517,26 @@
       if (!method || !method.meta) return;
 
       var meta = method.meta;
+      state.cameFromDialog = false;
+      state.inDialogView = false;
       state.selectedMethodId = methodId;
       state.selectedAppId = null;
       state.unlockedStep = 2;
 
-      if (el.navStep1Label) el.navStep1Label.textContent = meta.shortName || meta.cardTitle || 'Metoda';
+      if (el.navStep1Label) el.navStep1Label.textContent = meta.shortName || meta.cardTitle || 'Nástroj';
       if (el.navStep2Label) el.navStep2Label.textContent = 'Šablona';
 
       applyMethodTheme(meta.theme);
+      setProsConsOpen(false);
 
       el.toolsGrid.querySelectorAll('.tool-card').forEach(function (card) {
         card.classList.toggle('selected', card.getAttribute('data-tool') === methodId);
       });
 
-      el.slide2Pill.textContent = 'Krok 2 / 4 • ' + meta.name;
-      el.slide2Title.textContent = meta.name;
+      el.slide2Pill.textContent = 'Část 2 · Krok 2 ze 4 · ' + meta.name;
+      el.slide2Title.textContent = meta.name + ': vyberte ukázku nebo šablonu';
       el.slide2Subtitle.textContent = meta.subtitle;
+      applyToolLink(el.slide2ToolBtn, el.slide2ToolLabel, meta);
 
       el.slide2Pros.innerHTML = (meta.pros || [])
         .map(function (item) { return '<li>' + formatLeadBold(item) + '</li>'; })
@@ -299,15 +546,12 @@
         .map(function (item) { return '<li>' + formatLeadBold(item) + '</li>'; })
         .join('');
 
-      var hasCustom = Boolean(method.customProject);
-      var totalCards = (method.apps || []).length + (hasCustom ? 1 : 0);
+      var totalCards = (method.apps || []).length;
       el.slide2Types.classList.toggle('has-1', totalCards === 1);
       el.slide2Types.classList.toggle('has-2', totalCards === 2);
       el.slide2Types.classList.toggle('has-4', totalCards === 4);
       el.slide2Types.classList.toggle('has-5', totalCards === 5);
-      el.slide2TypesHeading.textContent = hasCustom
-        ? 'Šablony podle tématu + vlastní projekt'
-        : 'Šablony podle tématu';
+      el.slide2TypesHeading.textContent = 'Vyberte ukázku a šablonu';
 
       var typesHtml = (method.apps || []).map(function (app) {
         var demoPill = app.demoUrl
@@ -327,37 +571,14 @@
               '<div class="type-card-example">' + escapeHtml(app.shortExample) + '</div>' +
             '</div>' +
             '<div class="type-card-foot">' +
-              '<span>Otevřít šablonu</span>' +
-              '<span aria-hidden="true">↓</span>' +
+              '<span>Otevřít prompty</span>' +
+              '<span aria-hidden="true">→</span>' +
             '</div>' +
           '</button>'
         );
       }).join('');
 
-      if (hasCustom) {
-        var custom = method.customProject;
-        typesHtml +=
-          '<button type="button" class="type-card is-custom" data-app-id="custom">' +
-            '<div>' +
-              '<span class="subject-badge custom">' +
-                icons.getSubjectIcon('custom') +
-                '<span>' + escapeHtml(custom.subject) + '</span>' +
-              '</span>' +
-              '<h4>Vytvořit vlastní projekt</h4>' +
-              '<div class="type-card-example">' + escapeHtml(custom.shortExample) + '</div>' +
-            '</div>' +
-            '<div class="type-card-foot">' +
-              '<span>Vytvořit projekt</span>' +
-              '<span aria-hidden="true">↓</span>' +
-            '</div>' +
-          '</button>';
-      }
-
       el.slide2Types.innerHTML = typesHtml;
-
-      el.slide2.classList.remove('is-hidden');
-      el.slide3.classList.add('is-hidden');
-      el.slide4.classList.add('is-hidden');
 
       el.slide2Types.querySelectorAll('.type-card').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -365,45 +586,15 @@
         });
       });
 
-      requestAnimationFrame(function () {
-        scrollToSlide(2);
-      });
+      showSlide(2);
     }
 
-    function renderPrepSteps(app) {
-      if (!el.slide3PrepBar) return;
-      if (!app || !Array.isArray(app.prepSteps) || !app.prepSteps.length) {
-        el.slide3PrepBar.classList.add('is-hidden');
-        el.slide3PrepBar.innerHTML = '';
-        return;
-      }
-      var title = app.prepTitle || 'Příprava před 1. promptem:';
-      var arrowHtml =
-        '<div class="prep-step-arrow" aria-hidden="true">' +
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
-            '<line x1="5" y1="12" x2="19" y2="12"></line>' +
-            '<polyline points="12 5 19 12 12 19"></polyline>' +
-          '</svg>' +
-        '</div>';
-
-      var flowHtml = app.prepSteps.map(function (entry, idx) {
-        var stepTitle = typeof entry === 'string' ? ('Krok ' + (idx + 1)) : (entry.title || ('Krok ' + (idx + 1)));
-        var stepText = typeof entry === 'string' ? entry : (entry.text || '');
-        var cardHtml =
-          '<div class="prep-step-card" role="listitem">' +
-            '<div class="prep-step-head">' +
-              '<span class="prep-step-num" aria-hidden="true">' + (idx + 1) + '</span>' +
-              '<span class="prep-step-title">' + escapeHtml(stepTitle) + '</span>' +
-            '</div>' +
-            '<div class="prep-step-body">' + formatStepHtml(stepText) + '</div>' +
-          '</div>';
-        return idx < app.prepSteps.length - 1 ? (cardHtml + arrowHtml) : cardHtml;
-      }).join('');
-
-      el.slide3PrepBar.innerHTML =
-        '<div class="prep-steps-title">' + escapeHtml(title) + '</div>' +
-        '<div class="prep-steps-flow" role="list">' + flowHtml + '</div>';
-      el.slide3PrepBar.classList.remove('is-hidden');
+    function renderPrepSteps(app, meta) {
+      var steps = (app && Array.isArray(app.prepSteps) && app.prepSteps.length)
+        ? app.prepSteps
+        : (meta && Array.isArray(meta.prepSteps) ? meta.prepSteps : null);
+      var title = (app && app.prepTitle) || (meta && meta.prepTitle) || 'Krok 0 · Příprava před vložením promptu';
+      renderPrepStepsInto(el.slide3PrepBar, steps, title);
     }
 
     function renderSamplePills() {
@@ -414,6 +605,11 @@
 
       if (items.length <= 1) {
         el.slide3SamplePills.innerHTML = '';
+        if (el.nextSampleStepBtn) el.nextSampleStepBtn.classList.add('is-hidden');
+        if (el.slide3StepNote) {
+          el.slide3StepNote.classList.add('is-hidden');
+          el.slide3StepNote.textContent = '';
+        }
         return;
       }
       if (el.slide3SampleLabel) {
@@ -421,12 +617,34 @@
       }
       el.slide3SamplePills.innerHTML = items.map(function (item, idx) {
         var isActive = idx === activeIdx;
-        return (
+        var pillHtml =
           '<button type="button" class="prompt-sample-pill' + (isActive ? ' active' : '') + '" data-sample-idx="' + idx + '" aria-pressed="' + String(isActive) + '">' +
             '<span>' + escapeHtml(item.label) + '</span>' +
-          '</button>'
-        );
+          '</button>';
+        return idx < items.length - 1
+          ? (pillHtml + '<span class="prompt-sample-arrow" aria-hidden="true">→</span>')
+          : pillHtml;
       }).join('');
+
+      if (el.nextSampleStepBtn) {
+        var hasNext = activeIdx < items.length - 1;
+        el.nextSampleStepBtn.classList.toggle('is-hidden', !hasNext);
+        if (hasNext) {
+          var nextSpan = el.nextSampleStepBtn.querySelector('span');
+          if (nextSpan) nextSpan.textContent = 'Další krok (' + (activeIdx + 2) + '/' + items.length + ')';
+        }
+      }
+
+      if (el.slide3StepNote) {
+        var activeItem = items[activeIdx];
+        if (activeItem && activeItem.subtitle) {
+          el.slide3StepNote.textContent = activeItem.subtitle;
+          el.slide3StepNote.classList.remove('is-hidden');
+        } else {
+          el.slide3StepNote.textContent = '';
+          el.slide3StepNote.classList.add('is-hidden');
+        }
+      }
 
       el.slide3SamplePills.querySelectorAll('.prompt-sample-pill').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -439,7 +657,6 @@
               state.activeSampleIdx = idx;
               if (state.currentTemplates.length === items.length) state.activeTemplateIdx = idx;
             }
-            renderSamplePills();
             renderActivePrompt();
           }
         });
@@ -464,19 +681,29 @@
 
       renderSamplePills();
 
+      var showTemplateBanner = false;
       if (isTemplate) {
         var activeTemplate = state.currentTemplates[state.activeTemplateIdx] || { prompt: state.currentTemplateRaw };
         state.currentTemplateRaw = activeTemplate.prompt || '';
         var highlightPh = activeTemplate.highlightPlaceholders !== false;
-        el.slide3Subtitle.textContent = activeTemplate.subtitle || state.currentAppBaseSubtitle;
-        el.slide3PromptHint.textContent = activeTemplate.hint || (highlightPh ? 'Přepište zvýrazněná pole v [závorkách]' : 'Ihned ke vložení do AI bez úprav');
+        showTemplateBanner = highlightPh;
+        el.slide3Subtitle.textContent = showSampleBar
+          ? state.currentAppBaseSubtitle
+          : (activeTemplate.subtitle || state.currentAppBaseSubtitle);
+        el.slide3PromptHint.textContent = activeTemplate.hint || (highlightPh ? 'Přepište pole v [závorkách]' : 'Ihned ke vložení do AI bez úprav');
         el.slide3PromptCode.innerHTML = formatPromptHtml(state.currentTemplateRaw, highlightPh);
       } else {
         var activeSample = state.currentSamples[state.activeSampleIdx] || { prompt: state.currentSampleRaw };
         state.currentSampleRaw = activeSample.prompt || '';
-        el.slide3Subtitle.textContent = activeSample.subtitle || state.currentAppBaseSubtitle;
+        el.slide3Subtitle.textContent = showSampleBar
+          ? state.currentAppBaseSubtitle
+          : (activeSample.subtitle || state.currentAppBaseSubtitle);
         el.slide3PromptHint.textContent = activeSample.hint || 'Ihned ke vložení do AI bez úprav';
         el.slide3PromptCode.innerHTML = formatPromptHtml(state.currentSampleRaw, false);
+      }
+
+      if (el.slide3TemplateBanner) {
+        el.slide3TemplateBanner.classList.toggle('is-hidden', !showTemplateBanner);
       }
       el.slide3PromptCode.scrollTop = 0;
     }
@@ -487,12 +714,18 @@
         el.slide3IterateBar.classList.add('is-hidden');
         return;
       }
+      var copyIconSvg =
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;opacity:0.7;">' +
+          '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+          '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+        '</svg>';
       el.slide3IterateBar.classList.remove('is-hidden');
       el.slide3IterateChips.innerHTML = tips.map(function (tip, idx) {
         var label = typeof tip === 'string' ? tip : tip.label;
         var fullPrompt = typeof tip === 'string' ? tip : tip.prompt;
         return (
           '<button type="button" class="iterate-chip" data-tip-idx="' + idx + '" title="' + escapeHtml(fullPrompt) + '">' +
+            copyIconSvg +
             '<span>' + escapeHtml(label) + '</span>' +
           '</button>'
         );
@@ -519,15 +752,24 @@
         : (method.apps || []).find(function (item) { return item.id === appId; });
       if (!app) return;
 
+      state.cameFromDialog = false;
       state.selectedAppId = appId;
       state.unlockedStep = 4;
-      if (el.navStep2Label) el.navStep2Label.textContent = app.subject || 'Šablona';
+      setPromptExpanded(false);
+      if (el.navStep2Label) el.navStep2Label.textContent = shortNavLabel(app.subject);
+      var backSpan3 = el.backToSlide3 ? el.backToSlide3.querySelector('span:last-child') : null;
+      if (backSpan3) backSpan3.textContent = 'Zpět na prompty';
+      if (el.slide4ToolBtn) el.slide4ToolBtn.classList.add('is-hidden');
+      if (el.slide4PrepBar) {
+        el.slide4PrepBar.classList.add('is-hidden');
+        el.slide4PrepBar.innerHTML = '';
+      }
 
       el.slide2Types.querySelectorAll('.type-card').forEach(function (card) {
         card.classList.toggle('selected', card.getAttribute('data-app-id') === appId);
       });
 
-      el.slide3Pill.textContent = 'Krok 3 / 4 • ' + method.meta.name + ' / ' + app.subject;
+      el.slide3Pill.textContent = 'Část 2 · Krok 3 ze 4 · ' + method.meta.name;
       el.slide3SubjectWrap.innerHTML =
         '<span class="subject-badge ' + escapeHtml(app.subjectClass) + '" style="margin-bottom:0;">' +
           icons.getSubjectIcon(app.subjectClass) +
@@ -537,6 +779,7 @@
       el.slide3Title.textContent = app.typeTitle;
       state.currentAppBaseSubtitle = app.shortExample || '';
       el.slide3Subtitle.textContent = state.currentAppBaseSubtitle;
+      applyToolLink(el.slide3ToolBtn, el.slide3ToolLabel, method.meta);
 
       if (el.slide3DemoBtn) {
         if (app.demoUrl) {
@@ -551,7 +794,7 @@
         }
       }
 
-      renderPrepSteps(app);
+      renderPrepSteps(app, method.meta);
 
       if (Array.isArray(app.templatePrompts) && app.templatePrompts.length > 0) {
         state.currentTemplates = app.templatePrompts;
@@ -599,20 +842,14 @@
 
       renderActivePrompt();
       renderIterateTips(app.iterateTips || method.meta.iterateTips);
-      renderExportSlide(method);
+      renderExportSlide(method, app);
 
-      el.slide3.classList.remove('is-hidden');
-      el.slide4.classList.remove('is-hidden');
-
-      requestAnimationFrame(function () {
-        scrollToSlide(3);
-      });
+      showSlide(3);
     }
 
     /* ---------- Krok 4: Export a distribuce (výběr volby -> rozbalení postupu) ---------- */
-    function renderExportDetail(method, idx) {
-      var guide = method.exportGuide;
-      var item = guide && guide.methods ? guide.methods[idx] : null;
+    function renderExportDetail(exportMethods, idx, shouldScroll) {
+      var item = exportMethods ? exportMethods[idx] : null;
       if (!item || !el.slide4Detail) return;
 
       state.selectedExportIdx = idx;
@@ -694,12 +931,14 @@
         });
       });
 
-      requestAnimationFrame(function () {
-        el.slide4Detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
+      if (shouldScroll !== false) {
+        requestAnimationFrame(function () {
+          el.slide4Detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
     }
 
-    function renderExportSlide(method) {
+    function renderExportSlide(method, app) {
       var guide = method.exportGuide;
       if (!guide) return;
 
@@ -709,7 +948,7 @@
         el.slide4Detail.innerHTML = '';
       }
 
-      el.slide4Pill.textContent = 'Krok 4 / 4 • Export (' + method.meta.name + ')';
+      el.slide4Pill.textContent = 'Část 2 · Krok 4 ze 4 · Export (' + method.meta.name + ')';
       el.slide4Title.textContent = guide.title;
       el.slide4Subtitle.textContent = guide.subtitle;
 
@@ -727,50 +966,130 @@
         el.slide4Alert.innerHTML = '';
       }
 
-      var exportMethods = guide.methods || [];
-      el.slide4Methods.className = 'export-grid count-' + exportMethods.length;
-      el.slide4Methods.innerHTML = exportMethods.map(function (item, idx) {
-        return (
-          '<button type="button" class="export-choice-card' + (item.recommended ? ' recommended' : '') + '" data-export-idx="' + idx + '" aria-expanded="false">' +
-            '<div>' +
-              '<span class="' + (item.recommended ? 'rec-badge' : 'alt-badge') + '">' + escapeHtml(item.badge) + '</span>' +
-              '<h3>' + escapeHtml(item.title) + '</h3>' +
-              '<p class="export-meta">' + escapeHtml(item.meta) + '</p>' +
-            '</div>' +
-            '<div class="export-choice-foot">' +
-              '<span>Zobrazit postup</span>' +
-              '<span aria-hidden="true">↓</span>' +
-            '</div>' +
-          '</button>'
-        );
-      }).join('');
+      var exportMethods = (guide.methods || []).filter(function (item) {
+        if (app && Array.isArray(item.onlyForApps) && item.onlyForApps.length) {
+          return item.onlyForApps.indexOf(app.id) !== -1;
+        }
+        return true;
+      });
+      var showChoiceCards = exportMethods.length > 1;
+      el.slide4Methods.className = 'export-grid count-' + exportMethods.length + (showChoiceCards ? '' : ' is-hidden');
+      el.slide4Methods.innerHTML = showChoiceCards
+        ? exportMethods.map(function (item, idx) {
+            return (
+              '<button type="button" class="export-choice-card' + (item.recommended ? ' recommended' : '') + '" data-export-idx="' + idx + '" aria-expanded="false">' +
+                '<div>' +
+                  '<span class="' + (item.recommended ? 'rec-badge' : 'alt-badge') + '">' + escapeHtml(item.badge) + '</span>' +
+                  '<h3>' + escapeHtml(item.title) + '</h3>' +
+                  '<p class="export-meta">' + escapeHtml(item.meta) + '</p>' +
+                '</div>' +
+                '<div class="export-choice-foot">' +
+                  '<span>Zobrazit postup</span>' +
+                  '<span aria-hidden="true">→</span>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('')
+        : '';
 
       el.slide4Methods.querySelectorAll('.export-choice-card').forEach(function (card) {
         card.addEventListener('click', function () {
           var idx = Number(card.getAttribute('data-export-idx'));
-          renderExportDetail(method, idx);
+          renderExportDetail(exportMethods, idx, true);
         });
       });
+
+      if (exportMethods.length > 0) {
+        var preferredIdx = (app && typeof app.defaultExportIdx === 'number' && app.defaultExportIdx >= 0 && app.defaultExportIdx < exportMethods.length)
+          ? app.defaultExportIdx
+          : exportMethods.findIndex(function (item) { return Boolean(item.recommended); });
+        if (preferredIdx < 0) preferredIdx = 0;
+        renderExportDetail(exportMethods, preferredIdx, false);
+      }
     }
 
     /* ---------- Inicializace a události ---------- */
     renderMethodCards();
+    showSlide(1);
 
     el.navSteps.forEach(function (btn) {
       if (!btn) return;
       btn.addEventListener('click', function () {
         var step = Number(btn.getAttribute('data-step'));
-        if (step <= state.unlockedStep) scrollToSlide(step);
+        if (state.cameFromDialog && step === 2 && state.selectedMethodId) {
+          selectMethod(state.selectedMethodId);
+          return;
+        }
+        if (step <= state.unlockedStep) showSlide(step);
       });
     });
 
-    el.brandResetBtn.addEventListener('click', function () { scrollToSlide(1); });
-    el.backToSlide1.addEventListener('click', function () { scrollToSlide(1); });
-    el.backToSlide2.addEventListener('click', function () { scrollToSlide(2); });
-    el.backToSlide3.addEventListener('click', function () { scrollToSlide(3); });
-    el.goToSlide4Btn.addEventListener('click', function () { scrollToSlide(4); });
-    el.changeTypeBtn.addEventListener('click', function () { scrollToSlide(2); });
-    el.restartTopBtn.addEventListener('click', function () { scrollToSlide(1); });
+    if (el.openAiDialogBtn) {
+      el.openAiDialogBtn.addEventListener('click', openDialog);
+    }
+    if (el.backToSlide1FromDialog) {
+      el.backToSlide1FromDialog.addEventListener('click', function () {
+        if (el.navStep1Label) el.navStep1Label.textContent = 'Nástroj';
+        showSlide(1);
+      });
+    }
+    if (el.dialogExpandBtn) {
+      el.dialogExpandBtn.addEventListener('click', function () {
+        state.isDialogExpanded = !state.isDialogExpanded;
+        if (el.dialogPromptCard) el.dialogPromptCard.classList.toggle('is-expanded', state.isDialogExpanded);
+        el.dialogExpandBtn.setAttribute('aria-expanded', String(state.isDialogExpanded));
+        var sp = el.dialogExpandBtn.querySelector('span');
+        if (sp) sp.textContent = state.isDialogExpanded ? 'Sbalit text' : 'Rozbalit celý';
+      });
+    }
+    if (el.dialogCopyBtn) {
+      el.dialogCopyBtn.addEventListener('click', function () {
+        var d = window.AiTvorbaDialogData;
+        if (d) {
+          copyToClipboard(
+            d.promptTemplate,
+            el.dialogCopyBtn,
+            'Dialogový prompt zkopírován — přilep Výstup z Části 1 a vlož do běžného chatu'
+          );
+        }
+      });
+    }
+
+    if (el.toggleProsConsBtn) {
+      el.toggleProsConsBtn.addEventListener('click', function () {
+        var isHidden = el.prosConsWrap && el.prosConsWrap.classList.contains('is-hidden');
+        setProsConsOpen(isHidden);
+      });
+    }
+
+    el.backToSlide1.addEventListener('click', function () { showSlide(1); });
+    el.backToSlide2.addEventListener('click', function () { showSlide(2); });
+    el.backToSlide3.addEventListener('click', function () {
+      if (state.cameFromDialog) {
+        if (state.dialogReturnOrigin === 'prep4' && window.AiTvorbaPhase && typeof window.AiTvorbaPhase.switchView === 'function') {
+          window.AiTvorbaPhase.switchView('prep', { stepIdx: 4 });
+        } else {
+          openDialog();
+        }
+      } else {
+        showSlide(3);
+      }
+    });
+    el.goToSlide4Btn.addEventListener('click', function () { showSlide(4); });
+    el.changeTypeBtn.addEventListener('click', function () {
+      if (state.cameFromDialog && state.selectedMethodId) {
+        selectMethod(state.selectedMethodId);
+      } else {
+        showSlide(2);
+      }
+    });
+    el.restartTopBtn.addEventListener('click', function () {
+      if (window.AiTvorbaPhase && typeof window.AiTvorbaPhase.switchView === 'function') {
+        window.AiTvorbaPhase.switchView('home');
+      } else {
+        showSlide(1);
+      }
+    });
 
     el.tabSampleBtn.addEventListener('click', function () {
       state.activePromptTab = 'sample';
@@ -780,6 +1099,59 @@
     el.tabTemplateBtn.addEventListener('click', function () {
       state.activePromptTab = 'template';
       renderActivePrompt();
+    });
+
+    if (el.toggleExpandPromptBtn) {
+      el.toggleExpandPromptBtn.addEventListener('click', function () {
+        setPromptExpanded(!state.isPromptExpanded);
+      });
+    }
+
+    if (el.nextSampleStepBtn) {
+      el.nextSampleStepBtn.addEventListener('click', function () {
+        var isTemplate = state.activePromptTab === 'template';
+        var items = isTemplate ? state.currentTemplates : state.currentSamples;
+        var activeIdx = isTemplate ? state.activeTemplateIdx : state.activeSampleIdx;
+        if (activeIdx < items.length - 1) {
+          var nextIdx = activeIdx + 1;
+          if (isTemplate) {
+            state.activeTemplateIdx = nextIdx;
+            if (state.currentSamples.length === items.length) state.activeSampleIdx = nextIdx;
+          } else {
+            state.activeSampleIdx = nextIdx;
+            if (state.currentTemplates.length === items.length) state.activeTemplateIdx = nextIdx;
+          }
+          renderActivePrompt();
+        }
+      });
+    }
+
+    function openGlossary() {
+      if (!el.glossaryModal) return;
+      el.glossaryModal.classList.remove('is-hidden');
+      if (el.glossaryCloseBtn) el.glossaryCloseBtn.focus();
+    }
+
+    function closeGlossary() {
+      if (!el.glossaryModal) return;
+      el.glossaryModal.classList.add('is-hidden');
+    }
+
+    if (el.glossaryOpenBtn) {
+      el.glossaryOpenBtn.addEventListener('click', openGlossary);
+    }
+    if (el.glossaryCloseBtn) {
+      el.glossaryCloseBtn.addEventListener('click', closeGlossary);
+    }
+    if (el.glossaryModal) {
+      el.glossaryModal.addEventListener('click', function (e) {
+        if (e.target === el.glossaryModal) closeGlossary();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && el.glossaryModal && !el.glossaryModal.classList.contains('is-hidden')) {
+        closeGlossary();
+      }
     });
 
     el.copyActivePromptBtn.addEventListener('click', function () {
@@ -795,26 +1167,19 @@
       );
     });
 
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          if (state.isAutoScrolling) return;
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting && !entry.target.classList.contains('is-hidden')) {
-              var num = Number(entry.target.id.replace('slide-', ''));
-              if (num >= 1 && num <= 4 && num <= state.unlockedStep) {
-                updateStepper(num);
-              }
-            }
-          });
-        },
-        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
-      );
-
-      [el.slide1, el.slide2, el.slide3, el.slide4].forEach(function (sec) {
-        if (sec) observer.observe(sec);
-      });
-    }
+    window.AiTvorbaEngine = {
+      selectMethod: selectMethod,
+      showSlide: showSlide,
+      openDialog: openDialog,
+      openToolExportFromDialog: openToolExportFromDialog,
+      showCurrentSlide: function () {
+        if (state.inDialogView) {
+          openDialog();
+        } else {
+          showSlide(state.currentStep || 1);
+        }
+      }
+    };
   }
 
   if (document.readyState === 'loading') {

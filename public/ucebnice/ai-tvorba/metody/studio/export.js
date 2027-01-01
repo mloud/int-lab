@@ -74,6 +74,7 @@
       },
       {
         recommended: false,
+        onlyForApps: ['studio-u4'],
         badge: 'Pro Úroveň 4 · 0 Kč · DB',
         title: '2. Školní databáze Firebase (Spark)',
         meta: 'Jednorázové nastavení pro živé třídní hry (až 100 žáků současně, bez karty) — 1 databáze poslouží všem učitelům a aplikacím školy.',

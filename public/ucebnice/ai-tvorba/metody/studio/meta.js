@@ -8,10 +8,27 @@ window.AiTvorbaRegistry.registerMeta('studio', {
   cardTitle: 'Google AI Studio',
   icon: 'studio',
   badge: '0 Kč · Cloud · 18+',
-  cardDesc: 'Moderní React + Tailwind aplikace v prohlížeči bez lokální instalace — zdarma a bez platební karty přes GitHub Pages.',
+  toolUrl: 'https://aistudio.google.com/',
+  toolLabel: 'Otevřít AI Studio',
+  prepTitle: 'Krok 0 · Kde a jak prompt v Google AI Studiu použít',
+  prepSteps: [
+    {
+      title: 'Otevřete AI Studio',
+      text: 'Přejděte na [[aistudio.google.com]] a přihlaste se účtem 18+.'
+    },
+    {
+      title: 'Přepněte na Build',
+      text: 'V levém menu zvolte sekci [[Build]] (tvorba aplikací s živým náhledem).'
+    },
+    {
+      title: 'Vložte prompt',
+      text: 'Zkopírujte prompt níže, odešlete a hotovou appku publikujte zdarma přes GitHub Pages.'
+    }
+  ],
+  cardDesc: 'Moderní webové aplikace, 3D vizualizace i třídní hry v prohlížeči bez lokální instalace — zdarma přes GitHub Pages.',
   cardHighlights: [
-    'Moderní UI (React, Tailwind, ikony, animace)',
-    'Úpravy vzhledu myší přes Annotation Mode',
+    'Moderní vzhled, 3D scény i živá třídní hra',
+    'Úpravy kliknutím na prvek (Annotation Mode)',
     'Publikování zdarma přes GitHub Pages (0 Kč)'
   ],
   ctaLabel: 'Vybrat AI Studio',
@@ -24,9 +41,9 @@ window.AiTvorbaRegistry.registerMeta('studio', {
     glow: 'rgba(109, 40, 217, 0.14)'
   },
   pros: [
-    'O třídu lepší UI než Canvas: React + Tailwind CSS, vektorové ikony, animace a data oddělená od kódu.',
-    'Annotation Mode: prvek v náhledu zakroužkujete myší a AI upraví přesně danou komponentu.',
-    '0 Kč bez platební karty: hotový projekt pošlete jedním klikem na GitHub a zdarma zveřejníte přes GitHub Pages.'
+    'O třídu lepší vzhled než Canvas: moderní komponenty, ikony, 3D vizualizace i data oddělená od kódu.',
+    'Úpravy myší (Annotation Mode): zakroužkujete prvek přímo v náhledu a AI upraví přesně danou část.',
+    '0 Kč bez platební karty: hotový projekt pošlete na GitHub a zdarma zveřejníte přes GitHub Pages.'
   ],
   cons: [
     'Věkový limit 18+: prostředí je pro učitele a plnoleté studenty (hotovou appku bez AI API ale otevřou žáci všech věků).',

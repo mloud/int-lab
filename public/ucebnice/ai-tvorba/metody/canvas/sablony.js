@@ -1,38 +1,8 @@
 /* ==========================================================================
-   Metoda 1: Gemini Canvas — šablony (Matematika, Čeština, Fyzika, Hry + Vlastní projekt)
+   Metoda 1: Gemini Canvas — šablony (Matematika, Čeština, Fyzika, Hry)
    ========================================================================== */
 
 window.AiTvorbaRegistry.registerTemplates('canvas', {
-  customProject: {
-    id: 'custom',
-    subject: 'Vlastní projekt',
-    subjectClass: 'custom',
-    typeTitle: 'Vytvořit vlastní projekt v Gemini Canvas',
-    shortExample: 'Univerzální šablona pro jakýkoliv předmět, obor či projekt',
-    metaprompt:
-      'Jsi zkušený didaktik a frontend vývojář. Vytvoř interaktivní webovou aplikaci podle zadání níže.\n\n' +
-      '1. ZADÁNÍ:\n' +
-      '- Oblast / předmět: [OBLAST NEBO PŘEDMĚT]\n' +
-      '- Cílová úroveň: [ROČNÍK A ÚROVEŇ]\n' +
-      '- Konkrétní téma: [TÉMA APLIKACE]\n' +
-      '- Typ aktivity: [NAPŘ. KVÍZ / TRENAŽÉR / SIMULACE / TŘÍDĚNÍ POJMŮ / ÚNIKOVKA]\n\n' +
-      '2. OBSAH A INTERAKCE:\n' +
-      '- Připrav [POČET, např. 8–12] konkrétních úloh nebo interaktivních prvků k tématu.\n' +
-      '- Okamžitá zpětná vazba s krátkým vysvětlením správného řešení + možnost nápovědy.\n' +
-      '- Přehledné skóre, ukazatel postupu a tlačítko pro opakování / novou sadu.\n\n' +
-      '3. TECHNICKÉ PODMÍNKY:\n' +
-      '- Pouze 1 soubor (HTML + CSS + vanilla JS), ZERO externích CDN — 100% offline přes file://.\n' +
-      '- Světlý kontrastní design vhodný na projektor (1366×768) i mobil, žádné alert()/confirm(), vše v češtině.',
-    samplePrompt:
-      'Jsi frontend vývojář a autor vzdělávacích aplikací. Vytvoř interaktivní procvičovací aplikaci „Třídění pojmů & Rychlý test“ na téma Základy počítačových sítí (úroveň 2. ročníku SŠ).\n\n' +
-      '1. FUNKCE (2 PŘEPÍNATELNÉ REŽIMY):\n' +
-      '- Režim 1 „Třídění“: 12 karet pojmů (IP adresa, MAC adresa, DNS, DHCP, HTTP, HTTPS, Switch, Router, Firewall, TCP, UDP, Ping), které uživatel kliknutím nebo přetažením zařazuje do 3 kategorií (Adresování, Protokoly a služby, Síťové prvky).\n' +
-      '- Režim 2 „Rychlý test“: 8 náhodně promíchaných otázek s okamžitým vysvětlením po každé odpovědi.\n' +
-      '- Zobrazuj průběžné skóre, počet chyb a tlačítko „Nový pokus“ (včetně možnosti procvičit jen chybné položky).\n\n' +
-      '2. TECHNICKÉ PODMÍNKY:\n' +
-      '- Pouze 1 HTML soubor (vanilla JS/CSS), 0 externích CDN (100% offline z file://).\n' +
-      '- Světlý kontrastní vzhled bez zbytečného scrollování, žádné alert()/confirm(), kompletně v češtině.'
-  },
   apps: [
     {
       id: 'canvas-mat',

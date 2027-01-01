@@ -1,0 +1,1004 @@
+/* ==========================================================================
+   Úvodní rozcestník + Část 1 (Příprava projektu — 4 čisté přehledné kroky)
+   + Jednotný GUI jazyk: zřetelné odlišení KLIKATELNÝCH tlačítek od štítků.
+   ========================================================================== */
+
+/* ---------- 0. SPOLEČNÁ PRAVIDLA VIDITELNOSTI & NEKLIKATELNÝCH ŠTÍTKŮ ---------- */
+main.is-hidden,
+.stepper.is-hidden,
+.nav-switch-btn.is-hidden,
+.home-nav-pill.is-hidden,
+.details-drawer-body.is-hidden,
+.prep-tips-body.is-hidden {
+  display: none !important;
+}
+
+/* Plochý NEKLIKATELNÝ orientační štítek (nikdy nemá stín ani 3D hranu tlačítka) */
+.info-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-ui);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.55);
+  outline-offset: 2px;
+}
+
+/* ---------- 1. HORNÍ NAVIGACE: KONTEXT + RYCHLÉ PŘEPNUTÍ ---------- */
+.home-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  user-select: none;
+}
+
+.home-nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.nav-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.88rem;
+  border-radius: 11px;
+  border: 2px solid #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #bfdbfe;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.nav-switch-btn:hover {
+  background: #2563eb;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #1e40af;
+}
+
+.nav-switch-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1e40af;
+}
+
+#prepStepper .step-btn.is-filled {
+  color: #047857;
+}
+
+#prepStepper .step-btn.is-filled .step-num {
+  background: #d1fae5;
+  color: #047857;
+  border: 1px solid #6ee7b7;
+}
+
+#prepStepper .step-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #1e40af;
+}
+
+#prepStepper .step-btn.active .step-num {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* ---------- 2. ÚVODNÍ ROZCESTNÍK: 2 DOMINANTNÍ KARTY NA 1 OBRAZOVCE ---------- */
+main#homeMain {
+  padding-top: var(--nav-height);
+  padding-bottom: 1.5rem;
+}
+
+.home-stage {
+  min-height: calc(100vh - var(--nav-height) - 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.home-window {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 3px solid rgba(255, 255, 255, 0.98);
+  border-radius: 34px;
+  padding: 2rem 2.3rem 1.85rem;
+  box-shadow: var(--shadow-window);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.3s ease both;
+}
+
+.home-window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #2563eb 0%, #0d9488 48%, #7c3aed 100%);
+}
+
+.home-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 1.65rem;
+}
+
+.home-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-main);
+  margin: 0.55rem 0 0.5rem;
+}
+
+.home-subtitle {
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  color: var(--text-body);
+  line-height: 1.52;
+  margin: 0;
+}
+
+.home-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.home-choice-card {
+  position: relative;
+  border-radius: 26px;
+  padding: 1.7rem 1.85rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border: 2.5px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-choice-card.card-prep {
+  background: linear-gradient(165deg, #ffffff 0%, #eff6ff 60%, #f0fdfa 100%);
+  border-color: #60a5fa;
+}
+
+.home-choice-card.card-build {
+  background: linear-gradient(165deg, #ffffff 0%, #f5f3ff 60%, #eef2ff 100%);
+  border-color: #a78bfa;
+}
+
+.home-choice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 46px -18px rgba(15, 23, 42, 0.24);
+}
+
+.home-choice-card.card-prep:hover {
+  border-color: #2563eb;
+}
+
+.home-choice-card.card-build:hover {
+  border-color: #6d28d9;
+}
+
+.home-choice-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.home-choice-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.home-choice-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.card-prep .home-choice-num {
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+}
+
+.card-build .home-choice-num {
+  background: linear-gradient(135deg, #6d28d9, #4f46e5);
+  box-shadow: 0 8px 18px -6px rgba(109, 40, 217, 0.55);
+}
+
+.home-choice-tag {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.26rem 0.7rem;
+  border-radius: 8px;
+}
+
+.tag-prep {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.tag-build {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.home-choice-body h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin: 0 0 0.45rem;
+  line-height: 1.15;
+}
+
+.home-choice-lead {
+  font-size: 0.96rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin: 0 0 0.95rem;
+}
+
+.home-choice-lead strong {
+  color: var(--text-main);
+}
+
+.home-choice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.home-choice-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.52rem;
+  font-size: 0.89rem;
+  line-height: 1.44;
+  color: var(--text-body);
+}
+
+.home-choice-list li::before {
+  content: '✓';
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.card-prep .home-choice-list li::before {
+  color: #0d9488;
+}
+
+.card-build .home-choice-list li::before {
+  color: #6d28d9;
+}
+
+/* DOMINANTNÍ 3D AKČNÍ TLAČÍTKA NA ÚVODNÍ STRÁNCE */
+.home-cta-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.05rem 1.4rem;
+  border-radius: 16px;
+  border: none;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.home-cta-btn.cta-prep {
+  background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+  box-shadow: 0 4px 0 #1e3a8a, 0 14px 28px -10px rgba(37, 99, 235, 0.55);
+}
+
+.home-cta-btn.cta-build {
+  background: linear-gradient(135deg, #6d28d9 0%, #4338ca 100%);
+  box-shadow: 0 4px 0 #3b0764, 0 14px 28px -10px rgba(109, 40, 217, 0.55);
+}
+
+.home-cta-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.home-cta-btn:active {
+  transform: translateY(2px);
+}
+
+.home-cta-btn.cta-prep:active {
+  box-shadow: 0 1px 0 #1e3a8a;
+}
+
+.home-cta-btn.cta-build:active {
+  box-shadow: 0 1px 0 #3b0764;
+}
+
+.cta-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.home-cta-btn:hover .cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Kompaktní orientační pruh pod oběma kartami */
+.home-flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  font-size: 0.85rem;
+  color: var(--text-body);
+}
+
+.home-flow-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.home-flow-step {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.home-flow-arrow {
+  color: #94a3b8;
+  font-weight: 800;
+}
+
+.home-flow-note {
+  width: 100%;
+  text-align: center;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-top: 0.35rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ---------- 3. ČÁST 1: ULTRA-PŘEHLEDNÉ 4 KROKY (BEZ PŘEHLUCENÍ) ---------- */
+main#prepMain {
+  padding-top: calc(var(--nav-height) + 0.85rem);
+  padding-bottom: 2.25rem;
+}
+
+.prep-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.prep-glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 3px solid rgba(255, 255, 255, 0.98);
+  border-radius: var(--radius-xl);
+  padding: 1.4rem 1.95rem 1.65rem;
+  box-shadow: var(--shadow-window);
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.28s ease both;
+}
+
+.prep-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #2563eb, #0d9488);
+}
+
+/* Klidný 1řádkový orientační pruh (žádná duplicitní tlačítka nahoře) */
+.prep-compact-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.prep-step-header {
+  margin-bottom: 0.85rem;
+}
+
+.prep-step-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 2.3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin: 0 0 0.35rem;
+  line-height: 1.16;
+}
+
+.prep-goal-callout {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-body);
+  line-height: 1.48;
+  max-width: 860px;
+}
+
+.prep-goal-callout strong {
+  color: var(--text-main);
+}
+
+/* Neklikatelný plochý badge prostředí */
+.prep-env-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.prep-env-badge.chat {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.prep-env-badge.research {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.prep-env-badge.design {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+
+.prep-env-badge.people {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+/* Stránka 0: čistá 2×2 mřížka 4 kroků */
+.prep-map-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin-top: 1.05rem;
+}
+
+.prep-map-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  box-shadow: 0 3px 0 #cbd5e1;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.prep-map-card:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #93c5fd;
+}
+
+.prep-map-card:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #93c5fd;
+}
+
+.prep-map-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.prep-map-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.prep-map-card h4 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.prep-map-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  color: var(--text-body);
+}
+
+.prep-map-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #1e3a8a;
+}
+
+/* Zóna 2 v Krocích 1–4: Kompaktní 1řádkový recept 1 → 2 → 3 (plochý, neklikatelný) */
+.prep-recipe-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 0.9rem;
+  margin-bottom: 0.6rem;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  user-select: none;
+}
+
+.prep-recipe-item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--text-main);
+}
+
+.prep-recipe-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.prep-recipe-arrow {
+  color: #94a3b8;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* 1řádkové klíčové pravidlo */
+.prep-key-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.88rem;
+  margin-bottom: 0.85rem;
+  border-radius: 11px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+/* Zóna 3: Karta statického šablonového promptu hned nad zlomem */
+.prep-prompt-card {
+  background: #ffffff;
+  border: 2px solid #93c5fd;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -16px rgba(37, 99, 235, 0.24);
+  margin-bottom: 0.85rem;
+}
+
+.prep-prompt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.62rem 0.95rem;
+  background: #eff6ff;
+  border-bottom: 1.5px solid #bfdbfe;
+}
+
+.prep-prompt-title-wrap strong {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.prep-ai-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.prep-mini-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 10px;
+  border: 2px solid #2563eb;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #93c5fd;
+  transition: all 0.14s ease;
+}
+
+.prep-mini-link:hover {
+  background: #2563eb;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.prep-prompt-tabs-row {
+  padding: 0.5rem 0.95rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.prep-prompt-code {
+  margin: 0;
+  padding: 0.9rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.54;
+  color: var(--text-main);
+  background: #fcfdff;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 265px;
+  overflow-y: auto;
+  box-shadow: inset 0 -10px 14px -12px rgba(15, 23, 42, 0.15);
+}
+
+.prep-prompt-card.is-expanded .prep-prompt-code {
+  max-height: none;
+  box-shadow: none;
+}
+
+/* Sbalitelná podrobnější nápověda pod promptem */
+.prep-tips-drawer {
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  box-shadow: 0 2px 0 #cbd5e1;
+  overflow: hidden;
+}
+
+.prep-tips-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.62rem 0.95rem;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.prep-tips-toggle:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.prep-tips-body {
+  padding: 0.15rem 0.95rem 0.95rem;
+}
+
+.prep-guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.prep-box {
+  border-radius: 13px;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.prep-box.rules {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.prep-box h3 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.prep-box.rules h3 {
+  color: #92400e;
+}
+
+.prep-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.prep-box li {
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: var(--text-body);
+}
+
+/* Spodní navigační pruh v každém kroku Části 1 */
+.prep-step-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+.prep-go-build-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.38rem;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #059669, #047857);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #065f46, 0 12px 24px -8px rgba(5, 150, 105, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.prep-go-build-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.prep-go-build-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #065f46;
+}
+
+/* ---------- 4. SBALITELNÝ DETAIL NÁSTROJE V ČÁSTI 2 (KROK 2) ---------- */
+.details-drawer {
+  margin-top: 1.15rem;
+  border-radius: 16px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  box-shadow: 0 3px 0 #cbd5e1;
+  overflow: hidden;
+}
+
+.details-drawer-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.05rem;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.details-drawer-btn:hover {
+  background: #eff6ff;
+  color: var(--accent-dark);
+}
+
+.drawer-state-pill {
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.details-drawer-btn:hover .drawer-state-pill,
+.prep-tips-toggle:hover .drawer-state-pill {
+  border-color: var(--accent-main);
+  color: var(--accent-dark);
+}
+
+.details-drawer-body {
+  padding: 0.2rem 1.05rem 1.05rem;
+}
+
+.details-drawer-body .pros-cons-grid {
+  margin-bottom: 0;
+}
+
+/* ---------- 5. RESPONZIVITA ---------- */
+@media (max-width: 960px) {
+  .home-choices-grid,
+  .prep-map-grid-4,
+  .prep-guidance-grid {
+    grid-template-columns: 1fr;
+  }
+  .prep-recipe-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .prep-recipe-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-window,
+  .prep-glass-card {
+    padding: 1.2rem 1.05rem 1.4rem;
+    border-radius: 24px;
+  }
+  .home-nav-pill {
+    display: none;
+  }
+  .nav-switch-btn {
+    padding: 0.36rem 0.65rem;
+    font-size: 0.76rem;
+  }
+}
