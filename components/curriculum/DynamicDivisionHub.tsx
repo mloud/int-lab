@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useCurriculum } from '@/components/providers/CurriculumContext';
@@ -38,13 +39,23 @@ export const DynamicDivisionHub: React.FC<DynamicDivisionHubProps> = ({ division
       <div className="bg-white/80 backdrop-blur-xl p-8 sm:p-16 rounded-[4rem] shadow-2xl border-4 border-white flex flex-col items-center text-center relative overflow-hidden">
         {/* Tlačítko Zpět */}
         <div className="w-full flex justify-start mb-4">
-          <button
-            onClick={onBack || (() => router.push('/'))}
-            className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Zpět do výběru školy</span>
-          </button>
+          {onBack ? (
+            <button
+              onClick={onBack}
+              className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Zpět do výběru školy</span>
+            </button>
+          ) : (
+            <Link
+              href="/"
+              className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all no-underline"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Zpět do výběru školy</span>
+            </Link>
+          )}
         </div>
 
         {/* Hlavní ikona */}
@@ -93,7 +104,7 @@ export const DynamicDivisionHub: React.FC<DynamicDivisionHubProps> = ({ division
                       icon={SubjectIcon}
                       gradient={subject.gradient}
                       actionLabel={subject.actionLabel || 'Otevřít předmět'}
-                      onClick={() => router.push(subject.route)}
+                      href={subject.route}
                       accentCorner={false}
                       variant="filled"
                       inPreparation={isSubjectInPrep}

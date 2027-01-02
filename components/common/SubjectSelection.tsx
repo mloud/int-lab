@@ -193,6 +193,7 @@ const SubjectSelection: React.FC<SubjectSelectionProps> = ({
                     icon={DivisionIcon}
                     watermarkIcon={Watermark}
                     colorScheme={division.colorScheme}
+                    href={division.route}
                     onClick={handleCardClick}
                   />
                 </motion.div>

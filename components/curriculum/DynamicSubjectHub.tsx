@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
   ArrowLeft, 
@@ -58,13 +59,23 @@ export const DynamicSubjectHub: React.FC<DynamicSubjectHubProps> = ({ subjectId,
       <div className="bg-white/80 backdrop-blur-xl p-8 sm:p-16 rounded-[4rem] shadow-2xl border-4 border-white flex flex-col items-center text-center relative overflow-hidden">
         {/* Tlačítko Zpět */}
         <div className="w-full flex justify-start mb-6">
-          <button
-            onClick={onBack || (() => router.push(division.route))}
-            className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Zpět na {division.title}</span>
-          </button>
+          {onBack ? (
+            <button
+              onClick={onBack}
+              className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Zpět na {division.title}</span>
+            </button>
+          ) : (
+            <Link
+              href={division.route}
+              className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all no-underline"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Zpět na {division.title}</span>
+            </Link>
+          )}
         </div>
 
         {/* Hlavní ikona */}
@@ -90,9 +101,9 @@ export const DynamicSubjectHub: React.FC<DynamicSubjectHubProps> = ({ subjectId,
         {/* Tlačítko Tematický plán (jednoduché, decentní) */}
         {hasThematicPlan && (
           <div className="mb-10 flex justify-center">
-            <button
-              onClick={() => router.push(`${subject.route}/tematicky-plan`)}
-              className="inline-flex items-center gap-2.5 px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer"
+            <Link
+              href={`${subject.route}/tematicky-plan`}
+              className="inline-flex items-center gap-2.5 px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer no-underline"
             >
               <Calendar className="w-4 h-4 text-indigo-600" />
               <span>Tematický plán a ŠVP předmětu</span>
@@ -100,7 +111,7 @@ export const DynamicSubjectHub: React.FC<DynamicSubjectHubProps> = ({ subjectId,
                 {planHours}
               </span>
               <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-            </button>
+            </Link>
           </div>
         )}
 
@@ -126,7 +137,7 @@ export const DynamicSubjectHub: React.FC<DynamicSubjectHubProps> = ({ subjectId,
                 icon={ChapterIcon}
                 gradient={chapter.gradient}
                 actionLabel={label}
-                onClick={() => router.push(chapter.route)}
+                href={chapter.route}
                 accentCorner={hasSub}
                 variant={chapter.variant}
                 isTest={chapter.isTest}

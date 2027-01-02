@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Clock, Folder } from 'lucide-react';
 
 export interface TechnicalCardProps {
@@ -9,7 +10,8 @@ export interface TechnicalCardProps {
   icon: React.ComponentType<{ className?: string }>;
   gradient: string;
   actionLabel?: string;
-  onClick: () => void;
+  href?: string;
+  onClick?: () => void;
   accentCorner?: boolean;
   variant?: 'default' | 'filled';
   isTest?: boolean;
@@ -27,6 +29,7 @@ export const TechnicalCard: React.FC<TechnicalCardProps> = ({
   icon: Icon,
   gradient,
   actionLabel = 'Otevřít kapitolu',
+  href,
   onClick,
   accentCorner = false,
   variant = 'default',
@@ -120,23 +123,39 @@ export const TechnicalCard: React.FC<TechnicalCardProps> = ({
         </p>
       </div>
 
-      {/* Spodní akční tlačítko */}
-      <button
-        onClick={disabled ? undefined : onClick}
-        disabled={disabled}
-        type="button"
-        className={`font-bold uppercase tracking-wider transition-all relative z-20 w-full ${
-          disabled
-            ? 'mt-5 px-4 py-2.5 text-xs rounded-xl bg-slate-200/90 text-slate-500 cursor-not-allowed'
-            : isFilled
+      {/* Spodní akční tlačítko / odkaz */}
+      {href && !disabled ? (
+        <Link
+          href={href}
+          onClick={onClick}
+          className={`block text-center no-underline font-bold uppercase tracking-wider transition-all relative z-20 w-full ${
+            isFilled
               ? 'mt-4 px-4 py-2.5 text-xs rounded-xl bg-white text-slate-900 hover:bg-slate-100 hover:scale-[1.02] active:scale-95 shadow-lg font-black'
               : inPreparation
                 ? 'mt-5 px-4 py-2.5 text-xs rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 hover:border-amber-400 active:scale-95'
                 : `mt-5 px-4 py-2.5 text-xs rounded-xl bg-gradient-to-r ${gradient} text-white hover:scale-[1.02] active:scale-95 opacity-90 group-hover:opacity-100 hover:shadow-lg`
-        }`}
-      >
-        {disabled ? 'V přípravě' : actionLabel}
-      </button>
+          }`}
+        >
+          {actionLabel}
+        </Link>
+      ) : (
+        <button
+          onClick={disabled ? undefined : onClick}
+          disabled={disabled}
+          type="button"
+          className={`font-bold uppercase tracking-wider transition-all relative z-20 w-full ${
+            disabled
+              ? 'mt-5 px-4 py-2.5 text-xs rounded-xl bg-slate-200/90 text-slate-500 cursor-not-allowed'
+              : isFilled
+                ? 'mt-4 px-4 py-2.5 text-xs rounded-xl bg-white text-slate-900 hover:bg-slate-100 hover:scale-[1.02] active:scale-95 shadow-lg font-black'
+                : inPreparation
+                  ? 'mt-5 px-4 py-2.5 text-xs rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 hover:border-amber-400 active:scale-95'
+                  : `mt-5 px-4 py-2.5 text-xs rounded-xl bg-gradient-to-r ${gradient} text-white hover:scale-[1.02] active:scale-95 opacity-90 group-hover:opacity-100 hover:shadow-lg`
+          }`}
+        >
+          {disabled ? 'V přípravě' : actionLabel}
+        </button>
+      )}
     </div>
   );
 };

@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useCurriculum } from '@/components/providers/CurriculumContext';
@@ -56,13 +57,23 @@ export const DynamicSubchapterHub: React.FC<DynamicSubchapterHubProps> = ({ chap
       <div className="bg-white/80 backdrop-blur-xl p-6 sm:p-14 rounded-[4rem] shadow-2xl border-4 border-white flex flex-col items-center text-center relative overflow-hidden">
         {/* Tlačítko Zpět */}
         <div className="w-full flex justify-start mb-6">
-          <button
-            onClick={handleBack}
-            className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Zpět na {parentSubject ? parentSubject.title : 'přehled kapitol'}</span>
-          </button>
+          {!onBack && parentSubject?.route ? (
+            <Link
+              href={parentSubject.route}
+              className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all no-underline"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Zpět na {parentSubject.title}</span>
+            </Link>
+          ) : (
+            <button
+              onClick={handleBack}
+              className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 rounded-full text-xs font-bold uppercase tracking-wider transition-all"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Zpět na {parentSubject ? parentSubject.title : 'přehled kapitol'}</span>
+            </button>
+          )}
         </div>
 
         {/* Hlavní ikona */}
@@ -101,7 +112,7 @@ export const DynamicSubchapterHub: React.FC<DynamicSubchapterHubProps> = ({ chap
                 icon={SubIcon}
                 gradient={sub.gradient}
                 actionLabel={label}
-                onClick={() => router.push(sub.route)}
+                href={sub.route}
                 accentCorner={false}
                 isTest={sub.isTest}
                 inPreparation={isInPreparation}
@@ -125,10 +136,10 @@ export const DynamicSubchapterHub: React.FC<DynamicSubchapterHubProps> = ({ chap
               {chapter.practiceGames.map((g) => {
                 const GameIcon = getCurriculumIcon(g.icon);
                 return (
-                  <button
+                  <Link
                     key={g.tag}
-                    onClick={() => router.push(g.route)}
-                    className="group relative p-5 bg-white hover:bg-slate-50 border-4 border-gray-50 hover:border-purple-100 rounded-[2rem] shadow-md hover:shadow-xl transition-all hover:scale-105 active:scale-95 text-left flex flex-col justify-between min-h-[190px]"
+                    href={g.route}
+                    className="group relative p-5 bg-white hover:bg-slate-50 border-4 border-gray-50 hover:border-purple-100 rounded-[2rem] shadow-md hover:shadow-xl transition-all hover:scale-105 active:scale-95 text-left flex flex-col justify-between min-h-[190px] no-underline"
                   >
                     <div>
                       <div className={`w-12 h-12 ${g.bg || 'bg-purple-50'} rounded-2xl flex items-center justify-center mb-4 group-hover:rotate-6 transition-transform`}>
@@ -144,7 +155,7 @@ export const DynamicSubchapterHub: React.FC<DynamicSubchapterHubProps> = ({ chap
                     <span className="mt-3 text-xs font-black text-purple-600 uppercase tracking-widest group-hover:translate-x-1 transition-transform">
                       Spustit ➔
                     </span>
-                  </button>
+                  </Link>
                 );
               })}
             </div>

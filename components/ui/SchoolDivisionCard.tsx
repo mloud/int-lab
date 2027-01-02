@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
@@ -11,7 +12,8 @@ export interface SchoolDivisionCardProps {
   watermarkIcon?: React.ComponentType<{ className?: string }>;
   colorScheme: 'blue' | 'purple' | 'rose' | 'amber' | 'emerald';
   actionLabel?: string;
-  onClick: () => void;
+  href?: string;
+  onClick?: () => void;
   className?: string;
 }
 
@@ -62,11 +64,58 @@ export const SchoolDivisionCard: React.FC<SchoolDivisionCardProps> = ({
   watermarkIcon: WatermarkIcon,
   colorScheme,
   actionLabel = 'Vstoupit',
+  href,
   onClick,
   className = '',
 }) => {
   const styles = colorStyles[colorScheme] || colorStyles.blue;
   const ActiveWatermark = WatermarkIcon || Icon;
+
+  const cardInner = (
+    <div
+      className={`relative h-full w-full bg-gradient-to-br ${styles.card} p-6 sm:p-7 rounded-[2rem] border-2 border-white/30 overflow-hidden flex flex-col transition-all duration-300 shadow-xl ${styles.shadow}`}
+    >
+      {/* Jemný horní lesk */}
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/15 to-transparent pointer-events-none" />
+
+      {/* Vodoznak ikony v pravém horním rohu */}
+      <div className="absolute -top-6 -right-6 opacity-[0.11] group-hover:opacity-[0.18] transition-all duration-500 pointer-events-none transform group-hover:rotate-12 group-hover:scale-110">
+        <ActiveWatermark className="w-44 h-44 text-white" />
+      </div>
+
+      {/* Horní řada: skleněná ikona + štítek podtitulu */}
+      <div className="relative z-10 flex items-start justify-between gap-3 mb-5">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/20 border border-white/30 backdrop-blur-md flex items-center justify-center shadow-md group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 shrink-0">
+          <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white drop-shadow-xs" />
+        </div>
+        {subtitle && (
+          <span
+            className={`px-2.5 py-1 rounded-full border backdrop-blur-sm text-[10px] font-black uppercase tracking-wider leading-none ${styles.badge}`}
+          >
+            {subtitle}
+          </span>
+        )}
+      </div>
+
+      {/* Hlavní název */}
+      <h2 className="relative z-10 text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-snug mb-2 drop-shadow-xs">
+        {title}
+      </h2>
+
+      {/* Kompaktní popis */}
+      <p className={`relative z-10 text-sm font-medium leading-relaxed mb-6 flex-1 ${styles.desc}`}>
+        {description}
+      </p>
+
+      {/* Výrazné bílé akční tlačítko se šipkou */}
+      <div
+        className={`relative z-10 mt-auto w-full px-4 py-2.5 rounded-xl bg-white/95 group-hover:bg-white shadow-md flex items-center justify-between font-black uppercase tracking-wider text-xs transition-all ${styles.btnText}`}
+      >
+        <span>{actionLabel}</span>
+        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+      </div>
+    </div>
+  );
 
   return (
     <motion.div
@@ -74,53 +123,16 @@ export const SchoolDivisionCard: React.FC<SchoolDivisionCardProps> = ({
       whileHover={{ y: -5, scale: 1.015 }}
       whileTap={{ scale: 0.99 }}
       transition={{ duration: 0.22, ease: 'easeOut' }}
-      onClick={onClick}
+      onClick={href ? undefined : onClick}
       className={`group relative cursor-pointer outline-none w-full h-full ${className}`}
     >
-      {/* Tělo hlavní reprezentativní karty s plným gradientem */}
-      <div
-        className={`relative h-full w-full bg-gradient-to-br ${styles.card} p-6 sm:p-7 rounded-[2rem] border-2 border-white/30 overflow-hidden flex flex-col transition-all duration-300 shadow-xl ${styles.shadow}`}
-      >
-        {/* Jemný horní lesk */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/15 to-transparent pointer-events-none" />
-
-        {/* Vodoznak ikony v pravém horním rohu */}
-        <div className="absolute -top-6 -right-6 opacity-[0.11] group-hover:opacity-[0.18] transition-all duration-500 pointer-events-none transform group-hover:rotate-12 group-hover:scale-110">
-          <ActiveWatermark className="w-44 h-44 text-white" />
-        </div>
-
-        {/* Horní řada: skleněná ikona + štítek podtitulu */}
-        <div className="relative z-10 flex items-start justify-between gap-3 mb-5">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/20 border border-white/30 backdrop-blur-md flex items-center justify-center shadow-md group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 shrink-0">
-            <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white drop-shadow-xs" />
-          </div>
-          {subtitle && (
-            <span
-              className={`px-2.5 py-1 rounded-full border backdrop-blur-sm text-[10px] font-black uppercase tracking-wider leading-none ${styles.badge}`}
-            >
-              {subtitle}
-            </span>
-          )}
-        </div>
-
-        {/* Hlavní název */}
-        <h2 className="relative z-10 text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-snug mb-2 drop-shadow-xs">
-          {title}
-        </h2>
-
-        {/* Kompaktní popis */}
-        <p className={`relative z-10 text-sm font-medium leading-relaxed mb-6 flex-1 ${styles.desc}`}>
-          {description}
-        </p>
-
-        {/* Výrazné bílé akční tlačítko se šipkou */}
-        <div
-          className={`relative z-10 mt-auto w-full px-4 py-2.5 rounded-xl bg-white/95 group-hover:bg-white shadow-md flex items-center justify-between font-black uppercase tracking-wider text-xs transition-all ${styles.btnText}`}
-        >
-          <span>{actionLabel}</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-        </div>
-      </div>
+      {href ? (
+        <Link href={href} className="block w-full h-full outline-none no-underline">
+          {cardInner}
+        </Link>
+      ) : (
+        cardInner
+      )}
     </motion.div>
   );
 };

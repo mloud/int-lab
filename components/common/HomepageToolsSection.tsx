@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowRight, Wrench } from 'lucide-react';
 import { STANDALONE_TOOLS } from '@/registry/tools';
@@ -10,9 +10,7 @@ interface HomepageToolsSectionProps {
   onSelectArHub?: () => void;
 }
 
-export const HomepageToolsSection: React.FC<HomepageToolsSectionProps> = ({ onSelectArHub }) => {
-  const router = useRouter();
-
+export const HomepageToolsSection: React.FC<HomepageToolsSectionProps> = () => {
   if (STANDALONE_TOOLS.length === 0) return null;
 
   return (
@@ -46,21 +44,13 @@ export const HomepageToolsSection: React.FC<HomepageToolsSectionProps> = ({ onSe
         >
           {STANDALONE_TOOLS.map((tool) => {
             const ToolIcon = tool.icon;
-            const handleToolClick = () => {
-              if (tool.id === 'ar-lab' && onSelectArHub) {
-                onSelectArHub();
-              } else {
-                router.push(tool.route);
-              }
-            };
 
             return (
-              <button
+              <Link
                 key={tool.id}
                 id={`tool-${tool.id}`}
-                type="button"
-                onClick={handleToolClick}
-                className="group w-full flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/70 hover:border-slate-300 hover:shadow-md transition-all text-left cursor-pointer"
+                href={tool.route}
+                className="group w-full flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/70 hover:border-slate-300 hover:shadow-md transition-all text-left cursor-pointer no-underline"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div
@@ -81,7 +71,7 @@ export const HomepageToolsSection: React.FC<HomepageToolsSectionProps> = ({ onSe
                 <div className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 group-hover:bg-slate-900 group-hover:border-slate-900 text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
-              </button>
+              </Link>
             );
           })}
         </div>

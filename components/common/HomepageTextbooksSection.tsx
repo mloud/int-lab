@@ -1,27 +1,16 @@
 'use client';
 
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import {
   STANDALONE_TEXTBOOKS,
   resolveStaticAssetHref,
-  type StandaloneTextbook,
 } from '@/registry/textbooks';
 
 export const HomepageTextbooksSection: React.FC = () => {
-  const router = useRouter();
-
   if (STANDALONE_TEXTBOOKS.length === 0) return null;
-
-  const handleOpen = (book: StandaloneTextbook) => {
-    if (book.isStaticHtml) {
-      window.location.assign(resolveStaticAssetHref(book.href));
-    } else {
-      router.push(book.href);
-    }
-  };
 
   return (
     <motion.section
@@ -53,14 +42,10 @@ export const HomepageTextbooksSection: React.FC = () => {
       >
         {STANDALONE_TEXTBOOKS.map((book) => {
           const Icon = book.icon;
-          return (
-            <button
-              key={book.id}
-              id={`textbook-${book.id}`}
-              type="button"
-              onClick={() => handleOpen(book)}
-              className="group relative w-full text-left cursor-pointer bg-white/85 hover:bg-white backdrop-blur-md rounded-2xl border border-slate-200/80 hover:border-slate-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 px-4 py-3.5 pl-5 flex items-center justify-between gap-3.5 transition-all duration-200 overflow-hidden"
-            >
+          const cardClass =
+            'group relative w-full text-left cursor-pointer bg-white/85 hover:bg-white backdrop-blur-md rounded-2xl border border-slate-200/80 hover:border-slate-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 px-4 py-3.5 pl-5 flex items-center justify-between gap-3.5 transition-all duration-200 overflow-hidden no-underline';
+          const content = (
+            <>
               {/* Tenký levý barevný akcentní proužek */}
               <div
                 className={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${book.gradient}`}
@@ -91,7 +76,27 @@ export const HomepageTextbooksSection: React.FC = () => {
               <div className="w-8 h-8 rounded-xl bg-slate-100/90 border border-slate-200/70 group-hover:bg-slate-900 group-hover:border-slate-900 text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </div>
-            </button>
+            </>
+          );
+
+          return book.isStaticHtml ? (
+            <a
+              key={book.id}
+              id={`textbook-${book.id}`}
+              href={resolveStaticAssetHref(book.href)}
+              className={cardClass}
+            >
+              {content}
+            </a>
+          ) : (
+            <Link
+              key={book.id}
+              id={`textbook-${book.id}`}
+              href={book.href}
+              className={cardClass}
+            >
+              {content}
+            </Link>
           );
         })}
       </div>

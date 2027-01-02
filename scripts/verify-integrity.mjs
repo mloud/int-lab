@@ -115,9 +115,12 @@ for (const f of textbookFiles) {
     if (!content.includes('teacher-lock.js')) {
       fail(`Chybí PIN zámek teacher-lock.js v učitelském souboru ${f}`);
     }
+    if (!/<meta\s+name=["']robots["'][^>]*noindex/i.test(content)) {
+      fail(`Chybí <meta name="robots" content="noindex, nofollow"> v učitelském souboru ${f}`);
+    }
   }
 }
-console.log(`   Zkontrolováno ${textbookFiles.length} souborů učebnic (${teacherFilesChecked} učitelských s PIN zámkem).`);
+console.log(`   Zkontrolováno ${textbookFiles.length} souborů učebnic (${teacherFilesChecked} učitelských s PIN zámkem a noindex).`);
 
 // 4. Kontrola manifest.json, ikon a zabezpečení učitelských PINů
 console.log('3) Kontrola manifest.json, ikon a učitelských PINů...');
@@ -136,6 +139,10 @@ if (!fs.existsSync(manifestPath)) {
   } catch (err) {
     fail(`Neplatný JSON v app/manifest.json: ${err.message}`);
   }
+}
+
+if (!fs.existsSync(path.resolve('public/og-banner.png'))) {
+  fail('Chybí sdílecí banner public/og-banner.png (OpenGraph / Twitter Card)');
 }
 
 const pinGuardFiles = [

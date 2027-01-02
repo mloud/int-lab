@@ -144,6 +144,7 @@ Všechny učitelské soubory (`ucitel/index.html` i každé `temata/*/ucitel.htm
 2. **Ochrana tisku:** Pravidlo `@media print { html.mb-locked * { display: none !important; } }` znemožní žákům obejít zámek přes `Ctrl+P`.
 3. **Ověřování SHA-256 hashem (výchozí učitelský PIN `OS2026`, case-insensitive):** PIN není v kódu v čitelné podobě; skript **vždy obsahuje čistě JS SHA-256 fallback** pro případy, kdy IntLab běží na lokální školní síti přes nešifrované `http://` (kde prohlížeč vypíná `window.crypto.subtle`).
 4. **Komfort pro učitele:** Odemčení se ukládá do `sessionStorage` na dobu relace prohlížeče a v horní liště automaticky přibude tlačítko **`Zamknout`**.
+5. **Skrytí před vyhledávači (SEO ochrana řešení):** Všechny učitelské soubory (`ucitel/index.html` i každé `temata/*/ucitel.html`) **musí** v `<head>` obsahovat `<meta name="robots" content="noindex, nofollow">`, aby Google/Seznam nikdy nezaindexovaly vzorová řešení a metodiky. Kontrolu automaticky hlídá `scripts/verify-integrity.mjs`.
 
 ---
 
