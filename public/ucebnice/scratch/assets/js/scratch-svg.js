@@ -221,6 +221,57 @@
     );
   }
 
+  /* Miska Bowl ze Scratch knihovny (střed v 0,0) */
+  function bowlGroup(transform) {
+    return (
+      '<g transform="' + transform + '">' +
+        '<path d="M-28,-4 C-28,17 -16,22 0,22 C16,22 28,17 28,-4 Z" fill="#c2590a" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<ellipse cx="0" cy="-4" rx="28" ry="8" fill="#7c2d12" stroke="#1e293b" stroke-width="2.2"/>' +
+        '<ellipse cx="0" cy="-3" rx="21" ry="4.5" fill="#431407" opacity="0.55"/>' +
+      '</g>'
+    );
+  }
+
+  /* Červené jablko Apple ze Scratch knihovny (střed v 0,0) */
+  function appleGroup(transform) {
+    return (
+      '<g transform="' + transform + '">' +
+        '<path d="M0,-14 C-11,-20 -22,-10 -20,4 C-18,16 -8,22 0,18 C8,22 18,16 20,4 C22,-10 11,-20 0,-14 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<ellipse cx="-7" cy="-3" rx="4" ry="7" fill="#fca5a5" opacity="0.55" transform="rotate(-18 -7 -3)"/>' +
+        '<path d="M0,-14 Q2,-24 6,-26" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M2,-20 Q12,-27 16,-19 Q10,-13 2,-20 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>' +
+      '</g>'
+    );
+  }
+
+  /* Nebezpečný padající předmět – kámen s bleskem (střed v 0,0) */
+  function hazardRockGroup(transform) {
+    return (
+      '<g transform="' + transform + '">' +
+        '<polygon points="-18,-8 -6,-20 12,-16 22,-2 16,16 -8,18 -21,6" fill="#475569" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<polygon points="-6,-10 8,-8 13,4 -2,8 -10,0" fill="#64748b" opacity="0.7"/>' +
+        '<polygon points="2,-11 -6,1 1,1 -3,12 9,-2 2,-2" fill="#facc15" stroke="#a16207" stroke-width="1"/>' +
+      '</g>'
+    );
+  }
+
+  /* Pozadí louky z předlohy Chytání jablka (obloha, zelené keře, hnědá zem + volitelné skóre) */
+  function meadowBase(opts) {
+    var o = opts || {};
+    var out =
+      '<rect x="6" y="39" width="452" height="297" rx="14" fill="#99f6ff"/>' +
+      '<path d="M6,232 Q58,188 112,232 Q170,174 234,228 Q298,176 356,226 Q408,186 458,224 L458,318 L6,318 Z" fill="#16c60c"/>' +
+      '<rect x="6" y="308" width="452" height="28" rx="6" fill="#7c4200"/>';
+    if (o.score !== undefined) {
+      out +=
+        '<rect x="18" y="48" width="102" height="24" rx="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>' +
+        '<text x="45" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#1e293b">skóre</text>' +
+        '<rect x="74" y="51" width="42" height="18" rx="5" fill="#f97316"/>' +
+        '<text x="95" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#ffffff">' + o.score + '</text>';
+    }
+    return out;
+  }
+
   function renderScene(scene, width, aria) {
     var w = 464;
     var h = 342;
@@ -546,6 +597,110 @@
         '<text x="232" y="184" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">Šipky vs. W, A, D · Kdo bude rychlejší?</text>',
         w, h
       );
+    } else if (scene === 'catch-complete') {
+      content = stageChrome(
+        meadowBase({ score: '2' }) +
+        '<line x1="334" y1="74" x2="334" y2="180" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 6" opacity="0.65"/>' +
+        appleGroup('translate(334,208) scale(1.12)') +
+        bowlGroup('translate(194,292) scale(1.18)'),
+        w, h
+      );
+    } else if (scene === 'catch-bowl') {
+      content = stageChrome(
+        meadowBase({}) +
+        /* vodorovné šipky pohybu vlevo a vpravo */
+        '<line x1="170" y1="292" x2="88" y2="292" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="74,292 92,282 92,302" fill="#0f172a"/>' +
+        '<line x1="294" y1="292" x2="376" y2="292" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="390,292 372,282 372,302" fill="#0f172a"/>' +
+        bowlGroup('translate(232,292) scale(1.22)') +
+        /* klávesy šipek nahoře */
+        '<rect x="148" y="66" width="168" height="72" rx="14" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1" stroke-width="2"/>' +
+        '<text x="232" y="86" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" fill="#475569">POHYB MISKY (X)</text>' +
+        keyCap(178, 94, '←', '#0d9488') +
+        keyCap(248, 94, '→', '#0d9488'),
+        w, h
+      );
+    } else if (scene === 'catch-fall') {
+      content = stageChrome(
+        meadowBase({}) +
+        /* pád svisle dolů */
+        '<line x1="232" y1="96" x2="232" y2="274" stroke="#ef4444" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>' +
+        '<polygon points="232,290 222,272 242,272" fill="#ef4444"/>' +
+        /* zpětný oblouk nahoru */
+        '<path d="M262,296 C348,274 348,108 264,86" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="254,84 272,77 269,95" fill="#0d9488"/>' +
+        appleGroup('translate(232,90) scale(1.05)') +
+        '<g opacity="0.45">' + appleGroup('translate(232,202) scale(1.05)') + '</g>' +
+        '<rect x="316" y="168" width="128" height="44" rx="12" fill="#ffffff" fill-opacity="0.94" stroke="#0d9488" stroke-width="2"/>' +
+        '<text x="380" y="187" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#0f766e">Dotek dna</text>' +
+        '<text x="380" y="204" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#475569">→ skok nahoru</text>',
+        w, h
+      );
+    } else if (scene === 'catch-random') {
+      content = stageChrome(
+        meadowBase({}) +
+        /* horní pás náhodných pozic x */
+        '<rect x="32" y="56" width="400" height="58" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="7 5"/>' +
+        '<text x="232" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800" fill="#0f766e">x = náhodně vlevo až vpravo (−200 .. 200)</text>' +
+        '<g opacity="0.32">' + appleGroup('translate(76,86) scale(0.9)') + '</g>' +
+        '<g opacity="0.32">' + appleGroup('translate(178,86) scale(0.9)') + '</g>' +
+        appleGroup('translate(292,86) scale(1.04)') +
+        '<g opacity="0.32">' + appleGroup('translate(388,86) scale(0.9)') + '</g>' +
+        '<line x1="292" y1="116" x2="292" y2="234" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="6 6"/>' +
+        '<polygon points="292,248 283,232 301,232" fill="#ef4444"/>' +
+        bowlGroup('translate(152,292) scale(1.12)'),
+        w, h
+      );
+    } else if (scene === 'catch-touch') {
+      content = stageChrome(
+        meadowBase({}) +
+        bowlGroup('translate(210,292) scale(1.22)') +
+        appleGroup('translate(210,260) scale(1.05)') +
+        /* kroužek doteku */
+        '<circle cx="210" cy="276" r="36" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6 5"/>' +
+        /* oblouk zpět nahoru na náhodné x */
+        '<path d="M236,246 C276,178 308,136 350,94" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>' +
+        '<polygon points="360,84 342,90 354,102" fill="#16a34a"/>' +
+        '<g opacity="0.65">' + appleGroup('translate(372,82) scale(0.85)') + '</g>' +
+        '<rect x="24" y="64" width="214" height="46" rx="12" fill="#ffffff" fill-opacity="0.95" stroke="#16a34a" stroke-width="2"/>' +
+        '<text x="131" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#15803d">Dotek s miskou (Bowl)</text>' +
+        '<text x="131" y="101" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#475569">→ okamžitý skok zpět nahoru</text>',
+        w, h
+      );
+    } else if (scene === 'catch-score') {
+      content = stageChrome(
+        meadowBase({ score: '5' }) +
+        /* zvýrazněný rámeček kolem skóre */
+        '<rect x="13" y="43" width="112" height="34" rx="10" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="5 4"/>' +
+        /* 2 jasné štítky +1 / -1 */
+        '<rect x="148" y="62" width="144" height="58" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2"/>' +
+        '<text x="220" y="87" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#065f46">Chyceno: +1</text>' +
+        '<text x="220" y="107" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#047857">dotek s miskou</text>' +
+        '<rect x="304" y="62" width="142" height="58" rx="14" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.2"/>' +
+        '<text x="375" y="87" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#be123c">Minuto: −1</text>' +
+        '<text x="375" y="107" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#9f1239">dopad na okraj</text>' +
+        bowlGroup('translate(198,292) scale(1.18)') +
+        appleGroup('translate(198,256) scale(1.02)') +
+        '<g opacity="0.72">' + appleGroup('translate(366,294) scale(0.95)') + '</g>',
+        w, h
+      );
+    } else if (scene === 'catch-hazard') {
+      content = stageChrome(
+        meadowBase({ score: '7' }) +
+        /* bezpečné jablko vlevo */
+        '<line x1="126" y1="86" x2="126" y2="174" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 6"/>' +
+        appleGroup('translate(126,196) scale(1.05)') +
+        /* nebezpečný kámen vpravo */
+        '<line x1="312" y1="86" x2="312" y2="212" stroke="#e11d48" stroke-width="3.5" stroke-dasharray="6 5"/>' +
+        hazardRockGroup('translate(312,232) scale(1.15)') +
+        '<circle cx="312" cy="232" r="32" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-dasharray="6 4"/>' +
+        bowlGroup('translate(154,292) scale(1.18)') +
+        '<rect x="220" y="54" width="224" height="52" rx="13" fill="#fff1f2" stroke="#e11d48" stroke-width="2.2"/>' +
+        '<text x="332" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" fill="#be123c">⚠ Pozor na padající překážku!</text>' +
+        '<text x="332" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#881337">Dotek s miskou = zastav vše</text>',
+        w, h
+      );
     }
 
     var safeAria = String(aria || 'Ukázka ve Scratchi').replace(/"/g, '&quot;');
@@ -557,6 +712,16 @@
   }
 
   function getTopicIcon(iconId) {
+    if (iconId === 'apple-bowl') {
+      return (
+        '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">' +
+          '<path d="M18,7 C14,4 10,8 11,13 C12,17 15,19 18,18 C21,19 24,17 25,13 C26,8 22,4 18,7 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.3"/>' +
+          '<path d="M18,7 Q19,3 22,3" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M7,23 C7,31 12,33 18,33 C24,33 29,31 29,23 Z" fill="#c2590a" stroke="#7c2d12" stroke-width="1.4"/>' +
+          '<ellipse cx="18" cy="23" rx="11" ry="3" fill="#7c2d12"/>' +
+        '</svg>'
+      );
+    }
     if (iconId === 'race-car') {
       return (
         '<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">' +

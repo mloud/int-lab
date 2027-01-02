@@ -8,24 +8,24 @@
 
   var BLOCKS = [
     {
-      id: 'tvorba',
+      id: 'projekty',
       num: '1',
-      shortTitle: 'Pero a kreslení',
-      title: '1. Grafika, pero a interaktivní nástroje',
-      desc: 'Rozšíření Pero, práce s kostýmy, komunikace postav přes zprávy a ovládání myší.',
+      shortTitle: 'Projekty',
+      title: '1. Projekty',
+      desc: 'Komplexní hry a interaktivní nástroje — rozšíření Pero, zprávy mezi postavami, detekce barev a ovládání 2 hráčů.',
       color: '#ea580c',
       colorDark: '#c2410c',
       softBg: '#fff7ed'
     },
     {
-      id: 'hry',
+      id: 'udalosti',
       num: '2',
-      shortTitle: 'Hry a pohyb',
-      title: '2. Arkádové hry a ovládání postav',
-      desc: 'Ovládání klávesami, detekce barev a kolizí, fyzika prostředí a hry pro 2 hráče.',
-      color: '#2563eb',
-      colorDark: '#1d4ed8',
-      softBg: '#eff6ff'
+      shortTitle: 'Události, vstupy',
+      title: '2. Události a vstupy',
+      desc: 'Reakce na klávesy, doteky postav, náhodná poloha a počítání skóre.',
+      color: '#0d9488',
+      colorDark: '#0f766e',
+      softBg: '#f0fdfa'
     }
   ];
 
@@ -33,7 +33,7 @@
     {
       id: '01-kreslici-program',
       num: '01',
-      block: 'tvorba',
+      block: 'projekty',
       title: 'Kreslící program ve Scratchi',
       desc: 'Vlastní malování s tužkou za myší, tlačítkem SMAŽ, paletou barev přes zprávy, tloušťkou čáry (+ / − / R) a gumou.',
       slides: 10,
@@ -44,13 +44,24 @@
     {
       id: '02-zavody-aut',
       num: '02',
-      block: 'hry',
+      block: 'projekty',
       title: 'Závody aut ve Scratchi',
       desc: 'Závodní okruh pro 2 hráče (šipky × W, A, D) se zpomalením na trávě, cílovou čárou, červenými překážkami a žlutým zrychlovačem.',
       slides: 10,
       duration: '1–2 vyučovací hodiny',
       tags: ['ovládání 2 hráčů', 'dotyk barev', 'překážky & turbo'],
       icon: 'race-car'
+    },
+    {
+      id: '03-chytani-jablka',
+      num: '03',
+      block: 'udalosti',
+      title: 'Chytání jablka',
+      desc: 'Ovládání misky šipkami, padající jablko z náhodné pozice, dotek s miskou, proměnná skóre a nebezpečná padající postava.',
+      slides: 9,
+      duration: '1 vyučovací hodina',
+      tags: ['události kláves', 'náhodná pozice x', 'proměnná skóre'],
+      icon: 'apple-bowl'
     }
   ];
 

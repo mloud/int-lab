@@ -74,12 +74,12 @@ export const STANDALONE_TEXTBOOKS: StandaloneTextbook[] = [
   },
   {
     id: 'scratch',
-    badge: '2 lekce · Scratch 3.0',
+    badge: '3 lekce · Scratch 3.0',
     title: 'Učebnice Scratch',
     subtitle: 'Projektové programování v blocích Scratch 3.0 krok za krokem',
     description:
-      'Tvorba interaktivních projektů ve Scratch 3.0: kreslící program s perem, závody aut pro 2 hráče, zprávy a detekce barev.',
-    highlights: ['Kreslící program', 'Závody aut (2 hráči)', 'Zprávy & kostýmy', 'Detekce barev'],
+      'Tvorba interaktivních projektů ve Scratch 3.0: kreslící program s perem, závody aut pro 2 hráče, chytání jablka, události a proměnné.',
+    highlights: ['Kreslící program', 'Závody aut (2 hráči)', 'Chytání jablka', 'Události & vstupy'],
     href: '/ucebnice/scratch/index.html',
     isStaticHtml: true,
     icon: Blocks,

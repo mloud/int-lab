@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 03 · Chytání jablka</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/scratchblocks.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="03-chytani-jablka">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 03</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 2 · Události a vstupy</div>
+      <h1>03 · Chytání jablka</h1>
+      <p class="teach-hero-sub">
+        Přehledná arkádová hra zaměřená na události klávesnice, souřadnicovou soustavu (x, y), náhodná čísla, kolize dvou postav a práci s proměnnou skóre. Součástí zadání je záměrný prostor pro samostatné odhalení a opravu chyby s horním okrajem scény.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Miska (Krok 1): 7 min · Padání &amp; ladění okraje (2): 10 min · Náhoda &amp; dotek (3–4): 10 min · Skóre (5): 8 min · Bonus překážka (6): 10 min</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>Scratch 3.0 (online scratch.mit.edu nebo Desktop), čeština</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>událost po stisku klávesy, souřadnice x a y, náhodné číslo, detekce kolizí, proměnná skóre, zastav všechno</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Cíle lekce</h2>
+        <ul class="teach-list">
+          <li>Žák naprogramuje ovládání postavy pomocí událostí <span class="code-chip">po stisku klávesy</span> a změny souřadnice <strong>x</strong>.</li>
+          <li>Vytvoří nepřetržitý svislý pohyb dolů (záporná změna <strong>y</strong>) a návrat nahoru na náhodnou vodorovnou pozici.</li>
+          <li>Použije dvě paralelní podmínky uvnitř cyklu <span class="code-chip">opakuj stále</span> (dotek okraje vs. dotek misky).</li>
+          <li>Vytvoří, vynuluje a aktualizuje proměnnou <span class="code-chip">skóre</span> (+1 / −1) a v bonusu přidá druhou padající postavu ukončující hru.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Didaktika &amp; záměrné objevy v hodině</h2>
+        <ul class="teach-list">
+          <li><strong>Záměrná past „dotýkáš se okraj?“ (Krok 2):</strong> Žáci v zadání <em>nemají</em> varování před horním okrajem. Kdo nastaví startovní <span class="code-chip">y: 180</span> (nebo <span class="code-chip">x: -240..240</span>), tomu se jablko nahoře zasekne, protože se dotýká horního okraje. Nechte žáky chybu samostatně objevit a vyřešit!</li>
+          <li><strong>Záměrně jednoduché ovládání misky (Krok 1):</strong> Události <span class="code-chip">po stisku klávesy</span> způsobí krátkou pauzu po podržení klávesy (operační systém opakuje stisk). Rychlí žáci na Snímku 9 objeví plynulou alternativu v cyklu <span class="code-chip">opakuj stále</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímek 3: Krok 1 – Miska -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 3</span>
+          <h3>Krok 1 · Ovládání misky (Bowl) šipkami</h3>
+        </div>
+        <span class="teach-tag">Postava: Bowl</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové řešení (základní události + plynulá varianta pro rychlíky)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#0d9488;"></span>Základní řešení (Krok 1)</span>
+            <div class="sb-solutions-row">
+              <div class="sb-stack">
+                <div class="sb-hat sb-events">po stisku klávesy <span class="sb-dropdown">šipka vpravo ▾</span></div>
+                <div class="sb-block sb-motion">změň x o <span class="sb-slot">10</span></div>
+              </div>
+              <div class="sb-stack">
+                <div class="sb-hat sb-events">po stisku klávesy <span class="sb-dropdown">šipka vlevo ▾</span></div>
+                <div class="sb-block sb-motion">změň x o <span class="sb-slot">-10</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#7c3aed;"></span>Plynulá varianta (Pro rychlíky)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">klávesa <span class="sb-dropdown">šipka vpravo ▾</span> stisknuta?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-motion">změň x o <span class="sb-slot">8</span></div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">klávesa <span class="sb-dropdown">šipka vlevo ▾</span> stisknuta?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-motion">změň x o <span class="sb-slot">-8</span></div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Jaký je rozdíl mezi blokem <span class="code-chip">nastav x na 10</span> a <span class="code-chip">změň x o 10</span>?“</li>
+            <li>„Proč se miska při podržení šipky na chvilku zastaví a teprve pak jede?“ (Opakování klávesy v operačním systému.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Použije <span class="code-chip">nastav x na 10</span> místo <span class="code-chip">změň x o 10</span> — miska pak skočí jednou a nehýbe se.</li>
+            <li>Zapomene znaménko mínus u šipky vlevo (obě šipky jedou doprava).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 4–7: Kroky 2–5 – Jablko (padání, náhoda, dotek, skóre) -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 4–7</span>
+          <h3>Kroky 2–5 · Kompletní scénář pro Apple (padání, náhoda, dotek, skóre)</h3>
+        </div>
+        <span class="teach-tag">Postava: Apple</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové kompletní řešení (Varianta A: bezpečný start y = 145 · Varianta B: test souřadnice y &lt; -165)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#ef4444;"></span>Apple — Varianta A (dotek okraje + bezpečné y)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-block sb-variables">nastav <span class="sb-dropdown">skóre ▾</span> na <span class="sb-slot">0</span></div>
+              <div class="sb-block sb-motion">skoč na x: <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-190</span> do <span class="sb-slot">190</span></span> y: <span class="sb-slot">145</span></div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-block sb-motion">změň y o <span class="sb-slot">-5</span></div>
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se <span class="sb-dropdown">okraj ▾</span> ?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-variables">změň <span class="sb-dropdown">skóre ▾</span> o <span class="sb-slot">-1</span></div>
+                      <div class="sb-block sb-motion">skoč na x: <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-190</span> do <span class="sb-slot">190</span></span> y: <span class="sb-slot">145</span></div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se <span class="sb-dropdown">Bowl ▾</span> ?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-variables">změň <span class="sb-dropdown">skóre ▾</span> o <span class="sb-slot">1</span></div>
+                      <div class="sb-block sb-motion">skoč na x: <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-190</span> do <span class="sb-slot">190</span></span> y: <span class="sb-slot">145</span></div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#2563eb;"></span>Varianta B · Kontrola jen dolního okraje</span>
+            <div class="sb-stack">
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">když <span class="sb-hex sb-operators"><span class="sb-pill sb-motion">souřadnice y</span> &lt; <span class="sb-slot">-165</span></span> tak</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-block sb-variables">změň <span class="sb-dropdown">skóre ▾</span> o <span class="sb-slot">-1</span></div>
+                  <div class="sb-block sb-motion">skoč na x: <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-200</span> do <span class="sb-slot">200</span></span> y: <span class="sb-slot">175</span></div>
+                </div></div>
+                <div class="sb-cblock-foot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Řešení záměrné pasti s horním okrajem (Krok 2)</h4>
+          <ul class="teach-list">
+            <li>Blok <span class="code-chip">dotýkáš se okraj?</span> platí pro <strong>všechny 4 okraje</strong> (horní, dolní, levý i pravý).</li>
+            <li>Pokud jablko skočí na <span class="code-chip">y: 180</span> (nebo <span class="code-chip">x: -240</span>), dotkne se okamžitě horního/bočního okraje a v nekonečné smyčce se zasekne nahoře (a později odčítá skóre do mínusu).</li>
+            <li><strong>Dvě čisté opravy, na které žáci přijdou:</strong> buď snížit startovní <span class="code-chip">y</span> na cca <span class="code-chip">145–150</span> a držet <span class="code-chip">x</span> v <span class="code-chip">-190..190</span> (Varianta A), nebo nahradit test okraje operátorem <span class="code-chip">souřadnice y &lt; -165</span> (Varianta B).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Další časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Dá blok <span class="code-chip">nastav skóre na 0</span> <strong>dovnitř</strong> cyklu <span class="code-chip">opakuj stále</span> — skóre pak zůstává pořád na nule.</li>
+            <li>Zapomene změnit startovní <span class="code-chip">x</span> po kliknutí na vlajku i uvnitř obou podmínek (náhoda pak funguje jen při jednom z návratů).</li>
+            <li>Vnoří podmínku pro <span class="code-chip">Bowl</span> dovnitř podmínky pro <span class="code-chip">okraj</span> místo toho, aby byly pod sebou.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 8: Krok 6 (Bonus) – Nebezpečná padající postava -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 8</span>
+          <h3>Krok 6 (Bonus) · Nebezpečná padající postava</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Bonus · Např. postava Rocks / Lightning</span>
+      </div>
+      <div class="teach-solution-box sb-sm">
+        <div class="teach-solution-title">Vzorové řešení nebezpečné postavy (včetně krátkého zpoždění po startu)</div>
+        <div class="sb-solutions-row">
+          <div class="sb-sprite-group">
+            <span class="sb-sprite-badge"><span class="sb-sprite-dot" style="background:#e11d48;"></span>Překážka (např. Rocks)</span>
+            <div class="sb-stack">
+              <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+              <div class="sb-block sb-looks">skryj se</div>
+              <div class="sb-block sb-control">čekej <span class="sb-slot">2</span> sekund</div>
+              <div class="sb-block sb-motion">skoč na x: <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-190</span> do <span class="sb-slot">190</span></span> y: <span class="sb-slot">145</span></div>
+              <div class="sb-block sb-looks">ukaž se</div>
+              <div class="sb-cblock sb-control">
+                <div class="sb-cblock-head">opakuj stále</div>
+                <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                  <div class="sb-block sb-motion">změň y o <span class="sb-slot">-6</span></div>
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se <span class="sb-dropdown">okraj ▾</span> ?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-motion">skoč na x: <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-190</span> do <span class="sb-slot">190</span></span> y: <span class="sb-slot">145</span></div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                  <div class="sb-cblock sb-control">
+                    <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se <span class="sb-dropdown">Bowl ▾</span> ?</span> tak</div>
+                    <div class="sb-cblock-body"><div class="sb-cblock-spine"></div><div class="sb-cblock-inner">
+                      <div class="sb-block sb-looks">řekni <span class="sb-slot">Konec hry!</span> na <span class="sb-slot">1.5</span> sek.</div>
+                      <div class="sb-block sb-control">zastav <span class="sb-dropdown">všechno ▾</span></div>
+                    </div></div>
+                    <div class="sb-cblock-foot"></div>
+                  </div>
+                </div></div>
+                <div class="sb-cblock-foot"><span class="sb-loop-arrow">↺</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col diff">
+          <h4>Tipy pro praxi a diferenciaci</h4>
+          <ul class="teach-list">
+            <li><strong>Zpoždění 2 s na startu:</strong> Doporučte rychlíkům <span class="code-chip">skryj se → čekej 2 sekund → skoč nahoru → ukaž se</span>. Zabrání to situaci, kdy po předchozí prohře leží kámen rovnou na misce a nové spuštění hry by okamžitě znovu skončilo.</li>
+            <li><strong>Různá rychlost pádu:</strong> Lehce odlišná rychlost překážky (<span class="code-chip">-6</span> oproti <span class="code-chip">-5</span> u jablka) zabrání tomu, aby jablko a překážka padaly navždy vedle sebe ve stejné výšce.</li>
+            <li><strong>Rychlíci (Snímek 9):</strong> Srovnání obou způsobů ovládání misky (událost vs. <span class="code-chip">opakuj stále</span>) je ideální závěrečný „aha moment“ pro celou třídu.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 · Chytání jablka ve Scratchi</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/scratchblocks.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">03</span>
+      <span class="topbar-title">Chytání jablka</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 9</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">03 · Scratch 3.0 · Události a vstupy</div>
+            <h1 class="slide-h1">Chytání jablka</h1>
+            <p class="slide-subtitle">
+              Naprogramuj jednoduchou postřehovou hru! Ovládej misku šipkami, chytej padající jablka, sbírej skóre a vyhni se padající překážce.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Miska a šipky</span>
+              <span class="hero-pill">Padající jablko</span>
+              <span class="hero-pill">Náhodné x &amp; skóre</span>
+              <span class="hero-pill">Bonus: vyhýbání</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-sc='{"scene":"catch-complete","width":464,"aria":"Náhled hotové hry Chytání jablka se skóre, jablkem a miskou"}'></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Přehled 4 fází projektu -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-teal">Přehled projektu · Jak hra vznikne</div>
+            <h2 class="slide-h2">4 fáze hry Chytání jablka</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-4">
+              <div class="step-card">
+                <span class="step-num step-num-teal">1</span>
+                <h3>Miska</h3>
+                <p>Přidáš postavu <strong>Bowl</strong> a nastavíš její posun doleva a doprava pomocí kláves šipek.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-blue">2</span>
+                <h3>Padání &amp; náhoda</h3>
+                <p>Přidáš <strong>Apple</strong>. Jablko padá shora a po návratu se objeví na náhodném místě vlevo či vpravo.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">3</span>
+                <h3>Chytání &amp; skóre</h3>
+                <p>Při dotyku s miskou jablko skočí zpět nahoru. Přidáš proměnnou <strong>skóre</strong> (+1 chycení, −1 dopad).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-red">4</span>
+                <h3>Bonus: nebezpečí</h3>
+                <p>Přidáš druhou padající postavu. Jakmile se jí miska dotkne, hra okamžitě skončí.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 1 – Miska a ovládání šipkami -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-teal">Krok 1 · Události kláves</div>
+            <h2 class="slide-h2">1. Miska a pohyb šipkami</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Smaž výchozí Kočku a vyber libovolné pozadí.</li>
+                <li>Přidej postavu <span class="code-chip">Bowl</span> (miska) a polož ji ke spodnímu okraji scény.</li>
+                <li>Po stisku <strong>šipky vpravo</strong> se miska posune doprava.</li>
+                <li>Po stisku <strong>šipky vlevo</strong> se miska posune doleva.</li>
+              </ul>
+
+              <div class="card-box">
+                <span class="card-label">Rozložené bloky pro jednu stranu (druhou doplň se záporným číslem)</span>
+                <div class="sb-loose">
+                  <div class="sb-hat sb-events">po stisku klávesy <span class="sb-dropdown">šipka vpravo ▾</span></div>
+                  <div class="sb-block sb-motion">změň x o <span class="sb-slot">10</span></div>
+                </div>
+              </div>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k1-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k1-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k1-hint" hidden>
+                  <p class="hint-p">Osa <strong>x</strong> řídí pohyb vodorovně: kladné číslo (<span class="code-chip">10</span>) posouvá doprava, záporné číslo (<span class="code-chip">-10</span>) posouvá doleva.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"catch-bowl","width":452,"aria":"Miska u spodního okraje scény posouvající se šipkami vlevo a vpravo"}'></div>
+              <p class="caption-p">Šipka vlevo (−x) · Šipka vpravo (+x)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 2 – Jablko padá dolů -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-blue">Krok 2 · Padání a návrat nahoru</div>
+            <h2 class="slide-h2">2. Jablko padá dolů</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"catch-fall","width":452,"aria":"Jablko padající svisle dolů a vracející se po dotyku okraje zpět nahoru"}'></div>
+              <p class="caption-p">Pád dolů (−y) · Dotek okraje → skok nahoru</p>
+            </div>
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Přidej postavu <span class="code-chip">Apple</span> (jablko).</li>
+                <li>Po kliknutí na zelenou vlajku se jablko objeví u <strong>horní strany obrazovky</strong>.</li>
+                <li>Jablko pořád padá dolů (zmenšuje se jeho souřadnice <strong>y</strong>).</li>
+                <li>Jakmile se dotkne <strong>okraje</strong>, přemístí se opět nahoru.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k2-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k2-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k2-hint" hidden>
+                  <p class="hint-p">Do cyklu <span class="code-chip">opakuj stále</span> dej pohyb dolů (<span class="code-chip">změň y o -5</span>) a pod něj podmínku <span class="code-chip">když dotýkáš se okraj? tak</span> se skokem zpět na horní pozici. Zkus spustit vlajku a sleduj, co se děje!</p>
+                </div>
+
+                <div class="reveal-panel" id="k2-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro postavu Apple</span>
+                    <div class="sb-loose sb-sm">
+                      <div class="sb-hat sb-events">po kliknutí na <span class="sb-flag" aria-label="zelenou vlajku"><svg viewBox="0 0 20 20"><line x1="3" y1="2" x2="3" y2="18" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/><path d="M4,3 Q9,0 13,3 Q16,5 18,3 L18,11 Q16,13 13,11 Q9,8 4,11 Z" fill="#22c55e"/></svg></span></div>
+                      <div class="sb-block sb-motion">skoč na x: <span class="sb-slot">0</span> y: <span class="sb-slot">150</span></div>
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">opakuj stále</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"><span class="sb-loop-arrow" aria-hidden="true">↺</span></div>
+                      </div>
+                      <div class="sb-block sb-motion">změň y o <span class="sb-slot">-5</span></div>
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex-empty"></span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                      <span class="sb-hex sb-sensing">dotýkáš se <span class="sb-dropdown">okraj ▾</span> ?</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 3 – Náhodná pozice x nahoře -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-teal">Krok 3 · Operátory a náhoda</div>
+            <h2 class="slide-h2">3. Náhodná pozice vlevo či vpravo</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Zatím jablko padá pokaždé ze stejného místa.</li>
+                <li>Uprav jeho skok nahoru tak, aby se pokaždé objevilo <strong>náhodně vlevo či vpravo</strong>.</li>
+                <li>Místo pevného čísla v <span class="code-chip">x</span> použij zelený blok pro náhodné číslo.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k3-hint" hidden>
+                  <p class="hint-p">Scéna ve Scratchi má šířku od <span class="code-chip">-240</span> do <span class="code-chip">240</span>. Aby jablko nezačínalo nalepené na bočním okraji, zvol rozsah například <strong>od -200 do 200</strong> a vlož blok do obou skoků nahoru.</p>
+                </div>
+
+                <div class="reveal-panel" id="k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro náhodné x</span>
+                    <div class="sb-loose">
+                      <div class="sb-block sb-motion">skoč na x: <span class="sb-slot">0</span> y: <span class="sb-slot">150</span></div>
+                      <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-200</span> do <span class="sb-slot">200</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"catch-random","width":452,"aria":"Jablko objevující se na náhodné vodorovné souřadnici x mezi -200 a 200"}'></div>
+              <p class="caption-p">Pokaždé nové náhodné x mezi −200 a 200</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Krok 4 – Dotek s miskou -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Krok 4 · Kolize dvou postav</div>
+            <h2 class="slide-h2">4. Chycení do misky</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"catch-touch","width":452,"aria":"Jablko dotýkající se misky Bowl a skákající zpět nahoru na náhodnou pozici x"}'></div>
+              <p class="caption-p">Dotek s Bowl → okamžitý skok zpět nahoru</p>
+            </div>
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Doplň k postavě <span class="code-chip">Apple</span> kontrolu doteku s miskou (<span class="code-chip">Bowl</span>).</li>
+                <li>Jakmile se jablko dotkne misky, okamžitě skočí zpět nahoru na <strong>novou náhodnou pozici x</strong>.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k4-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k4-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k4-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k4-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k4-hint" hidden>
+                  <p class="hint-p">Dovnitř cyklu <span class="code-chip">opakuj stále</span> přidej druhou samostatnou podmínku <span class="code-chip">když dotýkáš se Bowl? tak</span>. Dovnitř vlož stejný blok skoku na náhodné <strong>x</strong> a horní <strong>y</strong>.</p>
+                </div>
+
+                <div class="reveal-panel" id="k4-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro chycení jablka</span>
+                    <div class="sb-loose sb-sm">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex-empty"></span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                      <span class="sb-hex sb-sensing">dotýkáš se <span class="sb-dropdown">Bowl ▾</span> ?</span>
+                      <div class="sb-block sb-motion">skoč na x: <span class="sb-pill sb-operators">náhodné číslo od <span class="sb-slot">-200</span> do <span class="sb-slot">200</span></span> y: <span class="sb-slot">150</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 7: Krok 5 – Proměnná skóre -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-violet">Krok 5 · Proměnné</div>
+            <h2 class="slide-h2">5. Počítání skóre (+1 / −1)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Vytvoř novou proměnnou <span class="code-chip">skóre</span>.</li>
+                <li>Po kliknutí na zelenou vlajku nastav <span class="code-chip">skóre</span> na <strong>0</strong>.</li>
+                <li>Při <strong>chycení do misky</strong> se skóre zvýší o <strong>1</strong>.</li>
+                <li>Při <strong>dopadu na okraj</strong> se skóre sníží o <strong>1</strong> (<span class="code-chip">-1</span>).</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k5-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k5-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k5-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k5-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k5-hint" hidden>
+                  <p class="hint-p">V kategorii <strong>Proměnné</strong> klikni na <em>Vytvořit proměnnou</em>. Blok <span class="code-chip">nastav skóre na 0</span> dej hned za zelenou vlajku (před cyklus!). Bloky <span class="code-chip">změň skóre o</span> patří dovnitř obou podmínek.</p>
+                </div>
+
+                <div class="reveal-panel" id="k5-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Rozložené bloky pro skóre</span>
+                    <div class="sb-loose">
+                      <div class="sb-block sb-variables">nastav <span class="sb-dropdown">skóre ▾</span> na <span class="sb-slot">0</span></div>
+                      <div class="sb-block sb-variables">změň <span class="sb-dropdown">skóre ▾</span> o <span class="sb-slot">1</span></div>
+                      <div class="sb-block sb-variables">změň <span class="sb-dropdown">skóre ▾</span> o <span class="sb-slot">-1</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-sc='{"scene":"catch-score","width":452,"aria":"Počítadlo skóre v levém horním rohu: +1 za chycení do misky a -1 za dopad na okraj"}'></div>
+              <p class="caption-p">Start = 0 · Miska = +1 · Okraj = −1</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 8: Krok 6 (Bonus) – Nebezpečná padající postava -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Krok 6 · Bonusový úkol</div>
+            <h2 class="slide-h2">6. * Padající překážka (konec hry)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-sc='{"scene":"catch-hazard","width":452,"aria":"Vedle jablka padá nebezpečný kámen, jehož dotek s miskou ukončí celou hru"}'></div>
+              <p class="caption-p">Jablko chytej · Překážce se vyhni!</p>
+            </div>
+            <div class="col-text">
+              <ul class="bullet-list">
+                <li>Přidej <strong>další padající postavu</strong> (např. <span class="code-chip">Rocks</span>, <span class="code-chip">Beetle</span> nebo <span class="code-chip">Lightning</span>).</li>
+                <li>Padá dolů z náhodné horní pozice <span class="code-chip">x</span> stejně jako jablko.</li>
+                <li>Po dopadu na okraj skočí zpět nahoru (skóre nemění).</li>
+                <li>Pokud se jí <strong>dotkne miska</strong>, celá hra skončí.</li>
+              </ul>
+
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="k6-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="k6-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="k6-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="k6-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+
+                <div class="reveal-panel" id="k6-hint" hidden>
+                  <p class="hint-p">Scénář z postavy <span class="code-chip">Apple</span> můžeš přetáhnout myší na novou postavu. Smaž u ní změny skóre a v podmínce pro dotek s <span class="code-chip">Bowl</span> použij blok pro zastavení celé hry.</p>
+                </div>
+
+                <div class="reveal-panel" id="k6-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Nový blok pro ukončení hry</span>
+                    <div class="sb-loose">
+                      <div class="sb-cblock sb-control">
+                        <div class="sb-cblock-head">když <span class="sb-hex sb-sensing">dotýkáš se <span class="sb-dropdown">Bowl ▾</span> ?</span> tak</div>
+                        <div class="sb-cblock-body"><div class="sb-cblock-spine"></div></div>
+                        <div class="sb-cblock-foot"></div>
+                      </div>
+                      <div class="sb-block sb-control">zastav <span class="sb-dropdown">všechno ▾</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 9: Pro rychlíky -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Vylepši svou hru</div>
+            <h2 class="slide-h2">Máš hotovo? Zkus některé vylepšení!</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-teal">1</span>
+                <h3>Plynulé ovládání misky</h3>
+                <p>Miska se při podržení šipky trochu zasekává. Nahraď žluté události kláves cyklem <span class="code-chip">opakuj stále</span> s bloky <span class="code-chip">když klávesa ... stisknuta?</span> a sleduj rozdíl!</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">2</span>
+                <h3>Zvuky a zlaté jablko</h3>
+                <p>Přidej zvuk při chycení (např. <em>Chomp</em> nebo <em>Pop</em>). Přidej vzácné přebarvené jablko, které padá rychleji a dává rovnou <strong>+3 body</strong>.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-red">3</span>
+                <h3>Zrychlování nebo 3 životy</h3>
+                <p>Zrychluj pád s rostoucím skóre, nebo přidej proměnnou <span class="code-chip">životy = 3</span>, aby hra skončila až po 3 zásazích překážkou.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/scratch-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>
