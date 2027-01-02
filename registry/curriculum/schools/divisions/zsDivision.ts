@@ -99,6 +99,29 @@ export const ZS_DIVISION: DivisionConfig = {
                 { id: 'bin-scitani', title: 'Binární sčítání', description: 'Algoritmus sčítání nul a jedniček', tag: 'b2', icon: 'Binary', gradient: 'from-orange-500 to-amber-600', route: '/informatika/binarni/scitani' },
                 { id: 'bin-pravdivost', title: 'Logická hradla', description: 'Pravdivostní tabulky AND, OR, NOT', tag: 'b3', icon: 'Binary', gradient: 'from-yellow-500 to-orange-500', route: '/informatika/binarni/pravdivostni-tabulka' }
               ]
+            },
+            {
+              id: 'prace-s-daty',
+              title: 'Práce s daty',
+              description: 'Třídění, porovnávání a prezentace dat pomocí tabulek a grafů.',
+              tag: 'dat',
+              icon: 'BarChart3',
+              gradient: 'from-cyan-500 to-blue-600',
+              route: '/informatika/prace-s-daty',
+              hasSubchapters: true,
+              subchapters: [
+                {
+                  id: 'prace-s-daty-porovnavame',
+                  title: 'Porovnáváme a prezentujeme data',
+                  description: '',
+                  tag: 'PD1',
+                  icon: 'BarChart3',
+                  gradient: 'from-cyan-500 to-blue-600',
+                  route: '/informatika/prace-s-daty/porovnavame',
+                  orderNumber: 1,
+                  actionLabel: 'Otevřít kapitolu',
+                },
+              ],
             }
           ]
         }

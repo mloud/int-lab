@@ -46,6 +46,7 @@
 |---|---|:---:|---|
 | **Kódování barev** | RGB model (0–255), míchání světla, srovnání s CMYK, RGB omalovánky. | 6. Třída | `/informatika/barvy` |
 | **Vektorová a rastrová grafika** | Kreslení čar, souřadnice, vektorové body, puzzle tvarů. | 6. Třída | `/informatika/cary` |
+| **Práce s daty (porovnávání a prezentace)** | 15 gradovaných interaktivních příkladů na sladění tabulky a grafu (sloupcový, pruhový, spojnicový, výsečový i sdružený graf). | 6. Třída | `/informatika/prace-s-daty` |
 | **Binární soustava** | Bity a bajty, Kabinet učitelů, převody bin/dec, pravdivostní tabulky, binární sčítání. | 7. Třída | `/informatika/binarni-soustava` |
 | **Jednotky dat** | Jednotky B, KB/KiB, MB/MiB, GB, převodní kalkulačka, reálné kapacity médií. | 7. Třída | `/informatika/jednotky` |
 | **Komprese dat** | Princip komprese, RLE komprese obrázků, textová komprese, kontrolní součet (Checksum). | 8. Třída | `/informatika/komprese` |
