@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morseova abeceda a tajné šifrovací kartičky (A4 k tisku)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #0f172a;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .print-toolbar {
+      width: 100%;
+      max-width: 820px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .print-toolbar h1 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .print-toolbar p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-btn:hover { background: #334155; }
+
+    .print-btn {
+      background: #db2777;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .print-btn:hover { background: #be185d; }
+
+    .sheets-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .sheet {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 8mm 9mm;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6mm;
+    }
+
+    /* ---------- Strana 1: 2× tabulka Morseovy abecedy na A4 ---------- */
+    .table-half {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3mm;
+      padding-bottom: 4mm;
+      border-bottom: 1.5px dashed #64748b;
+    }
+
+    .table-half:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .half-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 2mm;
+    }
+
+    .half-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .half-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .morse-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.6mm 3mm;
+    }
+
+    .morse-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1.2mm 2.4mm;
+      background: #f8fafc;
+    }
+
+    .morse-char {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      min-width: 18px;
+    }
+
+    .morse-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+    }
+
+    .m-dot {
+      display: inline-block;
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    .m-dash {
+      display: inline-block;
+      width: 17px;
+      height: 5.5px;
+      border-radius: 3px;
+      background: #0f172a;
+    }
+
+    .digits-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.6mm 2.5mm;
+    }
+
+    .digits-row .morse-cell {
+      background: #ffffff;
+      padding: 1mm 2mm;
+    }
+
+    .digits-row .morse-char {
+      font-size: 12.5px;
+    }
+
+    .digits-row .m-dot { width: 5.2px; height: 5.2px; }
+    .digits-row .m-dash { width: 12px; height: 4.5px; }
+
+    .protocol-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 10px;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 1.8mm 3mm;
+      font-size: 11px;
+      font-weight: 700;
+      background: #f1f5f9;
+    }
+
+    /* ---------- Strana 2: Tajné šifrovací kartičky ---------- */
+    .cards-head {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 2.5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .cards-head h2 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .cards-head span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .cards-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+      gap: 4mm;
+    }
+
+    .secret-card {
+      border: 1.5px dashed #334155;
+      border-radius: 10px;
+      padding: 3.5mm 4.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    .secret-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .secret-lvl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      border: 1px solid #0f172a;
+      color: #0f172a;
+    }
+
+    .secret-note {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .secret-word {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: #0f172a;
+      margin: 1mm 0;
+    }
+
+    .secret-morse-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 2mm;
+    }
+
+    .secret-sep {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      margin: 0 2px;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; padding: 0 !important; gap: 0 !important; display: block !important; }
+      .print-toolbar { display: none !important; }
+      .sheets-wrap { gap: 0 !important; display: block !important; }
+      .sheet {
+        width: 210mm;
+        max-width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        padding: 7mm 8mm;
+        border: none;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar">
+    <div>
+      <h1>Morseova abeceda · 2 strany A4 k tisku</h1>
+      <p>
+        <strong>Strana 1:</strong> 2× přehledná tabulka A–Z a 0–9 k rozstřižení do dvojic.<br>
+        <strong>Strana 2:</strong> 12 tajných šifrovacích kartiček ve 3 úrovních (včetně záludných testů <code>D</code>, <code>U</code>, <code>TIE</code>, <code>TEN</code>).
+      </p>
+    </div>
+    <div class="toolbar-actions">
+      <a class="back-btn" href="../index.html">← Rozcestník</a>
+      <a class="back-btn" href="../temata/14-morseova-abeceda/index.html">Slajdy: Morseovka</a>
+      <button type="button" class="print-btn" id="printBtn">Vytisknout / Uložit jako PDF</button>
+    </div>
+  </div>
+
+  <div class="sheets-wrap" id="sheetsWrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var LETTERS = [
+        ['A', '.-'],   ['B', '-...'], ['C', '-.-.'], ['D', '-..'],
+        ['E', '.'],    ['F', '..-.'], ['G', '--.'],  ['H', '....'],
+        ['I', '..'],   ['J', '.---'], ['K', '-.-'],  ['L', '.-..'],
+        ['M', '--'],   ['N', '-.'],   ['O', '---'],  ['P', '.--.'],
+        ['Q', '--.-'], ['R', '.-.'],  ['S', '...'],  ['T', '-'],
+        ['U', '..-'],  ['V', '...-'], ['W', '.--'],  ['X', '-..-'],
+        ['Y', '-.--'], ['Z', '--..']
+      ];
+
+      var DIGITS = [
+        ['1', '.----'], ['2', '..---'], ['3', '...--'], ['4', '....-'], ['5', '.....'],
+        ['6', '-....'], ['7', '--...'], ['8', '---..'], ['9', '----.'], ['0', '-----']
+      ];
+
+      var MAP = {};
+      LETTERS.concat(DIGITS).forEach(function (pair) { MAP[pair[0]] = pair[1]; });
+
+      var SECRET_CARDS = [
+        { level: 'Úroveň 1 · Krok 2', note: 'Past: 2 tečky za sebou', text: 'D' },
+        { level: 'Úroveň 1 · Krok 2', note: 'Past: 2 tečky na začátku', text: 'U' },
+        { level: 'Úroveň 1 · Krok 2', note: 'Past: 3 stejné tečky', text: 'S' },
+        { level: 'Úroveň 1 · Krok 2', note: 'Past: 3 stejné čárky', text: 'O' },
+        { level: 'Úroveň 2 · Krok 3', note: 'Past: bez / vypadá jako B', text: 'TIE' },
+        { level: 'Úroveň 2 · Krok 3', note: 'Past: bez / vypadá jako C', text: 'TEN' },
+        { level: 'Úroveň 2 · Krok 3', note: 'Slavný tísňový signál', text: 'SOS' },
+        { level: 'Úroveň 2 · Krok 3', note: 'Krátký pozdrav (4 písmena)', text: 'AHOJ' },
+        { level: 'Úroveň 3 · Krok 4', note: 'Dvě slova (odděl //)', text: 'KOD BIT' },
+        { level: 'Úroveň 3 · Krok 4', note: 'Dvě slova (odděl //)', text: 'PES SPI' },
+        { level: 'Úroveň 3 · Krok 4', note: 'Dvě slova (odděl //)', text: 'JDE TO' },
+        { level: 'Úroveň 3 · Krok 4', note: 'Dvě slova (odděl //)', text: 'AHOJ TY' }
+      ];
+
+      function renderSymbols(code) {
+        var html = '<span class="morse-code">';
+        for (var i = 0; i < code.length; i++) {
+          html += code[i] === '.' ? '<span class="m-dot"></span>' : '<span class="m-dash"></span>';
+        }
+        html += '</span>';
+        return html;
+      }
+
+      function renderTableHalf(copyNum) {
+        var lettersHtml = LETTERS.map(function (p) {
+          return '<div class="morse-cell"><span class="morse-char">' + p[0] + '</span>' + renderSymbols(p[1]) + '</div>';
+        }).join('');
+        var digitsHtml = DIGITS.map(function (p) {
+          return '<div class="morse-cell"><span class="morse-char">' + p[0] + '</span>' + renderSymbols(p[1]) + '</div>';
+        }).join('');
+
+        return (
+          '<div class="table-half">' +
+            '<div class="half-head">' +
+              '<span class="half-title">Morseova abeceda · BBC micro:bit</span>' +
+              '<span class="half-sub">Kopie ' + copyNum + ' / 2 · bez české diakritiky</span>' +
+            '</div>' +
+            '<div class="morse-grid">' + lettersHtml + '</div>' +
+            '<div class="digits-row">' + digitsHtml + '</div>' +
+            '<div class="protocol-bar">' +
+              '<span>A = tečka (kód 0)</span>' +
+              '<span>B = čárka (kód 1)</span>' +
+              '<span>A+B = / konec písmene (kód 2)</span>' +
+              '<span>A+B 2× = // mezera</span>' +
+              '<span>Zatřesení = ✓ konec zprávy (kód 3)</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function encodePhrase(text) {
+        var words = text.split(' ');
+        return words.map(function (word) {
+          return word.split('').map(function (ch) {
+            return renderSymbols(MAP[ch] || '');
+          }).join('<span class="secret-sep">/</span>');
+        }).join('<span class="secret-sep">//</span>');
+      }
+
+      var sheetsWrap = document.getElementById('sheetsWrap');
+
+      /* Strana 1: 2× tabulka */
+      var sheet1 = document.createElement('section');
+      sheet1.className = 'sheet';
+      sheet1.innerHTML = renderTableHalf(1) + renderTableHalf(2);
+      sheetsWrap.appendChild(sheet1);
+
+      /* Strana 2: 12 tajných kartiček */
+      var sheet2 = document.createElement('section');
+      sheet2.className = 'sheet';
+      var cardsHtml = SECRET_CARDS.map(function (c) {
+        return (
+          '<article class="secret-card">' +
+            '<div class="secret-top">' +
+              '<span class="secret-lvl">' + c.level + '</span>' +
+              '<span class="secret-note">' + c.note + '</span>' +
+            '</div>' +
+            '<div class="secret-word">' + c.text + '</div>' +
+            '<div class="secret-morse-row">' + encodePhrase(c.text) + ' <span class="secret-sep">✓</span></div>' +
+          '</article>'
+        );
+      }).join('');
+      sheet2.innerHTML =
+        '<div class="cards-head">' +
+          '<h2>Tajné šifrovací kartičky k rozstříhání · Lekce 14</h2>' +
+          '<span>Rozdejte pouze vysílačům — přijímač nesmí slovo znát předem!</span>' +
+        '</div>' +
+        '<div class="cards-grid">' + cardsHtml + '</div>';
+      sheetsWrap.appendChild(sheet2);
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

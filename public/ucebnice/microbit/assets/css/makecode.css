@@ -137,6 +137,7 @@
 .mc-input { background: var(--mc-input); }
 .mc-music { background: var(--mc-music); }
 .mc-led   { background: var(--mc-led); }
+.mc-radio { background: var(--mc-radio); }
 .mc-loops { background: var(--mc-loops); }
 .mc-logic { background: var(--mc-logic); }
 .mc-var   { background: var(--mc-var); }
@@ -189,6 +190,7 @@
 .mc-pill-input { background: var(--mc-input); }
 .mc-pill-math  { background: var(--mc-math); }
 .mc-pill-led   { background: var(--mc-led); }
+.mc-pill-radio { background: var(--mc-radio); }
 
 /* Šestiúhelníkové logické bloky (podmínky, porovnání, gesta) */
 .mc-hex {

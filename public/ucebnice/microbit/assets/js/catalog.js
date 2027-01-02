@@ -46,6 +46,16 @@
       color: '#d97706',
       colorDark: '#b45309',
       softBg: '#fffbeb'
+    },
+    {
+      id: 'sit',
+      num: '5',
+      shortTitle: 'Síť a rádio',
+      title: '5. Síť a rádiová komunikace',
+      desc: 'Bezdrátové propojení dvou a více micro:bitů, přenos čísel i textů a základy sítí.',
+      color: '#db2777',
+      colorDark: '#be185d',
+      softBg: '#fdf2f8'
     }
   ];
 
@@ -180,6 +190,44 @@
         path: '../../pomucky/pravitko.html',
         external: false
       }
+    },
+    {
+      id: '12-radio-zaklady',
+      num: '12',
+      block: 'sit',
+      title: 'Rádiové spojení dvou micro:bitů',
+      desc: 'Skupina rádia (0–255), přenos tam i zpět, mazání zatřesením, rozlišení tlačítek A/B přes receivedNumber, text přes A+B a pokus s kanálem 0.',
+      slides: 8,
+      duration: '1–2 vyučovací hodiny',
+      tags: ['skupina rádia', 'receivedNumber', 'čísla × text'],
+      led: ['00100', '01010', '10101', '00100', '00100']
+    },
+    {
+      id: '13-vzdalene-pocitadlo',
+      num: '13',
+      block: 'sit',
+      title: 'Vzdálené počítadlo (dálkový ovladač)',
+      desc: 'Ovladač a vzdálená tabule: přičítání (+1) tlačítkem A, odečítání (−1) tlačítkem B, srovnání protokolů, ochrana nad 0 a reset přes A+B.',
+      slides: 7,
+      duration: '1 vyučovací hodina',
+      tags: ['ovladač × tabule', 'přičti +1 / −1', 'reset A+B'],
+      led: ['00100', '01110', '00100', '00000', '11111']
+    },
+    {
+      id: '14-morseova-abeceda',
+      num: '14',
+      block: 'sit',
+      title: 'Morseova abeceda přes rádio',
+      desc: 'Bezdrátový telegraf se zvukem i LED: ladění splývajících teček (D/U), oddělovač písmen (TIE), řídicí kódy 0–3 a tajná šifrovací mise.',
+      slides: 7,
+      duration: '1–2 vyučovací hodiny',
+      tags: ['tečka / čárka', 'řízení tempa', 'řídicí znaky'],
+      led: ['00000', '00100', '00000', '11111', '00000'],
+      aid: {
+        label: 'Morseovka (A4)',
+        path: '../../pomucky/morseovka.html',
+        external: false
+      }
     }
   ];
 
@@ -200,6 +248,15 @@
       path: 'pomucky/pravitko.html',
       topicRef: 'K tématu 11 · Intenzita světla',
       btnLabel: 'Otevřít pravítko →',
+      external: false
+    },
+    {
+      id: 'morseovka',
+      title: 'Tabulka Morseovy abecedy a tajné kartičky (A4)',
+      desc: '2× přehledná tabulka A–Z a 0–9 pro dvojice + 12 rozstříhatelných tajných zpráv ve 3 úrovních (včetně pastí D, U, TIE, TEN).',
+      path: 'pomucky/morseovka.html',
+      topicRef: 'K tématu 14 · Morseova abeceda',
+      btnLabel: 'Otevřít tabulku a kartičky →',
       external: false
     }
   ];

@@ -44,12 +44,12 @@ export function resolveStaticAssetHref(href: string): string {
 export const STANDALONE_TEXTBOOKS: StandaloneTextbook[] = [
   {
     id: 'microbit',
-    badge: '11 lekcí · MakeCode',
+    badge: '14 lekcí · MakeCode',
     title: 'Učebnice BBC micro:bit',
-    subtitle: 'Programování v MakeCode od prvního LED bodu po senzory a hry',
+    subtitle: 'Programování v MakeCode od prvního LED bodu po senzory, hry a rádio',
     description:
-      'Základy blokového programování v MakeCode: práce s LED displejem, cykly, proměnnými, hrami a senzory.',
-    highlights: ['LED & cykly', 'Tlačítka & hry', 'Akcelerometr & kompas', 'Měření světla'],
+      'Základy blokového programování v MakeCode: práce s LED displejem, cykly, proměnnými, hrami, senzory a rádiovou komunikací.',
+    highlights: ['LED & cykly', 'Tlačítka & hry', 'Senzory & kompas', 'Síť & rádio'],
     href: '/ucebnice/microbit/index.html',
     isStaticHtml: true,
     icon: Cpu,

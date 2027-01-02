@@ -48,18 +48,22 @@
   --accent-blue-soft: #eff6ff;
   --accent-violet: #7c3aed;
   --accent-violet-soft: #f5f3ff;
+  --accent-pink: #db2777;
+  --accent-pink-soft: #fdf2f8;
 
   /* Barvy tematických bloků */
   --cat-led: #0d9488;
   --cat-tlacitka: #2563eb;
   --cat-poloha: #7c3aed;
   --cat-svetlo: #d97706;
+  --cat-sit: #db2777;
 
   /* Autentická paleta českého Microsoft MakeCode (vyladěná pro kontrast na projektoru) */
   --mc-basic: #1e88e5;
   --mc-input: #c026b4;
   --mc-music: #c81e46;
   --mc-led: #6d2899;
+  --mc-radio: #d6007d;
   --mc-loops: #169c28;
   --mc-logic: #00979a;
   --mc-logic-dark: #007578;

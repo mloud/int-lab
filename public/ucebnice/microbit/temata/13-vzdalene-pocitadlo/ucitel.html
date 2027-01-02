@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 13 · Vzdálené počítadlo (dálkový ovladač)</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="13-vzdalene-pocitadlo">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 13</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 5 · Síť a rádiová komunikace</div>
+      <h1>13 · Vzdálené počítadlo (dálkový ovladač)</h1>
+      <p class="teach-hero-sub">
+        Praktická aplikace rádiové komunikace s oddělenými rolemi <strong>Ovladač (vysílač)</strong> a <strong>Tabule (přijímač)</strong>. Žáci propojí znalost proměnné z Lekce 03 s přenosem čísel z Lekce 12: tlačítko A přičítá jedničku, tlačítko B odečítá, A+B nuluje tabuli na dálku a přijímač hlídá spodní hranici 0. Klíčovým didaktickým momentem je srovnání protokolu kódů (0/1 + podmínka) oproti přímému přenosu změny (+1/−1 bez podmínky).
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1 vyučovací hodina (45 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Krok 1 (10 min) · Krok 2 (10 min) · Krok 3 srovnání (5 min) · Krok 4 ochrana + reset (10 min) · Krok 5 odezva / Rychlíci (10 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Vybavení</strong>
+          <span>2× micro:bit v2 do dvojice + USB kabely (výhodou bateriové boxy pro ovladač), unikátní čísla skupin rádia</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>oddělené role klient/server, stavová proměnná, návrh protokolu (+1/−1 vs. kódy), validace dolní meze, reset na dálku</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Cíle lekce</h2>
+        <ul class="teach-list">
+          <li>Žák navrhne a otestuje dva odlišné spolupracující programy (<strong>Ovladač</strong> a <strong>Tabule</strong>) komunikující přes společnou skupinu rádia.</li>
+          <li>Dokáže vzdáleně zvyšovat (<span class="code-chip">A → +1</span>), snižovat (<span class="code-chip">B → −1</span>) a nulovat (<span class="code-chip">A+B → 0</span>) proměnnou uloženou na druhém zařízení.</li>
+          <li>Porovná dvě podoby komunikačního protokolu (kódy tlačítek vs. přímá číselná změna) a zdůvodní výhody elegantnějšího návrhu.</li>
+          <li>Ošetří okrajovou situaci (zákaz záporných hodnot pod nulou) a doplní srozumitelnou zpětnou vazbu pro uživatele.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Didaktická poznámka a práce ve dvojici</h2>
+        <ul class="teach-list">
+          <li><strong>Dva odlišné programy:</strong> Na rozdíl od Lekce 12 (kde měly obě desky stejný program) zde každý žák ve dvojici programuje <em>jinou roli</em>. V polovině hodiny (např. před Krokem 4) si mohou dvojice role prohodit, aby si oba vyzkoušeli práci s proměnnou i s vysíláním.</li>
+          <li><strong>Testování v simulátoru:</strong> Pokud pracujete jen v simulátoru bez desek, lze použít <span class="code-chip">makecode.microbit.org/--multi</span> (dva editory vedle sebe, jejichž virtuální micro:bity spolu reálně komunikují rádiem!).</li>
+          <li><strong>Zobrazování dvouciferných čísel:</strong> Od čísla <span class="code-chip">10</span> výše text na LED matici přejíždí — upozorněte žáky, aby při rychlém klikání počkali na doběhnutí čísla (případně lze přidat v <span class="code-chip">opakuj stále</span> nebo krátkou pauzu).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímek 2: Krok 1 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 2</span>
+          <h3>Krok 1 · Přičítání jedničky na dálku (tlačítko A)</h3>
+        </div>
+        <span class="teach-tag">Základ z PDF</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení (skupina 7)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">1. micro:bit · Ovladač (Vysílač)</div>
+            <div class="mc-solutions-row">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-basic">při spuštění</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">nastav skupinu rádia <span class="mc-slot">7</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-basic"></div>
+              </div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">1</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">2. micro:bit · Tabule (Přijímač)</div>
+            <div class="mc-solutions-row">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-basic">při spuštění</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-basic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">nastav skupinu rádia <span class="mc-slot">7</span></div>
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet ▾</span> na <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">počet ▾</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-basic"></div>
+              </div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-radio">když je přijato číslo <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-radio"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">počet ▾</span> o <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">počet ▾</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-radio"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Na kterém ze dvou micro:bitů má ležet proměnná <span class="code-chip">počet</span>?“ (Na Tabuli — ta uchovává pravdivý stav, ovladač jen posílá povely!)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Dají <span class="code-chip">změň počet o 1</span> na ovladač a pak pošlou číslo <span class="code-chip">počet</span> — funguje pro 1 ovladač, ale selže při 2 ovladačích (viz Rychlíci: vchod + východ!). Je lepší učit stav držet na přijímači.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 3-4: Kroky 2 a 3 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 3–4</span>
+          <h3>Kroky 2–3 · Přičítání (A) i odečítání (B) — srovnání dvou protokolů</h3>
+        </div>
+        <span class="teach-tag">Klíčový AHA moment</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Srovnání na přijímači: Varianta A (kódy 0/1 s podmínkou) vs. Varianta B (přímá změna +1/−1 bez podmínky)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Varianta A · Kódy (A→0, B→1)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-radio">když je přijato číslo <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-radio"></div><div class="mc-cblock-inner">
+                <div class="mc-cblock">
+                  <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">0</span></span> tak</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-var">změň <span class="mc-dropdown">počet ▾</span> o <span class="mc-slot">1</span></div>
+                  </div></div>
+                  <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">1</span></span> tak</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-var">změň <span class="mc-dropdown">počet ▾</span> o <span class="mc-slot">-1</span></div>
+                  </div></div>
+                  <div class="mc-cblock-foot mc-logic"></div>
+                </div>
+                <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">počet ▾</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-radio"></div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">Varianta B · Přímá změna (A→1, B→−1)</div>
+            <div class="mc-solutions-row">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">-1</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-radio">když je přijato číslo <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-radio"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-var">změň <span class="mc-dropdown">počet ▾</span> o <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+                  <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">počet ▾</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-radio"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Obě varianty dělají přesně totéž — která z nich je jednodušší na rozšíření, až budeme chtít přidat tlačítko pro +5 bodů?“ (Varianta B nepotřebuje na přijímači vůbec nic dopisovat!)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Použijí <span class="code-chip">nastav počet na -1</span> místo <span class="code-chip">změň počet o -1</span>.</li>
+            <li>Zapomenou zavolat <span class="code-chip">zobraz číslo počet</span> po odečtení (nebo ho vloží jen do větve pro A).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 5-6: Kroky 4 a 5 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 5–6</span>
+          <h3>Kroky 4–5 · Kompletní řešení s ochranou pod 0, resetem A+B a zpětnou vazbou</h3>
+        </div>
+        <span class="teach-tag">Kompletní řešení</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Kompletní Ovladač + Tabule (protokol: +1 přičti, −1 odečti, 0 reset)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Ovladač (Vysílač)</div>
+            <div class="mc-solutions-row">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"+"</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">200</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">-1</span></div>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"-"</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">200</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A+B ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"0"</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">200</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">Tabule (Přijímač · skupina 7 + počet = 0 při spuštění)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-radio">když je přijato číslo <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-radio"></div><div class="mc-cblock-inner">
+                <div class="mc-cblock">
+                  <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">0</span></span> tak</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet ▾</span> na <span class="mc-slot">0</span></div>
+                    <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké C ▾</span> po <span class="mc-dropdown">1/4 ▾</span> doby</div>
+                  </div></div>
+                  <div class="mc-cblock-mid mc-logic">jinak</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-var">změň <span class="mc-dropdown">počet ▾</span> o <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+                    <div class="mc-cblock">
+                      <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">počet ▾</span> &lt; <span class="mc-slot">0</span></span> tak</div>
+                      <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                        <div class="mc-block mc-var">nastav <span class="mc-dropdown">počet ▾</span> na <span class="mc-slot">0</span></div>
+                      </div></div>
+                      <div class="mc-cblock-foot mc-logic"></div>
+                    </div>
+                    <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Střední C ▾</span> po <span class="mc-dropdown">1/8 ▾</span> doby</div>
+                  </div></div>
+                  <div class="mc-cblock-foot mc-logic"></div>
+                </div>
+                <div class="mc-block mc-basic">zobraz číslo <span class="mc-pill mc-pill-var">počet ▾</span></div>
+              </div></div>
+              <div class="mc-cblock-foot mc-radio"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Alternativa pro reset (text)</h4>
+          <ul class="teach-list">
+            <li>Žáci, kteří chtějí propojit Lekci 12, mohou po stisku <span class="code-chip">A+B</span> poslat text <span class="code-chip">odešli řetězec "RESET"</span> a na tabuli mít čistý oddělený blok <span class="code-chip">když je přijat řetězec</span> → <span class="code-chip">nastav počet na 0</span>. Obojí je výborné řešení!</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Zkontrolují <span class="code-chip">když počet &lt; 0</span> až <em>po</em> <span class="code-chip">zobraz číslo počet</span> — na displeji pak problikne <span class="code-chip">-1</span>.</li>
+            <li>Při zobrazení odezvy na ovladači zapomenou na <span class="code-chip">vymaž displej</span> — na ovladači zůstane trvale svítit <span class="code-chip">+</span> a příště není poznat nový stisk.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímek 7: Pro rychlíky -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímek 7</span>
+          <h3>Pro rychlíky · Dvoje dveře (2→1), bonus +5 a zrcadlení stavu</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Tip k výzvě 3 (Zrcadlení na ovladač bez nekonečné smyčky — oddělení datových typů!)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Tabule (na konec příjmu čísla)</div>
+            <div class="mc-block mc-radio">odešli řetězec <span class="mc-pill mc-pill-math">převeď <span class="mc-pill mc-pill-var">počet ▾</span> na text</span></div>
+          </div>
+          <div>
+            <div class="mc-label">Ovladač (přijímá pouze řetězec!)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-radio">když je přijat řetězec <span class="mc-pill mc-pill-var">receivedString</span></div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-radio"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-pill mc-pill-var">receivedString</span></div>
+                <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">600</span></div>
+                <div class="mc-block mc-basic">vymaž displej</div>
+              </div></div>
+              <div class="mc-cblock-foot mc-radio"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Didaktický přesah (2→1)</h4>
+          <ul class="teach-list">
+            <li>Výzva <strong>Dvoje dveře</strong> (2 ovladače → 1 tabule) ukazuje, proč je klíčové držet stav <span class="code-chip">počet</span> na centrální tabuli a posílat relativní změny (<span class="code-chip">+1 / −1</span>). Zároveň krásně připravuje půdu pro pokročilý projekt <strong>Třídní hlasovací systém (anketa 1:N)</strong>!</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Proč u zrcadlení použít řetězec?</h4>
+          <ul class="teach-list">
+            <li>Kdyby tabule poslala zpět číslo <span class="code-chip">počet</span> a žáci použili stejný program, mohla by vzniknout kolize s druhým ovladačem nebo zacyklení. Posláním textu se kanál pro <em>povely</em> (čísla) a kanál pro <em>zpětný stav</em> (řetězec) čistě oddělí.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

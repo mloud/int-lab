@@ -387,6 +387,508 @@
       );
     }
 
+    /* Pomocník pro kompaktní vykreslení mini micro:bitu uvnitř síťových diagramů */
+    function miniBoard(x, y, opts) {
+      var o = opts || {};
+      var accent = o.accent || '#ec4899';
+      var border = o.dark ? '#cbd5e1' : '#0f172a';
+      var labelColor = o.dark ? '#e2e8f0' : '#0f172a';
+      var subColor = o.dark ? '#94a3b8' : '#64748b';
+      var dispText = o.text || '';
+      var fontSize = dispText.length <= 1 ? 26 : (dispText.length <= 2 ? 22 : (dispText.length <= 4 ? 15 : 12));
+      var pA = o.press === 'A' || o.press === 'AB';
+      var pB = o.press === 'B' || o.press === 'AB';
+      var html = '<g transform="translate(' + x + ',' + y + ')">';
+      html += '<rect x="0" y="0" width="132" height="106" rx="14" fill="#1e293b" stroke="' + border + '" stroke-width="3"/>';
+      html += '<path d="M14 2 L36 2 L24 15 L14 15 Z" fill="' + accent + '" opacity="0.9"/>';
+      /* Logo */
+      html += '<ellipse cx="66" cy="13" rx="11" ry="5" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>';
+      /* Tlačítko A */
+      html += '<rect x="8" y="42" width="18" height="18" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>';
+      html += '<circle cx="17" cy="51" r="4.8" fill="' + (pA ? '#2dd4bf' : '#0f172a') + '"/>';
+      if (pA) html += '<circle cx="17" cy="51" r="12" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="3.5 2.5"/>';
+      html += '<text x="17" y="71" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800">A</text>';
+      /* Tlačítko B */
+      html += '<rect x="106" y="42" width="18" height="18" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>';
+      html += '<circle cx="115" cy="51" r="4.8" fill="' + (pB ? '#2dd4bf' : '#0f172a') + '"/>';
+      if (pB) html += '<circle cx="115" cy="51" r="12" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="3.5 2.5"/>';
+      html += '<text x="115" y="71" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800">B</text>';
+      /* LED obrazovka */
+      html += '<rect x="34" y="25" width="64" height="58" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.8"/>';
+      if (dispText) {
+        html += '<text x="66" y="' + (dispText.length <= 2 ? 63 : 59) + '" text-anchor="middle" fill="' + (o.textColor || '#fb7185') + '" font-family="JetBrains Mono, Consolas, monospace" font-size="' + fontSize + '" font-weight="800">' + escapeXml(dispText) + '</text>';
+      } else {
+        for (var ry = 0; ry < 5; ry++) {
+          for (var rx = 0; rx < 5; rx++) {
+            html += '<rect x="' + (41 + rx * 11) + '" y="' + (31 + ry * 10) + '" width="4.5" height="6.5" rx="2" fill="#334155"/>';
+          }
+        }
+      }
+      /* Spodní piny */
+      for (var pi = 0; pi < 5; pi++) {
+        html += '<rect x="' + (14 + pi * 23) + '" y="94" width="12" height="12" rx="3" fill="#eab308"/>';
+      }
+      if (o.title) {
+        html += '<text x="66" y="126" text-anchor="middle" fill="' + labelColor + '" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">' + escapeXml(o.title) + '</text>';
+      }
+      if (o.sub) {
+        html += '<text x="66" y="143" text-anchor="middle" fill="' + subColor + '" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">' + escapeXml(o.sub) + '</text>';
+      }
+      html += '</g>';
+      return html;
+    }
+
+    if (type === 'radio-hero') {
+      return (
+        '<svg viewBox="0 0 430 270" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Dva micro:bity propojené rádiovým signálem">' +
+          miniBoard(14, 72, { dark: true, accent: '#ec4899', press: 'A', text: '0', textColor: '#38bdf8', title: 'micro:bit 1', sub: 'Skupina 7' }) +
+          miniBoard(284, 72, { dark: true, accent: '#2dd4bf', text: 'A', textColor: '#fb7185', title: 'micro:bit 2', sub: 'Skupina 7' }) +
+          /* Rádiové vlny uprostřed */
+          '<g fill="none" stroke-linecap="round">' +
+            '<path d="M168 104 Q182 125 168 146" stroke="#ec4899" stroke-width="4" opacity="0.95"/>' +
+            '<path d="M182 94 Q202 125 182 156" stroke="#f472b6" stroke-width="3.5" opacity="0.78"/>' +
+            '<path d="M262 104 Q248 125 262 146" stroke="#2dd4bf" stroke-width="4" opacity="0.95"/>' +
+            '<path d="M248 94 Q228 125 248 156" stroke="#5eead4" stroke-width="3.5" opacity="0.78"/>' +
+          '</g>' +
+          '<circle cx="215" cy="125" r="14" fill="rgba(236,72,153,0.18)" stroke="#f472b6" stroke-width="2.5"/>' +
+          '<circle cx="215" cy="125" r="5" fill="#f472b6"/>' +
+          /* Horní štítek kanálu */
+          '<rect x="115" y="18" width="200" height="32" rx="16" fill="rgba(236,72,153,0.18)" stroke="#f472b6" stroke-width="2"/>' +
+          '<text x="215" y="39" text-anchor="middle" fill="#fbcfe8" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">RÁDIO · SKUPINA 7</text>' +
+          /* Spodní štítek */
+          '<rect x="98" y="230" width="234" height="28" rx="14" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.8"/>' +
+          '<text x="215" y="249" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">Čísla (0 / 1) · Text ("AHOJ")</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-oneway') {
+      return (
+        '<svg viewBox="0 0 430 245" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Jednosměrný přenos z vysílače do přijímače">' +
+          /* Štítek společné skupiny */
+          '<rect x="118" y="10" width="194" height="30" rx="15" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>' +
+          '<text x="215" y="30" text-anchor="middle" fill="#be185d" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">Stejná skupina rádia</text>' +
+          miniBoard(12, 62, { accent: '#db2777', press: 'A', text: '', title: 'Vysílač', sub: 'Stisk A → odešli 0' }) +
+          miniBoard(286, 62, { accent: '#0d9488', text: 'A', title: 'Přijímač', sub: 'Příjem → zobraz "A"' }) +
+          /* Šipka přenosu vpravo */
+          '<line x1="156" y1="115" x2="262" y2="115" stroke="#db2777" stroke-width="4.5" stroke-dasharray="7 5" stroke-linecap="round"/>' +
+          '<polygon points="274,115 256,105 256,125" fill="#db2777"/>' +
+          '<rect x="174" y="84" width="82" height="24" rx="12" fill="#db2777"/>' +
+          '<text x="215" y="100" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">číslo 0</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-twoway') {
+      return (
+        '<svg viewBox="0 0 430 258" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Obousměrná komunikace dvou micro:bitů a mazání zatřesením">' +
+          '<rect x="104" y="8" width="222" height="30" rx="15" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>' +
+          '<text x="215" y="28" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">Stejný program v obou deskách</text>' +
+          miniBoard(12, 56, { accent: '#db2777', press: 'A', text: 'A', title: 'micro:bit 1', sub: 'Vysílá i přijímá' }) +
+          miniBoard(286, 56, { accent: '#db2777', press: 'A', text: 'A', title: 'micro:bit 2', sub: 'Vysílá i přijímá' }) +
+          /* Horní šipka doprava */
+          '<line x1="156" y1="95" x2="262" y2="95" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>' +
+          '<polygon points="274,95 258,86 258,104" fill="#db2777"/>' +
+          '<text x="215" y="85" text-anchor="middle" fill="#be185d" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">A → 0</text>' +
+          /* Spodní šipka doleva */
+          '<line x1="274" y1="126" x2="168" y2="126" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>' +
+          '<polygon points="156,126 172,117 172,135" fill="#0d9488"/>' +
+          '<text x="215" y="145" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">0 ← A</text>' +
+          /* Spodní lišta zatřesení */
+          '<rect x="74" y="218" width="282" height="30" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>' +
+          '<text x="215" y="238" text-anchor="middle" fill="#b45309" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">↔ Zatřesení na desce = vymaž displej</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-ab-num') {
+      return (
+        '<svg viewBox="0 0 430 250" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Odesílání dvou různých čísel a zobrazení proměnné receivedNumber">' +
+          miniBoard(12, 54, { accent: '#db2777', press: 'AB', text: '0/1', textColor: '#38bdf8', title: 'Vysílač', sub: 'A → 0   |   B → 1' }) +
+          miniBoard(286, 54, { accent: '#2563eb', text: '1', textColor: '#fb7185', title: 'Přijímač', sub: 'zobraz číslo' }) +
+          /* Dvě větve přenosu */
+          '<path d="M154 90 Q215 72 266 92" fill="none" stroke="#db2777" stroke-width="3.5" stroke-dasharray="6 4"/>' +
+          '<polygon points="276,95 260,85 262,102" fill="#db2777"/>' +
+          '<rect x="180" y="55" width="70" height="22" rx="11" fill="#db2777"/>' +
+          '<text x="215" y="70" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">A → 0</text>' +
+          '<path d="M154 126 Q215 144 266 124" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="6 4"/>' +
+          '<polygon points="276,121 262,114 260,131" fill="#2563eb"/>' +
+          '<rect x="180" y="138" width="70" height="22" rx="11" fill="#2563eb"/>' +
+          '<text x="215" y="153" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">B → 1</text>' +
+          /* Pilulka receivedNumber */
+          '<rect x="108" y="212" width="214" height="30" rx="15" fill="#dc1f46" stroke="#ffffff" stroke-width="2"/>' +
+          '<text x="215" y="232" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">receivedNumber = 0 / 1</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-ab-letter') {
+      return (
+        '<svg viewBox="0 0 420 264" width="410" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Překlad přijatého čísla 0 na písmeno A a čísla 1 na písmeno B">' +
+          /* Řádek A -> 0 -> A */
+          '<rect x="10" y="12" width="400" height="110" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<rect x="28" y="42" width="84" height="50" rx="12" fill="#1e293b" stroke="#db2777" stroke-width="2.5"/>' +
+          '<text x="70" y="63" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">STISK</text>' +
+          '<text x="70" y="83" text-anchor="middle" fill="#2dd4bf" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">A</text>' +
+          '<line x1="118" y1="67" x2="176" y2="67" stroke="#db2777" stroke-width="3.5" stroke-dasharray="5 4"/>' +
+          '<polygon points="185,67 172,60 172,74" fill="#db2777"/>' +
+          '<rect x="190" y="45" width="76" height="44" rx="22" fill="#fdf2f8" stroke="#db2777" stroke-width="2.5"/>' +
+          '<text x="228" y="73" text-anchor="middle" fill="#be185d" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">0</text>' +
+          '<line x1="272" y1="67" x2="314" y2="67" stroke="#0d9488" stroke-width="3.5"/>' +
+          '<polygon points="323,67 310,60 310,74" fill="#0d9488"/>' +
+          '<rect x="328" y="34" width="66" height="66" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>' +
+          '<text x="361" y="79" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800">A</text>' +
+          /* Řádek B -> 1 -> B */
+          '<rect x="10" y="140" width="400" height="110" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<rect x="28" y="170" width="84" height="50" rx="12" fill="#1e293b" stroke="#2563eb" stroke-width="2.5"/>' +
+          '<text x="70" y="191" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">STISK</text>' +
+          '<text x="70" y="211" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">B</text>' +
+          '<line x1="118" y1="195" x2="176" y2="195" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="5 4"/>' +
+          '<polygon points="185,195 172,188 172,202" fill="#2563eb"/>' +
+          '<rect x="190" y="173" width="76" height="44" rx="22" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>' +
+          '<text x="228" y="201" text-anchor="middle" fill="#1d4ed8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">1</text>' +
+          '<line x1="272" y1="195" x2="314" y2="195" stroke="#0d9488" stroke-width="3.5"/>' +
+          '<polygon points="323,195 310,188 310,202" fill="#0d9488"/>' +
+          '<rect x="328" y="162" width="66" height="66" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>' +
+          '<text x="361" y="207" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="34" font-weight="800">B</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-string') {
+      return (
+        '<svg viewBox="0 0 430 252" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Posílání textové zprávy po stisku A+B">' +
+          '<rect x="108" y="8" width="214" height="30" rx="15" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>' +
+          '<text x="215" y="28" text-anchor="middle" fill="#be185d" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">Přenos textového řetězce</text>' +
+          miniBoard(12, 56, { accent: '#db2777', press: 'AB', text: 'A+B', textColor: '#2dd4bf', title: 'Odesílatel', sub: 'Stisk A+B současně' }) +
+          miniBoard(286, 56, { accent: '#0d9488', text: 'AHOJ', textColor: '#fb7185', title: 'Příjemce', sub: 'Vypíše text na LED' }) +
+          /* Textový paket */
+          '<line x1="154" y1="112" x2="264" y2="112" stroke="#db2777" stroke-width="4" stroke-dasharray="6 4"/>' +
+          '<polygon points="276,112 259,103 259,121" fill="#db2777"/>' +
+          '<rect x="166" y="75" width="98" height="28" rx="14" fill="#db2777"/>' +
+          '<text x="215" y="94" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">"AHOJ"</text>' +
+          /* Limit paketu */
+          '<rect x="52" y="214" width="326" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<text x="215" y="234" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">Max. 19 znaků · Bez háčků a čárek</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-channel0') {
+      return (
+        '<svg viewBox="0 0 420 278" width="405" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Tři micro:bity na společném kanálu 0 zachytávají cizí zprávy">' +
+          /* Horní vysílač */
+          '<rect x="148" y="8" width="124" height="72" rx="14" fill="#1e293b" stroke="#db2777" stroke-width="3"/>' +
+          '<rect x="182" y="20" width="56" height="34" rx="6" fill="#0f172a"/>' +
+          '<text x="210" y="42" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">AHOJ</text>' +
+          '<text x="210" y="70" text-anchor="middle" fill="#fbcfe8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Skupina 0</text>' +
+          /* Šíření vln do všech směrů */
+          '<path d="M180 86 L92 154" stroke="#db2777" stroke-width="3.5" stroke-dasharray="6 4"/>' +
+          '<polygon points="84,160 100,157 91,146" fill="#db2777"/>' +
+          '<path d="M240 86 L328 154" stroke="#e11d48" stroke-width="3.5" stroke-dasharray="6 4"/>' +
+          '<polygon points="336,160 329,146 320,157" fill="#e11d48"/>' +
+          '<rect x="150" y="102" width="120" height="24" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="1.8"/>' +
+          '<text x="210" y="118" text-anchor="middle" fill="#be123c" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">Všichni na kanálu 0</text>' +
+          /* Spodní levý (spolužák) */
+          '<rect x="20" y="166" width="150" height="78" rx="14" fill="#1e293b" stroke="#0d9488" stroke-width="3"/>' +
+          '<rect x="64" y="178" width="62" height="34" rx="6" fill="#0f172a"/>' +
+          '<text x="95" y="200" text-anchor="middle" fill="#2dd4bf" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">AHOJ</text>' +
+          '<text x="95" y="232" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Tvůj parťák (Sk. 0)</text>' +
+          /* Spodní pravý (cizí lavice - odposlech!) */
+          '<rect x="250" y="166" width="150" height="78" rx="14" fill="#1e293b" stroke="#e11d48" stroke-width="3"/>' +
+          '<rect x="294" y="178" width="62" height="34" rx="6" fill="#0f172a"/>' +
+          '<text x="325" y="200" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">AHOJ</text>' +
+          '<text x="325" y="232" text-anchor="middle" fill="#fda4af" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Cizí lavice (Sk. 0!)</text>' +
+          '<text x="210" y="268" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800">Rádiový signál zachytí každý na stejném kanálu</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-counter-hero') {
+      return (
+        '<svg viewBox="0 0 430 270" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Dálkový ovladač posílá +1 a -1 na vzdálené počítadlo">' +
+          miniBoard(14, 72, { dark: true, accent: '#ec4899', press: 'AB', text: '±1', textColor: '#38bdf8', title: 'Ovladač', sub: 'A: +1 · B: −1' }) +
+          miniBoard(284, 72, { dark: true, accent: '#2dd4bf', text: '5', textColor: '#fb7185', title: 'Tabule', sub: 'počet = 5' }) +
+          /* Vlny a šipka */
+          '<line x1="158" y1="125" x2="260" y2="125" stroke="#f472b6" stroke-width="4.5" stroke-dasharray="7 5" stroke-linecap="round"/>' +
+          '<polygon points="274,125 256,115 256,135" fill="#f472b6"/>' +
+          '<rect x="172" y="88" width="86" height="26" rx="13" fill="rgba(236,72,153,0.22)" stroke="#f472b6" stroke-width="2"/>' +
+          '<text x="215" y="106" text-anchor="middle" fill="#fbcfe8" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">+1 / −1</text>' +
+          '<rect x="108" y="18" width="214" height="32" rx="16" fill="rgba(45,212,191,0.16)" stroke="#2dd4bf" stroke-width="2"/>' +
+          '<text x="215" y="39" text-anchor="middle" fill="#99f6e4" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">VZDÁLENÉ POČÍTADLO</text>' +
+          '<rect x="92" y="230" width="246" height="28" rx="14" fill="#1e293b" stroke="#f472b6" stroke-width="1.8"/>' +
+          '<text x="215" y="249" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">A: přičti · B: odečti · A+B: reset</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-counter-plus') {
+      return (
+        '<svg viewBox="0 0 430 250" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Ovladač přičítá jedničku na vzdálené tabuli">' +
+          '<rect x="112" y="8" width="206" height="30" rx="15" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>' +
+          '<text x="215" y="28" text-anchor="middle" fill="#be185d" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">1. krok · Přičítání na dálku</text>' +
+          miniBoard(12, 56, { accent: '#db2777', press: 'A', text: '+1', textColor: '#2dd4bf', title: 'Ovladač (vysílač)', sub: 'Stisk A → odešli' }) +
+          miniBoard(286, 56, { accent: '#0d9488', text: '3', textColor: '#fb7185', title: 'Tabule (přijímač)', sub: 'počet: 0 → 1 → 2 → 3' }) +
+          '<line x1="156" y1="110" x2="262" y2="110" stroke="#db2777" stroke-width="4.5" stroke-dasharray="7 5" stroke-linecap="round"/>' +
+          '<polygon points="274,110 256,100 256,120" fill="#db2777"/>' +
+          '<rect x="174" y="78" width="82" height="24" rx="12" fill="#db2777"/>' +
+          '<text x="215" y="94" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">číslo 1</text>' +
+          '<rect x="108" y="212" width="214" height="30" rx="15" fill="#dc1f46" stroke="#ffffff" stroke-width="2"/>' +
+          '<text x="215" y="232" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">proměnná počet = 3</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-counter-ab') {
+      return (
+        '<svg viewBox="0 0 430 256" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Tlačítko A přičítá jedničku a tlačítko B odečítá jedničku">' +
+          miniBoard(12, 54, { accent: '#db2777', press: 'AB', text: '±1', textColor: '#38bdf8', title: 'Ovladač', sub: 'A (+1)   |   B (−1)' }) +
+          miniBoard(286, 54, { accent: '#0d9488', text: '4', textColor: '#fb7185', title: 'Tabule', sub: 'Okamžitá aktualizace' }) +
+          /* Horní větev A -> +1 */
+          '<path d="M154 90 Q215 68 266 90" fill="none" stroke="#16a34a" stroke-width="3.8" stroke-dasharray="6 4"/>' +
+          '<polygon points="276,94 260,84 262,101" fill="#16a34a"/>' +
+          '<rect x="172" y="50" width="86" height="24" rx="12" fill="#16a34a"/>' +
+          '<text x="215" y="66" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">A → +1</text>' +
+          /* Spodní větev B -> -1 */
+          '<path d="M154 128 Q215 150 266 128" fill="none" stroke="#e11d48" stroke-width="3.8" stroke-dasharray="6 4"/>' +
+          '<polygon points="276,124 262,117 260,134" fill="#e11d48"/>' +
+          '<rect x="172" y="142" width="86" height="24" rx="12" fill="#e11d48"/>' +
+          '<text x="215" y="158" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">B → −1</text>' +
+          '<rect x="64" y="216" width="302" height="30" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+          '<text x="215" y="236" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">Přičítání i oprava ukliknutí na dálku</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-counter-protocol') {
+      return (
+        '<svg viewBox="0 0 420 268" width="410" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Srovnání protokolu kódů 0/1 s přímou změnou +1 a -1">' +
+          /* Box 1: Kódy tlačítek */
+          '<rect x="10" y="10" width="400" height="114" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<rect x="24" y="22" width="166" height="24" rx="12" fill="#f1f5f9"/>' +
+          '<text x="107" y="38" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">1. KÓDY TLAČÍTEK (0 / 1)</text>' +
+          '<text x="28" y="72" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">A→0, B→1</text>' +
+          '<line x1="112" y1="68" x2="148" y2="68" stroke="#64748b" stroke-width="3"/>' +
+          '<polygon points="156,68 144,62 144,74" fill="#64748b"/>' +
+          '<rect x="162" y="50" width="234" height="58" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.8"/>' +
+          '<text x="279" y="72" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">když = 0 → změň o +1</text>' +
+          '<text x="279" y="94" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">jinak když = 1 → změň o −1</text>' +
+          /* Box 2: Přímá změna */
+          '<rect x="10" y="142" width="400" height="114" rx="18" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2.2"/>' +
+          '<rect x="24" y="154" width="212" height="24" rx="12" fill="#db2777"/>' +
+          '<text x="130" y="170" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">2. PŘÍMÁ ZMĚNA (+1 / −1)</text>' +
+          '<text x="28" y="206" fill="#be185d" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">A→1, B→−1</text>' +
+          '<line x1="118" y1="202" x2="148" y2="202" stroke="#db2777" stroke-width="3"/>' +
+          '<polygon points="156,202 144,196 144,208" fill="#db2777"/>' +
+          '<rect x="162" y="186" width="234" height="52" rx="12" fill="#ffffff" stroke="#ec4899" stroke-width="2"/>' +
+          '<text x="279" y="208" text-anchor="middle" fill="#9d174d" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="800">změň počet o receivedNumber</text>' +
+          '<text x="279" y="227" text-anchor="middle" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Funguje i pro +5 nebo −2 bez úprav!</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-counter-guard') {
+      return (
+        '<svg viewBox="0 0 420 264" width="410" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Ochrana počítadla proti záporným číslům a reset přes A+B">' +
+          /* Horní karta: Ochrana >= 0 */
+          '<rect x="10" y="12" width="400" height="110" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<rect x="26" y="34" width="66" height="66" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2.5"/>' +
+          '<text x="59" y="75" text-anchor="middle" fill="#e11d48" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">−1</text>' +
+          '<line x1="36" y1="88" x2="82" y2="44" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="102" y1="67" x2="146" y2="67" stroke="#0d9488" stroke-width="3.5"/>' +
+          '<polygon points="156,67 143,60 143,74" fill="#0d9488"/>' +
+          '<rect x="164" y="32" width="228" height="70" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="2"/>' +
+          '<text x="278" y="61" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800">Minimální hodnota je 0</text>' +
+          '<text x="278" y="84" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">když počet &lt; 0 → nastav 0</text>' +
+          /* Spodní karta: Reset A+B */
+          '<rect x="10" y="140" width="400" height="110" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<rect x="26" y="170" width="84" height="50" rx="12" fill="#1e293b" stroke="#db2777" stroke-width="2.5"/>' +
+          '<text x="68" y="191" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">OVLADAČ</text>' +
+          '<text x="68" y="211" text-anchor="middle" fill="#2dd4bf" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">A+B</text>' +
+          '<line x1="118" y1="195" x2="176" y2="195" stroke="#db2777" stroke-width="3.5" stroke-dasharray="5 4"/>' +
+          '<polygon points="186,195 173,188 173,202" fill="#db2777"/>' +
+          '<rect x="192" y="173" width="90" height="44" rx="22" fill="#fdf2f8" stroke="#db2777" stroke-width="2.2"/>' +
+          '<text x="237" y="200" text-anchor="middle" fill="#be185d" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">0 / RESET</text>' +
+          '<line x1="288" y1="195" x2="320" y2="195" stroke="#0d9488" stroke-width="3.5"/>' +
+          '<polygon points="329,195 316,188 316,202" fill="#0d9488"/>' +
+          '<rect x="334" y="164" width="60" height="62" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>' +
+          '<text x="364" y="206" text-anchor="middle" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="32" font-weight="800">0</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-counter-feedback') {
+      return (
+        '<svg viewBox="0 0 430 250" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Okamžitá odezva na ovladači a zvukové potvrzení na tabuli">' +
+          miniBoard(12, 54, { accent: '#db2777', press: 'A', text: '+', textColor: '#2dd4bf', title: 'Ovladač', sub: 'Blikne "+" a zhasne' }) +
+          miniBoard(286, 54, { accent: '#0d9488', text: '6', textColor: '#fb7185', title: 'Tabule', sub: 'Pípne a ukáže 6' }) +
+          /* Zvukové vlny u tabule */
+          '<g stroke="#0d9488" fill="none" stroke-width="3.2" stroke-linecap="round">' +
+            '<path d="M402 22 Q414 34 402 46"/>' +
+            '<path d="M410 14 Q426 34 410 54"/>' +
+          '</g>' +
+          '<text x="384" y="38" fill="#0d9488" font-size="22" font-weight="800">♪</text>' +
+          '<line x1="156" y1="108" x2="262" y2="108" stroke="#db2777" stroke-width="4" stroke-dasharray="6 4"/>' +
+          '<polygon points="274,108 258,99 258,117" fill="#db2777"/>' +
+          '<rect x="174" y="76" width="82" height="24" rx="12" fill="#db2777"/>' +
+          '<text x="215" y="92" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">číslo 1</text>' +
+          '<rect x="66" y="212" width="298" height="30" rx="15" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>' +
+          '<text x="215" y="232" text-anchor="middle" fill="#b45309" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">Jasná zpětná vazba pro uživatele ovladače</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-morse-hero') {
+      return (
+        '<svg viewBox="0 0 430 270" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Dva micro:bity vysílající Morseovu abecedu rádiem">' +
+          miniBoard(14, 72, { dark: true, accent: '#ec4899', press: 'A', text: '• —', textColor: '#38bdf8', title: 'Vysílač', sub: 'A: tečka · B: čárka' }) +
+          miniBoard(284, 72, { dark: true, accent: '#2dd4bf', text: 'SOS', textColor: '#fb7185', title: 'Přijímač', sub: 'LED + zvuk ♪' }) +
+          /* Morseovy signály ve vzduchu */
+          '<circle cx="172" cy="124" r="7" fill="#f472b6"/>' +
+          '<rect x="190" y="118" width="32" height="12" rx="6" fill="#2dd4bf"/>' +
+          '<circle cx="236" cy="124" r="7" fill="#f472b6"/>' +
+          '<polygon points="270,124 254,115 254,133" fill="#2dd4bf"/>' +
+          /* Zvuková nota */
+          '<text x="394" y="64" fill="#2dd4bf" font-size="24" font-weight="800">♪</text>' +
+          '<rect x="98" y="18" width="234" height="32" rx="16" fill="rgba(236,72,153,0.18)" stroke="#f472b6" stroke-width="2"/>' +
+          '<text x="215" y="39" text-anchor="middle" fill="#fbcfe8" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">BEZDRÁTOVÝ TELEGRAF</text>' +
+          '<rect x="78" y="230" width="274" height="28" rx="14" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.8"/>' +
+          '<text x="215" y="249" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">0: tečka · 1: čárka · 2: / · 3: ✓</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-morse-basic') {
+      return (
+        '<svg viewBox="0 0 420 264" width="410" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Tlačítko A posílá tečku a tlačítko B posílá čárku na 5x5 displej">' +
+          /* Řádek A -> 0 -> Tečka */
+          '<rect x="10" y="12" width="400" height="110" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<rect x="26" y="42" width="84" height="50" rx="12" fill="#1e293b" stroke="#db2777" stroke-width="2.5"/>' +
+          '<text x="68" y="62" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">TEČKA</text>' +
+          '<text x="68" y="83" text-anchor="middle" fill="#2dd4bf" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">A</text>' +
+          '<line x1="118" y1="67" x2="174" y2="67" stroke="#db2777" stroke-width="3.5" stroke-dasharray="5 4"/>' +
+          '<polygon points="184,67 170,60 170,74" fill="#db2777"/>' +
+          '<rect x="190" y="45" width="76" height="44" rx="22" fill="#fdf2f8" stroke="#db2777" stroke-width="2.2"/>' +
+          '<text x="228" y="73" text-anchor="middle" fill="#be185d" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">0</text>' +
+          '<line x1="272" y1="67" x2="312" y2="67" stroke="#0d9488" stroke-width="3.5"/>' +
+          '<polygon points="322,67 308,60 308,74" fill="#0d9488"/>' +
+          /* Mini 5x5 matice tečka */
+          '<rect x="328" y="34" width="66" height="66" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>' +
+          '<circle cx="361" cy="67" r="10" fill="#ef4444"/>' +
+          '<circle cx="361" cy="67" r="4.5" fill="#fecaca"/>' +
+          /* Řádek B -> 1 -> Čárka */
+          '<rect x="10" y="140" width="400" height="110" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+          '<rect x="26" y="170" width="84" height="50" rx="12" fill="#1e293b" stroke="#2563eb" stroke-width="2.5"/>' +
+          '<text x="68" y="190" text-anchor="middle" fill="#94a3b8" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">ČÁRKA</text>' +
+          '<text x="68" y="211" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">B</text>' +
+          '<line x1="118" y1="195" x2="174" y2="195" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="5 4"/>' +
+          '<polygon points="184,195 170,188 170,202" fill="#2563eb"/>' +
+          '<rect x="190" y="173" width="76" height="44" rx="22" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>' +
+          '<text x="228" y="201" text-anchor="middle" fill="#1d4ed8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">1</text>' +
+          '<line x1="272" y1="195" x2="312" y2="195" stroke="#0d9488" stroke-width="3.5"/>' +
+          '<polygon points="322,195 308,188 308,202" fill="#0d9488"/>' +
+          /* Mini 5x5 matice čárka */
+          '<rect x="328" y="162" width="66" height="66" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>' +
+          '<rect x="339" y="189" width="44" height="12" rx="6" fill="#ef4444"/>' +
+          '<rect x="344" y="192" width="34" height="6" rx="3" fill="#fecaca"/>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-morse-bug1') {
+      return (
+        '<svg viewBox="0 0 420 268" width="410" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Chyba splývání dvou teček za sebou u písmene D a oprava časováním">' +
+          /* Box 1: Problém */
+          '<rect x="10" y="10" width="400" height="114" rx="18" fill="#fff1f2" stroke="#fda4af" stroke-width="2.2"/>' +
+          '<rect x="24" y="22" width="166" height="24" rx="12" fill="#e11d48"/>' +
+          '<text x="107" y="38" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">CHYBA BEZ ZHASÍNÁNÍ</text>' +
+          '<text x="28" y="75" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">Pošleš D:</text>' +
+          '<rect x="106" y="64" width="28" height="10" rx="5" fill="#0f172a"/>' +
+          '<circle cx="148" cy="69" r="5.5" fill="#0f172a"/>' +
+          '<circle cx="166" cy="69" r="5.5" fill="#0f172a"/>' +
+          '<text x="200" y="75" text-anchor="middle" fill="#e11d48" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">→</text>' +
+          '<text x="226" y="75" fill="#be123c" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">Vidíš N:</text>' +
+          '<rect x="296" y="64" width="28" height="10" rx="5" fill="#e11d48"/>' +
+          '<circle cx="338" cy="69" r="5.5" fill="#e11d48"/>' +
+          '<text x="210" y="106" text-anchor="middle" fill="#9f1239" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Dvě stejné tečky za sebou splynou v jednu!</text>' +
+          /* Box 2: Řešení */
+          '<rect x="10" y="142" width="400" height="114" rx="18" fill="#f0fdfa" stroke="#5eead4" stroke-width="2.2"/>' +
+          '<rect x="24" y="154" width="212" height="24" rx="12" fill="#0d9488"/>' +
+          '<text x="130" y="170" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">OPRAVA · ZHASÍNEJ + TEMPO</text>' +
+          '<rect x="24" y="190" width="176" height="52" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>' +
+          '<text x="112" y="211" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800">Přijímač (rychlejší)</text>' +
+          '<text x="112" y="230" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">500 ms + vymaž + ♪</text>' +
+          '<rect x="218" y="190" width="178" height="52" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.8"/>' +
+          '<text x="307" y="211" text-anchor="middle" fill="#be185d" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800">Vysílač (hlídá tempo)</text>' +
+          '<text x="307" y="230" text-anchor="middle" fill="#334155" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">700 ms tvar + vymaž</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-morse-bug2') {
+      return (
+        '<svg viewBox="0 0 420 268" width="410" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Rozpad slova TIE bez oddělovače a oprava znakem lomítko a fajfka">' +
+          /* Box 1: Problém TIE -> B */
+          '<rect x="10" y="10" width="400" height="106" rx="18" fill="#fff1f2" stroke="#fda4af" stroke-width="2.2"/>' +
+          '<rect x="24" y="22" width="176" height="24" rx="12" fill="#e11d48"/>' +
+          '<text x="112" y="38" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">BEZ ODDĚLOVAČE PÍSMEN</text>' +
+          '<text x="28" y="74" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">TIE: —  • •  •</text>' +
+          '<text x="196" y="74" text-anchor="middle" fill="#e11d48" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">→</text>' +
+          '<text x="220" y="74" fill="#be123c" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">— • • • = B (!)</text>' +
+          '<text x="210" y="100" text-anchor="middle" fill="#9f1239" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Příjemce nepozná, kde končí jedno písmeno a začíná další!</text>' +
+          /* Box 2: Řídicí znaky */
+          '<rect x="10" y="134" width="400" height="124" rx="18" fill="#f0fdfa" stroke="#5eead4" stroke-width="2.2"/>' +
+          '<rect x="24" y="146" width="212" height="24" rx="12" fill="#0d9488"/>' +
+          '<text x="130" y="162" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">PŘIDÁME ŘÍDICÍ SIGNÁLY</text>' +
+          '<rect x="24" y="182" width="178" height="60" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>' +
+          '<text x="113" y="205" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800">A+B → kód 2 → "/"</text>' +
+          '<text x="113" y="226" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Konec písmene (// = slovo)</text>' +
+          '<rect x="218" y="182" width="178" height="60" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.8"/>' +
+          '<text x="307" y="205" text-anchor="middle" fill="#be185d" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800">Zatřesení → 3 → ✓</text>' +
+          '<text x="307" y="226" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Konec celé zprávy</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-morse-mission') {
+      return (
+        '<svg viewBox="0 0 430 258" width="420" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Tajná šifrovací mise ve dvojici bez mluvení">' +
+          '<rect x="86" y="8" width="258" height="30" rx="15" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>' +
+          '<text x="215" y="28" text-anchor="middle" fill="#be185d" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">Tajná zpráva bez jediného slova</text>' +
+          miniBoard(12, 54, { accent: '#db2777', press: 'AB', text: 'TIE', textColor: '#38bdf8', title: 'Šifrant (vysílač)', sub: 'Kartička + tabulka' }) +
+          miniBoard(286, 54, { accent: '#0d9488', text: '/', textColor: '#2dd4bf', title: 'Luštitel (přijímač)', sub: 'Zapisuje a luští' }) +
+          '<line x1="156" y1="108" x2="262" y2="108" stroke="#db2777" stroke-width="4" stroke-dasharray="6 4"/>' +
+          '<polygon points="274,108 258,99 258,117" fill="#db2777"/>' +
+          '<rect x="160" y="72" width="110" height="26" rx="13" fill="#0f172a"/>' +
+          '<text x="215" y="90" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">— / •• / • ✓</text>' +
+          '<rect x="34" y="216" width="362" height="32" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>' +
+          '<text x="215" y="237" text-anchor="middle" fill="#b45309" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">Mezera mezi slovy: stiskni A+B dvakrát za sebou (//)</text>' +
+        '</svg>'
+      );
+    }
+
+    if (type === 'radio-morse-layers') {
+      return (
+        '<svg viewBox="0 0 420 264" width="410" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Tři stavební vrstvy vlastního síťového protokolu">' +
+          '<rect x="16" y="14" width="388" height="72" rx="16" fill="#fdf2f8" stroke="#ec4899" stroke-width="2.2"/>' +
+          '<circle cx="48" cy="50" r="18" fill="#db2777"/>' +
+          '<text x="48" y="56" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">1</text>' +
+          '<text x="80" y="44" fill="#9d174d" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800">Kódování (Abeceda → 0 / 1)</text>' +
+          '<text x="80" y="66" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Jakékoli písmeno převedeš na dva základní stavy.</text>' +
+          '<rect x="16" y="96" width="388" height="72" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>' +
+          '<circle cx="48" cy="132" r="18" fill="#2563eb"/>' +
+          '<text x="48" y="138" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">2</text>' +
+          '<text x="80" y="126" fill="#1d4ed8" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800">Synchronizace tempa (500 × 700 ms)</text>' +
+          '<text x="80" y="148" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Přijímač stíhá čistit a nic nezanikne ani nesplyne.</text>' +
+          '<rect x="16" y="178" width="388" height="72" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>' +
+          '<circle cx="48" cy="214" r="18" fill="#0d9488"/>' +
+          '<text x="48" y="220" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800">3</text>' +
+          '<text x="80" y="208" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="800">Řídicí znaky (/ a ✓ — framing)</text>' +
+          '<text x="80" y="230" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Značky oddělují písmena, slova i konec zprávy.</text>' +
+        '</svg>'
+      );
+    }
+
     return '';
   }
 

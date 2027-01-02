@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 · Morseova abeceda přes rádio</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-btn" href="../../index.html" title="Zpět na rozcestník učebnice">← <span class="btn-label">Rozcestník</span></a>
+      <span class="topbar-num">14</span>
+      <span class="topbar-title">Morseova abeceda přes rádio</span>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="nav-btn" id="prevSlideBtn" title="Předchozí snímek (←)">←</button>
+      <button type="button" class="slide-counter-btn" id="slideCounterBtn" title="Přehled snímků (G)">1 / 7</button>
+      <button type="button" class="nav-btn" id="nextSlideBtn" title="Další snímek (→)">→</button>
+    </div>
+    <div class="topbar-right">
+      <a class="nav-btn" href="../../pomucky/morseovka.html" title="Otevřít tabulku Morseovy abecedy a tajné kartičky">Morseovka (A4)</a>
+      <button type="button" class="nav-btn" id="overviewBtn" title="Přehled snímků (G)">Přehled</button>
+      <button type="button" class="nav-btn" id="printPdfBtn" title="Vytisknout nebo uložit jako PDF">PDF</button>
+      <a class="nav-btn nav-btn-subtle" href="ucitel.html" title="Otevřít samostatný učitelský list">Pro učitele</a>
+      <button type="button" class="nav-btn nav-btn-primary" id="fullscreenBtn" title="Celá obrazovka (F)"><span class="btn-label">Celá obrazovka</span> ⛶</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="stage-scaler" id="stageScaler">
+
+        <!-- Snímek 1: Úvodní -->
+        <section class="slide-container slide-dark">
+          <div class="col-text">
+            <div class="eyebrow">14 · Bezdrátový telegraf a protokoly</div>
+            <h1 class="slide-h1">Morseova abeceda přes rádio</h1>
+            <p class="slide-subtitle">
+              Postav ze dvou micro:bitů vlastní telegraf se světlem i zvukem, odhal skryté chyby přenosu a pošli spolužákovi tajnou zprávu beze slov.
+            </p>
+            <div class="hero-pills">
+              <span class="hero-pill">Tečka (0) a čárka (1)</span>
+              <span class="hero-pill">Ladění chyb přenosu</span>
+              <span class="hero-pill">Řídicí znaky (/ a ✓)</span>
+              <span class="hero-pill">Zvuk + LED telegraf</span>
+            </div>
+          </div>
+          <div class="col-vis">
+            <div data-diag="radio-morse-hero"></div>
+          </div>
+        </section>
+
+        <!-- Snímek 2: Krok 1 – Základní telegraf (jedno písmeno) -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-pink">Krok 1 · První verze telegrafu</div>
+            <h2 class="slide-h2">1. Vysíláme tečku (A) a čárku (B)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Rozdělte se na <strong>Vysílač</strong> a <strong>Přijímač</strong> se stejnou skupinou rádia. Vezměte si tabulku Morseovy abecedy a sestavte první verzi telegrafu: tlačítko <span class="code-chip">A</span> pošle <strong>tečku</strong> (<span class="code-chip">0</span>), tlačítko <span class="code-chip">B</span> pošle <strong>čárku</strong> (<span class="code-chip">1</span>). Přijímač na displeji vykreslí jasný tvar tečky nebo čárky. Otestujte písmenem <strong>A (• —)</strong> nebo <strong>N (— •)</strong>.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t14-k1-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t14-k1-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t14-k1-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t14-k1-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t14-k1-hint" hidden>
+                  <p class="hint-p">Je to skoro stejný základ jako v Lekci 12! Na přijímači použij rovnou <span class="code-chip">když receivedNumber = 0 / jinak když = 1</span> (za chvíli přidáme další kódy) a místo písmen vlož blok <span class="code-chip">zobraz LED</span> s tvarem tečky a čárky.</p>
+                </div>
+                <div class="reveal-panel" id="t14-k1-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Tvary na displeji (rozložené bloky)</span>
+                    <div class="mc-loose">
+                      <div class="mc-block mc-basic mc-led-block">
+                        <span>zobraz LED (tečka)</span>
+                        <div class="led-matrix-block" data-led="00000,00000,00100,00000,00000"></div>
+                      </div>
+                      <div class="mc-block mc-basic mc-led-block">
+                        <span>zobraz LED (čárka)</span>
+                        <div class="led-matrix-block" data-led="00000,00000,11111,00000,00000"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-diag="radio-morse-basic"></div>
+              <p class="caption-p">Základní kódování: A → 0 (tečka), B → 1 (čárka)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 3: Krok 2 – Záhada ztracené tečky (Chyba #1) -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-pink">Krok 2 · Hledání a oprava chyby #1</div>
+            <h2 class="slide-h2">2. Záhada písmen D (— • •) a U (• • —)</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-diag="radio-morse-bug1"></div>
+              <p class="caption-p">Proč dvě tečky za sebou splynou v jednu?</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Zkus teď bez mluvení poslat písmeno <strong>D (— • •)</strong> nebo <strong>U (• • —)</strong> z tajné kartičky. Jakou chybu jsi při přenosu odhalil? Uprav oba programy tak, aby šly spolehlivě přečíst i <strong>stejné znaky za sebou</strong> — a přidej ke znakům také <strong>krátký a dlouhý tón</strong>!</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t14-k2-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t14-k2-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t14-k2-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t14-k2-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t14-k2-hint" hidden>
+                  <p class="hint-p"><strong>Přijímač:</strong> nech znak svítit jen chvíli (např. <span class="code-chip">500 ms</span>) a pak <strong>displej zhasni</strong> (+ krátký tón <span class="code-chip">1/8</span> pro tečku, delší <span class="code-chip">1/2</span> pro čárku).<br><strong>Vysílač:</strong> také krátce zobraz odeslaný tvar (<span class="code-chip">700 ms</span>) a zhasni — přirozeně tě to zbrzdí, takže přijímač neztratí žádný signál!</p>
+                </div>
+                <div class="reveal-panel" id="t14-k2-blocks" hidden>
+                  <div class="card-box card-box-white">
+                    <span class="card-label">Bloky pro časování a zvuk (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">500</span></div>
+                      <div class="mc-block mc-basic">vymaž displej</div>
+                      <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké C ▾</span> po <span class="mc-dropdown">1/8 ▾</span> doby</div>
+                      <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké C ▾</span> po <span class="mc-dropdown">1/2 ▾</span> doby</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 4: Krok 3 – Záhada slova TIE / TEN (Chyba #2) -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-pink">Krok 3 · Hledání a oprava chyby #2</div>
+            <h2 class="slide-h2">3. Celé slovo: proč se „TIE“ změní na „B“?</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Pošli spolužákovi celé slovo <strong>TIE</strong> (nebo <strong>TEN</strong>) bez jediného slova nápovědy. Proč luštitel snadno přečte úplně jiné slovo? Vymysli a doplň do vysílače i přijímače <strong>speciální řídicí signály</strong>, které jasně oddělí <strong>konec písmene</strong> a <strong>konec celé zprávy</strong>.</p>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t14-k3-hint" data-label-closed="Zobrazit nápovědu" data-label-open="Skrýt nápovědu" aria-expanded="false" aria-controls="t14-k3-hint">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit nápovědu</span>
+                  </button>
+                  <button type="button" class="reveal-btn reveal-btn-blocks" data-reveal-target="t14-k3-blocks" data-label-closed="Zobrazit použité bloky" data-label-open="Skrýt použité bloky" aria-expanded="false" aria-controls="t14-k3-blocks">
+                    <span class="reveal-icon" aria-hidden="true">🧩</span>
+                    <span class="reveal-label">Zobrazit použité bloky</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t14-k3-hint" hidden>
+                  <p class="hint-p">Spoléhat se na delší pauzu je nespolehlivé — raději pošli přesný kód! Stisk <span class="code-chip">A+B</span> odešle <span class="code-chip">2</span> → přijímač zobrazí lomítko <strong>„/“</strong> (konec písmene). <strong>Zatřesení</strong> odešle <span class="code-chip">3</span> → přijímač ukáže fajfku <strong>✓</strong> (konec zprávy).</p>
+                </div>
+                <div class="reveal-panel" id="t14-k3-blocks" hidden>
+                  <div class="card-box">
+                    <span class="card-label">Nové řídicí události (rozložené)</span>
+                    <div class="mc-loose">
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A+B ▾</span></div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                        <div class="mc-cblock-foot mc-input"></div>
+                      </div>
+                      <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">2</span></div>
+                      <div class="mc-cblock">
+                        <div class="mc-cblock-head mc-input">při pohybu došlo k <span class="mc-dropdown">zatřesení ▾</span></div>
+                        <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div></div>
+                        <div class="mc-cblock-foot mc-input"></div>
+                      </div>
+                      <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">3</span></div>
+                      <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"/"</span></div>
+                      <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">✓ ▾</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-diag="radio-morse-bug2"></div>
+              <p class="caption-p">Řídicí znaky „/“ a „✓“ dávají zprávě jasné hranice</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 5: Krok 4 – Tajná mise: Víceslovná zpráva -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-pink">Krok 4 · Šifrovací mise ve dvojici</div>
+            <h2 class="slide-h2">4. Pošli tajnou víceslovnou zprávu!</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-vis">
+              <div data-diag="radio-morse-mission"></div>
+              <p class="caption-p">Vysílač čte z tajné kartičky, přijímač luští bez mluvení</p>
+            </div>
+            <div class="col-text">
+              <p class="lead-p">Otestujte váš telegraf naostro: vysílač si vylosuje <strong>tajnou kartičku (Úroveň 3 — dvě slova)</strong> a pošle ji spolužákovi bez jediného promluvení. Poté si prohoďte role!</p>
+              <div class="card-box card-box-white">
+                <span class="card-label">Pravidla tajné mise (stejně jako v opravdové Morseovce)</span>
+                <ul class="bullet-list">
+                  <li><strong>Mezera mezi slovy:</strong> pošli <span class="code-chip">A+B</span> dvakrát za sebou — dvě lomítka <strong>„//“</strong> oddělí první slovo od druhého!</li>
+                  <li><strong>Konec celé zprávy:</strong> zatřes micro:bitem — fajfka <strong>✓</strong> dá luštiteli signál, že může zprávu přeložit.</li>
+                </ul>
+              </div>
+              <p class="hint-p">Tip pro luštitele: Zapisuj si na papír postupně tečky, čárky i lomítka — teprve po fajfce <strong>✓</strong> celou zprávu v klidu přelož podle tabulky!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 6: Reflexe – Co jste právě vynalezli? -->
+        <section class="slide-container slide-light">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-amber">Reflexe · Jak fungují skutečné sítě</div>
+            <h2 class="slide-h2">5. Co jste dnes vlastně vynalezli?</h2>
+          </div>
+          <div class="slide-row">
+            <div class="col-text">
+              <p class="lead-p">Možná tě napadlo: <em>„Proč jsme se trápili s tečkami a čárkami, když už z Lekce 12 umíme poslat rovnou text <span class="code-chip">"AHOJ"</span>?“</em></p>
+              <div class="card-box">
+                <span class="card-label">Dvě otázky k třídní diskuzi</span>
+                <ul class="bullet-list">
+                  <li>Jaké <strong>3 problémy</strong> jsme museli vyřešit, aby šla spolehlivě přenést celá věta jen pomocí <span class="code-chip">0</span> a <span class="code-chip">1</span>?</li>
+                  <li>Kde ve skutečném světě (když nemáš klávesnici ani blok <span class="code-chip">odešli řetězec</span>) potřebujeme podobné kódování?</li>
+                </ul>
+              </div>
+              <div class="reveal-stack">
+                <div class="reveal-controls">
+                  <button type="button" class="reveal-btn reveal-btn-hint" data-reveal-target="t14-k5-summary" data-label-closed="Zobrazit shrnutí diskuze" data-label-open="Skrýt shrnutí diskuze" aria-expanded="false" aria-controls="t14-k5-summary">
+                    <span class="reveal-icon" aria-hidden="true">💡</span>
+                    <span class="reveal-label">Zobrazit shrnutí diskuze</span>
+                  </button>
+                </div>
+                <div class="reveal-panel" id="t14-k5-summary" hidden>
+                  <p class="hint-p">Vynalezli jste <strong>vlastní síťový protokol</strong>: 1) <em>kódování</em> znaků do jednoduchých stavů (stejně jako binární kód / ASCII), 2) <em>synchronizaci tempa</em> mezi vysílačem a přijímačem, 3) <em>řídicí znaky</em> (<span class="code-chip">/</span> a <span class="code-chip">✓</span>) oddělující zprávy — přesně tak pracují kabely, optická vlákna i Wi-Fi!</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-vis">
+              <div data-diag="radio-morse-layers"></div>
+              <p class="caption-p">Tři vrstvy spolehlivého přenosu dat</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Snímek 7: Pro rychlíky -->
+        <section class="slide-container slide-alt">
+          <div class="slide-header">
+            <div class="eyebrow eyebrow-red">Pro rychlíky · Telegrafní výzvy</div>
+            <h2 class="slide-h2">Obousměrný chat, poslech poslepu a záznamník</h2>
+          </div>
+          <div class="slide-row">
+            <div class="grid-3">
+              <div class="step-card">
+                <span class="step-num step-num-pink">⇄</span>
+                <h3>Obousměrná stanice</h3>
+                <p>Sluč kód vysílače i přijímače do <strong>jednoho společného programu</strong> a nahraj jej do obou micro:bitů. Teď si můžete v Morseovce posílat krátké otázky i odpovědi tam a zpět!</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-blue">♪</span>
+                <h3>Telegraf poslepu (jen sluchem)</h3>
+                <p>Vypni na přijímači vykreslování teček a čárek na displeji a nech hrát jen <strong>krátký a dlouhý tón</strong>. Zvládneš zapsat a rozluštit třípísmenné slovo čistě podle sluchu jako skutečný radista?</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num step-num-amber">ABC</span>
+                <h3>Digitální záznamník písmene</h3>
+                <p>Vytvoř na přijímači textovou proměnnou <span class="code-chip">kod</span>. Při tečce k ní připoj <span class="code-chip">"."</span>, při čárce <span class="code-chip">"-"</span> (blok <span class="code-chip">spoj</span> z <em>Rozšířené → Text</em>) a po přijetí <span class="code-chip">2</span> (konec písmene) vypiš celý nashromážděný kód najednou!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

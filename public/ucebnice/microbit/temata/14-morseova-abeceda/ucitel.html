@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metodický list 14 · Morseova abeceda přes rádio</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/makecode.css">
+  <link rel="stylesheet" href="../../assets/css/teacher.css">
+  <script src="../../assets/js/teacher-lock.js"></script>
+</head>
+<body class="teacher-page" data-topic-id="14-morseova-abeceda">
+  <header class="teacher-topbar">
+    <div class="teacher-topbar-left">
+      <a class="t-btn" href="../../ucitel/index.html">← Učitelský rozcestník</a>
+      <span class="teacher-badge">Metodický list 14</span>
+    </div>
+    <div class="teacher-topbar-right">
+      <a class="t-btn" href="../../pomucky/morseovka.html">Tabulka + kartičky (A4)</a>
+      <a class="t-btn" href="index.html">Otevřít slajdy pro žáky</a>
+      <button type="button" class="t-btn t-btn-primary" id="teacherPrintBtn">Vytisknout / PDF (A4)</button>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <section class="teach-hero">
+      <div class="teach-hero-eyebrow">Blok 5 · Síť a rádiová komunikace</div>
+      <h1>14 · Morseova abeceda přes rádio</h1>
+      <p class="teach-hero-sub">
+        Iterativní návrh a ladění vlastního komunikačního protokolu na dvou micro:bitech. Žáci si na reálných chybách při přenosu (splývající tečky u <strong>D / U</strong>, ztráta hranic písmen u <strong>TIE / TEN</strong>) sami vynaleznou synchronizaci tempa, oddělovač písmen (<code>/</code>) a ukončení zprávy (<code>✓</code>), obohacené o zvukový výstup micro:bitu v2.
+      </p>
+      <div class="teach-meta-grid">
+        <div class="teach-meta-box">
+          <strong>Časová dotace</strong>
+          <span>1–2 vyučovací hodiny (45–90 min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Časový rozvrh</strong>
+          <span>Krok 1 základ (12 min) · Krok 2 chyba D/U + zvuk (15 min) · Krok 3 chyba TIE + kódy 2/3 (15 min) · Krok 4 tajná mise + reflexe (15+ min)</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Tisková pomůcka</strong>
+          <span>Morseovka (2 strany A4): 2× tabulka A–Z do dvojic + 12 rozstříhaných tajných kartiček</span>
+        </div>
+        <div class="teach-meta-box">
+          <strong>Klíčové koncepty</strong>
+          <span>kódování znaků, ladění chyb přenosu, řízení toku (flow control), řídicí znaky (framing), zvuková signalizace</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach-overview-grid">
+      <div class="teach-box">
+        <h2>Příprava před hodinou a tajné kartičky</h2>
+        <ul class="teach-list">
+          <li>Vytiskněte a rozstříhejte <a href="../../pomucky/morseovka.html">tiskovou pomůcku Morseovka (A4)</a>: každá dvojice dostane tabulku A–Z, ale <strong>tajné kartičky rozdávejte pouze vysílači</strong> — jen tehdy, když luštitel nezná zprávu předem, spolehlivě odhalí obě chyby přenosu!</li>
+          <li><strong>Hlasitost micro:bitu v2:</strong> Pokud celá třída zapne tóny najednou, doporučte přidat do <span class="code-chip">při spuštění</span> blok <span class="code-chip">nastav hlasitost 80</span> (kategorie <em>Hudba</em>), aby si dvojice navzájem nerušily poslech.</li>
+        </ul>
+      </div>
+      <div class="teach-box">
+        <h2>Proč 500 ms (přijímač) × 700 ms (vysílač)?</h2>
+        <ul class="teach-list">
+          <li>Původní prodleva 1000 ms na obou stranách je pomalá a při rychlejším stisknutí hrozí, že přijímač zrovna blokuje v <span class="code-chip">čekej</span> a druhý paket vypadne.</li>
+          <li>Když vysílač zobrazí <strong>odeslaný tvar na 700 ms</strong> (a pak zhasne) a přijímač jen na <strong>500 ms</strong>, vysílající žák jednak vidí, co stiskl, a zároveň je přirozeně zpomalen tak, že přijímač je vždy včas připraven — názorný princip <strong>flow control</strong>!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Snímky 2-3: Kroky 1 a 2 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 2–3</span>
+          <h3>Kroky 1–2 · Základní telegraf + oprava splývajících znaků (D / U) a zvuk</h3>
+        </div>
+        <span class="teach-tag">Oprava chyby #1</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení po Kroku 2 (časování 700 ms na vysílači × 500 ms + tón na přijímači)</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Vysílač (při spuštění: skupina 7)</div>
+            <div class="mc-solutions-row">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">0</span></div>
+                  <div class="mc-block mc-basic mc-led-block">
+                    <span>zobraz LED</span>
+                    <div class="led-matrix-block" data-led="00000,00000,00100,00000,00000"></div>
+                  </div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">700</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">B ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">1</span></div>
+                  <div class="mc-block mc-basic mc-led-block">
+                    <span>zobraz LED</span>
+                    <div class="led-matrix-block" data-led="00000,00000,11111,00000,00000"></div>
+                  </div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">700</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">Přijímač (při spuštění: skupina 7, hlasitost 80)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-radio">když je přijato číslo <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-radio"></div><div class="mc-cblock-inner">
+                <div class="mc-cblock">
+                  <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">0</span></span> tak</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-basic mc-led-block">
+                      <span>zobraz LED</span>
+                      <div class="led-matrix-block" data-led="00000,00000,00100,00000,00000"></div>
+                    </div>
+                    <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké C ▾</span> po <span class="mc-dropdown">1/8 ▾</span> doby</div>
+                  </div></div>
+                  <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">1</span></span> tak</div>
+                  <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                    <div class="mc-block mc-basic mc-led-block">
+                      <span>zobraz LED</span>
+                      <div class="led-matrix-block" data-led="00000,00000,11111,00000,00000"></div>
+                    </div>
+                    <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Vysoké C ▾</span> po <span class="mc-dropdown">1/2 ▾</span> doby</div>
+                  </div></div>
+                  <div class="mc-cblock-foot mc-logic"></div>
+                </div>
+                <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">500</span></div>
+                <div class="mc-block mc-basic">vymaž displej</div>
+              </div></div>
+              <div class="mc-cblock-foot mc-radio"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Návodné otázky</h4>
+          <ul class="teach-list">
+            <li>„Co viděl přijímač, když vysílač poslal D (— • •)? Proč přečetl N (— •)?“</li>
+            <li>„Proč nestačí jen smazat displej na přijímači, ale hodí se i krátká pauza na vysílači?“ (Rychlé dvojité ťuknutí by překrylo právě zobrazovaný znak.)</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Dají <span class="code-chip">čekej</span> a <span class="code-chip">vymaž displej</span> jen do větve pro <span class="code-chip">0</span> a zapomenou na větev <span class="code-chip">1</span> — lepší je mít oba bloky společně pod celou podmínkou <span class="code-chip">když</span>!</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 4-5: Kroky 3 a 4 -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 4–5</span>
+          <h3>Kroky 3–4 · Řídicí znaky (konec písmene „/“ a konec zprávy „✓“)</h3>
+        </div>
+        <span class="teach-tag">Oprava chyby #2</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Doplněné události na vysílači (A+B = 2, zatřesení = 3) + rozšířené větve na přijímači</div>
+        <div class="mc-solutions-row">
+          <div>
+            <div class="mc-label">Vysílač (přidané události)</div>
+            <div class="mc-solutions-row">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při stisknutí tlačítka <span class="mc-dropdown">A+B ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">2</span></div>
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"/"</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">700</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-input">při pohybu došlo k <span class="mc-dropdown">zatřesení ▾</span></div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-input"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-radio">odešli číslo <span class="mc-slot">3</span></div>
+                  <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">✓ ▾</span></div>
+                  <div class="mc-block mc-basic">čekej (ms) <span class="mc-slot">700</span></div>
+                  <div class="mc-block mc-basic">vymaž displej</div>
+                </div></div>
+                <div class="mc-cblock-foot mc-input"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="mc-label">Přijímač (větve doplněné do kaskády když)</div>
+            <div class="mc-cblock">
+              <div class="mc-cblock-head mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">2</span></span> tak</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobrazit text <span class="mc-slot">"/"</span></div>
+                <div class="mc-block mc-music">přehraj tón <span class="mc-dropdown">Nízké G ▾</span> po <span class="mc-dropdown">1/8 ▾</span> doby</div>
+              </div></div>
+              <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">3</span></span> tak</div>
+              <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                <div class="mc-block mc-basic">zobraz ikonu <span class="mc-dropdown">✓ ▾</span></div>
+                <div class="mc-block mc-music">spusť melodii <span class="mc-dropdown">vzestupná ▾</span> na pozadí</div>
+              </div></div>
+              <div class="mc-cblock-foot mc-logic"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Průběh tajné mise</h4>
+          <ul class="teach-list">
+            <li>Nejprve vyzkoušejte na kartičkách Úrovně 2 (<strong>TIE</strong>, <strong>TEN</strong>, <strong>SOS</strong>), pak přejděte na dvouslovné zprávy Úrovně 3 (<strong>KOD BIT</strong>, <strong>PES SPI</strong>) s dvojitým <span class="code-chip">A+B</span> (<span class="code-chip">//</span>) jako mezerou mezi slovy.</li>
+          </ul>
+        </div>
+        <div class="teach-note-col mistakes">
+          <h4>Časté chyby žáků</h4>
+          <ul class="teach-list">
+            <li>Žáci u původního <span class="code-chip">když = 0 … jinak</span> zapomenou přepnout <span class="code-chip">jinak</span> na <span class="code-chip">jinak když = 1</span>, a kódy <span class="code-chip">2</span> a <span class="code-chip">3</span> se pak zobrazují jako čárky.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Snímky 6-7: Reflexe a Pro rychlíky -->
+    <article class="teach-slide-card">
+      <div class="teach-slide-head">
+        <div class="teach-slide-title">
+          <span class="slide-num-pill">Snímky 6–7</span>
+          <h3>Reflexe a Pro rychlíky · Záznamník písmene (skládání řetězce)</h3>
+        </div>
+        <span class="teach-tag teach-tag-amber">Rozšíření</span>
+      </div>
+      <div class="teach-solution-box mc-sm">
+        <div class="teach-solution-title">Vzorové řešení výzvy 3: Digitální záznamník písmene na přijímači (proměnná kod = "" při spuštění)</div>
+        <div class="mc-solutions-row">
+          <div class="mc-cblock">
+            <div class="mc-cblock-head mc-radio">když je přijato číslo <span class="mc-pill mc-pill-var">receivedNumber</span></div>
+            <div class="mc-cblock-body"><div class="mc-cblock-spine mc-radio"></div><div class="mc-cblock-inner">
+              <div class="mc-cblock">
+                <div class="mc-cblock-head mc-logic">když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">0</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">kod ▾</span> na <span class="mc-pill mc-pill-math">spoj <span class="mc-pill mc-pill-var">kod ▾</span> a <span class="mc-slot">"."</span></span></div>
+                </div></div>
+                <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">1</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">kod ▾</span> na <span class="mc-pill mc-pill-math">spoj <span class="mc-pill mc-pill-var">kod ▾</span> a <span class="mc-slot">"-"</span></span></div>
+                </div></div>
+                <div class="mc-cblock-mid mc-logic">jinak když <span class="mc-hex"><span class="mc-pill mc-pill-var">receivedNumber</span> = <span class="mc-slot">2</span></span> tak</div>
+                <div class="mc-cblock-body"><div class="mc-cblock-spine mc-logic"></div><div class="mc-cblock-inner">
+                  <div class="mc-block mc-basic">zobrazit text <span class="mc-pill mc-pill-var">kod ▾</span></div>
+                  <div class="mc-block mc-var">nastav <span class="mc-dropdown">kod ▾</span> na <span class="mc-slot">""</span></div>
+                </div></div>
+                <div class="mc-cblock-foot mc-logic"></div>
+              </div>
+            </div></div>
+            <div class="mc-cblock-foot mc-radio"></div>
+          </div>
+        </div>
+      </div>
+      <div class="teach-notes-grid">
+        <div class="teach-note-col">
+          <h4>Přesah do informatiky (Snímek 6)</h4>
+          <ul class="teach-list">
+            <li>Propojte lekci s binárním kódováním (Morseovka používá 2 symboly + oddělovač, počítače 8bitové bajty a UTF-8) a se síťovým protokolem (framing + řízení toku).</li>
+          </ul>
+        </div>
+        <div class="teach-note-col diff">
+          <h4>Navazující projekt v Bloku 5</h4>
+          <ul class="teach-list">
+            <li>Logickým vyvrcholením celého bloku Síť a rádio je <strong>Třídní hlasovací systém (anketa 1:N)</strong> — jeden centrální micro:bit a libovolný počet hlasovacích stanic s jedním hlasem.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <nav class="teach-bottom-nav" id="teacherBottomNav"></nav>
+  </main>
+
+  <script src="../../assets/js/catalog.js"></script>
+  <script src="../../assets/js/microbit-svg.js"></script>
+  <script src="../../assets/js/teacher.js"></script>
+</body>
+</html>

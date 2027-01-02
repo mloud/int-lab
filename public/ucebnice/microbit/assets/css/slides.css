@@ -374,6 +374,12 @@ body {
   border-color: #ddd6fe;
 }
 
+.eyebrow-pink {
+  color: #be185d;
+  background: var(--accent-pink-soft);
+  border-color: #fbcfe8;
+}
+
 .slide-dark .eyebrow {
   color: #5eead4;
   background: rgba(45, 212, 191, 0.14);
@@ -796,6 +802,11 @@ body {
 .step-num-red {
   background: linear-gradient(135deg, #f43f5e, #e11d48);
   box-shadow: 0 6px 14px -4px rgba(225, 29, 72, 0.4);
+}
+
+.step-num-pink {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  box-shadow: 0 6px 14px -4px rgba(219, 39, 119, 0.4);
 }
 
 .step-card h3 {
